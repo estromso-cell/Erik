@@ -1,0 +1,1 @@
+{% macro farge(fag, liste) %}{% for f in liste %}{% if f.navn == fag %}--fag:{{ f.farge }};--paa:{{ f.paa }}{% endif %}{% endfor %}{% endmacro %}

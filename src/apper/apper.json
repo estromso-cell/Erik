@@ -1,0 +1,1 @@
+{ "layout": "app.njk", "permalink": "apper/{{ page.fileSlug }}.html" }

@@ -1,0 +1,20 @@
+{% set r = page.url | rot %}<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>{% if title %}{{ title }} – {% endif %}{{ side.navn }}</title>
+<meta name="description" content="{{ ingress or side.om }}">
+<link rel="stylesheet" href="{{ r }}felles.css">
+<link rel="stylesheet" href="{{ r }}stil.css">
+</head>
+<body class="{{ 'underside' if title else 'forside' }}">
+<a class="hopp" href="#innhold">Hopp til innholdet</a>
+<header class="topp"><a class="navn" href="{{ r }}index.html">{{ side.navn }}</a>
+<nav aria-label="Hovedmeny"><a href="{{ r }}index.html#apper">Apper</a><a href="{{ r }}index.html#artikler">Artikler</a><a href="{{ r }}index.html#om">Om</a></nav></header>
+<main id="innhold">
+{{ content | safe }}
+</main>
+{% if not title %}<section class="om" id="om"><div><h2>Om siden</h2><p>{{ side.om }}</p></div></section>{% endif %}
+</body>
+</html>

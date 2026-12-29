@@ -1,0 +1,22 @@
+@font-face{font-family:Archivo;src:url(fonter/archivo-latin-wdth-normal.woff2);font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+body{font-family:Archivo,system-ui,sans-serif;background:#fff;color:#14161a}
+h1,h2,h3,.navn{font-weight:800;font-stretch:112%;letter-spacing:-.02em}
+.navn{font-size:24px}.topp nav{font-weight:600}
+.hode{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px 40px;align-items:end;padding-block:clamp(16px,3vw,40px) 36px}
+.hode h1{font-size:clamp(34px,5vw,64px)}.hode p{font-size:19px}.hode .merk{font-size:15px;color:#555b66}
+.striper{display:grid;grid-template-columns:repeat(5,1fr);min-height:640px}
+.striper section{background:var(--fag);color:var(--paa);padding:24px clamp(14px,1.6vw,28px) 40px;transition:background .2s}
+.striper h2{font-size:clamp(17px,1.75vw,27px);letter-spacing:-.03em}
+.striper li{margin-top:32px}.striper li+li{padding-top:32px;border-top:3px solid currentColor}
+.striper a{display:block;text-decoration:none}
+.striper .ikon{width:min(100%,170px)}.ikon .f{fill:currentColor;fill-opacity:.24}
+.striper h3{font-size:clamp(18px,1.7vw,24px);margin-top:18px;font-stretch:100%;overflow-wrap:anywhere}.striper p{font-size:16px;line-height:1.45;margin-top:8px}
+.striper a:hover h3,.art a:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.art{padding-block:80px 88px}.art h2{font-size:clamp(30px,4vw,48px);margin-bottom:28px}
+.art ul{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}.art a{display:block;text-decoration:none}
+.fagnavn{display:inline-block;background:var(--fag);color:var(--paa);padding:3px 10px;font-weight:650;font-size:15px}
+.art h3{font-size:26px;margin-top:14px}.art p{margin-top:10px}
+.om{background:#14161a;color:#fff}.om div{width:min(1240px,100%);margin:auto;padding:72px clamp(18px,4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 32px}.om h2{font-size:clamp(28px,3.4vw,42px)}.om p{font-size:clamp(20px,2.4vw,27px);line-height:1.4}
+.fakta,.sidehode .merk{color:#555b66}
+@media(max-width:860px){.hode,.art ul,.om div{grid-template-columns:1fr}.striper{grid-template-columns:1fr;min-height:0}.striper section{padding:22px 18px}.striper h2{font-size:26px}.striper li{margin-top:18px}.striper li+li{padding-top:18px}
+.striper a{display:grid;grid-template-columns:84px 1fr;gap:0 18px}.striper .ikon{grid-row:1/3;width:84px}.striper h3{margin-top:0;font-size:21px;align-self:end}.striper p{margin-top:4px}}

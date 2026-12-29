@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8"><title>Fire designforslag</title>
+<meta name="claude:search" content="Fire designforslag til en nettside med apper og artikler for ungdomsskolen. Bytt mellom Ikoner, Tavle, Fagstriper og Skrivebok med knappene øverst, og klikk rundt i hver versjon.">
+<meta name="viewport" content="width=device-width">
+<style>
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;font:600 16px/1.2 system-ui,sans-serif;background:#fff;color:#14161a;color-scheme:light}
+div{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid #14161a}
+button{font:inherit;color:inherit;background:none;border:0;min-height:52px;padding:6px 2px;cursor:pointer;font-size:clamp(12px,3.3vw,16px)}
+button[aria-pressed=true]{background:#14161a;color:#fff}button:focus-visible{outline:3px solid #2455e6;outline-offset:-3px}
+iframe{flex:1;width:100%;border:0;min-height:0}
+</style></head><body>
+<div role="group" aria-label="Velg design"><button data-d="ikoner">1. Ikoner</button><button data-d="tavle">2. Tavle</button><button data-d="fagstriper">3. Fagstriper</button><button data-d="skrivebok">4. Skrivebok</button></div>
+<iframe title="Forhåndsvisning av design"></iframe>
+<script>{
+const knapper=[...document.querySelectorAll("button")],ramme=document.querySelector("iframe");
+const vis=d=>{ramme.src=d+"/index.html";knapper.forEach(k=>k.setAttribute("aria-pressed",k.dataset.d===d))};
+const fra=()=>{const d=location.hash.slice(1);vis(knapper.some(k=>k.dataset.d===d)?d:"ikoner")};
+knapper.forEach(k=>k.onclick=()=>{location.hash=k.dataset.d});addEventListener("hashchange",fra);fra();
+}</script></body></html>

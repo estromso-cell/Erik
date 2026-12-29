@@ -1,0 +1,9 @@
+---
+layout: base.njk
+---
+{% from "ikon.njk" import ikon as tegn %}{% from "fagfarge.njk" import farge %}
+<article class="side" style="{{ farge(fag, side.fag) }}">
+<header class="sidehode"><div class="flis">{{ tegn(ikon, title) }}</div><div><h1>{{ title }}</h1><p class="ingress">{{ ingress }}</p><p class="fakta">{{ fag }}</p>
+{% if lenke %}<a class="knapp" href="{{ lenke }}">Åpne appen</a>{% elif side.eksempel %}<p class="merk">Dette er et eksempel. Her kommer en knapp som åpner appen.</p>{% endif %}</div></header>
+<div class="tekst">{{ content | safe }}</div>
+</article>
