@@ -1,0 +1,16 @@
+/* Ingen fliser: store strektegninger med ett fargefelt i hver */
+body{--om:#fff;--paaom:#14161a}
+h1,h2,h3{font-weight:800}
+.apent{grid-template-columns:1fr;gap:48px}
+.intro{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0 40px;align-items:end}
+.intro h1{font-size:clamp(38px,6vw,78px);grid-row:1/3}.intro .merk{margin-top:4px}
+.skjerm{gap:0;border-top:2px solid var(--strek);border-left:2px solid var(--strek)}
+.skjerm li{border-right:2px solid var(--strek);border-bottom:2px solid var(--strek)}
+.skjerm a{height:100%;padding:clamp(12px,2.6vw,34px)}
+.skjerm a:hover{background:color-mix(in srgb,var(--fag) 14%,#fff)}
+.flis{background:none;color:var(--blekk);border-radius:0;place-items:center start}
+.flis .ikon{width:78%;stroke-width:3.5}.flis .f{fill:var(--fag);fill-opacity:1}
+.skjerm .flis{aspect-ratio:1.25}.skjerm .flis .ikon{width:auto;height:88%}.skjerm b{font-size:23px}
+.om{border-top:2px solid var(--strek)}
+@media(max-width:820px){.intro{grid-template-columns:1fr}.intro h1{grid-row:auto}.intro p{margin-top:14px}}
+@media(max-width:560px){.skjerm{grid-template-columns:1fr 1fr;gap:0}.skjerm b{font-size:17px;text-align:left}}

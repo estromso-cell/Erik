@@ -28,4 +28,4 @@ Uten en slik beskjed skal ingenting inn i `main`.
 
 ## Design
 
-Fire forslag ligger i `src/_includes/design/`, valgt med `design` i `src/_data/side.js`. `npm run forslag` bygger alle med en velger foran. Når eieren har valgt: sett `design`, og slett de andre, `forslag/`, skriptet og ubrukte fontpakker.
+Eieren har valgt retningen «Ikoner» og skal velge mellom varianter av den. Hver variant er en `stil.css` i `src/_includes/design/navn/` oppå `basis.css`, valgt med `design` i `src/_data/side.js`. `npm run forslag` bygger alle med en velger foran. Når eieren har valgt: sett `design`, og slett de andre, `forslag/`, skriptet og ubrukte fontpakker.

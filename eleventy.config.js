@@ -1,23 +1,14 @@
 import side from "./src/_data/side.js";
 
-const FONTER = {
-  ikoner: ["@fontsource-variable/onest/files/onest-latin-wght-normal.woff2"],
-  tavle: [
-    "@fontsource-variable/shantell-sans/files/shantell-sans-latin-wght-normal.woff2",
-    "@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff2",
-    "@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-700-normal.woff2",
-  ],
-  fagstriper: ["@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2"],
-  skrivebok: [
-    "@fontsource-variable/playwrite-no/files/playwrite-no-latin-wght-normal.woff2",
-    "@fontsource/andika/files/andika-latin-400-normal.woff2",
-    "@fontsource/andika/files/andika-latin-700-normal.woff2",
-  ],
-};
+const FONT = {
+  ikoner: "onest", sentrert: "onest", strek: "figtree", pastell: "nunito",
+  natt: "lexend", fliser: "schibsted-grotesk", sok: "hanken-grotesk", blaa: "instrument-sans",
+}[side.design];
 
 export default function (cfg) {
   // Fontene ligger på vår egen side, så ingen besøksdata sendes til Google.
-  for (const f of FONTER[side.design]) cfg.addPassthroughCopy({ [`node_modules/${f}`]: `fonter/${f.split("/").pop()}` });
+  cfg.addPassthroughCopy({ [`node_modules/@fontsource-variable/${FONT}/files/${FONT}-latin-wght-normal.woff2`]: "fonter/skrift.woff2" });
+  cfg.addPassthroughCopy({ "src/_includes/design/basis.css": "basis.css" });
   cfg.addPassthroughCopy({ "src/felles.css": "felles.css" });
   cfg.addPassthroughCopy({ [`src/_includes/design/${side.design}/stil.css`]: "stil.css" });
   cfg.addPassthroughCopy({ "src/bilder": "bilder" });

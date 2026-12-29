@@ -1,4 +1,0 @@
-<div class="bredde hode"><h1>{{ side.tittel }}</h1><div><p>Alt er sortert etter fag.</p>{{ eks | safe }}</div></div>
-<div class="striper" id="apper">{% for f in side.fag %}<section style="--fag:{{ f.farge }};--paa:{{ f.paa }}"><h2>{{ f.navn }}</h2>
-<ul class="liste">{% for a in collections.apper | iFag(f.navn) %}<li><a href="{{ a.url | replace('/', '', 1) }}">{{ tegn(a.data.ikon, a.data.title) }}<h3>{{ a.data.title }}</h3><p>{{ a.data.ingress }}</p></a></li>{% endfor %}</ul></section>{% endfor %}</div>
-<section class="bredde art" id="artikler"><h2>Artikler</h2><ul class="liste">{% for a in collections.artikler %}<li style="{{ farge(a.data.fag, side.fag) }}"><a href="{{ a.url | replace('/', '', 1) }}"><span class="fagnavn">{{ a.data.fag }}</span><h3>{{ a.data.title }}</h3><p>{{ a.data.ingress }}</p></a></li>{% endfor %}</ul></section>

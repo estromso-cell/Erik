@@ -6,6 +6,7 @@
 <title>{% if title %}{{ title }} – {% endif %}{{ side.navn }}</title>
 <meta name="description" content="{{ ingress or side.om }}">
 <link rel="stylesheet" href="{{ r }}felles.css">
+<link rel="stylesheet" href="{{ r }}basis.css">
 <link rel="stylesheet" href="{{ r }}stil.css">
 </head>
 <body class="{{ 'underside' if title else 'forside' }}">

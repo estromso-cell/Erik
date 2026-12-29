@@ -1,6 +1,0 @@
-<div class="bredde apent" id="apper">
-<div class="intro"><h1>{{ side.tittel }}</h1><p>Velg en app og sett i gang.</p>{{ eks | safe }}</div>
-<ul class="liste skjerm">{% for a in collections.apper %}<li><a href="{{ a.url | replace('/', '', 1) }}" style="{{ farge(a.data.fag, side.fag) }}"><span class="flis">{{ tegn(a.data.ikon, a.data.title) }}</span><b>{{ a.data.title }}</b><span class="hva">{{ a.data.ingress }}</span></a></li>{% endfor %}</ul>
-</div>
-<section class="bredde art" id="artikler"><h2>Artikler</h2>
-<ul class="liste">{% for a in collections.artikler %}<li><a href="{{ a.url | replace('/', '', 1) }}"><h3>{{ a.data.title }}</h3><p>{{ a.data.ingress }}</p><time>{{ a.date | dato }}</time></a></li>{% endfor %}</ul></section>

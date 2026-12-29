@@ -4,7 +4,7 @@ export default {
   tittel: "Apper og artikler for ungdomsskolen",
   om: "Jeg heter Erik og jobber på en ungdomsskole. Her samler jeg appene jeg har laget, og artikler om hvordan de kan brukes.",
 
-  // Hvilket design som brukes: ikoner, tavle, fagstriper eller skrivebok
+  // Hvilket design som brukes: en av mappene i src/_includes/design/
   design: process.env.DESIGN || "ikoner",
 
   // Viser «dette er eksempler» på siden. Sett til false når innholdet er ekte.

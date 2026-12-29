@@ -1,0 +1,10 @@
+/* Én farge: blå side med hvite ikoner */
+body{--bg:#2455e6;--blekk:#fff;--dus:#e3eaff;--strek:#ffffff8c;--om:#fff;--paaom:#1a3fb0}
+h1,h2,h3,.navn{font-weight:700;letter-spacing:-.035em}
+.apent{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end}
+.intro{order:2}.intro h1{font-size:clamp(34px,4.3vw,56px)}
+.flis{background:#fff;color:#2455e6}
+.flis .f{fill-opacity:.2}
+.art a{border-width:1px}
+.knapp{background:#fff;color:#1a3fb0}
+@media(max-width:820px){.apent{grid-template-columns:1fr}.intro{order:0}}
