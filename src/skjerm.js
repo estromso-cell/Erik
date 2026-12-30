@@ -8,6 +8,24 @@ tikk();
 klokke.hidden = false;
 setInterval(tikk, 5000);
 
+// Bakgrunnslyset følger faget til det man peker på, ellers faget på siden eller i søket
+const lys = [...document.querySelectorAll(".lys i")];
+let hvile = document.querySelector(".lys .paa").dataset.lys;
+let vent;
+const tenn = (fag) => {
+  clearTimeout(vent);
+  for (const l of lys) l.classList.toggle("paa", l.dataset.lys === fag);
+};
+const pek = (e) => {
+  const fag = e.target.closest("[data-fag]")?.dataset.fag;
+  if (fag) return tenn(fag);
+  clearTimeout(vent);
+  vent = setTimeout(() => tenn(hvile), 150);
+};
+document.addEventListener("pointerover", pek, { passive: true });
+document.addEventListener("focusin", pek);
+document.documentElement.addEventListener("pointerleave", () => tenn(hvile));
+
 // Piler på radene som blas sidelengs, bare når det er mer å se
 for (const rad of document.querySelectorAll(".bla")) {
   const piler = [["Forrige", -1], ["Neste", 1]].map(([navn, vei]) => {
@@ -47,6 +65,7 @@ if (felt) {
     }
     document.getElementById("tomt").hidden = antall > 0;
     for (const k of knapper) k.setAttribute("aria-pressed", k.dataset.fag === fag);
+    if (hvile !== fag) tenn((hvile = fag));
   };
   const fraAdresse = () => {
     const navn = decodeURIComponent(location.hash.slice(1));

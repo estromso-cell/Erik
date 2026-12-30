@@ -34,9 +34,10 @@ Eieren har valgt et utseende etter bilskjermen i CarPlay/Spotify, med de fargeri
 - Faner i en hvit, rund linje øverst: Hjem, Apper, Artikler, Søk. Nyeste artikkel vises øverst til høyre.
 - Avlange knapper i to kolonner, og rader som blas sidelengs.
 - Dybde og glans, valgt av eieren som en blanding av tre forslag:
-  - Silke: varmt lys som glir over i kjølig, og som beveger seg sakte.
-  - Fargelys: bakgrunnen tar farge fra faget til det man peker på eller har åpnet (`--lys`, satt i `base.njk` ut fra fagene i `side.js`).
+  - Silke: varmt lys som glir over i kjølig.
+  - Fargelys: bakgrunnen tar farge fra faget til det man peker på eller har åpnet (ett lyslag per fag i `base.njk`, tent av `skjerm.js`).
   - Klarlakk: et diskret, buet gjenskinn på knapper og ikoner. Det skal være et lite preg, ikke dominere.
-- Roen skal beholdes: samme oppsett overalt, og bare langsom bevegelse i bakgrunnen.
+- Roen skal beholdes: samme oppsett overalt, og bakgrunnen ligger stille til man peker på noe.
+- Siden skal være rask på trege skolemaskiner: ikke animer farger eller store flater, og ikke bruk `backdrop-filter`. Bare `opacity` og `transform` skal bevege seg.
 
 Alt utseende ligger i `src/stil.css`, og klokke, rader og søk i `src/skjerm.js`. Gjenbrukte biter ligger i `src/_includes/biter.njk`.
