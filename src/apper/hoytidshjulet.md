@@ -3,7 +3,7 @@ title: Høytidshjulet
 fag: KRLE
 ord: [høytider, religion]
 ikon: lys
-rekke: 2
+rekke: 3
 lenke:
 ingress: Snu hjulet og se når på året de ulike høytidene faller.
 eksempel: true

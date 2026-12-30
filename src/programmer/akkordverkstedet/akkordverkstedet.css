@@ -1,0 +1,553 @@
+/* Akkordverkstedet i Erik sitt design. Linje, faner og bakgrunn kommer fra ../../stil.css */
+body{--fag:#ff8a1f;--paa:#14161a;
+--surface:#fdfcfa;--surface-2:#efebe4;--line:#1c1b1a2b;--line-strong:#857d72;
+--ink:#1c1b1a;--ink-muted:#4a463f;--accent:#a84300;--accent-soft:#ffe9d3;--on-accent:#fff;
+--brass:#8a5a00;--brass-soft:#fff1cf;--ok:#0b6b43;--ok-soft:#dcf1e5;--err:#a82a1c;--err-soft:#fbe2dc;
+--dot:#1c1b1a;--dot-text:#fff;--focus:#1c1b1a;--shadow:var(--svev);
+--key-w:#fff;--key-w-line:#857d72;--key-w-text:#4a463f;--key-b:#1c1b1a;--key-b-text:#fff;--grav:#6f685e;--grav-lys:#fff;
+--glans:radial-gradient(135% 100% at 30% -44%,#ffffff94 0,#ffffff40 99%,#fff0 100%);
+--knapp:inset 0 1.5px 1px #ffffffd9,inset 0 -2px 3px #0003,0 1px 2px #0003,0 6px 12px -6px #2a1f1080}
+.lys i{--lys:var(--fag)}
+button,select{color:inherit;touch-action:manipulation}
+button{cursor:pointer}
+svg text{font-family:Onest,system-ui,sans-serif}
+.hode{margin-bottom:22px}.hode p{margin-top:8px;max-width:62ch;font-size:18px;color:var(--dus)}
+.eyebrow{font-size:15px;color:var(--ink-muted);font-weight:600}
+.faner button{min-height:50px;padding:0 clamp(10px,1.3vw,20px);border:0;border-radius:999px;background:none;font-size:17px;font-weight:500;white-space:nowrap}
+.faner button:hover{background:#5b544a17}
+.faner button[aria-current=true]{background:linear-gradient(#0002,#0000000d);box-shadow:inset 0 1px 3px #0003,0 1px 0 #fff9}
+.kort2{display:none}
+select{font:inherit;font-weight:600;min-height:48px;min-width:250px;max-width:100%;padding:0 38px 0 16px;border:1px solid var(--line);border-radius:16px;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12' fill='none' stroke='%231c1b1a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 2 8 8 8-8'/%3E%3C/svg%3E") no-repeat right 14px center/13px}
+
+/* ---------- akkordrekka ---------- */
+.grader{display:grid;grid-template-columns:repeat(auto-fit,minmax(134px,1fr));gap:10px;padding:18px 20px 4px}
+.grad{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;
+  transition:border-color .15s,background .15s}
+.grad:hover{border-color:var(--accent);background:var(--accent-soft)}
+.grad-nr{font-size:14px;font-weight:600;color:var(--ink-muted)}
+.grad-navn{font-weight:700;font-size:24px;line-height:1.05;color:var(--ink)}
+.grad-rolle{font-size:14px;color:var(--ink-muted);line-height:1.3;overflow-wrap:anywhere;hyphens:auto}
+.grad.dim{opacity:.72}
+.grad:hover .grad-nr,.grad:hover .grad-navn{color:var(--accent)}
+
+.regel{margin:12px 20px 0;padding:11px 14px;border:1px dashed var(--line);border-radius:11px;
+  font-size:15px;color:var(--ink-muted);display:flex;flex-wrap:wrap;gap:4px 20px}
+.regel b{color:var(--ink);font-weight:700}
+
+.rekkeblokk{padding:18px 20px 4px;display:flex;flex-direction:column;gap:9px}
+.rekke{display:flex;flex-wrap:wrap;gap:9px;min-height:66px;align-items:stretch}
+.slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  min-width:74px;background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:8px 12px;
+  transition:border-color .15s,background .15s,transform .12s}
+.slot:hover{border-color:var(--err);color:var(--err)}
+.slot .s-nr{font-size:14px;color:var(--ink-muted);}
+.slot .s-navn{font-weight:700;font-size:21px;line-height:1.05;}
+.slot.aktiv{border-color:var(--accent);background:var(--accent-soft);transform:translateY(-3px)}
+.slot.aktiv .s-navn,.slot.aktiv .s-nr{color:var(--accent)}
+.rekke .tomhint{align-self:center;font-size:15px;color:var(--ink-muted)}
+.tempolinje{display:flex;flex-wrap:wrap;align-items:center;gap:9px 14px;padding:0 20px 18px}
+.tempoknapp{display:flex;flex-direction:column;align-items:center;
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:5px 15px;
+  font:inherit;transition:border-color .15s,background .15s}
+.tempoknapp:hover{border-color:var(--line-strong)}
+.tk-navn{font-weight:700;font-size:16px;color:var(--ink);line-height:1.2}
+.tk-bpm{font-size:14px;color:var(--ink-muted);line-height:1.25}
+.tempoknapp[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.tempoknapp[aria-pressed="true"] .tk-navn,.tempoknapp[aria-pressed="true"] .tk-bpm{color:var(--accent)}
+.bpmvelger{display:flex;align-items:center;gap:6px;border:1px solid var(--line);
+  border-radius:10px;padding:4px 9px;background:var(--surface)}
+.bpmvelger:focus-within{border-color:var(--accent)}
+.bpmpil{width:27px;height:27px;border-radius:7px;border:1px solid var(--line);background:var(--surface-2);
+  font-size:16px;font-weight:700;color:var(--ink);display:grid;place-items:center;line-height:1}
+.bpmpil:hover{border-color:var(--line-strong)}
+#bpmInput{width:54px;font:inherit;font-weight:600;font-size:16px;
+  text-align:center;border:none;background:transparent;color:var(--ink);appearance:textfield;-moz-appearance:textfield}
+#bpmInput::-webkit-outer-spin-button,#bpmInput::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#bpmInput:focus{outline:none}
+.bpmlabel{font-size:14px;color:var(--ink-muted)}
+.tbtn.liten{padding:6px 11px;font-size:15px}
+
+/* ---------- anslagsrytme ---------- */
+.taktrad{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:16px 20px 2px}
+.slotgrid{display:flex;flex-wrap:wrap;gap:8px;padding:14px 20px 2px}
+.slot2{width:56px;height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  background:var(--surface);border:1px solid var(--line);border-radius:11px;
+  transition:border-color .15s,background .15s,transform .1s,box-shadow .1s}
+.slot2:hover{border-color:var(--line-strong)}
+.slot2.puls{background:var(--surface-2);border-color:var(--line-strong)}
+.slot2 .tell{font-size:14px;color:var(--ink-muted)}
+.slot2.puls .tell{color:var(--ink);font-weight:600}
+.slot2 .pil{font-size:25px;line-height:1.05;color:var(--line-strong);opacity:.45}
+.slot2.ned .pil{color:var(--accent);opacity:1}
+.slot2.opp .pil{color:var(--brass);opacity:1}
+.slot2.spiller{transform:translateY(-4px);box-shadow:inset 0 0 0 2.5px var(--accent)}
+.rytmehint{padding:8px 20px 0;margin:0;color:var(--ink-muted);font-size:15px;max-width:70ch}
+.rytmehint b{color:var(--ink)}
+.underhode{padding:16px 20px 0;margin-top:10px;border-top:1px solid var(--line)}
+.underhode h3{margin:12px 0 0;font-size:17px;font-weight:700;}
+.rytmeliste{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:11px;padding:14px 20px 22px}
+.rytmekort{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 14px;
+  transition:border-color .15s,background .15s}
+.rytmekort:hover{border-color:var(--accent);background:var(--accent-soft)}
+.rytmekort[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.rk-navn{font-weight:700;font-size:16px;color:var(--ink)}
+.rk-pil{font-size:18px;color:var(--accent);line-height:1.1}
+.rk-om{font-size:15px;color:var(--ink-muted);line-height:1.4}
+
+.progliste{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;padding:18px 20px 22px;align-items:start}
+.progkort{display:flex;flex-direction:column;gap:9px;
+  background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:12px 14px 14px}
+.pk-hode{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;
+  background:none;border:none;padding:0;width:100%}
+.pk-tall{font-size:14px;font-weight:600;color:var(--ink-muted)}
+.pk-akk{font-weight:700;font-size:17px;color:var(--ink);transition:color .15s}
+.pk-hode:hover .pk-akk{color:var(--accent)}
+.pk-hode:hover .pk-tall{color:var(--accent)}
+.pk-vibe{font-size:15px;color:var(--ink-muted);line-height:1.35}
+.pk-struktur{margin:0;font-size:15px;line-height:1.45;color:var(--ink);
+  border-left:2.5px solid var(--accent);padding-left:10px}
+.pk-merknad{margin:0;font-size:15px;line-height:1.4;color:var(--brass);
+  background:var(--brass-soft);border-radius:8px;padding:7px 10px}
+.pk-lytt{display:flex;flex-direction:column;gap:6px}
+.lyttkort{border:1px solid var(--line);border-radius:10px;background:var(--surface-2);overflow:hidden}
+.lyttlenke{display:flex;flex-direction:column;gap:1px;text-decoration:none;
+  padding:7px 10px 5px;transition:background .15s}
+.lyttkort:hover{border-color:var(--accent)}
+.lyttlenke:hover{background:var(--accent-soft)}
+.lyttlenke:focus-visible{outline-offset:-3px}
+.ll-topp{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.ll-navn{font-weight:700;font-size:15px;color:var(--ink)}
+.ll-a{font-size:15px;color:var(--ink-muted)}
+.ll-ut{margin-left:auto;font-size:15px;color:var(--ink-muted)}
+.lyttlenke:hover .ll-navn,.lyttlenke:hover .ll-ut{color:var(--accent)}
+.ll-hvor{font-size:14px;color:var(--accent);}
+.ll-hva{font-size:15px;color:var(--ink-muted);line-height:1.45;margin:0;padding:0 10px 8px}
+
+/* ---------- akkordjakten ---------- */
+.valgblokk{padding:18px 20px 4px;display:flex;flex-direction:column;gap:18px}
+.valggruppe{display:flex;flex-direction:column;gap:9px}
+.tonechip{
+  font:inherit;font-weight:600;font-size:16px;
+  background:var(--surface);color:var(--ink-muted);border:1px solid var(--line);
+  border-radius:9px;padding:6px 12px;min-width:52px;transition:border-color .15s,background .15s,color .15s;
+}
+.tonechip:hover{border-color:var(--line-strong)}
+.tonechip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.valgknapper{display:flex;flex-wrap:wrap;gap:8px;padding-top:2px}
+
+.oppdrag{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;
+  padding:16px 20px;border-bottom:1px solid var(--line);background:var(--surface-2);
+  border-radius:14.5px 14.5px 0 0}
+.funnet[hidden]{display:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.opp-navn{font-weight:700;font-size:30px;line-height:1;color:var(--ink)}
+.opp-toner{display:flex;flex-wrap:wrap;gap:7px}
+.opp-teller{margin-left:auto;font-size:15px;
+  color:var(--ink-muted);text-align:right;font-variant-numeric:tabular-nums}
+.rolle{display:inline-flex;align-items:baseline;gap:7px;
+  font-weight:600;font-size:16px;border:1px solid var(--line);border-radius:9px;padding:3px 11px;
+  color:var(--ink-muted);background:var(--surface);transition:border-color .15s,color .15s,background .15s}
+.rolle em{font-style:normal;font-weight:500;font-size:14px}
+.rolle.har{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.rolle .hake{font-size:15px}
+
+.jakt-tools{display:flex;flex-wrap:wrap;align-items:center;gap:9px 16px;padding:14px 20px 4px}
+.jakt-tools .sub{margin:0;flex:1;min-width:220px}
+
+.brett .dot2{fill:var(--dot)}
+.brett .dot2.rot{fill:var(--accent)}
+.brett .barre{fill:var(--dot)}
+.brett .grepnavn{font-size:17px;font-weight:600;fill:var(--dot-text);pointer-events:none}
+.brett .mark2{font-size:23px;fill:var(--ink);font-weight:600;pointer-events:none}
+.brett .grav{pointer-events:none}
+.brett .grav text{font-size:22px;font-weight:600}
+.brett .grav .grav-lys{fill:var(--grav-lys)}
+.brett .grav .grav-tekst{fill:var(--grav)}
+.brett .grav.akk .grav-lys{opacity:.55}
+.brett .grav.akk .grav-tekst{fill:var(--accent)}
+.brett .perle{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5;opacity:.9}
+.brett .klang{font-size:18px;fill:var(--ink-muted)}
+.brett .klang.akk{fill:var(--accent)}
+.brett .kolonnetittel{font-size:11px;fill:var(--ink-muted);}
+
+/* ---------- akkordvinduet ---------- */
+.akkordvindu{
+  margin:14px 20px 0;padding:13px 18px;border-radius:13px;
+  background:var(--surface-2);border:1px solid var(--line);
+  box-shadow:inset 0 2px 7px -4px rgba(0,0,0,.35);
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;
+}
+.av-venstre{display:flex;flex-direction:column;gap:1px;min-width:140px}
+.av-merke{font-size:14px;
+  color:var(--ink-muted);font-weight:600}
+.av-navn{font-weight:700;font-size:34px;line-height:1.05;color:var(--accent);}
+.av-navn.tom,.av-navn.ukjent{color:var(--ink-muted);font-size:21px;
+  padding-top:6px}
+.av-midt{display:flex;flex-direction:column;gap:3px;flex:1;min-width:210px}
+.av-lang{font-size:16px;color:var(--ink);font-weight:600}
+.av-bass{font-size:15px;color:var(--ink-muted)}
+.av-toner{display:flex;flex-wrap:wrap;gap:5px}
+.av-tone{font-weight:600;font-size:15px;
+  border:1px solid var(--line);border-radius:7px;padding:1px 8px;color:var(--ink-muted);background:var(--surface)}
+.av-tone.inn{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.av-status{margin-left:auto;font-size:15px;font-weight:700;border-radius:999px;padding:4px 13px;
+  border:1px solid var(--ok);background:var(--ok-soft);color:var(--ok)}
+.av-status[hidden]{display:none}
+.akkordvindu.stor{padding:18px 20px}
+.akkordvindu.stor .av-navn{font-size:46px}
+.akkordvindu.stor .av-navn.tom,.akkordvindu.stor .av-navn.ukjent{font-size:24px}
+.akkordvindu.stor .av-venstre{min-width:190px}
+.akkordvindu.stor .av-lang{font-size:16px}
+
+.funnet{padding:6px 20px 20px;display:flex;flex-direction:column;gap:12px;border-top:1px dashed var(--line);margin:0 16px}
+.funnet h3{margin:0;font-size:16px;font-weight:700;}
+.funnetliste{display:flex;flex-wrap:wrap;gap:12px}
+.funnetkort{border:1px solid var(--line);border-radius:11px;padding:8px 10px 6px;background:var(--surface);
+  display:flex;flex-direction:column;align-items:center;gap:3px}
+.funnetkort svg{display:block}
+.funnetkort .fk-t{font-size:14px;color:var(--ink-muted)}
+.funnetkort button{font:inherit;font-size:14px;color:var(--err);background:none;border:none;padding:2px}
+.mini .mnut{stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+.mini .mline{stroke:var(--line-strong);stroke-width:1}
+.mini .mdot{fill:var(--dot)}
+.mini .mbar{fill:var(--dot)}
+.mini text{font-weight:600;font-size:8px;fill:var(--ink-muted)}
+
+/* ---------- task strip ---------- */
+.strip{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin:18px 0 22px}
+.strip .eyebrow{margin-right:2px}
+.stripgroup{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.chipset{display:flex;flex-wrap:wrap;gap:9px}
+.songpick{margin:0}
+
+/* ---------- piano ---------- */
+.piano-row{display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding:16px 20px 2px}
+.piano{width:336px;height:auto;flex:none}
+.piano .wk{fill:var(--key-w);stroke:var(--key-w-line);stroke-width:2}
+.piano .bk{fill:var(--key-b);stroke:var(--key-b);stroke-width:2}
+.piano g.key{cursor:pointer}
+.piano g.key:hover .wk{filter:brightness(.94)}
+.piano g.key:hover .bk{filter:brightness(1.9)}
+.piano g.key.on .wk,.piano g.key.on .bk{fill:var(--accent);stroke:var(--accent);filter:none}
+.piano text{font-weight:600;font-size:13px;pointer-events:none}
+.piano .wl{fill:var(--key-w-text)}
+.piano .bl{fill:var(--key-b-text)}
+.piano g.key.on .wl,.piano g.key.on .bl{fill:var(--on-accent)}
+.piano-side{flex:1;min-width:230px;display:flex;flex-direction:column;gap:11px;align-items:flex-start}
+.piano-side .sub{margin:0}
+.kbd{font-size:15px;border:1px solid var(--line);
+  border-radius:5px;padding:0 5px;color:var(--ink)}
+
+/* ---------- gripebrett ---------- */
+.brett-body{padding:10px 20px 6px;overflow-x:auto}
+.brett{width:100%;height:auto;touch-action:manipulation}
+.brett text{font-weight:600}
+.brett .fnum{font-size:14px;fill:var(--ink-muted)}
+.brett .fnum.mark{fill:var(--ink)}
+.brett .snum{font-size:14px;fill:var(--ink-muted)}
+.brett .gridv{stroke:var(--line);stroke-width:1.6}
+.brett .gridh{stroke:var(--line);stroke-width:1.2}
+.brett .nutline{stroke:var(--ink);stroke-width:7;stroke-linecap:round}
+.brett .str{stroke:var(--line-strong);opacity:.65}
+.brett .inlay{fill:var(--line-strong);opacity:.2}
+.brett .cellbg{fill:transparent}
+.brett .cellbg.given{fill:var(--surface-2)}
+.brett .cellbg.ok{fill:var(--ok-soft)}
+.brett .cellbg.bad{fill:var(--err-soft)}
+.brett .hit{fill:transparent;cursor:pointer}
+.brett .hit:focus{outline:none}
+.brett .hit:focus-visible + .selring{opacity:1;stroke:var(--focus)}
+.brett .selring{fill:none;stroke:var(--accent);stroke-width:3;opacity:0;pointer-events:none}
+.brett .selring.on{opacity:1}
+.brett .nt{font-size:18px;fill:var(--accent);pointer-events:none}
+.brett .nt.given{fill:var(--ink)}
+.brett .nt.ok{fill:var(--ok)}
+.brett .nt.bad{fill:var(--err)}
+.brett .nt.fasit{fill:var(--ok);opacity:.6}
+.chip{
+  font:inherit;font-weight:700;font-size:16px;
+  background:var(--surface);color:var(--ink);
+  border:1px solid var(--line);border-radius:999px;
+  padding:6px 15px 6px 12px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:border-color .15s,background .15s,transform .12s;
+}
+.chip:hover{border-color:var(--line-strong)}
+.chip .mark{
+  width:17px;height:17px;border-radius:50%;flex:none;
+  border:1px solid var(--line-strong);
+  display:grid;place-items:center;font-size:14px;color:var(--dot-text);
+}
+.chip[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.chip[data-done="true"] .mark{background:var(--ok);border-color:var(--ok);color:#fff}
+.chip[data-done="true"]{color:var(--ok)}
+.chip .chiphint{display:block;font-weight:500;font-size:14px;color:var(--ink-muted);}
+.chip[aria-current="true"] .chiphint{color:var(--accent)}
+#nivaaChips .chip{padding:5px 15px;line-height:1.25;text-align:left}
+
+/* ---------- layout ---------- */
+.board{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:22px;align-items:start}
+@media (max-width:900px){
+  .board{grid-template-columns:1fr;gap:16px}
+  .rail{order:-1;gap:16px;padding:16px 18px 18px}
+  .hand{width:118px}
+}
+
+.card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:16px;box-shadow:var(--shadow);
+}
+.card-head{
+  padding:16px 20px 14px;border-bottom:1px solid var(--line);
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.card-head h2{
+  margin:0;font-weight:700;font-size:20px;
+}
+.task-name{color:var(--accent);font-weight:600}
+.head-right{display:flex;align-items:center;gap:12px}
+.attempts{font-size:15px;color:var(--ink-muted);font-variant-numeric:tabular-nums;min-width:62px;text-align:right}
+.ttoggle{
+  font:inherit;font-size:15px;font-weight:600;color:var(--ink-muted);
+  background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;
+  transition:border-color .15s,color .15s,background .15s;
+}
+.ttoggle:hover{border-color:var(--line-strong)}
+.ttoggle[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+
+/* ---------- tonestripe ---------- */
+.tones{margin:0 16px;display:flex;flex-direction:column;gap:7px;padding:12px 0 2px;border-top:1px dashed var(--line)}
+.tones[hidden]{display:none}
+.trow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.tlabel{
+  font-size:14px;
+  color:var(--ink-muted);font-weight:600;flex:none;min-width:118px;
+}
+.tlist{display:flex;flex-wrap:wrap;gap:6px}
+.tchip{
+  display:inline-flex;align-items:baseline;gap:6px;
+  font-weight:600;font-size:16px;
+  border:1px solid var(--line);border-radius:8px;padding:2px 9px;color:var(--ink-muted);
+}
+.tchip em{font-style:normal;font-weight:500;font-size:14px;}
+.tchip.inn{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.tchip.mal{color:var(--ink);border-style:dashed}
+.tchip.tom{border-style:dashed;font-weight:500;font-size:15px}
+
+/* ---------- chart ---------- */
+.chart-body{padding:16px 12px 6px;display:flex;justify-content:center}
+.chart{width:100%;max-width:432px;height:auto;touch-action:manipulation}
+.chart text{font-weight:600}
+.gridline{stroke:var(--line-strong);stroke-width:2}
+.nut{stroke:var(--ink);stroke-width:9;stroke-linecap:round}
+.stringline{stroke:var(--line-strong)}
+.lbl-name{font-size:19px;fill:var(--ink)}
+.lbl-num{font-size:13px;fill:var(--ink-muted)}
+.lbl-fret{font-size:15px;fill:var(--ink-muted)}
+.tone{font-size:19px;fill:var(--ink-muted);font-weight:600}
+.tone.inn{fill:var(--accent)}
+.tone-dim{font-size:17px;fill:var(--line-strong);opacity:.55}
+.cell{fill:transparent;cursor:pointer}
+.cell:hover + .ghost, .cell:focus-visible + .ghost{opacity:1}
+.cell:focus{outline:none}
+.cell:focus-visible + .ghost{stroke:var(--focus);stroke-width:2.5;opacity:1}
+.ghost{fill:none;stroke:var(--line-strong);stroke-width:1.8;stroke-dasharray:3 4;opacity:0;pointer-events:none;transition:opacity .12s}
+.dot,.solution,.mk{pointer-events:none}
+.dot circle{fill:var(--dot)}
+.dot text{fill:var(--dot-text);font-size:20px}
+.dot{animation:pop .18s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.dot.st-ok circle{fill:var(--ok)}
+.dot.st-near circle{fill:var(--brass)}
+.dot.st-bad circle{fill:var(--err)}
+.dot.st-ok text,.dot.st-near text,.dot.st-bad text{fill:#fff}
+.dot.st-bad{animation:nudge .34s ease}
+@keyframes nudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}60%{transform:translateX(4px)}}
+.mk{font-size:22px;fill:var(--ink);font-weight:600}
+.mk.st-ok{fill:var(--ok)}
+.mk.st-bad{fill:var(--err)}
+.solution circle{fill:none;stroke:var(--ok);stroke-width:2.5;stroke-dasharray:5 4}
+.solution text{fill:var(--ok);font-size:19px}
+.solution.mkghost text{font-size:22px;opacity:.75}
+.hintring{pointer-events:none}
+.hintring circle{fill:none;stroke:var(--brass);stroke-width:2.5;stroke-dasharray:5 4}
+.hintring text{fill:var(--brass);font-size:19px;font-weight:600}
+.hintring.mkghost text{font-size:22px}
+@media (prefers-reduced-motion:reduce){
+  .dot,.dot.st-bad{animation:none}
+  *{transition-duration:.01ms !important}
+}
+
+/* ---------- feedback ---------- */
+.feedback{
+  margin:4px 16px 0;padding:13px 15px;border-radius:11px;
+  border:1px solid var(--line);background:var(--surface-2);
+  font-size:16px;min-height:52px;
+}
+.feedback strong{display:block;font-size:16px;margin-bottom:2px}
+.feedback ul{margin:6px 0 0;padding-left:19px}
+.feedback li{margin:2px 0}
+.feedback.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.feedback.no{border-color:var(--err);background:var(--err-soft)}
+.feedback.no strong{color:var(--err)}
+.feedback.hint{border-color:var(--brass);background:var(--brass-soft)}
+
+/* ---------- buttons ---------- */
+.actions{display:flex;flex-wrap:wrap;gap:9px;padding:14px 16px 18px}
+button{font:inherit;cursor:pointer}
+.btn{
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:10px;padding:9px 15px;font-weight:600;font-size:16px;
+  display:inline-flex;align-items:center;gap:7px;
+  transition:border-color .15s,background .15s,transform .1s;
+}
+.btn:hover{border-color:var(--line-strong)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn[hidden]{display:none}
+.btn .ic{font-size:15px}
+
+/* ---------- tool rail ---------- */
+.rail{display:flex;flex-direction:column;gap:22px;padding:18px 20px 22px}
+.rail h3{
+  margin:0 0 3px;font-size:17px;font-weight:700;
+}
+.rail .sub{margin:0 0 12px;font-size:15px;color:var(--ink-muted)}
+.hand-row{display:flex;gap:16px;align-items:flex-start}
+.hand{width:150px;flex:none;height:auto}
+.hand .seg{fill:var(--surface-2);stroke:var(--line-strong);stroke-width:2;transition:fill .15s,stroke .15s}
+.hand .tip{fill:var(--surface);stroke:var(--line-strong);stroke-width:2;transition:fill .15s,stroke .15s}
+.hand .tipnum{font-weight:600;font-size:15px;fill:var(--ink-muted);transition:fill .15s}
+.hand g.fing{cursor:pointer}
+.hand g.fing:hover .seg{stroke:var(--ink-muted)}
+.hand g.fing.on .seg{fill:var(--brass-soft);stroke:var(--brass)}
+.hand g.fing.on .tip{fill:var(--brass);stroke:var(--brass)}
+.hand g.fing.on .tipnum{fill:#fff}
+.hand .thumbseg{fill:var(--surface-2);stroke:var(--line-strong);stroke-width:2}
+
+.fingers{display:flex;flex-direction:column;gap:7px;flex:1;min-width:0}
+.fbtn{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  padding:7px 11px 7px 8px;transition:border-color .15s,background .15s;
+}
+.fbtn:hover{border-color:var(--line-strong)}
+.fbtn .num{
+  width:29px;height:29px;flex:none;border-radius:50%;
+  background:var(--surface-2);border:1px solid var(--line-strong);
+  display:grid;place-items:center;
+  font-weight:600;font-size:16px;
+}
+.fbtn .nm{font-weight:600;font-size:16px;line-height:1.2}
+.fbtn[aria-pressed="true"]{border-color:var(--brass);background:var(--brass-soft)}
+.fbtn[aria-pressed="true"] .num{background:var(--brass);border-color:var(--brass);color:#fff}
+
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tbtn{
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  padding:8px 13px;font-weight:600;font-size:16px;display:inline-flex;align-items:center;gap:8px;
+  transition:border-color .15s,background .15s;
+}
+.tbtn:hover{border-color:var(--line-strong)}
+.tbtn .glyph{font-size:17px;font-weight:600}
+.tbtn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+
+/* ---------- ordlista ---------- */
+.ordlista{margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.ol-hode{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 24px;margin-bottom:18px}
+.ol-hode h3{margin:0;font-size:21px;font-weight:700;color:var(--ink)}
+.ol-intro{margin:0;flex:1;min-width:260px;max-width:58ch;font-size:15px;color:var(--ink-muted);line-height:1.45}
+#ordSok{font:inherit;font-size:16px;color:var(--ink);background:var(--surface);
+  border:1px solid var(--line);border-radius:10px;padding:9px 13px;min-width:220px}
+#ordSok:focus{outline:none;border-color:var(--accent)}
+.ol-gruppe{margin-bottom:22px}
+.ol-gruppe > h4{margin:0 0 10px;font-size:14px;font-weight:600;
+  color:var(--ink-muted)}
+.ol-rutenett{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:10px 24px}
+.ol-ord{border-left:2.5px solid var(--line);padding-left:11px}
+.ol-ord.treff{border-left-color:var(--accent)}
+.ol-ord dt{font-weight:700;font-size:16px;color:var(--ink);margin-bottom:1px}
+.ol-ord dd{margin:0;font-size:15px;line-height:1.45;color:var(--ink-muted)}
+.ol-tomt{font-size:15px;color:var(--ink-muted)}
+.ol-tomt[hidden],.ol-gruppe[hidden]{display:none}
+
+.ordlenke{font:inherit;color:inherit;background:none;border:none;padding:0;cursor:help;
+  border-bottom:1.5px dotted var(--accent);transition:background .15s,color .15s}
+.ordlenke:hover,.ordlenke.aktiv{color:var(--accent);background:var(--accent-soft);border-radius:3px}
+
+.ordboks{position:fixed;z-index:60;max-width:330px;background:var(--surface);
+  border:1px solid var(--accent);border-radius:13px;padding:13px 15px 14px;box-shadow:var(--shadow)}
+.ordboks[hidden]{display:none}
+.ordboks h4{margin:0 0 4px;font-size:16px;font-weight:700;color:var(--accent);padding-right:22px}
+.ordboks p{margin:0;font-size:15px;line-height:1.5;color:var(--ink)}
+.ordlukk{position:absolute;top:8px;right:9px;width:24px;height:24px;border-radius:7px;
+  border:none;background:none;color:var(--ink-muted);font-size:15px;line-height:1;cursor:pointer}
+.ordlukk:hover{background:var(--surface-2);color:var(--ink)}
+@media (max-width:560px){
+  .ordboks{left:12px !important;right:12px;top:auto !important;bottom:14px;max-width:none}
+}
+
+.done-banner{
+  margin-top:22px;padding:18px 22px;border-radius:14px;
+  border:1px solid var(--ok);background:var(--ok-soft);color:var(--ok);
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+}
+.done-banner h2{margin:0;font-size:21px;}
+.done-banner p{margin:2px 0 0;font-size:16px}
+.done-banner[hidden]{display:none}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+footer{margin-top:34px;font-size:15px;color:var(--ink-muted);border-top:1px solid var(--line);padding-top:14px}
+
+/* ---------- Erik sitt design: flater, knapper og størrelser ---------- */
+.card{border:1px solid #fffc;border-radius:28px;box-shadow:var(--svev)}
+.card-head{padding:20px 24px 16px;align-items:center}
+.card-head h2{font-size:24px}
+.oppdrag{border-radius:27px 27px 0 0}
+.rail h3,.underhode h3,.funnet h3{font-size:20px}
+.songpick{gap:8px}
+.btn,.tbtn,.chip,.ttoggle,.tonechip,.tempoknapp{min-height:46px;border-radius:999px;border:1px solid #fff;background:linear-gradient(#fff,#ece7df);color:var(--ink);box-shadow:0 1px 2px #2a1f1040,0 4px 10px -5px #2a1f1066;transition:transform .12s}
+.btn{padding:0 20px;font-size:16px}
+.tonechip{min-width:56px}
+.btn:active,.tbtn:active,.chip:active,.ttoggle:active,.tonechip:active,.tempoknapp:active{transform:scale(.96)}
+.btn.primary{background:var(--glans),linear-gradient(#0000 55%,#00000026),var(--fag);color:var(--paa);border-color:#0000;box-shadow:var(--knapp);font-weight:650}
+.btn.primary:hover{filter:none}
+.chip[aria-current=true],.tonechip[aria-pressed=true],.tbtn[aria-pressed=true],.tempoknapp[aria-pressed=true]{background:var(--glans),var(--fag);color:var(--paa);border-color:#0000;box-shadow:var(--knapp)}
+.chip[aria-current=true] .chiphint,.tempoknapp[aria-pressed=true] .tk-navn,.tempoknapp[aria-pressed=true] .tk-bpm{color:var(--paa)}
+.ttoggle[aria-pressed=true]{color:var(--ink);background:var(--accent-soft);border-color:var(--fag)}
+.fbtn{min-height:50px;border-radius:16px}
+.fbtn[aria-pressed=true]{background:var(--accent-soft);border-color:var(--fag)}
+.fbtn[aria-pressed=true] .num{background:var(--glans),var(--fag);border-color:#0000;color:var(--paa)}
+.hand g.fing.on .seg{fill:var(--accent-soft);stroke:var(--accent)}.hand g.fing.on .tip{fill:var(--accent);stroke:var(--accent)}
+.grad,.slot,.slot2,.rytmekort,.progkort,.lyttkort,.feedback,.akkordvindu{border-radius:18px}
+.lyttkort .lyttlenke{border-radius:17px 17px 0 0}
+.bpmvelger{border-radius:999px;padding:4px 6px}.bpmpil{width:40px;height:40px;border-radius:50%}
+.slot2 .pil{width:auto}
+.akkordvindu{box-shadow:inset 0 1px 4px #0002}
+#ordSok{min-height:48px;border-radius:999px;padding:0 20px;background:#fff}
+.ordlista{margin-top:44px;padding:clamp(20px,3vw,36px)}
+.ol-ord dt{font-size:16px}
+.ordboks{border-radius:20px;border:1px solid #fff;padding:16px 18px}
+.ordboks p{font-size:16px}.ordlukk{width:40px;height:40px;top:4px;right:4px}
+.ordlenke{border-bottom-color:var(--fag)}
+.funnetkort button{min-height:44px;padding:0 12px}
+.dokk .flis{border-radius:22%}
+footer{border-top:0;color:var(--dus);font-size:15px;padding:0 6px;max-width:76ch}
+.piano{max-width:100%}
+@media(min-width:761px){.grader{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:1180px){.nyest{display:none}}
+@media(max-width:760px){
+.lang{display:none}.kort2{display:inline}
+.faner button{flex:1 1 auto;padding:0 6px;min-height:46px;font-size:16px}
+.card{border-radius:22px}.oppdrag{border-radius:21px 21px 0 0}.card-head{padding:16px 18px 14px}
+.piano-row,.jakt-tools,.valgblokk,.grader,.rekkeblokk{padding-left:16px;padding-right:16px}
+/* Halsen blas sidelengs, så rutene blir store nok til fingeren */
+.brett-body{padding-inline:16px}.brett{width:760px;max-width:none}
+.ordboks{bottom:100px}
+/* Fingrene på én rad, så skjemaet kommer nærmere */
+.hand{display:none}.fingers{flex-direction:row;gap:5px}.fbtn{flex-direction:column;gap:4px;padding:8px 2px}.fbtn .nm{font-size:14px;font-weight:500}
+.rail{gap:14px;padding-inline:14px}.rail .sub{margin-bottom:8px}
+}
