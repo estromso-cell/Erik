@@ -98,6 +98,7 @@ ul.rader,ul.bla{list-style:none;padding:0}
 .tekst ul,.tekst ol{padding-left:1.4em;margin-bottom:0}
 .tekst li+li{margin-top:.35em}
 .tekst img{max-width:100%;height:auto;border-radius:16px}
+.tekst a{text-decoration:underline;text-underline-offset:.2em}
 
 /* ---- Dybde ----
    Silke: varmt og kjølig lys. Fargelys: lyset følger faget (skjerm.js). Klarlakk: buet, skarpt gjenskinn. */
