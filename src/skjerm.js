@@ -1,0 +1,60 @@
+// Klokka i snarveislinjen
+const klokke = document.querySelector(".klokke");
+const tikk = () => {
+  const n = new Date();
+  klokke.textContent = [n.getHours(), n.getMinutes()].map((t) => String(t).padStart(2, "0")).join(":");
+};
+tikk();
+klokke.hidden = false;
+setInterval(tikk, 5000);
+
+// Piler på radene som blas sidelengs, bare når det er mer å se
+for (const rad of document.querySelectorAll(".bla")) {
+  const piler = [["Forrige", -1], ["Neste", 1]].map(([navn, vei]) => {
+    const k = document.createElement("button");
+    k.type = "button";
+    k.setAttribute("aria-label", navn);
+    k.innerHTML = '<svg class="pil" viewBox="0 0 12 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 8 8-8 8"/></svg>';
+    k.onclick = () => rad.scrollBy({ left: vei * rad.clientWidth * 0.8 });
+    return k;
+  });
+  const boks = document.createElement("div");
+  boks.className = "piler";
+  boks.append(...piler);
+  rad.before(boks);
+  const sjekk = () => {
+    boks.hidden = rad.scrollWidth <= rad.clientWidth + 2;
+    piler[0].disabled = rad.scrollLeft < 2;
+    piler[1].disabled = rad.scrollLeft + rad.clientWidth > rad.scrollWidth - 2;
+  };
+  rad.addEventListener("scroll", sjekk, { passive: true });
+  new ResizeObserver(sjekk).observe(rad);
+}
+
+// Søk
+const felt = document.getElementById("sokefelt");
+if (felt) {
+  const knapper = [...document.querySelectorAll(".fagvalg button")];
+  const rader = [...document.querySelectorAll("#treff li")];
+  let fag = "";
+  const vis = () => {
+    const q = felt.value.trim().toLowerCase();
+    let antall = 0;
+    for (const r of rader) {
+      const ja = (!fag || r.dataset.fag === fag) && r.textContent.toLowerCase().includes(q);
+      r.hidden = !ja;
+      antall += ja;
+    }
+    document.getElementById("tomt").hidden = antall > 0;
+    for (const k of knapper) k.setAttribute("aria-pressed", k.dataset.fag === fag);
+  };
+  const fraAdresse = () => {
+    const navn = decodeURIComponent(location.hash.slice(1));
+    if (knapper.some((k) => k.dataset.fag === navn)) fag = navn;
+    vis();
+  };
+  felt.addEventListener("input", vis);
+  for (const k of knapper) k.addEventListener("click", () => { fag = k.dataset.fag; vis(); });
+  addEventListener("hashchange", fraAdresse);
+  fraAdresse();
+}

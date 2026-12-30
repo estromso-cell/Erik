@@ -16,7 +16,7 @@ Uten en slik beskjed skal ingenting inn i `main`.
 
 - App: `src/apper/navn.md`. Felter: `title`, `fag`, `ikon`, `rekke`, `ingress`, `lenke`. Uten kjent `ikon` vises forbokstaven. Ikonene ligger i `src/_includes/ikon.njk`.
 - App som er en egen HTML-side: legg den i `src/programmer/navn/index.html` og sett `lenke: ../programmer/navn/index.html`.
-- Artikkel: `src/artikler/navn.md`. Felter: `title`, `fag`, `date`, `ingress`.
+- Artikkel: `src/artikler/navn.md`. Felter: `title`, `fag`, `ikon`, `date`, `ingress`.
 - `fag` må finnes i `src/_data/side.js`.
 - Innholdet nå er eksempler. Når ekte innhold er på plass, slettes eksemplene og `eksempel` settes til `false`.
 
@@ -28,4 +28,11 @@ Uten en slik beskjed skal ingenting inn i `main`.
 
 ## Design
 
-Eieren har valgt retningen «Ikoner» og skal velge mellom varianter av den. Hver variant er en `stil.css` i `src/_includes/design/navn/` oppå `basis.css`, valgt med `design` i `src/_data/side.js`. `npm run forslag` bygger alle med en velger foran. Når eieren har valgt: sett `design`, og slett de andre, `forslag/`, skriptet og ubrukte fontpakker.
+Eieren har valgt et utseende etter bilskjermen i CarPlay/Spotify, med de fargerike appikonene fra retningen «Ikoner»:
+
+- Fast snarveislinje til venstre (nederst på mobil) med klokke, de tre første appene etter `rekke` og hjem-knapp.
+- Faner i en hvit, rund linje øverst: Hjem, Apper, Artikler, Søk. Nyeste artikkel vises øverst til høyre.
+- Avlange knapper i to kolonner, og rader som blas sidelengs.
+- Varm grå bakgrunn som glir over i kjøligere grå. Fargene kommer fra ikonene.
+
+Alt utseende ligger i `src/stil.css`, og klokke, rader og søk i `src/skjerm.js`. Gjenbrukte biter ligger i `src/_includes/biter.njk`.

@@ -1,6 +1,7 @@
 ---
 title: Brøk blir lettere når du ser den
 fag: Matematikk
+ikon: brok
 date: 2026-12-07
 ingress: Tre oppgaver som går fra tegning til tall.
 ---

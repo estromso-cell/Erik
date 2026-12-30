@@ -1,0 +1,8 @@
+---
+layout: base.njk
+permalink: apper.html
+title: Apper
+---
+{% from "biter.njk" import knapp %}
+<h1>Apper</h1>
+<ul class="rader">{% for a in collections.apper %}{{ knapp(a, "", side.fag) }}{% endfor %}</ul>

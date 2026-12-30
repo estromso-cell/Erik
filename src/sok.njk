@@ -1,0 +1,11 @@
+---
+layout: base.njk
+permalink: sok.html
+title: Søk
+---
+{% from "biter.njk" import knapp %}
+<h1><label for="sokefelt">Søk i apper og artikler</label></h1>
+<input id="sokefelt" type="search" autocomplete="off">
+<div class="fagvalg" role="group" aria-label="Velg fag"><button type="button" data-fag="" aria-pressed="true">Alle fag</button>{% for f in side.fag %}<button type="button" data-fag="{{ f.navn }}" aria-pressed="false">{{ f.navn }}</button>{% endfor %}</div>
+<ul class="rader" id="treff">{% for a in collections.apper %}{{ knapp(a, "", side.fag) }}{% endfor %}{% for a in collections.artikler %}{{ knapp(a, "", side.fag) }}{% endfor %}</ul>
+<p id="tomt" role="status" hidden>Ingen treff. Prøv et annet ord eller velg «Alle fag».</p>

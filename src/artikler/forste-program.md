@@ -1,6 +1,7 @@
 ---
 title: Det første programmet ditt
 fag: Programmering
+ikon: kode
 date: 2026-11-30
 ingress: Ti linjer kode, og noe på skjermen som er ditt eget.
 ---
