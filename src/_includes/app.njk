@@ -6,7 +6,7 @@ layout: base.njk
 <header class="sidehode">{{ flis({ikon: ikon, title: title}) }}<div><h1>{{ title }}</h1><p class="ingress">{{ ingress }}</p><p class="dus">{{ fag }}{% for t in collections.emner %}{% if t.data.title == tema %}, hører til <a class="til" href="{{ page.url | rot }}{{ t.url | replace('/', '', 1) }}">{{ tema }}</a>{% endif %}{% endfor %}</p>
 {% if lenke %}<a class="apne" href="{{ lenke }}">{{ knapp or "Åpne appen" }}</a>{% elif side.eksempel %}<p class="dus">Dette er et eksempel. Her kommer en knapp som åpner appen.</p>{% endif %}</div></header>
 {% if tegning %}<div class="bilde stort">{% include "tegning-" + tegning + ".svg" %}</div>{% endif %}
-{% if slik %}<section><h2 class="neste">Slik spiller du</h2>{{ fakta(slik) }}</section>{% endif %}
+{% if slik %}<section><h2 class="neste">{{ slikTittel or "Slik spiller du" }}</h2>{{ fakta(slik) }}</section>{% endif %}
 {% if nivaaer %}<section><h2 class="neste">Velg nivå</h2><ol class="trinn">{% for a in collections.artikler | iTema(tema) %}{{ steg(a, page.url | rot, true) }}{% endfor %}</ol></section>{% endif %}
 {% if timen %}<section><h2 class="neste">I timen</h2>{{ fakta(timen) }}</section>{% endif %}
 {% if content | trim %}<div class="tekst">{{ content | safe }}</div>{% endif %}
