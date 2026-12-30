@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>Akkordverkstedet</title>
-<meta name="description" content="Lær gitarhalsen: finn tonene på halsen og sett sammen akkordrekker, rett i nettleseren.">
+<meta name="description" content="Finn akkorder på gitarhalsen og sett sammen akkordrekker, rett i nettleseren.">
 <link rel="stylesheet" href="../../stil.css">
 <link rel="stylesheet" href="akkordverkstedet.css">
 <script src="../../skjerm.js" defer></script>
@@ -14,68 +14,17 @@
 <div class="lys" aria-hidden="true"><i data-lys="Musikk" class="paa"></i></div>
 <a class="hopp" href="#innhold">Hopp til innholdet</a>
 <header class="topp">
-<nav class="faner" aria-label="Velg øving"><button class="modecard" data-mode="brett" aria-label="Gripebrettet" aria-current="true"><span class="lang">Gripebrettet</span><span class="kort2">Brett</span></button><button class="modecard" data-mode="fri" aria-label="Akkordvinduet" aria-current="false"><span class="lang">Akkordvinduet</span><span class="kort2">Vindu</span></button><button class="modecard" data-mode="jakt" aria-label="Akkordjakten" aria-current="false"><span class="lang">Akkordjakten</span><span class="kort2">Jakt</span></button><button class="modecard" data-mode="komp" aria-label="Akkordrekka" aria-current="false"><span class="lang">Akkordrekka</span><span class="kort2">Rekke</span></button></nav>
-<a class="nyest" href="../../apper/akkordverkstedet.html"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24h84M8 42h84M8 60h84M8 78h84M14 18v66M46 24v54M78 24v54"/><circle cx="30" cy="42" r="10" fill="currentColor" stroke="none"/><circle cx="62" cy="60" r="10" fill="currentColor" stroke="none"/></svg></span><span><small>Om appen</small><b>Akkordverkstedet</b></span></a>
+<nav class="faner" aria-label="Velg øving"><button class="modecard" data-mode="fri" aria-label="Akkordvinduet" aria-current="true"><span class="lang">Akkordvinduet</span><span class="kort2">Vindu</span></button><button class="modecard" data-mode="jakt" aria-label="Akkordjakten" aria-current="false"><span class="lang">Akkordjakten</span><span class="kort2">Jakt</span></button><button class="modecard" data-mode="komp" aria-label="Akkordrekka" aria-current="false"><span class="lang">Akkordrekka</span><span class="kort2">Rekke</span></button></nav>
+<a class="nyest" href="../../apper/akkordverkstedet.html"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M46 44c8 8 6 14 12 20 8 8 4 24-10 26-18 3-38-14-36-34 2-14 17-19 26-10 4 4 4-6 8-2z"/><path d="m46 54 34-34M72 12l16 16"/><circle cx="36" cy="66" r="6"/></svg></span><span><small>Om appen</small><b>Akkordverkstedet</b></span></a>
 </header>
 <nav class="dokk" aria-label="Snarveier"><time class="klokke" hidden></time>
 <a class="flis" href="#ordliste" aria-label="Ordlista" title="Ordlista"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M50 26C40 18 26 16 12 18v60c14-2 28 0 38 8 10-8 24-10 38-8V18c-14-2-28 0-38 8z"/><path d="M50 26v60"/></svg></a>
+<a class="flis" href="../akkordbilder/index.html" aria-label="Akkordbilder" title="Akkordbilder"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 18h56" stroke-width="10"/><path d="M22 18v66M50 18v66M78 18v66M22 50h56M22 82h56"/><circle cx="22" cy="66" r="10" fill="currentColor" stroke="none"/><circle cx="50" cy="66" r="10" fill="currentColor" stroke="none"/><circle cx="78" cy="35" r="10" fill="currentColor" stroke="none"/></svg></a>
+<a class="flis" href="../gripebrettet/index.html" aria-label="Gripebrettet" title="Gripebrettet"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24h84M8 42h84M8 60h84M8 78h84M14 18v66M46 24v54M78 24v54"/><circle cx="30" cy="42" r="10" fill="currentColor" stroke="none"/><circle cx="62" cy="60" r="10" fill="currentColor" stroke="none"/></svg></a>
 <a class="hjem" href="../../index.html" aria-label="Hjem" title="Hjem"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="3"/></svg></a></nav>
 <main id="innhold">
 <div class="hode"><h1>Akkordverkstedet</h1><p id="tagline"></p></div>
-<section id="viewBrett">
-
-  <nav class="strip" aria-label="Innstillinger for gripebrettet">
-    <div class="stripgroup">
-      <span class="eyebrow">Nivå</span>
-      <div id="nivaaChips" class="chipset"></div>
-    </div>
-    <div class="stripgroup">
-      <span class="eyebrow">Bånd</span>
-      <div id="omfangChips" class="chipset"></div>
-    </div>
-  </nav>
-
-  <section class="card" aria-labelledby="brettTittel">
-    <div class="card-head">
-      <h2 id="brettTittel">Fyll ut tonene på gripebrettet</h2>
-      <div class="head-right">
-        <button class="ttoggle" id="fortegnToggle" aria-pressed="true">Kryss ♯</button>
-        <button class="ttoggle" id="brettLyd" aria-pressed="true">Lyd på</button>
-        <span class="attempts" id="brettTeller"></span>
-      </div>
-    </div>
-
-    <div class="piano-row">
-      <svg class="piano" id="piano" viewBox="0 0 314 132" role="group" aria-label="Velg tone"></svg>
-      <div class="piano-side">
-        <p class="sub">Velg en tone på tangentene, og trykk i rutenettet. Trykk på en rute du har fylt for å tømme den.
-           Du kan også flytte med piltastene og skrive bokstaven — <span class="kbd">+</span> og <span class="kbd">−</span> hever og senker en halvtone.</p>
-        <button class="tbtn" id="brettErase" aria-pressed="false"><span class="glyph">⌫</span> Fjern</button>
-      </div>
-    </div>
-
-    <div class="brett-body">
-      <svg class="brett" id="brett" role="application"
-           aria-label="Gripebrett. Piltastene flytter, bokstavene a til g fyller inn tone."></svg>
-    </div>
-
-    <div class="feedback" id="brettFeedback" role="status" aria-live="polite">
-      <strong>Skriv navnet på tonen i hver rute.</strong>
-      De grå rutene er hjelp du får — de er alltid riktige.
-    </div>
-
-    <div class="actions">
-      <button class="btn primary" id="brettCheck">Sjekk brettet</button>
-      <button class="btn" id="brettFjernFeil" hidden>Fjern de gale</button>
-      <button class="btn" id="brettFasit">Vis fasit</button>
-      <button class="btn" id="brettClear">Nullstill</button>
-    </div>
-  </section>
-
-</section>
-
-
-<section id="viewFri" hidden>
+<section id="viewFri">
   <section class="card" aria-labelledby="friTittel">
     <div class="card-head">
       <h2 id="friTittel">Hva blir det?</h2>

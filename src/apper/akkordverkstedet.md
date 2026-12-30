@@ -2,15 +2,14 @@
 title: Akkordverkstedet
 fag: Musikk
 ord: [gitar, akkorder]
-ikon: hals
-rekke: 7
-ingress: Finn tonene på gitarhalsen, let etter akkorder og bygg akkordrekker, og hør hvordan det klinger.
+ikon: gitar
+rekke: 8
+ingress: Let etter akkorder på gitarhalsen og bygg akkordrekker, og hør hvordan det klinger.
 lenke: ../programmer/akkordverkstedet/index.html
 ---
 
-## Fire øvinger
+## Tre øvinger
 
-- **Gripebrettet:** Fyll ut tonene fra løs streng til bånd 12.
 - **Akkordvinduet:** Sett fingrene hvor du vil, og se hva akkorden heter.
 - **Akkordjakten:** Finn så mange steder du kan spille samme akkord.
 - **Akkordrekka:** Velg toneart, bygg en akkordrekke, velg anslagsrytme og hør den.

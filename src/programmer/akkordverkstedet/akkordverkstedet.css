@@ -4,7 +4,7 @@ body{--fag:#ff8a1f;--paa:#14161a;
 --ink:#1c1b1a;--ink-muted:#4a463f;--accent:#a84300;--accent-soft:#ffe9d3;--on-accent:#fff;
 --brass:#8a5a00;--brass-soft:#fff1cf;--ok:#0b6b43;--ok-soft:#dcf1e5;--err:#a82a1c;--err-soft:#fbe2dc;
 --dot:#1c1b1a;--dot-text:#fff;--focus:#1c1b1a;--shadow:var(--svev);
---key-w:#fff;--key-w-line:#857d72;--key-w-text:#4a463f;--key-b:#1c1b1a;--key-b-text:#fff;--grav:#6f685e;--grav-lys:#fff;
+--grav:#6f685e;--grav-lys:#fff;
 --glans:radial-gradient(135% 100% at 30% -44%,#ffffff94 0,#ffffff40 99%,#fff0 100%);
 --knapp:inset 0 1.5px 1px #ffffffd9,inset 0 -2px 3px #0003,0 1px 2px #0003,0 6px 12px -6px #2a1f1080}
 .lys i{--lys:var(--fag)}
@@ -221,24 +221,6 @@ select{font:inherit;font-weight:600;min-height:48px;min-width:250px;max-width:10
 .stripgroup{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .chipset{display:flex;flex-wrap:wrap;gap:9px}
 
-/* ---------- piano ---------- */
-.piano-row{display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding:16px 20px 2px}
-.piano{width:336px;height:auto;flex:none}
-.piano .wk{fill:var(--key-w);stroke:var(--key-w-line);stroke-width:2}
-.piano .bk{fill:var(--key-b);stroke:var(--key-b);stroke-width:2}
-.piano g.key{cursor:pointer}
-.piano g.key:hover .wk{filter:brightness(.94)}
-.piano g.key:hover .bk{filter:brightness(1.9)}
-.piano g.key.on .wk,.piano g.key.on .bk{fill:var(--accent);stroke:var(--accent);filter:none}
-.piano text{font-weight:600;font-size:13px;pointer-events:none}
-.piano .wl{fill:var(--key-w-text)}
-.piano .bl{fill:var(--key-b-text)}
-.piano g.key.on .wl,.piano g.key.on .bl{fill:var(--on-accent)}
-.piano-side{flex:1;min-width:230px;display:flex;flex-direction:column;gap:11px;align-items:flex-start}
-.piano-side .sub{margin:0}
-.kbd{font-size:15px;border:1px solid var(--line);
-  border-radius:5px;padding:0 5px;color:var(--ink)}
-
 /* ---------- gripebrett ---------- */
 .brett-body{padding:10px 20px 6px;overflow-x:auto}
 .brett{width:100%;height:auto;touch-action:manipulation}
@@ -251,20 +233,11 @@ select{font:inherit;font-weight:600;min-height:48px;min-width:250px;max-width:10
 .brett .nutline{stroke:var(--ink);stroke-width:7;stroke-linecap:round}
 .brett .str{stroke:var(--line-strong);opacity:.65}
 .brett .inlay{fill:var(--line-strong);opacity:.2}
-.brett .cellbg{fill:transparent}
-.brett .cellbg.given{fill:var(--surface-2)}
-.brett .cellbg.ok{fill:var(--ok-soft)}
-.brett .cellbg.bad{fill:var(--err-soft)}
 .brett .hit{fill:transparent;cursor:pointer}
 .brett .hit:focus{outline:none}
 .brett .hit:focus-visible + .selring{opacity:1;stroke:var(--focus)}
 .brett .selring{fill:none;stroke:var(--accent);stroke-width:3;opacity:0;pointer-events:none}
 .brett .selring.on{opacity:1}
-.brett .nt{font-size:18px;fill:var(--accent);pointer-events:none}
-.brett .nt.given{fill:var(--ink)}
-.brett .nt.ok{fill:var(--ok)}
-.brett .nt.bad{fill:var(--err)}
-.brett .nt.fasit{fill:var(--ok);opacity:.6}
 .chip{
   font:inherit;font-weight:700;font-size:16px;
   background:var(--surface);color:var(--ink);
@@ -423,14 +396,13 @@ footer{margin-top:34px;font-size:15px;color:var(--ink-muted);border-top:1px soli
 .funnetkort button{min-height:44px;padding:0 12px}
 .dokk .flis{border-radius:22%}
 footer{border-top:0;color:var(--dus);font-size:15px;padding:0 6px;max-width:76ch}
-.piano{max-width:100%}
 @media(min-width:761px){.grader{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:1180px){.nyest{display:none}}
 @media(max-width:760px){
 .lang{display:none}.kort2{display:inline}
 .faner button{flex:1 1 auto;padding:0 6px;min-height:46px;font-size:16px}
 .card{border-radius:22px}.oppdrag{border-radius:21px 21px 0 0}.card-head{padding:16px 18px 14px}
-.piano-row,.jakt-tools,.valgblokk,.grader,.rekkeblokk{padding-left:16px;padding-right:16px}
+.jakt-tools,.valgblokk,.grader,.rekkeblokk{padding-left:16px;padding-right:16px}
 /* Halsen blas sidelengs, så rutene blir store nok til fingeren */
 .brett-body{padding-inline:16px}.brett{width:760px;max-width:none}
 .ordboks{bottom:100px}

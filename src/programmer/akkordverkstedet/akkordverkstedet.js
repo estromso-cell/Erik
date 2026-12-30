@@ -84,288 +84,8 @@ function strum(toner, when){
   const c = ctx(), t = when ?? c.currentTime + 0.05;
   toner.sort((a,b)=>a-b).forEach((f,i)=> pluck(f, t + i*0.038, 0.26));
 }
-/* =========================================================================
-   GRIPEBRETTET — fyll ut tonene, sudoku-stil
-   Nivåene bestemmer hvilke bånd som er ferdig utfylt som holdepunkter.
-   ========================================================================= */
-
-const NIVAAER = [
-  { id:1, navn:'Nivå 1', hint:'løse strenger + båndmerkene', gitt:[0,3,5,7,9,12] },
-  { id:2, navn:'Nivå 2', hint:'løse strenger + oktaven',     gitt:[0,12] },
-  { id:3, navn:'Nivå 3', hint:'bare løse strenger',          gitt:[0] },
-  { id:4, navn:'Nivå 4', hint:'blankt brett',                gitt:[] }
-];
-const OMFANG = [ {band:5, navn:'0–5'}, {band:7, navn:'0–7'}, {band:12, navn:'0–12'} ];
-const TONENAVN_B = ['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B'];
-const BOKSTAV_PC = { a:9, b:11, c:0, d:2, e:4, f:5, g:7 };
-
-let nivaa = 1, maksBand = 12;
-let brettSvar = {};        // "rad_bånd" -> tonetrinn 0–11
-let brettStatus = {};      // "rad_bånd" -> 'ok' | 'bad'
-let brettFasitVist = false;
-let valgtPc = 0;
-let brettVisker = false;
-let brukKryss = true;
-let brettLydPaa = true;
-let bcur = { r:0, f:0 };
-
-const toneNavn   = pc => (brukKryss ? TONENAVN : TONENAVN_B)[pc];
-const fasitPc    = (r,f) => (STRENGER[r].midi + f) % 12;
-const gitteBand  = () => NIVAAER.find(n=>n.id===nivaa).gitt;
-const erGitt     = f => gitteBand().includes(f);
-const brettFreq  = (r,f) => 440*Math.pow(2,(STRENGER[r].midi + f - 69)/12);
-
-/* geometri */
-const BX0=46, BNUT=104, BFW=62, BY0=40, BRH=50;
-const bx = f => f===0 ? BX0 : BNUT + (f-1)*BFW;
-const bw = f => f===0 ? BNUT-BX0 : BFW;
-const by = r => BY0 + r*BRH;
-
-/* ---------- piano som tonevelger ---------- */
-function tegnPiano(){
-  const WW=44, WH=112, BW=28, BH=70;
-  const hvite = [0,2,4,5,7,9,11];
-  const svarte = [{pc:1,i:1},{pc:3,i:2},{pc:6,i:4},{pc:8,i:5},{pc:10,i:6}];
-  let s='';
-  hvite.forEach((pc,i)=>{
-    s += `<g class="key${(!brettVisker&&valgtPc===pc)?' on':''}" data-pc="${pc}" role="button" tabindex="0" aria-label="Tonen ${TONENAVN[pc]}">
-            <rect class="wk" x="${i*WW+2}" y="8" width="${WW-4}" height="${WH}" rx="6"></rect>
-            <text class="wl" x="${i*WW+WW/2}" y="${WH-4}" text-anchor="middle">${TONENAVN[pc]}</text>
-          </g>`;
-  });
-  svarte.forEach(k=>{
-    const cx = k.i*WW;
-    s += `<g class="key${(!brettVisker&&valgtPc===k.pc)?' on':''}" data-pc="${k.pc}" role="button" tabindex="0" aria-label="Tonen ${toneNavn(k.pc)}">
-            <rect class="bk" x="${cx-BW/2}" y="8" width="${BW}" height="${BH}" rx="5"></rect>
-            <text class="bl" x="${cx}" y="${BH-1}" text-anchor="middle" style="font-size:11px">${toneNavn(k.pc)}</text>
-          </g>`;
-  });
-  $('piano').innerHTML = s;
-  $('piano').querySelectorAll('g.key').forEach(g=>{
-    const velg = () => { valgtPc = +g.dataset.pc; brettVisker = false;
-                         $('brettErase').setAttribute('aria-pressed','false');
-                         if(brettLydPaa) pluck(440*Math.pow(2,((60+valgtPc)-69)/12), ctx().currentTime+0.02, 0.22);
-                         tegnPiano(); };
-    g.addEventListener('click', velg);
-    g.addEventListener('keydown', e=>{ if(e.key===' '||e.key==='Enter'){ velg(); e.preventDefault(); } });
-  });
-}
-
-/* ---------- brettet ---------- */
-function tegnBrett(){
-  const sv = $('brett');
-  const hoyre = BNUT + maksBand*BFW;
-  sv.setAttribute('viewBox', `0 0 ${hoyre+14} ${BY0 + 6*BRH + 12}`);
-  sv.style.minWidth = (maksBand<=5 ? 300 : maksBand<=7 ? 420 : 660) + 'px';
-  let s = '';
-
-  // cellebakgrunner
-  for(let r=0;r<6;r++) for(let f=0;f<=maksBand;f++){
-    const k = r+'_'+f;
-    let cls = '';
-    if(erGitt(f)) cls = ' given';
-    else if(brettStatus[k]) cls = ' ' + brettStatus[k];
-    s += `<rect class="cellbg${cls}" x="${bx(f)}" y="${by(r)}" width="${bw(f)}" height="${BRH}"></rect>`;
-  }
-
-  // båndmerker
-  [3,5,7,9].forEach(f=>{ if(f<=maksBand)
-    s += `<circle class="inlay" cx="${bx(f)+BFW/2}" cy="${BY0+3*BRH}" r="11"></circle>`; });
-  if(maksBand>=12){
-    s += `<circle class="inlay" cx="${bx(12)+BFW/2}" cy="${BY0+2*BRH}" r="11"></circle>`;
-    s += `<circle class="inlay" cx="${bx(12)+BFW/2}" cy="${BY0+4*BRH}" r="11"></circle>`;
-  }
-
-  // rutenett
-  for(let r=0;r<=6;r++)
-    s += `<line class="gridh" x1="${BX0}" y1="${by(r)}" x2="${hoyre}" y2="${by(r)}"></line>`;
-  for(let f=1;f<=maksBand;f++)
-    s += `<line class="gridv" x1="${BNUT+f*BFW}" y1="${BY0}" x2="${BNUT+f*BFW}" y2="${BY0+6*BRH}"></line>`;
-  s += `<line class="gridv" x1="${BX0}" y1="${BY0}" x2="${BX0}" y2="${BY0+6*BRH}"></line>`;
-
-  // strenger
-  for(let r=0;r<6;r++){
-    const t = 1.1 + (5-r)*0.0 + (STRENGER[r].nr-1)*0.4;
-    s += `<line class="str" x1="${BX0}" y1="${by(r)+BRH/2}" x2="${hoyre}" y2="${by(r)+BRH/2}" stroke-width="${t.toFixed(2)}"></line>`;
-  }
-  // sadel
-  s += `<line class="nutline" x1="${BNUT}" y1="${BY0}" x2="${BNUT}" y2="${BY0+6*BRH}"></line>`;
-
-  // båndnummer og strengenummer
-  for(let f=0;f<=maksBand;f++){
-    const mark = [3,5,7,9,12].includes(f);
-    s += `<text class="fnum${mark?' mark':''}" x="${bx(f)+bw(f)/2}" y="${BY0-13}" text-anchor="middle">${f===0?'løs':f}</text>`;
-  }
-  for(let r=0;r<6;r++)
-    s += `<text class="snum" x="${BX0-16}" y="${by(r)+BRH/2+5}" text-anchor="middle">${STRENGER[r].nr}</text>`;
-
-  // tonenavn
-  for(let r=0;r<6;r++) for(let f=0;f<=maksBand;f++){
-    const k = r+'_'+f, cx = bx(f)+bw(f)/2, cy = by(r)+BRH/2+6;
-    if(erGitt(f)){
-      s += `<text class="nt given" x="${cx}" y="${cy}" text-anchor="middle">${toneNavn(fasitPc(r,f))}</text>`;
-    } else if(brettSvar[k]!==undefined){
-      const st = brettStatus[k] ? ' '+brettStatus[k] : '';
-      s += `<text class="nt${st}" x="${cx}" y="${cy}" text-anchor="middle">${toneNavn(brettSvar[k])}</text>`;
-    } else if(brettFasitVist){
-      s += `<text class="nt fasit" x="${cx}" y="${cy}" text-anchor="middle">${toneNavn(fasitPc(r,f))}</text>`;
-    }
-  }
-
-  // klikkflater
-  for(let r=0;r<6;r++) for(let f=0;f<=maksBand;f++){
-    const gitt = erGitt(f);
-    s += `<rect class="hit" x="${bx(f)}" y="${by(r)}" width="${bw(f)}" height="${BRH}"
-                data-r="${r}" data-f="${f}" tabindex="-1" role="button"
-                aria-label="Streng ${STRENGER[r].nr}, ${f===0?'løs streng':'bånd '+f}${gitt?', gitt':''}"></rect>`;
-    s += `<rect class="selring${(bcur.r===r&&bcur.f===f)?' on':''}" x="${bx(f)+2}" y="${by(r)+2}"
-                width="${bw(f)-4}" height="${BRH-4}" rx="7"></rect>`;
-  }
-
-  sv.innerHTML = s;
-  sv.querySelectorAll('.hit').forEach(h=>{
-    h.addEventListener('click', ()=> brettTrykk(+h.dataset.r, +h.dataset.f));
-  });
-  bSettCursor(bcur.r, bcur.f, false);
-  oppdaterTeller();
-}
-
-function bSettCursor(r,f,fokuser){
-  bcur = { r:Math.max(0,Math.min(5,r)), f:Math.max(0,Math.min(maksBand,f)) };
-  const sv = $('brett');
-  sv.querySelectorAll('.hit').forEach(h=> h.setAttribute('tabindex','-1'));
-  sv.querySelectorAll('.selring').forEach(x=> x.classList.remove('on'));
-  const h = sv.querySelector(`.hit[data-r="${bcur.r}"][data-f="${bcur.f}"]`);
-  if(h){
-    h.setAttribute('tabindex','0');
-    if(h.nextElementSibling) h.nextElementSibling.classList.add('on');
-    if(fokuser) h.focus();
-  }
-}
-
-function brettTrykk(r,f){
-  bcur = {r,f};
-  if(erGitt(f)){
-    if(brettLydPaa) pluck(brettFreq(r,f), ctx().currentTime+0.02, 0.26);
-    tegnBrett(); bSettCursor(r,f,true); return;
-  }
-  const k = r+'_'+f;
-  if(brettVisker || brettSvar[k]===valgtPc) delete brettSvar[k];
-  else { brettSvar[k] = valgtPc; if(brettLydPaa) pluck(brettFreq(r,f), ctx().currentTime+0.02, 0.26); }
-  delete brettStatus[k];
-  tegnBrett();
-  bSettCursor(r,f,true);
-}
-
-function settCelle(r,f,pc){
-  if(erGitt(f)) return;
-  const k = r+'_'+f;
-  brettSvar[k] = ((pc%12)+12)%12;
-  delete brettStatus[k];
-  if(brettLydPaa) pluck(brettFreq(r,f), ctx().currentTime+0.02, 0.24);
-  tegnBrett();
-}
-
-function oppdaterTeller(){
-  const aapne = [];
-  for(let r=0;r<6;r++) for(let f=0;f<=maksBand;f++) if(!erGitt(f)) aapne.push(r+'_'+f);
-  const fylt = aapne.filter(k=> brettSvar[k]!==undefined).length;
-  $('brettTeller').textContent = `${fylt} / ${aapne.length}`;
-}
-
-function sjekkBrett(){
-  let ok=0, feil=0, tomme=0;
-  brettStatus = {};
-  for(let r=0;r<6;r++) for(let f=0;f<=maksBand;f++){
-    if(erGitt(f)) continue;
-    const k = r+'_'+f;
-    if(brettSvar[k]===undefined){ tomme++; continue; }
-    if(brettSvar[k]===fasitPc(r,f)){ brettStatus[k]='ok'; ok++; }
-    else { brettStatus[k]='bad'; feil++; }
-  }
-  brettFasitVist = false;
-  $('brettFasit').textContent = 'Vis fasit';
-  tegnBrett();
-
-  if(ok+feil===0){
-    brettMelding('hint','Ingenting å sjekke ennå.',['Velg en tone på tangentene og trykk i en rute.']);
-    return;
-  }
-  if(feil===0 && tomme===0){
-    brettMelding('ok','Hele brettet er riktig.',
-      [`Alle ${ok} rutene stemmer — fra løs streng til bånd ${maksBand}. Prøv et vanskeligere nivå.`]);
-    strum([0,1,2,3,4,5].map(r=>brettFreq(r,0)));
-    return;
-  }
-  const p = [];
-  if(ok)    p.push(feil||tomme ? `${ok} ${ok===1?'rute er':'ruter er'} riktig.` : `Alle ${ok} rutene du har fylt ut er riktige.`);
-  if(feil)  p.push(feil===1 ? '1 rute er feil — den er markert i rødt.' : `${feil} ruter er feil — de er markert i rødt.`);
-  if(tomme) p.push(`${tomme} ${tomme===1?'rute står':'ruter står'} fortsatt tom${tomme===1?'':'me'}.`);
-  if(feil)  p.push('Tips: tell halvtoner fra nærmeste holdepunkt. Husk at det ikke er noen tone mellom E og F, eller mellom B og C.');
-  brettMelding(feil?'no':'hint', feil ? 'Noe stemmer ikke ennå.' : 'På god vei.', p);
-  $('brettFjernFeil').hidden = feil===0;
-}
-
-function brettMelding(type, tittel, punkter){
-  const el = $('brettFeedback');
-  el.className = 'feedback ' + (type==='ok'?'ok':type==='no'?'no':'hint');
-  el.innerHTML = `<strong>${tittel}</strong>` +
-    (punkter && punkter.length ? `<ul>${punkter.map(x=>`<li>${x}</li>`).join('')}</ul>` : '');
-}
-
-function nyttBrett(){
-  brettSvar = {}; brettStatus = {}; brettFasitVist = false;
-  bcur = { r:0, f:erGitt(0) ? 1 : 0 };
-  $('brettFasit').textContent = 'Vis fasit';
-  $('brettFjernFeil').hidden = true;
-  const n = NIVAAER.find(x=>x.id===nivaa);
-  brettMelding('hint', `${n.navn} — ${n.hint}`, [
-    nivaa===4
-      ? 'Ingen holdepunkter. Du må vite hva de løse strengene heter, og telle deg fram.'
-      : 'De grå rutene er gitt. Fyll ut resten ved å telle halvtoner ut fra dem.'
-  ]);
-  tegnBrett();
-}
-
-function byggBrettChips(){
-  $('nivaaChips').innerHTML = NIVAAER.map(n=>`
-    <button class="chip" data-nivaa="${n.id}" aria-current="${n.id===nivaa}">
-      ${n.navn}<span class="chiphint">${n.hint}</span>
-    </button>`).join('');
-  $('nivaaChips').querySelectorAll('.chip').forEach(b=>{
-    b.onclick = ()=>{ nivaa = +b.dataset.nivaa; byggBrettChips(); nyttBrett(); };
-  });
-  $('omfangChips').innerHTML = OMFANG.map(o=>`
-    <button class="chip" data-band="${o.band}" aria-current="${o.band===maksBand}">${o.navn}</button>`).join('');
-  $('omfangChips').querySelectorAll('.chip').forEach(b=>{
-    b.onclick = ()=>{ maksBand = +b.dataset.band; byggBrettChips(); nyttBrett(); };
-  });
-}
-
-$('brett').addEventListener('keydown', e=>{
-  const k = e.key;
-  if(k==='ArrowLeft'){ bSettCursor(bcur.r, bcur.f-1, true); e.preventDefault(); }
-  else if(k==='ArrowRight'){ bSettCursor(bcur.r, bcur.f+1, true); e.preventDefault(); }
-  else if(k==='ArrowUp'){ bSettCursor(bcur.r-1, bcur.f, true); e.preventDefault(); }
-  else if(k==='ArrowDown'){ bSettCursor(bcur.r+1, bcur.f, true); e.preventDefault(); }
-  else if(k===' '||k==='Enter'){ brettTrykk(bcur.r, bcur.f); bSettCursor(bcur.r,bcur.f,true); e.preventDefault(); }
-  else if(k==='Backspace'||k==='Delete'){
-    delete brettSvar[bcur.r+'_'+bcur.f]; delete brettStatus[bcur.r+'_'+bcur.f];
-    tegnBrett(); bSettCursor(bcur.r,bcur.f,true); e.preventDefault();
-  }
-  else if(BOKSTAV_PC[k.toLowerCase()]!==undefined && k.length===1){
-    settCelle(bcur.r, bcur.f, BOKSTAV_PC[k.toLowerCase()]);
-    bSettCursor(bcur.r,bcur.f,true); e.preventDefault();
-  }
-  else if(k==='+'||k==='-'){
-    const key = bcur.r+'_'+bcur.f;
-    if(brettSvar[key]!==undefined){
-      settCelle(bcur.r, bcur.f, brettSvar[key] + (k==='+'?1:-1));
-      bSettCursor(bcur.r,bcur.f,true);
-    }
-    e.preventDefault();
-  }
-});
+const toneNavn = pc => TONENAVN[pc];
+const BX0 = 46, BNUT = 104;
 
 /* =========================================================================
    AKKORDJAKTEN — samme akkord, mange steder på halsen
@@ -1597,7 +1317,6 @@ $('friTilJakt').onclick = ()=>{
 
 /* ---------- modus ---------- */
 const TAGLINJER = {
-  brett :'Fyll ut tonene fra løs streng til bånd 12. Du får noen holdepunkter — resten teller du deg fram til.',
   jakt  :'Samme akkord finnes mange steder på halsen. Finn så mange varianter du klarer.',
   fri   :'Sett fingre hvor du vil på halsen. Vinduet sier hva akkorden heter — med én gang.',
   komp  :'Velg en toneart, sett sammen akkorder som hører sammen, og hør hva rekka gjør.'
@@ -1606,54 +1325,16 @@ function settModus(m){
   stoppKomp();
   if(m==='fri')  S = friS;
   if(m==='jakt') S = jaktS;
-  $('viewBrett').hidden  = m!=='brett';
   $('viewFri').hidden    = m!=='fri';
   $('viewJakt').hidden   = m!=='jakt';
   $('viewKomp').hidden   = m!=='komp';
   document.querySelectorAll('.modecard').forEach(b=>
     b.setAttribute('aria-current', String(b.dataset.mode===m)));
   $('tagline').textContent = TAGLINJER[m];
-  if(m==='brett') tegnBrett();
   if(m==='fri') tegnJakt();
   if(m==='jakt' && !$('jaktSpill').hidden) tegnJakt();
 }
 document.querySelectorAll('.modecard').forEach(b=> b.onclick = ()=> settModus(b.dataset.mode));
-
-$('brettCheck').onclick = sjekkBrett;
-$('brettClear').onclick = nyttBrett;
-$('brettFasit').onclick = ()=>{
-  brettFasitVist = !brettFasitVist;
-  $('brettFasit').textContent = brettFasitVist ? 'Skjul fasit' : 'Vis fasit';
-  brettMelding('hint', brettFasitVist ? 'Fasit vises i de tomme rutene' : 'Fasiten er skjult',
-    [brettFasitVist
-      ? 'De blasse tonene er ikke dine svar — skjul fasiten og fyll dem ut selv når du har sett på dem.'
-      : 'Fyll ut resten av brettet.']);
-  tegnBrett();
-};
-$('brettFjernFeil').onclick = ()=>{
-  Object.keys(brettStatus).forEach(k=>{ if(brettStatus[k]==='bad'){ delete brettSvar[k]; delete brettStatus[k]; } });
-  $('brettFjernFeil').hidden = true;
-  brettMelding('hint','De gale rutene er tømt.',['Prøv dem på nytt.']);
-  tegnBrett();
-};
-$('brettErase').onclick = ()=>{
-  brettVisker = !brettVisker;
-  $('brettErase').setAttribute('aria-pressed', String(brettVisker));
-  tegnPiano();
-};
-$('fortegnToggle').onclick = ()=>{
-  brukKryss = !brukKryss;
-  const b = $('fortegnToggle');
-  b.setAttribute('aria-pressed', String(brukKryss));
-  b.textContent = brukKryss ? 'Kryss ♯' : 'Be-tegn ♭';
-  tegnPiano(); tegnBrett();
-};
-$('brettLyd').onclick = ()=>{
-  brettLydPaa = !brettLydPaa;
-  const b = $('brettLyd');
-  b.setAttribute('aria-pressed', String(brettLydPaa));
-  b.textContent = brettLydPaa ? 'Lyd på' : 'Lyd av';
-};
 
 /* =========================================================================
    ORDLISTA — forklaringer skrevet til deg som bruker sida.
@@ -1920,9 +1601,6 @@ $('ordSok').oninput = e => tegnOrdlista(e.target.value);
 $('ordlukk').onclick = lukkOrdboks;
 
 /* =========================  START  ========================= */
-byggBrettChips();
-tegnPiano();
-nyttBrett();
 byggValgChips();
 koblVerktoy($('jaktTools'));
 koblVerktoy($('friTools'));
@@ -1936,5 +1614,5 @@ tegnRuter();
 tegnRytmeliste();
 tegnKomp();
 tegnOrdlista('');
-document.querySelectorAll('.rytmehint, .jakt-tools .sub, .piano-side .sub').forEach(merkOrd);
-settModus('brett');
+document.querySelectorAll('.rytmehint, .jakt-tools .sub').forEach(merkOrd);
+settModus('fri');

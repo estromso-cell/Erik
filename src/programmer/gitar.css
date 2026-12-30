@@ -1,4 +1,4 @@
-/* Akkordbilder i Erik sitt design. Linje, faner og bakgrunn kommer fra ../../stil.css */
+/* Felles utseende for gitarappene Akkordbilder og Gripebrettet. Linje, faner og bakgrunn kommer fra ../../stil.css */
 body{--fag:#ff8a1f;--paa:#14161a;--strek:#857d72;--ord:#a84300;--myk:#ffe9d3;
 --ok:#0b6b43;--ok-myk:#dcf1e5;--nesten:#8a5a00;--nesten-myk:#fff1cf;--feil:#a82a1c;--feil-myk:#fbe2dc;
 --glans:radial-gradient(135% 100% at 30% -44%,#ffffff94 0,#ffffff40 99%,#fff0 100%);

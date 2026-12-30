@@ -12,4 +12,5 @@
 {%- elif navn == "scene" %}<path d="M10 14h80M10 86h80"/><path class="f" d="M16 14h34c0 24-10 40-28 46v26h-6zM84 14H50c0 24 10 40 28 46v26h6z"/><path d="M32 14c0 16-6 28-16 36M68 14c0 16 6 28 16 36"/>
 {%- elif navn == "grep" %}<path d="M22 18h56" stroke-width="10"/><path d="M22 18v66M50 18v66M78 18v66M22 50h56M22 82h56"/><circle cx="22" cy="66" r="10" fill="currentColor" stroke="none"/><circle cx="50" cy="66" r="10" fill="currentColor" stroke="none"/><circle cx="78" cy="35" r="10" fill="currentColor" stroke="none"/>
 {%- elif navn == "hals" %}<path d="M8 24h84M8 42h84M8 60h84M8 78h84M14 18v66M46 24v54M78 24v54"/><circle cx="30" cy="42" r="10" fill="currentColor" stroke="none"/><circle cx="62" cy="60" r="10" fill="currentColor" stroke="none"/>
+{%- elif navn == "gitar" %}<path class="f" d="M46 44c8 8 6 14 12 20 8 8 4 24-10 26-18 3-38-14-36-34 2-14 17-19 26-10 4 4 4-6 8-2z"/><path d="m46 54 34-34M72 12l16 16"/><circle cx="36" cy="66" r="6"/>
 {%- else %}<text x="50" y="70" text-anchor="middle" font-size="60" font-weight="700" fill="currentColor" stroke="none">{{ tittel | first }}</text>{% endif %}</svg>{% endmacro %}
