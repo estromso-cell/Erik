@@ -16,6 +16,7 @@ Uten en slik beskjed skal ingenting inn i `main`.
 
 - App: `src/apper/navn.md`. Felter: `title`, `fag`, `ikon`, `rekke`, `ingress`, `lenke`. Uten kjent `ikon` vises forbokstaven. Ikonene ligger i `src/_includes/ikon.njk`.
 - App som er en egen HTML-side: legg den i `src/programmer/navn/index.html` og sett `lenke: ../programmer/navn/index.html`.
+- Spillet «Ikke la deg lure» (KRLE): ett nivå per mappe, `src/programmer/ikke-la-deg-lure/nivaa-N/index.html`. Eleven handler først og får forklaringen etterpå. Hvert nivå virker alene og bruker aldri svar fra et annet nivå. Læringsmålet vises tydelig, og nivået slutter med en oppsummering som knytter innholdet til målet.
 - Artikkel: `src/artikler/navn.md`. Felter: `title`, `fag`, `ikon`, `date`, `ingress`.
 - `fag` må finnes i `src/_data/side.js`.
 - Innholdet nå er eksempler. Når ekte innhold er på plass, slettes eksemplene og `eksempel` settes til `false`.

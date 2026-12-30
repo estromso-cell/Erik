@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>Ikke la deg lure</title>
+<title>Ikke la deg lure – nivå 1: Tro eller vite</title>
 <meta name="description" content="Et spill om kritisk tenkning. Nivå 1: Tro eller vite.">
 <style>
-@font-face{font-family:Onest;src:url(../../skrift.woff2);font-weight:100 900;font-display:swap}
+@font-face{font-family:Onest;src:url(../../../skrift.woff2);font-weight:100 900;font-display:swap}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{background:#e9dfcf}
@@ -37,7 +37,7 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%
 @media(hover:hover){.valg button:hover:not(:disabled){transform:translateY(-2px)}}
 .valg button:active{transform:scale(.97)}
 .valg button:disabled{cursor:default;opacity:.45;box-shadow:none}
-.valg .rett:disabled{opacity:1;background:var(--fag);color:#fff}
+.valg .rett,.valg .rett:disabled{opacity:1;background:var(--fag);color:#fff}
 .valg .rett small{color:#fff}
 .videre{justify-self:start;min-height:58px;padding:0 32px;border:0;border-radius:99px;background:linear-gradient(#ffffff2e,#0000 60%),var(--fag);color:#fff;font-weight:650;font-size:19px;box-shadow:inset 0 1px 0 #fff6,0 10px 20px -10px #3d1350;transition:transform .12s}
 .videre:active{transform:scale(.97)}
@@ -69,6 +69,19 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-deco
 details ul{margin:0;padding-left:1.2em}
 details a{color:inherit}
 @media(min-width:760px){.innlegg>div{grid-template-columns:1fr auto;align-items:center;gap:20px}.innlegg p{font-size:21px}}
+.svarvalg{display:grid;gap:12px}
+.svarvalg button{padding:16px 20px;text-align:left;border:1px solid #fff;border-bottom-color:#0002;border-radius:20px;background:var(--hvit);box-shadow:0 2px 3px #2a1f101f,0 10px 20px -12px #2a1f1080;line-height:1.45}
+.svarvalg button:disabled{cursor:default;opacity:.55;box-shadow:none}
+.svarvalg .rett:disabled{opacity:1;background:var(--fag);color:#fff}
+.mal{gap:6px}
+.mal p{font-size:clamp(20px,3vw,27px);font-weight:650;line-height:1.25;letter-spacing:-.015em}
+dl{margin:0;background:var(--hvit);border-radius:28px;padding:6px clamp(18px,3.4vw,34px);box-shadow:0 18px 36px -16px #2a1f1066}
+dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:4px 24px;padding:16px 0}
+dl>div+div{border-top:1px solid #0000001a}
+dt{font-weight:700;font-size:20px;line-height:1.25}
+dd{margin:0}
+dd small{display:block;margin-top:4px;font-size:16px;color:var(--dus)}
+@media(max-width:600px){dl>div{grid-template-columns:1fr}}
 /* Muren nederst: én stein for hver ting eleven får til */
 footer{position:relative;height:195px;overflow:hidden;flex:none}
 footer svg{position:absolute;left:50%;bottom:0;width:900px;height:195px;margin-left:-450px}
@@ -79,13 +92,13 @@ footer svg{position:absolute;left:50%;bottom:0;width:900px;height:195px;margin-l
 .lurer .hode{transform:rotate(16deg)}
 .glad .kropp{animation:hopp .4s ease-out}
 @keyframes hopp{45%{transform:translateY(-13px)}}
-@media(max-width:600px){body{font-size:17px}main{justify-content:flex-start;padding:14px 16px 20px}.scene{gap:18px}footer,footer svg{height:138px}footer svg{width:637px;margin-left:-318px}.valg button{flex-basis:130px}.tre button{padding:0 14px}}
+@media(max-width:600px){body{font-size:17px}header{padding-inline:16px 6px;font-size:15px}header b,header button{white-space:nowrap}header div{gap:0}header a,header button{padding:0 9px}main{justify-content:flex-start;padding:14px 16px 20px}.scene{gap:18px}footer,footer svg{height:138px}footer svg{width:637px;margin-left:-318px}.valg button{flex-basis:130px}.tre button{padding:0 14px}}
 @media(max-height:700px) and (min-width:601px){footer,footer svg{height:120px}footer svg{width:554px;margin-left:-277px}.kort{padding-block:26px}.scene{gap:16px}.svar{min-height:112px}main{padding-block:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><b>Ikke la deg lure</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../../apper/ikke-la-deg-lure.html">Lukk</a></div></header>
+<header><b>Nivå 1: Tro eller vite</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../../../apper/ikke-la-deg-lure.html">Lukk</a></div></header>
 <main id="scene"></main>
 <footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Muren din"></svg></footer>
 <script>
@@ -93,7 +106,35 @@ footer svg{position:absolute;left:50%;bottom:0;width:900px;height:195px;margin-l
 const $ = (s) => document.querySelector(s);
 const scene = $("#scene"), mur = $("#mur");
 
+/* Hvert nivå er en egen side som virker alene. Det leser aldri noe fra et annet nivå. */
+
 /* ---------- Innholdet: endre tekst og påstander her ---------- */
+
+const MAL = "Jeg kan forklare forskjellen på å tro og å vite, og hvorfor kritisk tenkning er viktig i møte med slike spørsmål.";
+
+// Tre svar på læringsmålet. Eleven finner det som svarer på alt.
+const FORKLAR = [
+  { t: "Å vite er å ha gode grunner som andre kan sjekke. Å tro er å holde noe for sant uten det. Jeg vet at ramadan varer omtrent en måned, for det kan jeg slå opp.",
+    hint: "Dette er et godt svar med et eksempel. Men læringsmålet har to deler. Hva med «hvorfor»?" },
+  { t: "Å vite er når noe er sant. Å tro er når du ikke er helt sikker.",
+    hint: "Dette er tynt. Det mangler eksempel, og mange som tror på Gud, er helt sikre." },
+  { t: "Å vite er å ha gode grunner som andre kan sjekke. Å tro er å holde noe for sant uten det, som at Gud hører bønner. Det er viktig å se forskjellen, for et innlegg kan blande fakta, tro og meninger. Da må jeg finne ut hva som kan sjekkes, før jeg stoler på det.",
+    rett: true, ros: "Dette svarer på hele læringsmålet: Det <b>forklarer</b> forskjellen, gir et <b>eksempel</b> og sier <b>hvorfor</b> det er viktig." },
+];
+
+// Oppsummeringen: hver del av læringsmålet, og hvor eleven møtte den i spillet
+const LAERT = [
+  ["Å tro", "Du holder noe for sant uten at det er sjekket, eller uten at det kan sjekkes.", (s) => s.forst === "ja" ? `Du trodde på påstanden om hjernen, og du var ${s.sikker} prosent sikker.` : "«Gud hører bønnene våre» kan verken bevises eller motbevises."],
+  ["Å vite", "Du har gode grunner, og andre kan sjekke dem.", () => "At ramadan varer i omtrent en måned, kan alle slå opp."],
+  ["Å mene", "Du synes noe er bra, dårlig, rett eller galt. Du kan gi grunner, men ikke måle det.", () => "«Skolen burde begynne klokka ti.»"],
+  ["Derfor er kritisk tenkning viktig", "Når du ser hva slags påstand det er, vet du hva du skal spørre om. Fakta må sjekkes, meninger må begrunnes, og tro kan du prøve å forstå.", () => "Innlegget om kirken blandet alle tre, så det var lett å svelge alt på en gang."],
+];
+
+const KAN = {
+  nei: ["Ikke ennå", "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå."],
+  vei: ["På vei", "Se bort fra skjermen og forklar forskjellen på å tro og å vite. Der du stopper opp, er det du må øve på."],
+  ja: ["Ja", "Test deg selv: Finn et eget eksempel på noe du vet, noe du tror og noe du mener. Si også hvorfor forskjellen er viktig."],
+};
 
 // Runde 1: Kan det sjekkes?
 const SJEKK = [
@@ -229,7 +270,7 @@ const STEG = {
       mage: "Magefølelsen kan ha rett. Men den kan ikke vise deg hvorfor.",
       lest: s.forst === "ja" ? "Da tok kilden din feil. Det skjer." : "Bra. Kan du vise andre hvor du har det fra, er du på god vei til å vite det.",
     }[s.grunn];
-    vis(`<h1>Du fikk ditt første verktøy</h1><p class="stor">${t}</p><div class="verktoy"><div class="to"><div><b>Tro</b>Du mener at noe er sant, men du har ikke sjekket.</div><div><b>Vite</b>Du har gode grunner, og andre kan sjekke dem.</div></div></div>`);
+    vis(`<h1>Du fikk ditt første verktøy</h1><p class="stor">${t}</p><div class="verktoy"><div class="to"><div><b>Tro</b>Du mener at noe er sant, men du har ikke sjekket.</div><div><b>Vite</b>Du har gode grunner, og andre kan sjekke dem.</div></div></div><p class="stor"><b>Målet på dette nivået:</b> Du skal kunne forklare forskjellen på å tro og å vite, og hvorfor det er viktig å tenke kritisk.</p>`);
     scene.firstChild.append(knapp("Prøv verktøyet", () => til("sjekk")));
   },
   sjekk() {
@@ -253,7 +294,7 @@ const STEG = {
       const feil = INNLEGG.map((p, n) => (p.rett === valgt[n] ? -1 : n)).filter((n) => n >= 0);
       if (!feil.length) {
         linjer.forEach((l) => { l.classList.remove("se"); l.querySelectorAll("button").forEach((b) => (b.disabled = true)); });
-        stein(); stein();
+        stein();
         svar.innerHTML = `<p><b>Alle tre.</b> Ett innlegg, tre slags påstander. Når de står tett sammen, er det lett å svelge alt på en gang.</p>`;
         const v = knapp("Videre", () => til("sikker2"));
         svar.append(v); v.focus({ preventScroll: true }); v.scrollIntoView({ block: "nearest" });
@@ -283,15 +324,36 @@ const STEG = {
       : b < a ? ["Du lar deg ikke lure så lett", "Du ble mindre sikker enn i starten. Det er ikke fordi du kan mindre. Du merker når grunnene mangler."]
       : ["Du holder hodet kaldt", "Du har ikke sett grunnene ennå. Da er «jeg vet ikke» et sterkt svar."];
     vis(`<h1>${h}</h1><div class="soyler"><div><span>Så sikker var du på påstanden om hjernen: ${a} %</span><i style="width:${a}%"></i></div><div><span>Så sikker er du på det forskerne skal ha bevist: ${b} %</span><i style="width:${b}%"></i></div></div><p class="stor">${t}</p><p class="stor">At noe <b>kan</b> sjekkes, betyr ikke at noen <b>har</b> sjekket det.</p>`);
-    scene.firstChild.append(knapp("Videre", () => til("snakk")));
+    scene.firstChild.append(knapp("Videre", () => til("forklar")));
+  },
+  forklar() {
+    vis(`<h1>Hvilket svar når læringsmålet?</h1><p class="stor">«${MAL}»</p><div class="svarvalg">${FORKLAR.map((f, n) => `<button data-n="${n}">${f.t}</button>`).join("")}</div><div class="svar" aria-live="polite"></div>`);
+    const svar = scene.querySelector(".svar"), alle = [...scene.querySelectorAll(".svarvalg button")];
+    alle.forEach((b, n) => (b.onclick = () => {
+      const f = FORKLAR[n];
+      svar.innerHTML = `<p>${f.rett ? f.ros : f.hint}</p>`;
+      if (!f.rett) { b.disabled = true; humor("lurer"); svar.scrollIntoView({ block: "nearest" }); return; }
+      alle.forEach((x) => (x.disabled = true));
+      b.classList.add("rett");
+      const v = knapp("Videre", () => til("snakk"));
+      svar.append(v); v.focus({ preventScroll: true }); v.scrollIntoView({ block: "nearest" });
+      stein();
+    }));
   },
   snakk() {
-    vis(`<h1>Legg fra deg skjermen litt</h1><p class="stor">Snu deg til en i klassen. Si tre setninger, i den rekkefølgen du vil:</p><div class="verktoy"><div class="to"><div><b>Noe du vet</b></div><div><b>Noe du tror</b></div><div><b>Noe du mener</b></div></div></div><p class="stor">Den andre skal gjette hvilken som er hvilken. Så bytter dere.</p>`);
+    vis(`<h1>Nå er det din tur til å forklare</h1><p class="stor">Legg fra deg skjermen litt, og snu deg til en i klassen. Si tre setninger, i den rekkefølgen du vil:</p><div class="verktoy"><div class="to"><div><b>Noe du vet</b></div><div><b>Noe du tror</b></div><div><b>Noe du mener</b></div></div></div><p class="stor">Den andre gjetter hvilken som er hvilken, og du forklarer <b>hvorfor</b>. Så bytter dere.</p>`);
     scene.firstChild.append(knapp("Vi har gjort det", () => { stein(); til("slutt"); }));
   },
   slutt() {
-    vis(`<h1>Nivå 1 er klart</h1><p class="stor">Du kan skille mellom det som kan sjekkes, tro og mening. Bruk det neste gang noen er skråsikre, også når det er deg.</p><p class="stor"><b>Neste verktøy:</b> Hva gjør du når et saftig rykte frister deg til å dele?</p><details><summary>Hvordan vet spillet dette?</summary><ul>${KILDER.map(([n, k, u]) => `<li>${n}: <a href="${u}" target="_blank" rel="noopener">${k}</a> (engelsk)</li>`).join("")}</ul></details>`);
+    vis(`<h1>Dette har du lært</h1><div class="verktoy mal"><span>Læringsmålet</span><p>${MAL}</p></div><dl>${LAERT.map(([n, t, e]) => `<div><dt>${n}</dt><dd>${t}<small>I spillet: ${e(s)}</small></dd></div>`).join("")}</dl><p class="stor"><b>Kan du forklare dette nå?</b></p><div class="valg">${Object.entries(KAN).map(([v, [n]]) => `<button data-v="${v}" aria-pressed="false">${n}</button>`).join("")}</div><div class="svar" aria-live="polite"></div><details><summary>Hvordan vet spillet dette?</summary><ul>${KILDER.map(([n, k, u]) => `<li>${n}: <a href="${u}" target="_blank" rel="noopener">${k}</a> (engelsk)</li>`).join("")}</ul></details>`);
     humor("glad");
+    const alle = [...scene.querySelectorAll(".valg button")];
+    alle.forEach((b) => (b.onclick = () => {
+      alle.forEach((x) => { x.classList.toggle("rett", x === b); x.setAttribute("aria-pressed", x === b); });
+      const svar = scene.querySelector(".svar");
+      svar.innerHTML = `<p>${KAN[b.dataset.v][1]}</p>`;
+      svar.scrollIntoView({ block: "nearest" });
+    }));
   },
 };
 
