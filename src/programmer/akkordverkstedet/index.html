@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>Akkordverkstedet</title>
-<meta name="description" content="Finn akkorder på gitarhalsen og sett sammen akkordrekker, rett i nettleseren.">
+<meta name="description" content="Finn akkorder på gitarhalsen, og se hvor mange steder du kan spille dem.">
 <link rel="stylesheet" href="../../stil.css">
 <link rel="stylesheet" href="akkordverkstedet.css">
 <script src="../../skjerm.js" defer></script>
@@ -14,13 +14,14 @@
 <div class="lys" aria-hidden="true"><i data-lys="Musikk" class="paa"></i></div>
 <a class="hopp" href="#innhold">Hopp til innholdet</a>
 <header class="topp">
-<nav class="faner" aria-label="Velg øving"><button class="modecard" data-mode="fri" aria-label="Akkordvinduet" aria-current="true"><span class="lang">Akkordvinduet</span><span class="kort2">Vindu</span></button><button class="modecard" data-mode="jakt" aria-label="Akkordjakten" aria-current="false"><span class="lang">Akkordjakten</span><span class="kort2">Jakt</span></button><button class="modecard" data-mode="komp" aria-label="Akkordrekka" aria-current="false"><span class="lang">Akkordrekka</span><span class="kort2">Rekke</span></button></nav>
+<nav class="faner" aria-label="Velg øving"><button class="modecard" data-mode="fri" aria-label="Akkordvinduet" aria-current="true"><span class="lang">Akkordvinduet</span><span class="kort2">Vindu</span></button><button class="modecard" data-mode="jakt" aria-label="Akkordjakten" aria-current="false"><span class="lang">Akkordjakten</span><span class="kort2">Jakt</span></button></nav>
 <a class="nyest" href="../../apper/akkordverkstedet.html"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M46 44c8 8 6 14 12 20 8 8 4 24-10 26-18 3-38-14-36-34 2-14 17-19 26-10 4 4 4-6 8-2z"/><path d="m46 54 34-34M72 12l16 16"/><circle cx="36" cy="66" r="6"/></svg></span><span><small>Om appen</small><b>Akkordverkstedet</b></span></a>
 </header>
 <nav class="dokk" aria-label="Snarveier"><time class="klokke" hidden></time>
 <a class="flis" href="#ordliste" aria-label="Ordlista" title="Ordlista"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M50 26C40 18 26 16 12 18v60c14-2 28 0 38 8 10-8 24-10 38-8V18c-14-2-28 0-38 8z"/><path d="M50 26v60"/></svg></a>
 <a class="flis" href="../akkordbilder/index.html" aria-label="Akkordbilder" title="Akkordbilder"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 18h56" stroke-width="10"/><path d="M22 18v66M50 18v66M78 18v66M22 50h56M22 82h56"/><circle cx="22" cy="66" r="10" fill="currentColor" stroke="none"/><circle cx="50" cy="66" r="10" fill="currentColor" stroke="none"/><circle cx="78" cy="35" r="10" fill="currentColor" stroke="none"/></svg></a>
 <a class="flis" href="../gripebrettet/index.html" aria-label="Gripebrettet" title="Gripebrettet"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24h84M8 42h84M8 60h84M8 78h84M14 18v66M46 24v54M78 24v54"/><circle cx="30" cy="42" r="10" fill="currentColor" stroke="none"/><circle cx="62" cy="60" r="10" fill="currentColor" stroke="none"/></svg></a>
+<a class="flis" href="../akkordkart/index.html" aria-label="Akkordkart" title="Akkordkart"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="16" width="80" height="68" rx="12"/><path d="M10 39h80M36 16v68M63 39v45M36 62h54"/><rect class="f" x="36" y="39" width="27" height="23" fill="currentColor" stroke="none"/></svg></a>
 <a class="hjem" href="../../index.html" aria-label="Hjem" title="Hjem"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="3"/></svg></a></nav>
 <main id="innhold">
 <div class="hode"><h1>Akkordverkstedet</h1><p id="tagline"></p></div>
@@ -156,86 +157,6 @@
       <div class="funnet" id="funnet" hidden></div>
     </section>
   </div>
-
-</section>
-
-
-<section id="viewKomp" hidden>
-
-  <nav class="strip" aria-label="Velg toneart">
-    <div class="stripgroup">
-      <span class="eyebrow">Dur</span>
-      <div class="chipset" id="durToneart"></div>
-    </div>
-    <div class="stripgroup">
-      <span class="eyebrow">Moll</span>
-      <div class="chipset" id="mollToneart"></div>
-    </div>
-  </nav>
-
-  <section class="card" aria-labelledby="kompTittel">
-    <div class="card-head">
-      <h2 id="kompTittel">Akkordene i <span class="task-name" id="kompKey">C-dur</span></h2>
-      <div class="head-right">
-        <span class="attempts" id="kompTeller"></span>
-      </div>
-    </div>
-
-    <div class="grader" id="grader"></div>
-    <div class="regel" id="regel"></div>
-
-    <div class="rekkeblokk">
-      <span class="eyebrow">Akkordrekka di</span>
-      <div class="rekke" id="rekke"></div>
-    </div>
-
-    <div class="feedback" id="kompFeedback" role="status" aria-live="polite">
-      <strong>Trykk på akkordene for å bygge en rekke.</strong>
-      Fire akkorder er nok til de fleste sanger. Trykk på en akkord i rekka for å ta den bort igjen.
-    </div>
-
-    <div class="actions">
-      <button class="btn primary" id="kompSpill"><span class="ic">▶</span> Spill av</button>
-      <button class="btn" id="kompStopp">Stopp</button>
-      <button class="btn" id="kompTom">Tøm rekka</button>
-    </div>
-    <div class="tempolinje" id="tempovalg"></div>
-  </section>
-
-  <section class="card" style="margin-top:22px" aria-labelledby="rytmeTittel">
-    <div class="card-head">
-      <h2 id="rytmeTittel">Anslagsrytme</h2>
-      <div class="head-right">
-        <button class="ttoggle" id="metronomToggle" aria-pressed="true">Metronom på</button>
-        <span class="attempts" id="rytmeNavn"></span>
-      </div>
-    </div>
-
-    <div class="taktrad">
-      <span class="eyebrow">Taktart</span>
-      <div class="chipset" id="taktChips"></div>
-      <button class="btn" id="rytmeHor"><span class="ic">▶</span> Hør rytmen</button>
-      <button class="btn" id="rytmeTom">Tøm takta</button>
-    </div>
-
-    <div class="slotgrid" id="slotgrid"></div>
-    <p class="rytmehint">
-      Trykk på en rute for å bla mellom nedslag <b>↓</b>, oppslag <b>↑</b> og pause.
-      Rutene med heltall er grunnslagene. Hånda går jevnt opp og ned hele takta —
-      på pausene bommer du på strengene med vilje.
-    </p>
-
-    <div class="underhode"><h3>Vanlige anslagsrytmer</h3></div>
-    <div class="rytmeliste" id="rytmeliste"></div>
-  </section>
-
-  <section class="card" style="margin-top:22px" aria-labelledby="progTittel">
-    <div class="card-head">
-      <h2 id="progTittel">Akkordrekker som virker</h2>
-      <div class="head-right"><span class="attempts">trykk på akkordene for å prøve · lenkene søker opp låten i Spotify</span></div>
-    </div>
-    <div class="progliste" id="progliste"></div>
-  </section>
 
 </section>
 
