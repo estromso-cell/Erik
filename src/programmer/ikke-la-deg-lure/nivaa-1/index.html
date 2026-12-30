@@ -5,114 +5,18 @@
 <meta name="viewport" content="width=device-width">
 <title>Ikke la deg lure – nivå 1: Tro eller vite</title>
 <meta name="description" content="Et spill om kritisk tenkning. Nivå 1: Tro eller vite.">
-<style>
-@font-face{font-family:Onest;src:url(../../../skrift.woff2);font-weight:100 900;font-display:swap}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html{background:#e9dfcf}
-body{--blekk:#1c1b1a;--dus:#4a4540;--hvit:#fdfcfa;--fag:#6b2a86;margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color-scheme:light;color:var(--blekk);font:18px/1.5 Onest,system-ui,sans-serif;overflow-x:clip;
-background:radial-gradient(60% 70% at 92% 10%,#b98ccb99,#0000 76%),linear-gradient(118deg,#ecd9b4,#f3ede3 48%,#d9d2dd)}
-h1,p{margin:0}
-h1{font-size:clamp(28px,5vw,46px);line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
-h1:focus{outline:none}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid #1c1b1a;outline-offset:3px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:860px;margin-inline:auto;padding:14px 20px 0;font-size:16px}
-header b{font-weight:650}
-header div{display:flex;gap:4px}
-header a,header button{display:grid;place-items:center;min-height:44px;padding:0 14px;border:0;border-radius:99px;background:none;color:var(--dus);text-decoration:none}
-header a:hover,header button:hover{background:#fff9}
-main{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:860px;margin-inline:auto;padding:20px}
-.scene{display:grid;gap:22px}
-.inn{animation:inn .28s ease-out}
-@keyframes inn{from{opacity:0;transform:translateY(14px)}}
-.liten{color:var(--dus)}
-.stor{font-size:clamp(18px,2.4vw,21px);max-width:34em}
-.kort{background:var(--hvit);border:1px solid #fff;border-radius:28px;padding:clamp(24px,5vw,48px);box-shadow:0 2px 4px #2a1f1014,0 18px 36px -16px #2a1f1066}
-.kort p{font-size:clamp(26px,4.8vw,44px);line-height:1.14;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
-.valg{display:flex;flex-wrap:wrap;gap:12px}
-.valg button{flex:1 1 170px;min-height:62px;padding:10px 20px;border:1px solid #fff;border-bottom-color:#0002;border-radius:20px;background:linear-gradient(#fff,#fbf7f1);box-shadow:0 2px 3px #2a1f101f,0 10px 20px -12px #2a1f1080;font-weight:600;font-size:19px;line-height:1.25;transition:transform .12s}
-.valg button small{display:block;font-weight:450;font-size:15px;color:var(--dus)}
-@media(hover:hover){.valg button:hover:not(:disabled){transform:translateY(-2px)}}
-.valg button:active{transform:scale(.97)}
-.valg button:disabled{cursor:default;opacity:.45;box-shadow:none}
-.valg .rett,.valg .rett:disabled{opacity:1;background:var(--fag);color:#fff}
-.valg .rett small{color:#fff}
-.videre{justify-self:start;min-height:58px;padding:0 32px;border:0;border-radius:99px;background:linear-gradient(#ffffff2e,#0000 60%),var(--fag);color:#fff;font-weight:650;font-size:19px;box-shadow:inset 0 1px 0 #fff6,0 10px 20px -10px #3d1350;transition:transform .12s}
-.videre:active{transform:scale(.97)}
-.videre:disabled{opacity:.4;cursor:default}
-.svar{display:grid;gap:16px;min-height:132px;align-content:start}
-.svar p{max-width:36em}
-.svar b{font-weight:700}
-.skala{display:grid;gap:8px}
-.skala input{width:100%;height:44px;margin:0;accent-color:var(--fag);cursor:pointer}
-.skala div{display:flex;justify-content:space-between;color:var(--dus);font-size:16px}
-output{font-size:clamp(40px,8vw,64px);font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
-.verktoy{background:radial-gradient(120% 90% at 30% -40%,#ffffff14 99%,#fff0),var(--fag);color:#fff;border-radius:28px;padding:clamp(22px,4vw,38px);display:grid;gap:18px;box-shadow:0 18px 36px -16px #3d1350}
-.to{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 28px}
-.to b{display:block;font-size:26px;letter-spacing:-.02em;line-height:1.2}
-.innlegg{display:grid;gap:0;padding:8px clamp(18px,3.4vw,32px)}
-.innlegg>div{display:grid;gap:10px;padding:16px 0}
-.innlegg>div+div{border-top:1px solid #0000001a}
-.innlegg p{font-size:clamp(20px,2.8vw,25px);line-height:1.25;letter-spacing:-.01em}
-.tre{display:flex;flex-wrap:wrap;gap:8px}
-.tre button{min-height:44px;padding:0 18px;border:1px solid #0002;border-radius:99px;background:#f3ede4;font-weight:550;font-size:16px}
-.tre button[aria-pressed=true]{background:var(--fag);color:#fff;border-color:var(--fag)}
-.innlegg .se p{text-decoration:underline wavy #b4561b 2px;text-underline-offset:.24em}
-.soyler{display:grid;gap:14px}
-.soyler div{display:grid;gap:4px}
-.soyler i{display:block;height:26px;border-radius:9px;background:var(--fag);min-width:6px}
-.soyler div:first-child i{background:#b9aabf}
-details{font-size:16px}
-summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:.2em}
-details ul{margin:0;padding-left:1.2em}
-details a{color:inherit}
-@media(min-width:760px){.innlegg>div{grid-template-columns:1fr auto;align-items:center;gap:20px}.innlegg p{font-size:21px}}
-.svarvalg{display:grid;gap:12px}
-.svarvalg button{padding:16px 20px;text-align:left;border:1px solid #fff;border-bottom-color:#0002;border-radius:20px;background:var(--hvit);box-shadow:0 2px 3px #2a1f101f,0 10px 20px -12px #2a1f1080;line-height:1.45}
-.svarvalg button:disabled{cursor:default;opacity:.55;box-shadow:none}
-.svarvalg .rett:disabled{opacity:1;background:var(--fag);color:#fff}
-.mal{gap:6px}
-.mal p{font-size:clamp(20px,3vw,27px);font-weight:650;line-height:1.25;letter-spacing:-.015em}
-dl{margin:0;background:var(--hvit);border-radius:28px;padding:6px clamp(18px,3.4vw,34px);box-shadow:0 18px 36px -16px #2a1f1066}
-dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:4px 24px;padding:16px 0}
-dl>div+div{border-top:1px solid #0000001a}
-dt{font-weight:700;font-size:20px;line-height:1.25}
-dd{margin:0}
-dd small{display:block;margin-top:4px;font-size:16px;color:var(--dus)}
-@media(max-width:600px){dl>div{grid-template-columns:1fr}}
-/* Muren nederst: én stein for hver ting eleven får til */
-footer{position:relative;height:195px;overflow:hidden;flex:none}
-footer svg{position:absolute;left:50%;bottom:0;width:900px;height:195px;margin-left:-450px}
-.stein{opacity:0;transform:translateY(-34px);transition:opacity .2s,transform .32s cubic-bezier(.5,0,.8,.6)}
-.stein.paa{opacity:1;transform:none}
-.ugle{transition:transform .4s cubic-bezier(.3,1.500,.6,1)}
-.hode{transform-box:fill-box;transform-origin:50% 80%;transition:transform .25s}
-.lurer .hode{transform:rotate(16deg)}
-.glad .kropp{animation:hopp .4s ease-out}
-@keyframes hopp{45%{transform:translateY(-13px)}}
-@media(max-width:600px){body{font-size:17px}header{padding-inline:16px 6px;font-size:15px}header b,header button{white-space:nowrap}header div{gap:0}header a,header button{padding:0 9px}main{justify-content:flex-start;padding:14px 16px 20px}.scene{gap:18px}footer,footer svg{height:138px}footer svg{width:637px;margin-left:-318px}.valg button{flex-basis:130px}.tre button{padding:0 14px}}
-@media(max-height:700px) and (min-width:601px){footer,footer svg{height:120px}footer svg{width:554px;margin-left:-277px}.kort{padding-block:26px}.scene{gap:16px}.svar{min-height:112px}main{padding-block:10px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="../felles.css">
 </head>
 <body>
-<header><b>Nivå 1: Tro eller vite</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../../../apper/ikke-la-deg-lure.html">Lukk</a></div></header>
+<header><b>Nivå 1: Tro eller vite</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
 <main id="scene"></main>
 <footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Muren din"></svg></footer>
+<script src="../felles.js"></script>
 <script>
-{
-const $ = (s) => document.querySelector(s);
-const scene = $("#scene"), mur = $("#mur");
-
-/* Hvert nivå er en egen side som virker alene. Det leser aldri noe fra et annet nivå. */
-
-/* ---------- Innholdet: endre tekst og påstander her ---------- */
+/* Innholdet: endre tekst og påstander her. Reglene for spillet ligger i ../felles.js */
 
 const MAL = "Jeg kan forklare forskjellen på å tro og å vite, og hvorfor kritisk tenkning er viktig i møte med slike spørsmål.";
 
-// Tre svar på læringsmålet. Eleven finner det som svarer på alt.
 const FORKLAR = [
   { t: "Å vite er å ha gode grunner som andre kan sjekke. Å tro er å holde noe for sant uten det. Jeg vet at ramadan varer omtrent en måned, for det kan jeg slå opp.",
     hint: "Dette er et godt svar med et eksempel. Men læringsmålet har to deler. Hva med «hvorfor»?" },
@@ -122,7 +26,6 @@ const FORKLAR = [
     rett: true, ros: "Dette svarer på hele læringsmålet: Det <b>forklarer</b> forskjellen, gir et <b>eksempel</b> og sier <b>hvorfor</b> det er viktig." },
 ];
 
-// Oppsummeringen: hver del av læringsmålet, og hvor eleven møtte den i spillet
 const LAERT = [
   ["Å tro", "Du holder noe for sant uten at det er sjekket, eller uten at det kan sjekkes.", (s) => s.forst === "ja" ? `Du trodde på påstanden om hjernen, og du var ${s.sikker} prosent sikker.` : "«Gud hører bønnene våre» kan verken bevises eller motbevises."],
   ["Å vite", "Du har gode grunner, og andre kan sjekke dem.", () => "At ramadan varer i omtrent en måned, kan alle slå opp."],
@@ -131,9 +34,9 @@ const LAERT = [
 ];
 
 const KAN = {
-  nei: ["Ikke ennå", "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå."],
-  vei: ["På vei", "Se bort fra skjermen og forklar forskjellen på å tro og å vite. Der du stopper opp, er det du må øve på."],
-  ja: ["Ja", "Test deg selv: Finn et eget eksempel på noe du vet, noe du tror og noe du mener. Si også hvorfor forskjellen er viktig."],
+  nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.",
+  vei: "Se bort fra skjermen og forklar forskjellen på å tro og å vite. Der du stopper opp, er det du må øve på.",
+  ja: "Test deg selv: Finn et eget eksempel på noe du vet, noe du tror og noe du mener. Si også hvorfor forskjellen er viktig.",
 };
 
 // Runde 1: Kan det sjekkes?
@@ -179,84 +82,29 @@ const INNLEGG = [
 ];
 
 const KILDER = [
-  ["Hjernen", "Universitetet i Basel", "https://www.unibas.ch/en/News-Events/Uni-Nova/Uni-Nova-148/Uni-Nova-148-Fact-check-do-we-only-use-10-percent-of-our-brain-neuroscience.html"],
-  ["Gullfisken", "Live Science", "https://www.livescience.com/goldfish-memory.html"],
-  ["Lynet", "Fox Weather", "https://www.foxweather.com/learn/lightning-strike-same-place-twice-weather-sayings-lore"],
+  ["Hjernen", "Universitetet i Basel (engelsk)", "https://www.unibas.ch/en/News-Events/Uni-Nova/Uni-Nova-148/Uni-Nova-148-Fact-check-do-we-only-use-10-percent-of-our-brain-neuroscience.html"],
+  ["Gullfisken", "Live Science (engelsk)", "https://www.livescience.com/goldfish-memory.html"],
+  ["Lynet", "Fox Weather (engelsk)", "https://www.foxweather.com/learn/lightning-strike-same-place-twice-weather-sayings-lore"],
 ];
 
-/* ---------- Husk hvor eleven er, bare til fanen lukkes ---------- */
-const NY = () => ({ steg: "pastand", i: 0, stein: 0, forst: null, sikker: 50, grunn: null, sikker2: 50 });
-let s = NY();
-try { s = { ...s, ...JSON.parse(sessionStorage.getItem("lure1") || "{}") }; } catch {}
-const lagre = () => { try { sessionStorage.setItem("lure1", JSON.stringify(s)); } catch {} };
-
-/* ---------- Muren og ugla ---------- */
-const FARGER = ["#c9a56f", "#b98f5b", "#d6b683", "#a98252"];
-const RADER = [5, 4, 5];
-const steiner = RADER.flatMap((n, r) => Array.from({ length: n }, (_, k) => ({ x: 450 - n * 48 + k * 96, y: 122 - r * 28, r })).sort((a, b) => Math.abs(a.x - 402) - Math.abs(b.x - 402))); // midten først, så ugla får stå
-mur.innerHTML = `<path d="M0 150v-9q225-14 450-6t450-4v19z" fill="#8a7391" opacity=".35"/>` +
-  steiner.map((b, n) => `<g class="stein"><rect x="${b.x + 1.500}" y="${b.y}" width="93" height="26" rx="6" fill="${FARGER[(n * 3 + b.r) % 4]}"/><path d="M${b.x + 7} ${b.y + 3}h80" stroke="#fff" stroke-opacity=".5" stroke-width="2.500" stroke-linecap="round"/><path d="M${b.x + 7} ${b.y + 23.500}h80" stroke="#5a3d1c" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/></g>`).join("") +
-  `<g class="ugle"><g transform="translate(-157.500 -53) scale(1.350)"><g class="kropp"><path d="M430 148v-24q0-26 20-26t20 26v24q-20 7-40 0z" fill="#6b2a86"/><path d="M439 146v-14q0-14 11-14t11 14v14q-11 4-22 0z" fill="#e7d3ee"/><path d="M442 150v3M450 151v3M458 150v3" stroke="#e08a1e" stroke-width="4" stroke-linecap="round"/>
-  <g class="hode"><path d="M428 86l5 9q17-10 34 0l5-9q4 34-22 34t-22-34z" fill="#7d3a99"/><circle cx="441" cy="101" r="8.500" fill="#fff"/><circle cx="459" cy="101" r="8.500" fill="#fff"/><circle cx="442.500" cy="101" r="4" fill="#1c1b1a"/><circle cx="457.500" cy="101" r="4" fill="#1c1b1a"/><path d="M446.500 107h7l-3.500 6z" fill="#e08a1e"/></g></g></g></g>`;
-const ugle = mur.querySelector(".ugle");
-const tegnMur = () => {
-  mur.querySelectorAll(".stein").forEach((e, n) => e.classList.toggle("paa", n < s.stein));
-  const rad = s.stein > 9 ? 3 : s.stein > 5 ? 2 : s.stein > 0 ? 1 : 0;
-  // Ugla står på øverste rad
-  ugle.setAttribute("style", `transform:translateY(${[-2, -30, -58, -84][rad]}px)`);
-  mur.setAttribute("aria-label", `Muren din: ${s.stein} av ${steiner.length} steiner`);
-};
-const humor = (h) => { ugle.classList.remove("glad", "lurer"); void ugle.getBoundingClientRect(); if (h) ugle.classList.add(h); };
-const stein = () => { s.stein = Math.min(s.stein + 1, steiner.length); humor("glad"); tegnMur(); lagre(); };
-
-/* ---------- Byggeklosser ---------- */
-const vis = (html, flytt = true) => {
-  scene.innerHTML = `<div class="scene inn">${html}</div>`;
-  $("#nytt").hidden = s.steg === "pastand";
-  if (flytt) { const h = scene.querySelector("h1,.kort p"); h.tabIndex = -1; h.focus({ preventScroll: true }); scrollTo(0, 0); }
-};
-const til = (steg, i = 0) => { s.steg = steg; s.i = i; lagre(); humor(); STEG[steg](); };
-const knapp = (tekst, gjor) => {
-  const b = document.createElement("button");
-  b.className = "videre"; b.textContent = tekst; b.onclick = gjor;
-  return b;
-};
-const skala = (start, lagret) => {
-  const inn = $("#hvor"), ut = scene.querySelector("output"), las = $("#las");
+/* Spillet, steg for steg */
+lagSpill({ nokkel: "lure1", forste: "pastand", ny: { forst: null, sikker: 50, grunn: null, sikker2: 50 },
+bygg: ({ s, scene, vis, til, humor, stein, nederst, sporsmal, prove, forklar, slutt }) => {
+const skala = (lagret) => {
+  const inn = scene.querySelector("#hvor"), ut = scene.querySelector("output"), las = scene.querySelector("#las");
   inn.oninput = () => { ut.textContent = inn.value + " %"; las.disabled = false; };
   las.onclick = () => lagret(+inn.value);
 };
 const SKALA = `<div class="skala"><output for="hvor">50 %</output><input id="hvor" type="range" min="0" max="100" step="5" value="50" aria-label="Hvor sikker er du, i prosent"><div><span>Bare gjetter</span><span>Helt sikker</span></div></div><button class="videre" id="las" disabled>Lås svaret</button>`;
 
-// Én påstand, noen knapper. Feil svar gir et hint og et nytt forsøk.
-const sporsmal = (p, sporsmalet, valg, videre) => {
-  vis(`<div class="kort"><p>${p.t}</p></div><p class="stor">${sporsmalet}</p><div class="valg">${valg.map(([v, n, u]) => `<button data-v="${v}"><span>${n}</span>${u ? `<small>${u}</small>` : ""}</button>`).join("")}</div><div class="svar" aria-live="polite"></div>`);
-  const svar = scene.querySelector(".svar"), alle = [...scene.querySelectorAll(".valg button")];
-  for (const b of alle) b.onclick = () => {
-    if (b.dataset.v !== p.rett) {
-      b.disabled = true; humor("lurer");
-      svar.innerHTML = `<p>Tenk en gang til. ${p.hint}</p>`;
-      alle.find((x) => !x.disabled).focus();
-      return;
-    }
-    alle.forEach((x) => (x.disabled = true));
-    b.classList.add("rett");
-    svar.innerHTML = `<p>${p.ros}</p>`;
-    const v = knapp("Videre", videre);
-    svar.append(v); v.focus({ preventScroll: true }); v.scrollIntoView({ block: "nearest" });
-    stein();
-  };
-};
-
-/* ---------- Spillet, steg for steg ---------- */
-const STEG = {
+return {
   pastand() {
-    vis(`<div class="kort"><p>Vi bruker bare 10 prosent av hjernen.</p></div><div class="valg"><button data-v="ja">Det stemmer</button><button data-v="nei">Det er feil</button></div>`, s.stein > 0);
+    vis(`<div class="kort"><p>Vi bruker bare 10 prosent av hjernen.</p></div><div class="valg"><button data-v="ja">Det stemmer</button><button data-v="nei">Det er feil</button></div>`);
     scene.querySelectorAll(".valg button").forEach((b) => (b.onclick = () => { s.forst = b.dataset.v; til("sikker"); }));
   },
   sikker() {
     vis(`<h1>Hvor sikker er du?</h1><p class="stor">Du svarte «${s.forst === "ja" ? "Det stemmer" : "Det er feil"}». Dra i knappen.</p>${SKALA}`);
-    skala(50, (v) => { s.sikker = v; stein(); til("avslort"); });
+    skala((v) => { s.sikker = v; stein(); til("avslort"); });
   },
   avslort() {
     const trodde = s.forst === "ja";
@@ -271,7 +119,7 @@ const STEG = {
       lest: s.forst === "ja" ? "Da tok kilden din feil. Det skjer." : "Bra. Kan du vise andre hvor du har det fra, er du på god vei til å vite det.",
     }[s.grunn];
     vis(`<h1>Du fikk ditt første verktøy</h1><p class="stor">${t}</p><div class="verktoy"><div class="to"><div><b>Tro</b>Du mener at noe er sant, men du har ikke sjekket.</div><div><b>Vite</b>Du har gode grunner, og andre kan sjekke dem.</div></div></div><p class="stor"><b>Målet på dette nivået:</b> Du skal kunne forklare forskjellen på å tro og å vite, og hvorfor det er viktig å tenke kritisk.</p>`);
-    scene.firstChild.append(knapp("Prøv verktøyet", () => til("sjekk")));
+    nederst("Prøv verktøyet", () => til("sjekk"));
   },
   sjekk() {
     const siste = s.i === SJEKK.length - 1;
@@ -279,44 +127,22 @@ const STEG = {
   },
   bedre() {
     vis(`<h1>Verktøyet ditt ble bedre</h1><p class="stor">Du fant to slags påstander som ikke kan sjekkes. De er ikke dårligere, bare annerledes.</p><div class="verktoy"><div class="to"><div><b>Tro</b>Hvordan noen er overbevist om at verden er.</div><div><b>Mening</b>Hva noen liker, eller synes er rett.</div></div></div><p class="stor">Pass på ordet «tro»: «Jeg <b>tror</b> bussen går åtte» kan du sjekke. «Jeg <b>tror på</b> Gud» er noe annet.</p>`);
-    scene.firstChild.append(knapp("Bruk det", () => til("sorter")));
+    nederst("Bruk det", () => til("sorter"));
   },
   sorter() {
     const siste = s.i === SORTER.length - 1;
     sporsmal(SORTER[s.i], "Hva slags påstand er dette?", Object.entries(KASSER), () => (siste ? til("prove") : til("sorter", s.i + 1)));
   },
-  prove() {
-    const valgt = [null, null, null];
-    let forsok = 0;
-    vis(`<h1>Nå må du klare deg selv</h1><p class="stor">Du ser dette innlegget på mobilen. Hva slags påstand er hver setning?</p><div class="kort innlegg">${INNLEGG.map((p, n) => `<div data-n="${n}"><p>${p.t}</p><span class="tre" role="group" aria-label="Setning ${n + 1}">${Object.entries(KASSER).map(([v, t]) => `<button data-v="${v}" aria-pressed="false">${t}</button>`).join("")}</span></div>`).join("")}</div><div class="svar" aria-live="polite"><p></p></div>`);
-    const svar = scene.querySelector(".svar"), linjer = [...scene.querySelectorAll(".innlegg>div")];
-    const sjekk = knapp("Sjekk", () => {
-      const feil = INNLEGG.map((p, n) => (p.rett === valgt[n] ? -1 : n)).filter((n) => n >= 0);
-      if (!feil.length) {
-        linjer.forEach((l) => { l.classList.remove("se"); l.querySelectorAll("button").forEach((b) => (b.disabled = true)); });
-        stein();
-        svar.innerHTML = `<p><b>Alle tre.</b> Ett innlegg, tre slags påstander. Når de står tett sammen, er det lett å svelge alt på en gang.</p>`;
-        const v = knapp("Videre", () => til("sikker2"));
-        svar.append(v); v.focus({ preventScroll: true }); v.scrollIntoView({ block: "nearest" });
-        return;
-      }
-      forsok++; humor("lurer");
-      linjer.forEach((l, n) => l.classList.toggle("se", forsok > 1 && feil.includes(n)));
-      svar.firstChild.textContent = forsok > 1
-        ? `Se på setningen med strek under. ${INNLEGG[feil[0]].hint}`
-        : `${3 - feil.length} av 3 er riktige. Hvilken er du minst sikker på?`;
-    });
-    sjekk.disabled = true;
-    svar.append(sjekk);
-    linjer.forEach((l, n) => l.querySelectorAll("button").forEach((b) => (b.onclick = () => {
-      valgt[n] = b.dataset.v;
-      l.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-      sjekk.disabled = valgt.includes(null);
-    })));
-  },
+  prove: () => prove({
+    tittel: "Nå må du klare deg selv",
+    tekst: "Du ser dette innlegget på mobilen. Hva slags påstand er hver setning?",
+    linjer: INNLEGG.map((p) => ({ ...p, valg: Object.entries(KASSER) })),
+    ros: "<b>Alle tre.</b> Ett innlegg, tre slags påstander. Når de står tett sammen, er det lett å svelge alt på en gang.",
+    videre: () => til("sikker2"),
+  }),
   sikker2() {
     vis(`<h1>Hvor sikker er du på at denne er sann?</h1><p class="stor">«${INNLEGG[0].t}»</p>${SKALA}`);
-    skala(50, (v) => { s.sikker2 = v; stein(); til("speil"); });
+    skala((v) => { s.sikker2 = v; stein(); til("speil"); });
   },
   speil() {
     const a = s.sikker, b = s.sikker2;
@@ -324,43 +150,16 @@ const STEG = {
       : b < a ? ["Du lar deg ikke lure så lett", "Du ble mindre sikker enn i starten. Det er ikke fordi du kan mindre. Du merker når grunnene mangler."]
       : ["Du holder hodet kaldt", "Du har ikke sett grunnene ennå. Da er «jeg vet ikke» et sterkt svar."];
     vis(`<h1>${h}</h1><div class="soyler"><div><span>Så sikker var du på påstanden om hjernen: ${a} %</span><i style="width:${a}%"></i></div><div><span>Så sikker er du på det forskerne skal ha bevist: ${b} %</span><i style="width:${b}%"></i></div></div><p class="stor">${t}</p><p class="stor">At noe <b>kan</b> sjekkes, betyr ikke at noen <b>har</b> sjekket det.</p>`);
-    scene.firstChild.append(knapp("Videre", () => til("forklar")));
+    nederst("Videre", () => til("forklar"));
   },
-  forklar() {
-    vis(`<h1>Hvilket svar når læringsmålet?</h1><p class="stor">«${MAL}»</p><div class="svarvalg">${FORKLAR.map((f, n) => `<button data-n="${n}">${f.t}</button>`).join("")}</div><div class="svar" aria-live="polite"></div>`);
-    const svar = scene.querySelector(".svar"), alle = [...scene.querySelectorAll(".svarvalg button")];
-    alle.forEach((b, n) => (b.onclick = () => {
-      const f = FORKLAR[n];
-      svar.innerHTML = `<p>${f.rett ? f.ros : f.hint}</p>`;
-      if (!f.rett) { b.disabled = true; humor("lurer"); svar.scrollIntoView({ block: "nearest" }); return; }
-      alle.forEach((x) => (x.disabled = true));
-      b.classList.add("rett");
-      const v = knapp("Videre", () => til("snakk"));
-      svar.append(v); v.focus({ preventScroll: true }); v.scrollIntoView({ block: "nearest" });
-      stein();
-    }));
-  },
+  forklar: () => forklar(MAL, FORKLAR, () => til("snakk")),
   snakk() {
     vis(`<h1>Nå er det din tur til å forklare</h1><p class="stor">Legg fra deg skjermen litt, og snu deg til en i klassen. Si tre setninger, i den rekkefølgen du vil:</p><div class="verktoy"><div class="to"><div><b>Noe du vet</b></div><div><b>Noe du tror</b></div><div><b>Noe du mener</b></div></div></div><p class="stor">Den andre gjetter hvilken som er hvilken, og du forklarer <b>hvorfor</b>. Så bytter dere.</p>`);
-    scene.firstChild.append(knapp("Vi har gjort det", () => { stein(); til("slutt"); }));
+    nederst("Vi har gjort det", () => { stein(); til("slutt"); });
   },
-  slutt() {
-    vis(`<h1>Dette har du lært</h1><div class="verktoy mal"><span>Læringsmålet</span><p>${MAL}</p></div><dl>${LAERT.map(([n, t, e]) => `<div><dt>${n}</dt><dd>${t}<small>I spillet: ${e(s)}</small></dd></div>`).join("")}</dl><p class="stor"><b>Kan du forklare dette nå?</b></p><div class="valg">${Object.entries(KAN).map(([v, [n]]) => `<button data-v="${v}" aria-pressed="false">${n}</button>`).join("")}</div><div class="svar" aria-live="polite"></div><details><summary>Hvordan vet spillet dette?</summary><ul>${KILDER.map(([n, k, u]) => `<li>${n}: <a href="${u}" target="_blank" rel="noopener">${k}</a> (engelsk)</li>`).join("")}</ul></details>`);
-    humor("glad");
-    const alle = [...scene.querySelectorAll(".valg button")];
-    alle.forEach((b) => (b.onclick = () => {
-      alle.forEach((x) => { x.classList.toggle("rett", x === b); x.setAttribute("aria-pressed", x === b); });
-      const svar = scene.querySelector(".svar");
-      svar.innerHTML = `<p>${KAN[b.dataset.v][1]}</p>`;
-      svar.scrollIntoView({ block: "nearest" });
-    }));
-  },
+  slutt: () => slutt({ mal: MAL, laert: LAERT, kan: KAN, kilder: KILDER }),
 };
-
-$("#nytt").onclick = () => { s = NY(); lagre(); tegnMur(); humor(); STEG.pastand(); };
-tegnMur();
-(STEG[s.steg] || STEG.pastand)();
-}
+} });
 </script>
 </body>
 </html>

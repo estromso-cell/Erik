@@ -1,0 +1,105 @@
+/* Felles utseende for alle nivåene i «Ikke la deg lure». */
+@font-face{font-family:Onest;src:url(../../skrift.woff2);font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:#e9dfcf}
+body{--blekk:#1c1b1a;--dus:#4a4540;--hvit:#fdfcfa;--fag:#6b2a86;margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color-scheme:light;color:var(--blekk);font:18px/1.5 Onest,system-ui,sans-serif;overflow-x:clip;
+background:radial-gradient(60% 70% at 92% 10%,#b98ccb99,#0000 76%),linear-gradient(118deg,#ecd9b4,#f3ede3 48%,#d9d2dd)}
+h1,p{margin:0}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+h1:focus{outline:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #1c1b1a;outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:860px;margin-inline:auto;padding:14px 20px 0;font-size:16px}
+header b{font-weight:650}
+header div{display:flex;gap:4px}
+header a,header button{display:grid;place-items:center;min-height:44px;padding:0 14px;border:0;border-radius:99px;background:none;color:var(--dus);text-decoration:none}
+header a:hover,header button:hover{background:#fff9}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:860px;margin-inline:auto;padding:20px}
+.scene{display:grid;gap:22px}
+.inn{animation:inn .28s ease-out}
+@keyframes inn{from{opacity:0;transform:translateY(14px)}}
+.liten{color:var(--dus)}
+.stor{font-size:clamp(18px,2.4vw,21px);max-width:34em}
+.kort{background:var(--hvit);border:1px solid #fff;border-radius:28px;padding:clamp(24px,5vw,48px);box-shadow:0 2px 4px #2a1f1014,0 18px 36px -16px #2a1f1066}
+.kort p{font-size:clamp(26px,4.8vw,44px);line-height:1.14;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+.valg{display:flex;flex-wrap:wrap;gap:12px}
+.valg button{flex:1 1 170px;min-height:62px;padding:10px 20px;border:1px solid #fff;border-bottom-color:#0002;border-radius:20px;background:linear-gradient(#fff,#fbf7f1);box-shadow:0 2px 3px #2a1f101f,0 10px 20px -12px #2a1f1080;font-weight:600;font-size:19px;line-height:1.25;transition:transform .12s}
+.valg button small{display:block;font-weight:450;font-size:15px;color:var(--dus)}
+@media(hover:hover){.valg button:hover:not(:disabled){transform:translateY(-2px)}}
+.valg button:active{transform:scale(.97)}
+.valg button:disabled{cursor:default;opacity:.45;box-shadow:none}
+.valg .rett,.valg .rett:disabled{opacity:1;background:var(--fag);color:#fff}
+.valg .rett small{color:#fff}
+.videre{justify-self:start;min-height:58px;padding:0 32px;border:0;border-radius:99px;background:linear-gradient(#ffffff2e,#0000 60%),var(--fag);color:#fff;font-weight:650;font-size:19px;box-shadow:inset 0 1px 0 #fff6,0 10px 20px -10px #3d1350;transition:transform .12s}
+.videre:active{transform:scale(.97)}
+.videre:disabled{opacity:.4;cursor:default}
+.svar{display:grid;gap:16px;min-height:132px;align-content:start}
+.svar p{max-width:36em}
+.svar b{font-weight:700}
+.skala{display:grid;gap:8px}
+.skala input{width:100%;height:44px;margin:0;accent-color:var(--fag);cursor:pointer}
+.skala div{display:flex;justify-content:space-between;color:var(--dus);font-size:16px}
+output{font-size:clamp(40px,8vw,64px);font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.verktoy{background:radial-gradient(120% 90% at 30% -40%,#ffffff14 99%,#fff0),var(--fag);color:#fff;border-radius:28px;padding:clamp(22px,4vw,38px);display:grid;gap:18px;box-shadow:0 18px 36px -16px #3d1350}
+.to{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 28px}
+.to b{display:block;font-size:26px;letter-spacing:-.02em;line-height:1.2}
+.innlegg{display:grid;gap:0;padding:8px clamp(18px,3.4vw,32px)}
+.innlegg>div{display:grid;gap:10px;padding:16px 0}
+.innlegg>div+div{border-top:1px solid #0000001a}
+.innlegg p{font-size:clamp(20px,2.8vw,25px);line-height:1.25;letter-spacing:-.01em}
+.tre{display:flex;flex-wrap:wrap;gap:8px}
+.tre button{min-height:44px;padding:0 18px;border:1px solid #0002;border-radius:99px;background:#f3ede4;font-weight:550;font-size:16px}
+.tre button[aria-pressed=true]{background:var(--fag);color:#fff;border-color:var(--fag)}
+.innlegg .se p{text-decoration:underline wavy #b4561b 2px;text-underline-offset:.24em}
+.soyler{display:grid;gap:14px}
+.soyler div{display:grid;gap:4px}
+.soyler i{display:block;height:26px;border-radius:9px;background:var(--fag);min-width:6px}
+.soyler div:first-child i{background:#b9aabf}
+details{font-size:16px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:.2em}
+details ul{margin:0;padding-left:1.2em}
+details a{color:inherit}
+@media(min-width:760px){.innlegg>div{grid-template-columns:1fr auto;align-items:center;gap:20px}.innlegg p{font-size:21px}}
+.svarvalg{display:grid;gap:12px}
+.svarvalg button{padding:16px 20px;text-align:left;border:1px solid #fff;border-bottom-color:#0002;border-radius:20px;background:var(--hvit);box-shadow:0 2px 3px #2a1f101f,0 10px 20px -12px #2a1f1080;line-height:1.45}
+.svarvalg button:disabled{cursor:default;opacity:.55;box-shadow:none}
+.svarvalg .rett:disabled{opacity:1;background:var(--fag);color:#fff}
+.mal{gap:6px}
+.mal p{font-size:clamp(20px,3vw,27px);font-weight:650;line-height:1.25;letter-spacing:-.015em}
+dl{margin:0;background:var(--hvit);border-radius:28px;padding:6px clamp(18px,3.4vw,34px);box-shadow:0 18px 36px -16px #2a1f1066}
+dl>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:4px 24px;padding:16px 0}
+dl>div+div{border-top:1px solid #0000001a}
+dt{font-weight:700;font-size:20px;line-height:1.25}
+dd{margin:0}
+dd small{display:block;margin-top:4px;font-size:16px;color:var(--dus)}
+@media(max-width:600px){dl>div{grid-template-columns:1fr}}
+/* Meldinger og samtaler */
+.melding small{display:block;margin-bottom:8px;font-size:16px;color:var(--dus)}
+.melding p{font-size:clamp(21px,3.4vw,31px);line-height:1.2}
+.samtale{display:grid;gap:10px}
+.samtale p{justify-self:start;max-width:82%;padding:12px 20px;border-radius:22px 22px 22px 6px;background:var(--hvit);box-shadow:0 2px 3px #2a1f101f;font-size:19px;line-height:1.35}
+.samtale .meg{justify-self:end;border-radius:22px 22px 6px;background:var(--fag);color:#fff}
+.prikker{display:grid;grid-template-columns:repeat(20,1fr);gap:clamp(4px,1vw,10px);max-width:640px}
+.prikker i{aspect-ratio:1;border-radius:50%;background:#00000014}
+.prikker i.pa{background:var(--fag)}
+/* Valg av nivå */
+.nivaer{display:grid;gap:14px}
+.nivaer a{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;align-items:center;padding:20px 26px;border-radius:24px;background:var(--hvit);color:inherit;text-decoration:none;box-shadow:0 2px 4px #2a1f1014,0 18px 36px -16px #2a1f1066}
+.nivaer i{grid-row:span 2;display:grid;place-items:center;width:64px;height:64px;border-radius:22%;background:linear-gradient(#0000 55%,#00000030),var(--fag);color:#fff;font:700 30px/1 Onest,sans-serif}
+.nivaer b{font-size:22px;line-height:1.2}
+.nivaer span{color:var(--dus);font-size:16px}
+/* Muren nederst: én stein for hver ting eleven får til */
+footer{position:relative;height:195px;overflow:hidden;flex:none}
+footer svg{position:absolute;left:50%;bottom:0;width:900px;height:195px;margin-left:-450px}
+.stein{opacity:0;transform:translateY(-34px);transition:opacity .2s,transform .32s cubic-bezier(.5,0,.8,.6)}
+.stein.paa{opacity:1;transform:none}
+.ugle{transition:transform .4s cubic-bezier(.3,1.500,.6,1)}
+.hode{transform-box:fill-box;transform-origin:50% 80%;transition:transform .25s}
+.lurer .hode{transform:rotate(16deg)}
+.glad .kropp{animation:hopp .4s ease-out}
+@keyframes hopp{45%{transform:translateY(-13px)}}
+@media(max-width:600px){body{font-size:17px}header{padding-inline:16px 6px;font-size:15px}header b,header button{white-space:nowrap}header div{gap:0}header a,header button{padding:0 9px}main{justify-content:flex-start;padding:14px 16px 20px}.scene{gap:18px}footer,footer svg{height:138px}footer svg{width:637px;margin-left:-318px}.valg button{flex-basis:130px}.tre button{padding:0 14px}}
+@media(max-height:700px) and (min-width:601px){footer,footer svg{height:120px}footer svg{width:554px;margin-left:-277px}.kort{padding-block:26px}.scene{gap:16px}.svar{min-height:112px}main{padding-block:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
