@@ -13,6 +13,7 @@ export default {
     { navn: "Engelsk", farge: "#2455e6", paa: "#ffffff" },
     { navn: "Samfunnsfag", farge: "#ffc917", paa: "#14161a" },
     { navn: "KRLE", farge: "#6b2a86", paa: "#ffffff" },
+    { navn: "Musikk", farge: "#ff8a1f", paa: "#14161a" },
     { navn: "Programmering", farge: "#0b7a4e", paa: "#ffffff" },
     { navn: "Klasserommet", farge: "#ffb0cd", paa: "#14161a" },
   ],

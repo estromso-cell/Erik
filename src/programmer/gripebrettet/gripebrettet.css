@@ -1,0 +1,15 @@
+/* Gitarhalsen */
+#hals,#finn,#fyll{min-height:calc(100vh - 170px)}
+.hode{flex-wrap:wrap;margin-bottom:12px}#finn h2{font-size:clamp(24px,2.5vw,32px)}
+.styr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.styr .lyd{padding:0 17px}
+.baand,.nivaa{display:flex;gap:4px;padding:4px;border-radius:999px;background:#5b544a1c;box-shadow:inset 0 1px 3px #0002}
+.baand button,.nivaa button{min-height:42px;padding:0 14px;border:0;border-radius:999px;background:none;font-size:16px;font-weight:550}
+.baand button[aria-pressed=true],.nivaa button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #2a1f1040,0 3px 8px -4px #2a1f1066;font-weight:650}
+.fortegn{min-width:52px;font-size:20px!important;line-height:1}
+.skyv{overflow-x:auto;margin-inline:-6px;padding-inline:6px}
+.gal{fill:var(--feil-myk);stroke:var(--feil);stroke-width:2}.rett{fill:var(--ok)}.rett+text{fill:#fff}
+.ett.brukt rect{fill:var(--feil-myk)}.ett.brukt text{fill:var(--feil);text-decoration:line-through}
+.brett .ett text{font-size:18px}
+.fakta{list-style:none;padding:0;margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px 24px;font-size:16px;line-height:1.4}.fakta b{display:block}
+.bunnrad{margin-top:12px}.bunnrad .tips{margin:0;flex:1 1 300px}
+@media(max-width:760px){.fakta{grid-template-columns:1fr}.styr{gap:6px}.styr .lyd{padding:0 11px;font-size:15px}.fortegn.lyd{min-width:44px}.baand button{padding:0 8px;font-size:15px}.nivaa button{padding:0 8px;font-size:15px}}

@@ -2,7 +2,7 @@
 title: Gruppelageren
 fag: Klasserommet
 ikon: gruppe
-rekke: 16
+rekke: 24
 ingress: Lim inn en liste og få tilfeldige grupper.
 lenke:
 ---

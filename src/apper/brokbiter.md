@@ -2,7 +2,7 @@
 title: Brøkbiter
 fag: Matematikk
 ikon: brok
-rekke: 11
+rekke: 21
 ingress: Del opp sirkler og se hvorfor to firedeler er det samme som en halv.
 lenke:
 ---

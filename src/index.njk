@@ -5,7 +5,7 @@ permalink: index.html
 {% from "biter.njk" import emne, knapp, kort, pil %}
 <h1>{{ side.tittel }}</h1>
 {% if side.eksempel %}<p class="dus">Noen av appene og artiklene er foreløpig bare eksempler.</p>{% endif %}
-<ul class="rader">{% for t in collections.emner %}{{ emne(t, collections.apper, "", side.fag) }}{% endfor %}{% for a in collections.andreApper | forste(8) %}{{ knapp(a, "", side.fag) }}{% endfor %}</ul>
+<ul class="rader">{% for t in collections.emner %}{{ emne(t, collections.apper, "", side.fag) }}{% endfor %}{% for a in collections.andreApper | forste(10) %}{{ knapp(a, "", side.fag) }}{% endfor %}</ul>
 <section class="hylle"><h2><a href="artikler.html">Artikler {{ pil() }}</a></h2>
 <ul class="bla">{% for a in collections.hylla | forste(10) %}{% if not a.data.erTema %}{{ kort(a, "", side.fag) }}{% endif %}{% endfor %}</ul></section>
 <section class="hylle"><h2><a href="sok.html">Fag {{ pil() }}</a></h2>

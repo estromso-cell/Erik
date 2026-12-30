@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Gripebrettet</title>
+<meta name="description" content="Lær tonene på gitarhalsen: se mønsteret, finn tonen og fyll ut halsen.">
+<link rel="stylesheet" href="../../stil.css">
+<link rel="stylesheet" href="../gitar.css">
+<link rel="stylesheet" href="gripebrettet.css">
+<script src="../../skjerm.js" defer></script>
+<script src="../gitar.js" defer></script>
+<script src="../gitarhals.js" defer></script>
+<script src="gripebrettet.js" defer></script>
+</head>
+<body>
+<div class="lys" aria-hidden="true"><i data-lys="Musikk" class="paa"></i></div>
+<a class="hopp" href="#innhold">Hopp til innholdet</a>
+<header class="topp">
+<nav class="faner" aria-label="Velg steg"><button data-f="hals" aria-pressed="true">Halsen</button><button data-f="finn" aria-pressed="false">Finn tonen</button><button data-f="fyll" aria-pressed="false">Fyll ut</button></nav>
+<a class="nyest" href="../../apper/gripebrettet.html"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24h84M8 42h84M8 60h84M8 78h84M14 18v66M46 24v54M78 24v54"/><circle cx="30" cy="42" r="10" fill="currentColor" stroke="none"/><circle cx="62" cy="60" r="10" fill="currentColor" stroke="none"/></svg></span><span><small>Om appen</small><b>Gripebrettet</b></span></a>
+</header>
+<nav class="dokk" aria-label="Snarveier"><time class="klokke" hidden></time>
+<a class="flis" href="../akkordbilder/index.html" aria-label="Akkordbilder" title="Akkordbilder"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 18h56" stroke-width="10"/><path d="M22 18v66M50 18v66M78 18v66M22 50h56M22 82h56"/><circle cx="22" cy="66" r="10" fill="currentColor" stroke="none"/><circle cx="50" cy="66" r="10" fill="currentColor" stroke="none"/><circle cx="78" cy="35" r="10" fill="currentColor" stroke="none"/></svg></a>
+<a class="flis" href="../akkordkart/index.html" aria-label="Akkordkart" title="Akkordkart"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="16" width="80" height="68" rx="12"/><path d="M10 39h80M36 16v68M63 39v45M36 62h54"/><rect class="f" x="36" y="39" width="27" height="23" fill="currentColor" stroke="none"/></svg></a>
+<a class="flis" href="../akkordvinduet/index.html" aria-label="Akkordvinduet" title="Akkordvinduet"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 34h48M16 50h56M24 66h42" stroke-width="4"/><circle cx="44" cy="46" r="33"/><circle cx="52" cy="50" r="8" fill="currentColor" stroke="none"/><path d="m68 70 22 22" stroke-width="10"/></svg></a>
+<a class="flis" href="../akkordverkstedet/index.html" aria-label="Akkordverkstedet" title="Akkordverkstedet"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M46 44c8 8 6 14 12 20 8 8 4 24-10 26-18 3-38-14-36-34 2-14 17-19 26-10 4 4 4-6 8-2z"/><path d="m46 54 34-34M72 12l16 16"/><circle cx="36" cy="66" r="6"/></svg></a>
+<a class="hjem" href="../../index.html" aria-label="Hjem" title="Hjem"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="3"/></svg></a></nav>
+<main id="innhold">
+<h1 class="skjult">Gripebrettet</h1>
+
+<section id="hals" class="flate">
+<div class="hode"><h2 id="halsTone">Slik ligger tonene</h2><div class="styr"><span class="baand" data-for="hals" role="group" aria-label="Hvor mange bånd"></span><button class="lyd fortegn" aria-label="Bytt mellom kryss og b">♯</button><button class="lyd" aria-pressed="true">Lyd på</button></div></div>
+<div class="skyv"><svg class="brett" id="halsBrett" tabindex="0" role="application" aria-label="Gitarhalsen. Piltastene flytter, og Enter spiller tonen."></svg></div>
+<p class="svar" id="halsSvar" role="status"></p>
+<ul class="fakta"><li><b>Ett bånd er én halvtone.</b> Flytt fingeren ett bånd, og tonen går ett steg opp.</li><li><b>E–F og B–C ligger inntil hverandre.</b> Mellom dem er det ingen tone.</li><li><b>Bånd 12 er den løse strengen på nytt.</b> Samme tone, bare én oktav høyere.</li></ul>
+</section>
+
+<section id="finn" class="flate" hidden>
+<div class="hode"><div><p class="dus" id="finnTeller"></p><h2 id="finnTekst" aria-live="polite"></h2></div><div class="styr"><span class="baand" data-for="finn" role="group" aria-label="Hvor mange bånd"></span><button class="lyd fortegn" aria-label="Bytt mellom kryss og b">♯</button><button class="lyd" aria-pressed="true">Lyd på</button></div></div>
+<div class="skyv"><svg class="brett" id="finnBrett" tabindex="0" role="application" aria-label="Gitarhalsen. Piltastene flytter, og Enter svarer."></svg></div>
+<p class="svar" id="finnSvar" role="status"></p><div class="knapper" id="finnKnapper" hidden><button class="btn hoved" id="finnIgjen">Ny runde</button><button class="btn" id="tilFyll">Fyll ut halsen</button></div>
+</section>
+
+<section id="fyll" class="flate" hidden>
+<div class="hode"><div class="nivaa" id="nivaa" role="group" aria-label="Hvor mye hjelp"></div><div class="styr"><span class="baand" data-for="fyll" role="group" aria-label="Hvor mange bånd"></span><button class="lyd fortegn" aria-label="Bytt mellom kryss og b">♯</button><button class="lyd" aria-pressed="true">Lyd på</button></div></div>
+<div class="skyv"><svg class="brett" id="fyllBrett" tabindex="0" role="application" aria-label="Gitarhalsen. Piltastene flytter. Skriv bokstaven til tonen, med Shift for fortegn."></svg></div>
+<p class="svar" id="fyllSvar" role="status"></p>
+<div class="rad2 bunnrad"><p class="tips mus-tips">Hold markøren over en rute, og velg. Uten klikk: skriv bokstaven, for eksempel <kbd>F</kbd>. Hold <kbd>Shift</kbd> for <span class="tegnet">♯</span>.</p><p class="tips fing-tips">Trykk på en rute, og velg tonen.</p><button class="btn" id="fyllNy">Start på nytt</button></div>
+</section>
+</main>
+</body>
+</html>

@@ -2,7 +2,7 @@
 title: Kartquiz
 fag: Samfunnsfag
 ikon: kart
-rekke: 13
+rekke: 9
 ingress: "Finn land, hovedsteder, flagg og elver på kartet over Europa."
 lenke: ../programmer/kartquiz/index.html
 knapp: Åpne kartet

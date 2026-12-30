@@ -2,7 +2,7 @@
 title: Ordjakt
 fag: Norsk
 ikon: ord
-rekke: 12
+rekke: 22
 ingress: Finn synonymer før tiden går ut, alene eller i par.
 lenke:
 ---
