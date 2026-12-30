@@ -3,4 +3,4 @@
 {% macro flis(d) %}<span class="flis">{{ tegn(d.ikon, d.title) }}</span>{% endmacro %}
 {% macro pil() %}<svg class="pil" viewBox="0 0 12 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 8 8-8 8"/></svg>{% endmacro %}
 {% macro knapp(a, r, fag) %}<li data-fag="{{ a.data.fag }}"><a class="rad" href="{{ r }}{{ a.url | replace('/', '', 1) }}" style="{{ farge(a.data.fag, fag) }}">{{ flis(a.data) }}<span><b>{{ a.data.title }}</b><small>{{ a.data.ingress }}</small></span></a></li>{% endmacro %}
-{% macro kort(a, r, fag) %}<li><a class="kort" href="{{ r }}{{ a.url | replace('/', '', 1) }}" style="{{ farge(a.data.fag, fag) }}">{{ flis(a.data) }}<b>{{ a.data.title }}</b><small>{{ a.date | dato }}</small></a></li>{% endmacro %}
+{% macro kort(a, r, fag) %}<li data-fag="{{ a.data.fag }}"><a class="kort" href="{{ r }}{{ a.url | replace('/', '', 1) }}" style="{{ farge(a.data.fag, fag) }}">{{ flis(a.data) }}<b>{{ a.data.title }}</b><small>{{ a.date | dato }}</small></a></li>{% endmacro %}

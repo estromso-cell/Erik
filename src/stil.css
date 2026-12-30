@@ -1,11 +1,11 @@
 @font-face{font-family:Onest;src:url(skrift.woff2);font-weight:100 900;font-display:swap}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:100px;background:#cfcac0}
-body{--blekk:#1c1b1a;--dus:#45423d;--knapp:#5b544a24;--hvit:#fcfbf9;--kant:clamp(12px,1.6vw,22px);--dokk:88px;
+@property --lys{syntax:"<color>";inherits:true;initial-value:#f2a65a}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:100px;background:#d9d3c8}
+body{--blekk:#1c1b1a;--dus:#35322e;--hvit:#fffffff0;--kant:clamp(12px,1.6vw,22px);--dokk:88px;
 margin:0;min-height:100vh;color:var(--blekk);font:17px/1.55 Onest,system-ui,sans-serif;color-scheme:light;overflow-x:clip;
 padding:0 clamp(16px,3.5vw,52px) 64px calc(var(--kant) + var(--dokk) + clamp(20px,3.5vw,52px))}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(118deg,#d6c9b2 0%,#e9e3d8 38%,#dcdbd9 64%,#b9bcc1 100%)}
 h1,h2,p,ul{margin:0}
 h1,h2,h3{line-height:1.12;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
 h1{font-size:clamp(28px,3.4vw,42px)}
@@ -30,11 +30,10 @@ main>.rader:first-of-type{margin-top:28px}
 
 /* Faner og nyeste artikkel */
 .topp{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;gap:16px;padding-block:var(--kant) 28px;pointer-events:none}
-.topp>*{pointer-events:auto;background:var(--hvit);border-radius:999px;box-shadow:0 1px 10px #4a402f1f}
+.topp>*{pointer-events:auto;background:var(--hvit);border-radius:999px}
 .faner{display:flex;padding:6px}
 .faner a{display:grid;place-items:center;min-height:50px;padding:0 clamp(14px,1.9vw,26px);border-radius:999px;font-size:18px;font-weight:500}
 .faner a:hover{background:#5b544a17}
-.faner a[aria-current]{background:#5b544a30}
 .nyest{display:flex;align-items:center;gap:12px;padding:6px 22px 6px 10px;max-width:360px}
 .nyest .flis{width:44px}
 .nyest span:not(.flis){flex:1;line-height:1.25}
@@ -42,8 +41,8 @@ main>.rader:first-of-type{margin-top:28px}
 .nyest b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Snarveislinjen */
-.dokk{position:fixed;z-index:4;left:var(--kant);top:var(--kant);bottom:var(--kant);width:var(--dokk);display:flex;flex-direction:column;align-items:center;gap:18px;padding:12px 0;background:#fcfbf9;border-radius:30px;box-shadow:0 1px 10px #4a402f1f}
-.klokke{background:#c84800;color:#fff;font-weight:650;font-size:18px;line-height:1;padding:9px 0;width:68px;text-align:center;border-radius:999px;font-variant-numeric:tabular-nums;margin-bottom:10px}
+.dokk{position:fixed;z-index:4;left:var(--kant);top:var(--kant);bottom:var(--kant);width:var(--dokk);display:flex;flex-direction:column;align-items:center;gap:18px;padding:12px 0;background:#fcfbf9;border-radius:30px}
+.klokke{color:#fff;font-weight:650;font-size:18px;line-height:1;padding:9px 0;width:68px;text-align:center;border-radius:999px;font-variant-numeric:tabular-nums;margin-bottom:10px}
 .dokk a{width:58px;transition:transform .15s}
 .dokk a:active{transform:scale(.93)}
 .dokk .hjem{margin-top:auto;border-radius:16px}
@@ -52,9 +51,7 @@ main>.rader:first-of-type{margin-top:28px}
 /* Avlange knapper */
 ul.rader,ul.bla{list-style:none;padding:0}
 .rader{display:grid;grid-template-columns:1fr 1fr;gap:14px clamp(14px,1.8vw,24px);margin-top:28px}
-.rad{display:flex;align-items:center;gap:18px;height:100%;padding:12px 20px 12px 12px;border-radius:20px;background:var(--knapp);transition:background .15s}
-.rad:hover,.kort:hover{background:#ffffff8c}
-.rad:active,.kort:active{background:#fff}
+.rad{display:flex;align-items:center;gap:18px;height:100%;padding:12px 20px 12px 12px;border-radius:20px}
 .rad .flis{width:clamp(64px,6.4vw,84px)}
 .rad b,.rad small{display:block}
 .rad b{font-size:20px;line-height:1.25}
@@ -68,9 +65,9 @@ ul.rader,ul.bla{list-style:none;padding:0}
 .piler button{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--hvit);cursor:pointer}
 .piler button:first-child .pil{transform:scaleX(-1)}
 .piler button:disabled{opacity:.4;cursor:default}
-.bla{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:clamp(12px,1.6vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;margin:-6px;padding:6px!important}
+.bla{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:clamp(12px,1.6vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;margin:-14px -6px -26px;padding:14px 6px 34px!important}
 .bla li{scroll-snap-align:start;scroll-margin-left:6px}
-.kort{display:block;height:100%;padding:10px 10px 18px;border-radius:24px;background:var(--knapp);transition:background .15s}
+.kort{display:block;height:100%;padding:10px 10px 18px;border-radius:24px}
 .kort .flis{aspect-ratio:16/9;border-radius:16px}
 .kort .flis .ikon{width:auto;height:66%}
 .kort b,.kort small{display:block;padding-inline:8px}
@@ -84,7 +81,7 @@ ul.rader,ul.bla{list-style:none;padding:0}
 /* Søk */
 #sokefelt{display:block;width:100%;height:64px;margin-top:20px;padding:0 26px;border:0;border-radius:999px;background:var(--hvit);font-size:20px}
 .fagvalg{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.fagvalg button{min-height:46px;padding:0 18px;border:0;border-radius:999px;background:var(--knapp);font-weight:550;font-size:16px;cursor:pointer}
+.fagvalg button{min-height:46px;padding:0 18px;border:0;border-radius:999px;background:#ffffff80;font-weight:550;font-size:16px;cursor:pointer}
 .fagvalg button[aria-pressed=true]{background:#1c1b1a;color:#fff}
 #tomt{margin-top:28px}
 
@@ -103,6 +100,33 @@ ul.rader,ul.bla{list-style:none;padding:0}
 .tekst li+li{margin-top:.35em}
 .tekst img{max-width:100%;height:auto;border-radius:16px}
 
+/* ---- Dybde ----
+   Silke: varmt og kjølig lys. Fargelys: --lys følger faget (settes i base.njk). Klarlakk: buet, skarpt gjenskinn. */
+body{transition:--lys .7s;
+--gjenskinn:radial-gradient(130% 100% at 32% -46%,#ffffff9e 0,#ffffff5c 99.300%,#fff0 100%);
+--loft:inset 0 1.5px 0 #fff,inset 0 -1px 0 #ffffff80,inset 0 -14px 18px -16px var(--lys),0 1px 2px #2a1f1026,0 12px 26px -12px #2a1f1066;
+--svev:inset 0 1.5px 0 #fff,0 2px 4px #2a1f1014,0 16px 36px -12px #2a1f1066}
+body::before{content:"";position:fixed;inset:-14%;z-index:-1;animation:drift 40s ease-in-out infinite alternate;will-change:transform;
+background:linear-gradient(112deg,#fff0 34%,#ffffffb8 46%,#fff0 57%),
+radial-gradient(58% 72% at 86% 12%,color-mix(in srgb,var(--lys) 62%,#0000),#0000 76%),
+radial-gradient(52% 66% at 8% 94%,color-mix(in srgb,var(--lys) 56%,#0000),#0000 76%),
+radial-gradient(60% 80% at 98% 96%,#7f8ca3,#0000 72%),
+linear-gradient(118deg,#e2cda5,#f0eae0 42%,#d8d8d9 66%,#b3bac4)}
+@keyframes drift{from{transform:translate(-4%,-2%)}to{transform:translate(4%,3%) scale(1.09)}}
+.rad,.kort,.fag a{position:relative;overflow:hidden;transition:transform .28s cubic-bezier(.2,.9,.3,1.3)}
+.rad,.kort{border:1px solid #ffffffd9;border-bottom-color:#0000001f;background:var(--gjenskinn),linear-gradient(#ffffff94,#ffffff52);box-shadow:var(--loft)}
+.flis,.fag a{background:radial-gradient(135% 100% at 30% -44%,#ffffff94 0,#ffffff40 99%,#fff0 100%),linear-gradient(#0000 55%,#00000030),var(--fag);
+box-shadow:inset 0 1.5px 1px #ffffffd9,inset 0 -2px 3px #0003,0 1px 2px #0003,0 8px 16px -6px color-mix(in srgb,var(--fag) 65%,#000a)}
+.flis .ikon{filter:drop-shadow(0 2px 2px #0003)}
+.topp>*,.dokk,.om,.tekst,#sokefelt,.piler button{border:1px solid #fffc;box-shadow:var(--svev);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5)}
+.faner a[aria-current]{background:linear-gradient(#0002,#0000000d);box-shadow:inset 0 1px 3px #0003,0 1px 0 #fff9}
+.klokke{background:radial-gradient(130% 100% at 30% -44%,#ffffff29 99%,#fff0),#c04400;box-shadow:inset 0 1px 0 #fff9,0 4px 10px -3px #c84800}
+/* Løft og lysglimt når man peker, gir etter når man trykker */
+.rad::after,.kort::after,.fag a::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,#fff0 40%,#fff9 50%,#fff0 60%);transform:translateX(-110%)}
+@media(hover:hover){.rad:hover,.kort:hover,.fag a:hover{transform:translateY(-4px) scale(1.012)}
+.rad:hover::after,.kort:hover::after,.fag a:hover::after{transform:translateX(110%);transition:transform .75s ease-out}}
+.rad:active,.kort:active,.fag a:active{transform:scale(.975)}
+
 @media(max-width:1000px){.nyest{max-width:250px}.nyest small{display:none}}
 /* Mobil: snarveislinjen flyttes ned til tommelen */
 @media(max-width:760px){
@@ -120,4 +144,4 @@ body{padding:0 16px 120px}
 }
 @media(max-width:480px){.sidehode{flex-direction:column;align-items:flex-start}}
 @media(max-height:480px) and (min-width:761px){.dokk{gap:8px}.dokk a{width:44px}.klokke{margin:0}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

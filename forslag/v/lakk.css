@@ -1,7 +1,0 @@
-/* Pianolakk: svart, blankt og med lys fra ikonene */
-body{--bunn:#17181b;color-scheme:dark;--bak:linear-gradient(114deg,#fff0 28%,#ffffff24 40%,#ffffff0a 47%,#fff0 47.200%),radial-gradient(70% 60% at 80% 0,#4c5260,#0000 75%),radial-gradient(60% 50% at 0 100%,#5a3a22,#0000 75%),#17181b;
---blekk:#fff;--dus:#d0d0d4;--mot:#17181b;--flate:linear-gradient(#ffffff30 0,#ffffff17 49%,#00000038 50%,#0000001f 100%),#2a2c31;--panel:linear-gradient(#ffffff26,#ffffff0a 50%,#0000 51%),#1f2125f2;--kantlys:#ffffff30;--drift:60s;--ton:50%;
---loft:0 2px 3px #0009,0 18px 28px -14px #000;--panelskygge:0 16px 36px -10px #000}
-.rad .flis,.kort .flis,.dokk .flis{box-shadow:inset 0 1.5px 1px #ffffffb3,inset 0 -2px 3px #0003,0 0 26px -2px color-mix(in srgb,var(--fag) 80%,#0000)}
-.om,.tekst{background:#24262bf5}
-.faner a[aria-current]{background:#ffffff2e;box-shadow:inset 0 1px 0 #fff5}
