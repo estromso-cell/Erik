@@ -1,0 +1,4 @@
+/* Frostet glass over myke fargeflekker */
+body{--bunn:#e8ebf5;--bak:radial-gradient(34% 42% at 20% 24%,#ff9f7d,#0000),radial-gradient(38% 46% at 82% 18%,#79a9ff,#0000),radial-gradient(40% 46% at 72% 84%,#c08dff,#0000),radial-gradient(36% 42% at 24% 86%,#ffd766,#0000),#eceef7;
+--blekk:#191a26;--dus:#34364a;--flate:linear-gradient(135deg,#ffffffb3,#ffffff4d);--panel:#ffffffc7;--kantlys:#fff;--blur:22px;--drift:30s;
+--loft:0 14px 34px -14px #2b2f6e73;--panelskygge:0 18px 40px -16px #2b2f6e80}

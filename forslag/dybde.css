@@ -1,0 +1,31 @@
+/* Felles dybde for alle forslagene. Hvert forslag i v/ setter variablene. */
+body{--dus:#35322e;--mot:#fff;--flate:#fff6;--panel:#fffffff0;--kantlys:#fffc;--blur:0px;--drift:46s;--ton:55%;
+--loft:0 1px 2px #2a1f1026,0 10px 24px -10px #2a1f1059;--panelskygge:0 2px 4px #2a1f1014,0 16px 36px -12px #2a1f1066}
+html{background:var(--bunn,#cfcac0)}
+body::before{inset:-14%;background:var(--bak);animation:drift var(--drift) ease-in-out infinite alternate;will-change:transform}
+@keyframes drift{from{transform:translate(-4%,-2%) scale(1)}to{transform:translate(4%,3%) scale(1.09)}}
+/* App- og artikkelsider får farge fra ikonet, slik Spotify gjør */
+article::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 85% at 24% 0,color-mix(in srgb,var(--fag) var(--ton),#0000),#0000 75%)}
+
+/* Blanke ikoner */
+.flis,.fag a{background:linear-gradient(168deg,#ffffff80 0%,#ffffff26 42%,#fff0 50%,#0000002e 100%),var(--fag);
+box-shadow:inset 0 1.5px 1px #ffffffb3,inset 0 -2px 3px #0003,0 1px 2px #0003,0 8px 16px -6px color-mix(in srgb,var(--fag) 65%,#000a)}
+.flis .ikon{filter:drop-shadow(0 2px 2px #0003)}
+.rad,.kort,.fag a{position:relative;overflow:hidden}
+.rad,.kort{background:var(--flate);border:1px solid var(--kantlys);border-bottom-color:#0000001a;box-shadow:var(--loft);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur))}
+.rad:hover,.kort:hover,.rad:active,.kort:active{background:var(--flate)}
+/* Løft og lysglimt når du peker */
+.rad,.kort,.fag a{transition:transform .28s cubic-bezier(.2,.9,.3,1.3),box-shadow .28s}
+.rad::after,.kort::after,.fag a::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,#fff0 38%,#ffffff73 50%,#fff0 62%);transform:translateX(-110%)}
+@media(hover:hover){.rad:hover,.kort:hover,.fag a:hover{transform:translateY(-4px) scale(1.012)}
+.rad:hover::after,.kort:hover::after,.fag a:hover::after{transform:translateX(110%);transition:transform .75s ease-out}}
+.rad:active,.kort:active,.fag a:active{transform:scale(.975)}
+/* Linjene flyter over siden */
+.topp>*,.dokk,.om,.tekst,#sokefelt,.piler button{background:var(--panel);border:1px solid var(--kantlys);box-shadow:var(--panelskygge),inset 0 1px 0 var(--kantlys);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5)}
+.faner a[aria-current]{background:linear-gradient(#0002,#0000000d);box-shadow:inset 0 1px 3px #0003,0 1px 0 #fff9}
+.klokke{background:linear-gradient(#fff4,#fff0 50%),#c84800;box-shadow:inset 0 1px 0 #fff8,0 4px 10px -3px #c84800}
+.fagvalg button{background:var(--flate);border:1px solid var(--kantlys)}
+.fagvalg button[aria-pressed=true]{background:var(--blekk);color:var(--mot)}
+.bla{margin:-14px -6px -26px;padding:14px 6px 34px!important}
+:focus-visible{outline-color:var(--blekk)}
+@media(max-width:760px){.dokk{background:var(--panel)}}

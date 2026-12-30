@@ -1,0 +1,5 @@
+/* Lys perlemor som skifter farge */
+body{--bunn:#f1edf3;--bak:linear-gradient(118deg,#fff0 30%,#fff 44%,#fff0 56%),conic-gradient(from 210deg at 62% 40%,#ffd3dd,#ffe9c9,#d2f3e4,#c5e3ff,#dccfff,#ffd3dd);
+--blekk:#221d2e;--dus:#443d55;--flate:linear-gradient(140deg,#ffffffe0,#ffffff70 55%,#ffffffb0);--kantlys:#fff;--drift:24s;
+--loft:0 2px 3px #6b4f8a1f,0 16px 30px -14px #6b4f8a73;--panelskygge:0 18px 40px -16px #6b4f8a80}
+body::before{inset:-25%;filter:blur(70px)}

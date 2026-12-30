@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "start": "eleventy --serve",
-    "build": "eleventy"
+    "build": "eleventy",
+    "forslag": "node forslag/bygg.js"
   },
   "dependencies": {
     "@11ty/eleventy": "^3.2.0",
