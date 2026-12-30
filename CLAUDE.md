@@ -14,12 +14,14 @@ Uten en slik beskjed skal ingenting inn i `main`.
 
 ## Innhold
 
-- App: `src/apper/navn.md`. Felter: `title`, `fag`, `ikon`, `rekke`, `ingress`, `lenke`. Uten kjent `ikon` vises forbokstaven. Ikonene ligger i `src/_includes/ikon.njk`.
+- App: `src/apper/navn.md`. Felter: `title`, `fag`, `ord`, `ikon`, `rekke`, `ingress`, `lenke`. Uten kjent `ikon` vises forbokstaven. Ikonene ligger i `src/_includes/ikon.njk`.
 - App som er en egen HTML-side: legg den i `src/programmer/navn/index.html` og sett `lenke: ../programmer/navn/index.html`.
 - Apper som er egne sider skal også ha Erik sitt design: bruk `../../stil.css` og `../../skjerm.js`, og sett `--fag` og `--paa`. Se `src/programmer/trommevenn` som mønster.
-- Artikkel: `src/artikler/navn.md`. Felter: `title`, `fag`, `ikon`, `date`, `ingress`.
-- `fag` må finnes i `src/_data/side.js`.
-- Innholdet nå er eksempler. Når ekte innhold er på plass, slettes eksemplene og `eksempel` settes til `false`.
+- Artikkel: `src/artikler/navn.md`. Felter: `title`, `fag`, `ord`, `ikon`, `date`, `ingress`.
+- `fag` må finnes i `src/_data/side.js`. Hvert fag får automatisk en brikke på forsiden og sin egen side (`src/fag.njk`).
+- `ord` er tilknytningsord, for eksempel `[rytme, komponering]`. Er et av ordene et fagnavn, vises innholdet under det faget også. Andre ord lenker til søket.
+- Apper sorteres under fag, artikler etter dato med nyeste først.
+- Innhold med `eksempel: true` er oppdiktet og merkes «Eksempel». Slett eksemplet i et fag når ekte innhold er på plass der.
 
 ## Regler
 

@@ -59,7 +59,7 @@ if (felt) {
     const q = felt.value.trim().toLowerCase();
     let antall = 0;
     for (const r of rader) {
-      const ja = (!fag || r.dataset.fag === fag) && r.textContent.toLowerCase().includes(q);
+      const ja = (!fag || r.dataset.ord.split("|").includes(fag)) && r.textContent.toLowerCase().includes(q);
       r.hidden = !ja;
       antall += ja;
     }
@@ -69,7 +69,9 @@ if (felt) {
   };
   const fraAdresse = () => {
     const navn = decodeURIComponent(location.hash.slice(1));
-    if (knapper.some((k) => k.dataset.fag === navn)) fag = navn;
+    // Et fag velges med knappen, andre tilknytningsord skrives i søkefeltet
+    if (knapper.some((k) => k.dataset.fag === navn)) [fag, felt.value] = [navn, ""];
+    else [fag, felt.value] = ["", navn];
     vis();
   };
   felt.addEventListener("input", vis);

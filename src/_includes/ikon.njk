@@ -6,4 +6,8 @@
 {%- elif navn == "tid" %}<path d="M24 12h52M24 88h52M30 12c0 24 14 28 14 38S30 64 30 88M70 12c0 24-14 28-14 38s14 14 14 38"/><path class="f" d="M34 86c2-12 10-14 16-18 6 4 14 6 16 18z"/>
 {%- elif navn == "gruppe" %}<circle class="f" cx="50" cy="30" r="14"/><circle cx="24" cy="70" r="14"/><circle cx="76" cy="70" r="14"/><path d="m42 43-9 14M58 43l9 14M39 70h22"/>
 {%- elif navn == "tromme" %}<path d="M16 46v26c0 7 15 13 34 13s34-6 34-13V46"/><ellipse class="f" cx="50" cy="46" rx="34" ry="13"/><path d="M20 12 45 43M80 12 55 43M33 62v18M67 62v18"/>
+{%- elif navn == "note" %}<path d="M36 72V26l42-10v46M36 42l42-10"/><ellipse class="f" cx="25" cy="73" rx="12" ry="10"/><ellipse class="f" cx="67" cy="63" rx="12" ry="10"/>
+{%- elif navn == "lys" %}<path class="f" d="M50 10c9 11 13 17 13 23a13 13 0 0 1-26 0c0-6 4-12 13-23z"/><path d="M50 46v10M36 56h28v30H36zM22 86h56"/>
+{%- elif navn == "samtale" %}<path class="f" d="M12 16h50v34H36L22 62V50H12z"/><path d="M74 36h14v36H78v14L62 72H42v-8"/>
+{%- elif navn == "scene" %}<path d="M10 14h80M10 86h80"/><path class="f" d="M16 14h34c0 24-10 40-28 46v26h-6zM84 14H50c0 24 10 40 28 46v26h6z"/><path d="M32 14c0 16-6 28-16 36M68 14c0 16 6 28 16 36"/>
 {%- else %}<text x="50" y="70" text-anchor="middle" font-size="60" font-weight="700" fill="currentColor" stroke="none">{{ tittel | first }}</text>{% endif %}</svg>{% endmacro %}

@@ -10,6 +10,12 @@ export default function (cfg) {
     c.getFilteredByGlob("src/apper/*.md").sort((a, b) => (a.data.rekke ?? 99) - (b.data.rekke ?? 99) || a.data.title.localeCompare(b.data.title, "nb")));
   cfg.addCollection("artikler", (c) => c.getFilteredByGlob("src/artikler/*.md").sort((a, b) => b.date - a.date));
 
+  // Tilknytningsord: faget først, så ordene fra «ord». Er et av ordene et fagnavn, vises innholdet under det faget også.
+  const ordene = (d) => [...new Set([d.fag, ...(d.ord ?? [])])];
+  cfg.addFilter("ordene", ordene);
+  cfg.addFilter("iFag", (liste, navn) => liste.filter((a) => ordene(a.data).includes(navn)));
+  cfg.addFilter("finnFag", (liste, navn) => liste.find((f) => f.navn === navn));
+
   // Relativ vei til roten, så siden virker uansett hvilken adresse den ligger på.
   cfg.addFilter("rot", (url) => "../".repeat(url.split("/").length - 2));
   cfg.addFilter("forste", (liste, n) => liste.slice(0, n));

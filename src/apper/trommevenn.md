@@ -1,8 +1,9 @@
 ---
 title: Trommevenn 2.0
 fag: Musikk
+ord: [rytme, komponering]
 ikon: tromme
-rekke: 0
+rekke: 1
 ingress: Trommemaskin i nettleseren. Lag en beat, en loop eller et helt trommespor å spille til.
 lenke: ../programmer/trommevenn/index.html
 ---

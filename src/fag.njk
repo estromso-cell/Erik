@@ -1,0 +1,16 @@
+---
+layout: base.njk
+pagination:
+  data: side.fag
+  size: 1
+  alias: f
+permalink: "fag/{{ f.adresse }}.html"
+eleventyComputed:
+  title: "{{ f.navn }}"
+  fag: "{{ f.navn }}"
+---
+{% from "biter.njk" import knapp, flis %}{% set r = page.url | rot %}{% set apper = collections.apper | iFag(f.navn) %}{% set artikler = collections.artikler | iFag(f.navn) %}
+<header class="sidehode faghode" style="--fag:{{ f.farge }};--paa:{{ f.paa }}">{{ flis({ikon: f.ikon, title: f.navn}) }}<div><h1>{{ f.navn }}</h1></div></header>
+{% if apper | length %}<section class="gruppe"><h2>Apper</h2><ul class="rader">{% for a in apper %}{{ knapp(a, r, side.fag) }}{% endfor %}</ul></section>{% endif %}
+{% if artikler | length %}<section class="gruppe"><h2>Artikler</h2><ul class="rader en">{% for a in artikler %}{{ knapp(a, r, side.fag) }}{% endfor %}</ul></section>{% endif %}
+{% if not (apper | length) and not (artikler | length) %}<p class="ingress">Her kommer det apper og artikler.</p>{% endif %}
