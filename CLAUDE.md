@@ -31,6 +31,10 @@ Uten en slik beskjed skal ingenting inn i `main`.
 - Gemini: `python3 verktoy/gemini.py "oppgave"` (`--fil` legger ved en tekstfil, `--ut` lagrer svaret). Brukes til mye tekst og enkle førsteutkast, eller når eieren ber om det. Små oppgaver gjøres direkte. Se alltid over fakta og språk før noe brukes på nettsiden.
 - Nøkkelen ligger i skymiljøet «Erik» og finnes ikke i repoet. Bruk gratiskvoten: si fra når den er brukt opp, og ikke foreslå betaling uten å forklare kostnaden.
 - Pollo: bilder, lyd og video. Si hva det koster i kreditter og få ja først.
+- ChatGPT (Codex) er koblet til repoet på GitHub og går av eierens abonnement. Brukes når eieren ber om det:
+  - Kontroll før publisering: push grenen, lag en pull request som utkast mot `main`, og skriv kommentaren `@codex review`. Codex svarer på GitHub, som regel innen et par minutter. Vurder funnene selv og forklar dem enkelt. Kontrollen finner mest tekniske feil, så fakta og språk må fortsatt sjekkes. Legg ikke utkastet inn i `main` før eieren sier fra.
+  - Forslag og ideer: frie oppgaver via GitHub virket ikke da det ble testet 30. desember 2026. Skriv oppgaven ferdig, så limer eieren den inn på chatgpt.com/codex og svaret tilbake hit.
+  - Kommentarene står i eierens navn og er offentlige.
 - Send aldri elevnavn, elevtekster eller vurderinger til noen av dem.
 
 ## Design
