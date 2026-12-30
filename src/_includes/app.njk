@@ -1,9 +1,13 @@
 ---
 layout: base.njk
 ---
-{% from "biter.njk" import farge, flis %}
+{% from "biter.njk" import farge, flis, steg, fakta %}
 <article style="{{ farge(fag, side.fag) }}">
 <header class="sidehode">{{ flis({ikon: ikon, title: title}) }}<div><h1>{{ title }}</h1><p class="ingress">{{ ingress }}</p><p class="dus">{{ fag }}</p>
-{% if lenke %}<a class="apne" href="{{ lenke }}">Åpne appen</a>{% elif side.eksempel %}<p class="dus">Dette er et eksempel. Her kommer en knapp som åpner appen.</p>{% endif %}</div></header>
-<div class="tekst">{{ content | safe }}</div>
+{% if lenke %}<a class="apne" href="{{ lenke }}">{{ knapp or "Åpne appen" }}</a>{% elif side.eksempel %}<p class="dus">Dette er et eksempel. Her kommer en knapp som åpner appen.</p>{% endif %}</div></header>
+{% if tegning %}<div class="bilde stort">{% include "tegning-" + tegning + ".svg" %}</div>{% endif %}
+{% if slik %}<section><h2 class="neste">Slik spiller du</h2>{{ fakta(slik) }}</section>{% endif %}
+{% if stegFra %}<section><h2 class="neste">Velg nivå</h2><ol class="trinn">{% for a in collections.artikler | iTema(stegFra) %}{{ steg(a, page.url | rot, true) }}{% endfor %}</ol></section>{% endif %}
+{% if timen %}<section><h2 class="neste">I timen</h2>{{ fakta(timen) }}</section>{% endif %}
+{% if content | trim %}<div class="tekst">{{ content | safe }}</div>{% endif %}
 </article>

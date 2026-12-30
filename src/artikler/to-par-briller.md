@@ -5,6 +5,9 @@ ikon: briller
 date: 2026-12-30
 tema: Kritisk tenkning
 del: 6
+tegning: briller
+mal: Jeg kan forklare hva religionskritikk er, og forskjellen på innenfra- og utenfra-perspektiv.
+nivaa: programmer/ikke-la-deg-lure/nivaa-6/index.html
 ingress: Den som står utenfor, ser én ting. Den som tror, ser noe annet. Du trenger begge for å forstå religion.
 ---
 
@@ -64,7 +67,7 @@ Copernicus arbeidet selv for kirken, og han sluttet ikke å tro. Læreboka bruke
 
 ## Kan du dette nå?
 
-<p class="mal"><small>Læringsmålet</small>Jeg kan forklare hva religionskritikk er, og forskjellen på innenfra- og utenfra-perspektiv.</p>
+<p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer hva religionskritikk er, og viser forskjellen på innenfra og utenfra med et eksempel.
 

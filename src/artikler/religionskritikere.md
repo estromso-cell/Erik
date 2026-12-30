@@ -5,6 +5,9 @@ ikon: tid
 date: 2026-12-30
 tema: Kritisk tenkning
 del: 7
+tegning: tidslinje
+mal: Jeg kan forklare hvordan religionskritikken har utviklet seg fra opplysningstiden til i dag.
+nivaa: programmer/ikke-la-deg-lure/nivaa-7/index.html
 ingress: Fra Voltaire til Dawkins har kritikken av religion forandret seg. Følg med på hvordan spørsmålet blir et annet.
 ---
 
@@ -69,7 +72,7 @@ Mange er uenige med ham. De sier at vitenskap og religion svarer på ulike spør
 
 ## Kan du dette nå?
 
-<p class="mal"><small>Læringsmålet</small>Jeg kan forklare hvordan religionskritikken har utviklet seg fra opplysningstiden til i dag.</p>
+<p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar viser hvordan spørsmålet forandret seg, i riktig rekkefølge, og bruker minst to av tenkerne som eksempler.
 

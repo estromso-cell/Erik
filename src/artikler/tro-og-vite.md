@@ -5,6 +5,9 @@ ikon: tanke
 date: 2026-12-30
 tema: Kritisk tenkning
 del: 1
+tegning: tro
+mal: Jeg kan forklare forskjellen på å tro og å vite, og hvorfor kritisk tenkning er viktig i møte med slike spørsmål.
+nivaa: programmer/ikke-la-deg-lure/nivaa-1/index.html
 ingress: Noe kan sjekkes, noe kan du tro, og noe kan du mene. Ser du forskjellen, er du mye vanskeligere å lure.
 ---
 
@@ -67,7 +70,7 @@ Det er heller ikke flaut å endre mening. Det viser at du har tenkt.
 
 ## Kan du dette nå?
 
-<p class="mal"><small>Læringsmålet</small>Jeg kan forklare forskjellen på å tro og å vite, og hvorfor kritisk tenkning er viktig i møte med slike spørsmål.</p>
+<p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer forskjellen med egne ord, gir et eksempel og sier hvorfor det er viktig.
 

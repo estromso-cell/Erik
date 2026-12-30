@@ -5,6 +5,9 @@ ikon: oye
 date: 2026-12-30
 tema: Kritisk tenkning
 del: 5
+tegning: elefant
+mal: Jeg kan forklare hvorfor det er viktig å unngå generalisering, og hvordan fortellingen om de seks mennene og elefanten er et bilde på mangfoldets betydning.
+nivaa: programmer/ikke-la-deg-lure/nivaa-5/index.html
 ingress: Seks menn beskriver det samme dyret, og alle sier noe forskjellig. Hvem har rett?
 ---
 
@@ -63,7 +66,7 @@ Du kan fortsatt si noe om grupper. «Mange muslimer faster i ramadan» er helt g
 
 ## Kan du dette nå?
 
-<p class="mal"><small>Læringsmålet</small>Jeg kan forklare hvorfor det er viktig å unngå generalisering, og hvordan fortellingen om de seks mennene og elefanten er et bilde på mangfoldets betydning.</p>
+<p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer hva som skjer i fortellingen, hva den er et bilde på, og hvorfor generalisering er et problem. Ta med et eget eksempel.
 

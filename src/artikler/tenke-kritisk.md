@@ -5,6 +5,9 @@ ikon: skjold
 date: 2026-12-30
 tema: Kritisk tenkning
 del: 2
+tegning: skjold
+mal: Jeg kan forklare forskjellen på å tenke kritisk og å være kritisk, og hvordan kritisk tenkning kan være et personlig forsvarsverk.
+nivaa: programmer/ikke-la-deg-lure/nivaa-2/index.html
 ingress: Å være kritisk og å tenke kritisk høres likt ut. Men det ene stopper samtalen, og det andre starter den.
 ---
 
@@ -72,7 +75,7 @@ Kroppen har et immunforsvar mot sykdom. Tankene dine trenger også vakter, for m
 
 ## Kan du dette nå?
 
-<p class="mal"><small>Læringsmålet</small>Jeg kan forklare forskjellen på å tenke kritisk og å være kritisk, og hvordan kritisk tenkning kan være et personlig forsvarsverk.</p>
+<p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer forskjellen, sier hvordan spørsmålene beskytter deg, og gir et eksempel.
 

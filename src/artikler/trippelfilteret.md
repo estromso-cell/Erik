@@ -5,6 +5,9 @@ ikon: filter
 date: 2026-12-30
 tema: Kritisk tenkning
 del: 3
+tegning: filter
+mal: Jeg kan forklare hvordan Sokrates’ metode og trippelfiltertesten fungerer.
+nivaa: programmer/ikke-la-deg-lure/nivaa-3/index.html
 ingress: Sokrates stilte spørsmål til folk som var skråsikre. Med trippelfilteret kan du gjøre det samme når et rykte dukker opp.
 ---
 
@@ -72,7 +75,7 @@ Noe som gjør deg sint eller sjokkert, har du lyst til å dele med en gang. Det 
 
 ## Kan du dette nå?
 
-<p class="mal"><small>Læringsmålet</small>Jeg kan forklare hvordan Sokrates’ metode og trippelfiltertesten fungerer.</p>
+<p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer både hvordan Sokrates spurte og hva de tre filtrene er, og viser det med et eksempel.
 

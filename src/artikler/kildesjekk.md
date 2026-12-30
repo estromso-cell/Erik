@@ -5,6 +5,9 @@ ikon: lupe
 date: 2026-12-30
 tema: Kritisk tenkning
 del: 4
+tegning: lupe
+mal: Jeg kan forklare hva bekreftelsestendens er, og bruke fire spørsmål til å sjekke en kilde.
+nivaa: programmer/ikke-la-deg-lure/nivaa-4/index.html
 ingress: Mange har delt sitatet, men det er feil. Lær å se fella i ditt eget hode, og følg sporet tilbake til den som sa det først.
 ---
 
@@ -65,7 +68,7 @@ Du kan også spørre en KI. Men en KI kan svare helt sikkert og likevel ta feil.
 
 ## Kan du dette nå?
 
-<p class="mal"><small>Læringsmålet</small>Jeg kan forklare hva bekreftelsestendens er, og bruke fire spørsmål til å sjekke en kilde.</p>
+<p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer fella, bruker de fire spørsmålene og viser det med et eksempel.
 

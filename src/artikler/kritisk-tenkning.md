@@ -5,6 +5,9 @@ ikon: mur
 date: 2026-12-30
 tema: Kritisk tenkning
 del: 9
+tegning: mur
+mal: Jeg kan forklare hva kritisk tenkning er, og hvordan jeg vil bruke ferdigheten.
+nivaa: programmer/ikke-la-deg-lure/nivaa-9/index.html
 ingress: Et innlegg gjør deg sint. Nå henter du fram alle verktøyene og finner ut hva som er sant.
 ---
 
@@ -63,7 +66,7 @@ Hva har det sterke svaret som det greie mangler?
 
 ## Kan du dette nå?
 
-<p class="mal"><small>Læringsmålet</small>Jeg kan forklare hva kritisk tenkning er, og hvordan jeg vil bruke ferdigheten.</p>
+<p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer hva det er med egne ord, og sier når og hvordan du selv vil bruke det.
 

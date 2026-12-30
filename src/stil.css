@@ -48,7 +48,7 @@ main>.rader:first-of-type{margin-top:28px}
 .dokk .hjem:hover{background:#5b544a1c}
 
 /* Avlange knapper */
-ul.rader,ol.rader,ul.bla{list-style:none;padding:0}
+ul.rader,ol.trinn,ul.bla{list-style:none;padding:0}
 .rader{display:grid;grid-template-columns:1fr 1fr;gap:14px clamp(14px,1.8vw,24px);margin-top:28px}
 .rad{display:flex;align-items:center;gap:18px;height:100%;padding:12px 20px 12px 12px;border-radius:20px}
 .rad .flis{width:clamp(64px,6.4vw,84px)}
@@ -83,6 +83,34 @@ ul.rader,ol.rader,ul.bla{list-style:none;padding:0}
 .fagvalg button{min-height:46px;padding:0 18px;border:0;border-radius:999px;background:#ffffff80;font-weight:550;font-size:16px;cursor:pointer}
 .fagvalg button[aria-pressed=true]{background:#1c1b1a;color:#fff}
 #tomt{margin-top:28px}
+
+/* Steg i et tema: store kort med bilde */
+.trinn{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,28px);margin-top:28px}
+.neste+.trinn{margin-top:16px}
+.steg{display:flex;flex-direction:column;padding:10px 10px 20px}
+.bilde{display:block;position:relative;overflow:hidden;border-radius:16px}
+.bilde svg{width:100%;height:auto}
+.steg>:not(.bilde){margin-inline:10px}
+.navn{display:flex;align-items:center;gap:14px;margin-top:14px}
+.navn .flis{width:60px;aspect-ratio:1;border-radius:22%}
+.navn .flis .ikon{width:64%;height:auto}
+.kort .navn b,.kort .navn small{padding:0;margin:0}
+.kort .navn b{font-size:clamp(21px,2vw,25px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.maal{display:block;margin-top:12px;line-height:1.45}
+.kort .maal small{padding:0;margin:0;font-weight:600}
+.valg{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:16px}
+.valg .apne{min-height:48px;margin:0;padding:0 24px;font-size:17px}
+.lys-knapp.apne{background:var(--hvit);color:var(--blekk)}
+.stort{margin-top:32px;border-radius:28px}
+/* Er det et kort til overs, fyller det siste hele bredden */
+@media(min-width:761px){.trinn li:last-child:nth-child(odd){grid-column:1/-1}
+.trinn li:last-child:nth-child(odd) .steg{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto 1fr;column-gap:clamp(16px,2vw,28px);padding-bottom:10px}
+.trinn li:last-child:nth-child(odd) .bilde{grid-row:1/-1;align-self:center}
+.trinn li:last-child:nth-child(odd) .navn{grid-row:2;margin-top:0}
+.trinn li:last-child:nth-child(odd) .maal{grid-row:3}
+.trinn li:last-child:nth-child(odd) .valg{grid-row:4;align-self:start}}
+.tre{grid-template-columns:repeat(3,1fr)}
+.fast .flis{width:64px}
 
 /* App og artikkel */
 .sidehode{display:flex;align-items:center;gap:clamp(20px,3.4vw,44px);margin-top:12px}
@@ -145,6 +173,14 @@ box-shadow:inset 0 1.5px 1px #ffffffd9,inset 0 -2px 3px #0003,0 1px 2px #0003,0 
 @media(hover:hover){.rad:hover,.kort:hover,.fag a:hover{transform:translateY(-4px) scale(1.012)}
 .rad:hover::after,.kort:hover::after,.fag a:hover::after{transform:translateX(110%);transition:transform .5s ease-out}}
 .rad:active,.kort:active,.fag a:active{transform:scale(.975)}
+/* Bilder får samme klarlakk som ikonene. Kort uten egen lenke og faktakort ligger stille. */
+.bilde::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 100% at 30% -62%,#ffffff4d 0,#ffffff1c 99.3%,#fff0 100%);box-shadow:inset 0 1.5px 1px #ffffffd9,inset 0 -2px 3px #0002}
+.stort{box-shadow:var(--svev)}
+.rad.fast,div.steg{transform:none!important}
+.rad.fast::after,div.steg::after{content:none}
+.apne{box-shadow:inset 0 1.5px 1px #ffffff80,inset 0 -2px 3px #0002,0 8px 16px -8px #2a1f1080;transition:transform .16s ease-out}
+.apne:active{transform:scale(.96)}
+@media(hover:hover){.apne:hover{transform:translateY(-2px)}}
 
 @media(max-width:1000px){.nyest{max-width:250px}.nyest small{display:none}}
 /* Mobil: snarveislinjen flyttes ned til tommelen */
@@ -156,7 +192,8 @@ body{padding:0 16px 120px}
 .faner a{flex:1 1 auto;padding:0 8px;min-height:46px;font-size:16px}
 .dokk{top:auto;left:16px;right:16px;bottom:12px;width:auto;height:76px;flex-direction:row;justify-content:space-around;padding:0 12px;gap:8px}
 .dokk a{width:52px}.dokk .hjem{margin-top:0;order:-1}
-.rader{grid-template-columns:1fr;gap:10px}
+.rader,.trinn{grid-template-columns:1fr}.rader{gap:10px}
+.stort{border-radius:20px}
 .rad{border-radius:18px}.rad b{font-size:18px}
 .hylle{margin-top:34px}
 .bla{grid-auto-columns:minmax(220px,1fr)}.fag{grid-auto-columns:minmax(150px,1fr)}

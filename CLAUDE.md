@@ -21,6 +21,8 @@ Uten en slik beskjed skal ingenting inn i `main`.
 - Planen for KRLE-opplegget (nivåer, artikler, presentasjon) står i `PLAN.md`. Oppdater den når noe er ferdig.
 - Artikkel: `src/artikler/navn.md`. Felter: `title`, `fag`, `ikon`, `date`, `ingress`.
 - Tema: artikler som hører sammen, samles bak én lenke. Temaet ligger i `src/tema/navn.md`, og hver artikkel får `tema` (navnet på temaet) og `del` (nummeret i rekkefølgen). «Kritisk tenkning» følger rekkefølgen i den opprinnelige læringsstien. Listene viser temaet, ikke artiklene i det, men søk finner dem.
+- Artikler i et tema har også `tegning` (bildet på kortet), `mal` (læringsmålet, skrives bare her) og `nivaa` (lenke til spillnivået). Kortene lages av `steg` i `biter.njk`, og brukes både på temasiden og på appsiden.
+- En appside skal være kort, bilder og ikoner, ikke en tekstvegg. Felter i `src/apper/navn.md`: `tegning` (stort bilde), `slik` og `timen` (tre faktakort hver: ikon, overskrift, tekst), `stegFra` (nivåkort fra et tema) og `knapp` (teksten på knappen).
 - KRLE-artiklene bruker egne felt fra `stil.css`: `.tegning`, `.viktig` (det viktigste), `details` («Tenk først»), `.mal` (læringsmålet) og `.apne` (knapp til nivået). Tegningene ligger i `src/_includes/tegning-*.svg`.
 - `fag` må finnes i `src/_data/side.js`.
 - Innholdet nå er eksempler. Når ekte innhold er på plass, slettes eksemplene og `eksempel` settes til `false`.
@@ -53,6 +55,7 @@ Eieren har valgt et utseende etter bilskjermen i CarPlay/Spotify, med de fargeri
   - Silke: varmt lys som glir over i kjølig.
   - Fargelys: bakgrunnen tar farge fra faget til det man peker på eller har åpnet (ett lyslag per fag i `base.njk`, tent av `skjerm.js`).
   - Klarlakk: et diskret, buet gjenskinn på knapper og ikoner. Det skal være et lite preg, ikke dominere.
+- Alle undersider følger forsiden: ikonfliser, glassaktige kort, runde knapper og egne tegninger med ugla. Lange tekster ligger bare i artikler.
 - Roen skal beholdes: samme oppsett overalt, og bakgrunnen ligger stille til man peker på noe.
 - Siden skal være rask på trege skolemaskiner: ikke animer farger eller store flater, og ikke bruk `backdrop-filter`. Bare `opacity` og `transform` skal bevege seg.
 

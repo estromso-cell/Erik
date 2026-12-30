@@ -5,6 +5,9 @@ ikon: vekt
 date: 2026-12-30
 tema: Kritisk tenkning
 del: 8
+tegning: grense
+mal: Jeg kan forklare hva ytringsfrihet og religionsfrihet er, og hva som skiller religionskritikk fra hets.
+nivaa: programmer/ikke-la-deg-lure/nivaa-8/index.html
 ingress: Du har lov til å være uenig i en religion. Du har ikke lov til å si hva som helst om dem som tror. Hvor går grensen?
 ---
 
@@ -71,7 +74,7 @@ Her finnes det ingen fasit. Når politiet passer på en slik demonstrasjon, bety
 
 ## Kan du dette nå?
 
-<p class="mal"><small>Læringsmålet</small>Jeg kan forklare hva ytringsfrihet og religionsfrihet er, og hva som skiller religionskritikk fra hets.</p>
+<p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer begge frihetene, sier hvor grensen går, og har et eksempel på hver side av den.
 
