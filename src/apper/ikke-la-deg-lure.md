@@ -2,7 +2,7 @@
 title: Ikke la deg lure
 fag: KRLE
 ikon: mur
-rekke: 7
+rekke: 0
 ingress: Bli så god til å tenke kritisk at du kan møte en påstand helt uten hjelp.
 lenke: ../programmer/ikke-la-deg-lure/index.html
 ---
