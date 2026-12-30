@@ -7,15 +7,6 @@
 .baand button[aria-pressed=true],.nivaa button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px #2a1f1040,0 3px 8px -4px #2a1f1066;font-weight:650}
 .fortegn{min-width:52px;font-size:20px!important;line-height:1}
 .skyv{overflow-x:auto;margin-inline:-6px;padding-inline:6px}
-.brett{width:100%;height:auto;margin:0 auto;cursor:pointer;border-radius:16px;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:#0000}
-.brett text{font-family:Onest,system-ui,sans-serif;text-anchor:middle;pointer-events:none}
-.brett .nr{font-size:14px}.brett .merke{fill:var(--blekk);font-weight:700}
-.tre{fill:#fff}.rute{fill:#0000}.rute.gitt{fill:#5b544a14}.rute.ferdig{fill:var(--ok-myk)}.rute.provd{fill:var(--feil-myk)}
-.linje{stroke:#1c1b1a30;stroke-width:2}.brett .sadel{stroke-width:7}.brett .snor{opacity:.6}
-.prikkmerke{fill:#857d72;opacity:.3}
-.lapp{fill:var(--hvit)}.lapp.ferdig{fill:var(--ok-myk)}.tone{font-size:18px;font-weight:650;fill:var(--blekk)}.tone.ferdig{fill:var(--ok)}.tone.svak{fill:#6f685e;font-weight:500}
-.lik{fill:var(--myk);stroke:var(--fag);stroke-width:2}.her{fill:var(--fag);stroke:var(--blekk);stroke-width:2.5}
-.vei{fill:#fff;stroke:var(--strek);stroke-width:1.5;stroke-dasharray:3 3}
 .gal{fill:var(--feil-myk);stroke:var(--feil);stroke-width:2}.rett{fill:var(--ok)}.rett+text{fill:#fff}
 .ett.brukt rect{fill:var(--feil-myk)}.ett.brukt text{fill:var(--feil);text-decoration:line-through}
 .brett .ett text{font-size:18px}

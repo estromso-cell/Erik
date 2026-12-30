@@ -3,7 +3,7 @@ title: Ordpar
 fag: Språklæring
 ord: [gloser, uttale]
 ikon: samtale
-rekke: 7
+rekke: 8
 lenke:
 ingress: Finn ordene som hører sammen på to språk.
 eksempel: true

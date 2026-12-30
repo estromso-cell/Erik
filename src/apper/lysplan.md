@@ -3,7 +3,7 @@ title: Lysplan
 fag: Produksjon for scene
 ord: [lys, samarbeid]
 ikon: scene
-rekke: 8
+rekke: 9
 lenke:
 ingress: Tegn opp scenen og bestem hvilket lys som skal på når.
 eksempel: true

@@ -102,15 +102,8 @@ const PRESETT = {
 let jValgt = [...PRESETT.vanlige];
 let jIdx = 0;
 let jFunnet = {};        // akkordnavn -> [{sig, bass}]
-/* To uavhengige gripebrett deler samme tegnemotor: ett i Akkordvinduet (fri
-   utforsking, ingen oppgave) og ett i Akkordjakten. S peker på det aktive. */
-function nyHals(svgId, vinduId, fri){
-  return { dots:{}, barre:null, merker:{}, verktoy:'grep', visToner:true,
-           cur:{ r:0, f:1 }, svg:svgId, vindu:vinduId, fri:!!fri };
-}
-const friS  = nyHals('fri',  'friVindu',    true);
-const jaktS = nyHals('jakt', 'akkordvindu', false);
-let S = jaktS;
+const S = { dots:{}, barre:null, merker:{}, verktoy:'grep', visToner:true,
+            cur:{ r:0, f:1 }, svg:'jakt', vindu:'akkordvindu' };
 
 const jFullt   = k => (k.endsWith('m') ? k.slice(0,-1)+'-moll' : k+'-dur');
 const jToner   = k => akkordAnalyse(k).toner;
@@ -162,11 +155,8 @@ function tegnJakt(){
   sv.setAttribute('viewBox', `0 0 ${h+JKOL} ${JY0 + 6*JRH + 14}`);
   sv.style.minWidth = '860px';
   const klang = jKlang();
-  /* I jakten lyser oppgavens toner opp. I Akkordvinduet lyser tonene du
-     faktisk spiller opp — overalt ellers de finnes på halsen. */
-  const merkede = S.fri
-    ? new Set(klang.filter(k=>k.band!==null).map(k=>k.pc))
-    : new Set((jValgt.length ? jToner(jValgt[jIdx]) : []).map(t=>t.pc));
+  // Tonene i oppgaven lyser opp
+  const merkede = new Set((jValgt.length ? jToner(jValgt[jIdx]) : []).map(t=>t.pc));
   const erAkkordtone = pc => merkede.has(pc);
   let s = '';
 
@@ -256,7 +246,7 @@ function tegnJakt(){
   sv.innerHTML = s;
   sv.querySelectorAll('.hit').forEach(x=> x.addEventListener('click', ()=> jTrykk(+x.dataset.r, +x.dataset.f)));
   jSettCursor(S.cur.r, S.cur.f, false);
-  if(!S.fri) tegnOppdrag();
+  tegnOppdrag();
   tegnAkkordvindu();
 }
 
@@ -292,68 +282,8 @@ function jTrykk(r,f){
 }
 
 /* =========================================================================
-   AKKORDVINDUET — kjenner igjen akkorden du har bygd, mens du bygger den
+   AKKORDVINDU — kjenner igjen akkorden du har bygd, mens du bygger den
    ========================================================================= */
-
-const AKKORDFORMLER = [
-  { s:'',        iv:[0,4,7],        no:'dur' },
-  { s:'m',       iv:[0,3,7],        no:'moll' },
-  { s:'5',       iv:[0,7],          no:'kraftakkord — uten ters, verken dur eller moll' },
-  { s:'sus2',    iv:[0,2,7],        no:'sus2 — tersen er byttet med en sekund' },
-  { s:'sus4',    iv:[0,5,7],        no:'sus4 — tersen er byttet med en kvart' },
-  { s:'dim',     iv:[0,3,6],        no:'forminsket' },
-  { s:'aug',     iv:[0,4,8],        no:'forstørret' },
-  { s:'6',       iv:[0,4,7,9],      no:'dur med sekst' },
-  { s:'m6',      iv:[0,3,7,9],      no:'moll med sekst' },
-  { s:'7',       iv:[0,4,7,10],     no:'dominantseptim' },
-  { s:'maj7',    iv:[0,4,7,11],     no:'stor septim' },
-  { s:'m7',      iv:[0,3,7,10],     no:'mollseptim' },
-  { s:'m(maj7)', iv:[0,3,7,11],     no:'moll med stor septim' },
-  { s:'m7♭5',    iv:[0,3,6,10],     no:'halvforminsket' },
-  { s:'dim7',    iv:[0,3,6,9],      no:'forminsket septim' },
-  { s:'7sus4',   iv:[0,5,7,10],     no:'sus4 med septim' },
-  { s:'7♭5',     iv:[0,4,6,10],     no:'septim med senket kvint' },
-  { s:'7♯5',     iv:[0,4,8,10],     no:'septim med hevet kvint' },
-  { s:'add9',    iv:[0,2,4,7],      no:'dur med none' },
-  { s:'madd9',   iv:[0,2,3,7],      no:'moll med none' },
-  { s:'6/9',     iv:[0,2,4,7,9],    no:'sekst og none' },
-  { s:'9',       iv:[0,2,4,7,10],   no:'nonakkord' },
-  { s:'m9',      iv:[0,2,3,7,10],   no:'mollnonakkord' },
-  { s:'maj9',    iv:[0,2,4,7,11],   no:'stor septim med none' },
-  { s:'7♭9',     iv:[0,1,4,7,10],   no:'septim med senket none' },
-  { s:'7♯9',     iv:[0,3,4,7,10],   no:'septim med hevet none' },
-  { s:'9sus4',   iv:[0,2,5,7,10],   no:'sus4 med septim og none' },
-  { s:'11',      iv:[0,2,4,5,7,10], no:'elleveakkord' },
-  { s:'m11',     iv:[0,2,3,5,7,10], no:'moll elleveakkord' },
-  { s:'13',      iv:[0,2,4,7,9,10], no:'trettenakkord' },
-  { s:'m13',     iv:[0,2,3,7,9,10], no:'moll trettenakkord' }
-];
-/* Gitarister sløyfer ofte kvinten i de store akkordene — godta det som variant. */
-AKKORDFORMLER.forEach(f=>{
-  f.varianter = [{ iv:f.iv, hel:true }];
-  if(f.iv.length >= 4 && f.iv.includes(7)){
-    const u = f.iv.filter(x=>x!==7);
-    if(u.length >= 3) f.varianter.push({ iv:u, hel:false });
-  }
-});
-
-function kjennAkkord(pcSet, bassPc){
-  const toner = [...pcSet].sort((a,b)=>a-b);
-  if(toner.length < 2) return null;
-  let best = null, bestScore = -1;
-  toner.forEach(rot=>{
-    const iv = toner.map(p=>(p-rot+12)%12).sort((a,b)=>a-b);
-    AKKORDFORMLER.forEach((f,prio)=>{
-      f.varianter.forEach(v=>{
-        if(v.iv.length !== iv.length) return;
-        if(!v.iv.every((x,k)=> x === iv[k])) return;
-        const score = (v.hel ? 8 : 0) + (rot === bassPc ? 4 : 0) + (AKKORDFORMLER.length - prio)*0.01;
-        if(score > bestScore){ bestScore = score; best = { rot, f, helKvint:v.hel }; }
-      });
-    });
-  });
-  return best;
-}
 
 function tegnAkkordvindu(){
   const vindu = $(S.vindu);
@@ -379,7 +309,7 @@ function tegnAkkordvindu(){
   const rekkefolge = [];
   klang.slice().sort((a,b)=>a.midi-b.midi).forEach(k=>{ if(!rekkefolge.includes(k.pc)) rekkefolge.push(k.pc); });
   const funn = kjennAkkord(pcSet, lavest.pc);
-  const malToner = (!S.fri && jValgt.length) ? jToner(jValgt[jIdx]) : [];
+  const malToner = jValgt.length ? jToner(jValgt[jIdx]) : [];
 
   tonerEl.innerHTML = rekkefolge.map(pc=>
     `<span class="av-tone${malToner.some(t=>t.pc===pc)?' inn':''}">${toneNavn(pc)}</span>`).join('');
@@ -620,62 +550,6 @@ function koblTastatur(svgId){
  });
 }
 
-/* ---------- Akkordvinduet som egen øving ---------- */
-$('friLyd').onclick = ()=>{
-  const r = jKlang().filter(x=>x.band!==null);
-  if(!r.length) return;
-  strum(r.map(x=>x.freq));
-};
-$('friTom').onclick = ()=>{
-  S.dots = {}; S.barre = null; S.merker = {};
-  tegnJakt();
-};
-$('friToner').onclick = ()=>{
-  S.visToner = !S.visToner;
-  const b = $('friToner');
-  b.setAttribute('aria-pressed', String(S.visToner));
-  b.textContent = S.visToner ? 'Tonenavn på' : 'Tonenavn av';
-  tegnJakt();
-};
-/* Tar grepet du har funnet med over i jakten, hvis det er en akkord vi kjenner. */
-$('friTilJakt').onclick = ()=>{
-  const klang = jKlang().filter(k=>k.band!==null);
-  if(!klang.length) return;
-  const lavest = klang.reduce((a,b)=> a.midi<b.midi ? a : b);
-  const funn = kjennAkkord(new Set(klang.map(k=>k.pc)), lavest.pc);
-  const navn = funn ? TONENAVN[funn.rot] + (funn.f.s==='m' ? 'm' : '') : null;
-  const durEllerMoll = funn && (funn.f.s==='' || funn.f.s==='m');
-  if(!durEllerMoll){
-    const v = $('friVindu').querySelector('.av-bass');
-    v.textContent = 'Akkordjakten øver på dur og moll. Bygg en durakkord eller en mollakkord først.';
-    return;
-  }
-  if(!jValgt.includes(navn)) jValgt.push(navn);
-  jIdx = jValgt.indexOf(navn);
-  $('jaktValg').hidden = true; $('jaktSpill').hidden = false;
-  settModus('jakt');
-  nyJakt();
-};
-
-/* ---------- modus ---------- */
-const TAGLINJER = {
-  jakt  :'Samme akkord finnes mange steder på halsen. Finn så mange varianter du klarer.',
-  fri   :'Sett fingre hvor du vil på halsen. Vinduet sier hva akkorden heter — med én gang.'
-};
-function settModus(m){
-  stoppLyd();
-  if(m==='fri')  S = friS;
-  if(m==='jakt') S = jaktS;
-  $('viewFri').hidden    = m!=='fri';
-  $('viewJakt').hidden   = m!=='jakt';
-  document.querySelectorAll('.modecard').forEach(b=>
-    b.setAttribute('aria-current', String(b.dataset.mode===m)));
-  $('tagline').textContent = TAGLINJER[m];
-  if(m==='fri') tegnJakt();
-  if(m==='jakt' && !$('jaktSpill').hidden) tegnJakt();
-}
-document.querySelectorAll('.modecard').forEach(b=> b.onclick = ()=> settModus(b.dataset.mode));
-
 /* =========================================================================
    ORDLISTA — forklaringer skrevet til deg som bruker sida.
    o = oppslagsord, f = forklaring, t = ordformer som skal understrekes i teksten.
@@ -818,10 +692,6 @@ $('ordlukk').onclick = lukkOrdboks;
 /* =========================  START  ========================= */
 byggValgChips();
 koblVerktoy($('jaktTools'));
-koblVerktoy($('friTools'));
 koblTastatur('jakt');
-koblTastatur('fri');
-S = friS; tegnJakt(); S = jaktS;
 tegnOrdlista('');
 document.querySelectorAll('.jakt-tools .sub').forEach(merkOrd);
-settModus('fri');

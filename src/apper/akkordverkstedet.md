@@ -3,14 +3,13 @@ title: Akkordverkstedet
 fag: Musikk
 ord: [gitar, akkorder]
 ikon: gitar
-rekke: 9
-ingress: Finn ut hva akkorden din heter, og hvor mange steder på halsen du kan spille den.
+rekke: 10
+ingress: Samme akkord finnes mange steder på gitarhalsen. Finn så mange du klarer.
 lenke: ../programmer/akkordverkstedet/index.html
 ---
 
-## To øvinger
+## Øvingen
 
-- **Akkordvinduet:** Sett fingrene hvor du vil, og se hva akkorden heter.
 - **Akkordjakten:** Finn så mange steder du kan spille samme akkord.
 
 ## Greit å vite

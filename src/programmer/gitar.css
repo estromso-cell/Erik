@@ -82,3 +82,14 @@ select{font:inherit;font-weight:600;min-height:48px;max-width:100%;padding:0 38p
 .barre{fill:var(--fag);stroke:var(--blekk);stroke-width:2}
 #formtips{margin:10px 0 0}
 .hode .lyd{flex:none;white-space:nowrap}
+
+/* Gitarhalsen */
+.brett{width:100%;height:auto;margin:0 auto;cursor:pointer;border-radius:16px;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:#0000}
+.brett text{font-family:Onest,system-ui,sans-serif;text-anchor:middle;pointer-events:none}
+.brett .nr{font-size:14px}.brett .merke{fill:var(--blekk);font-weight:700}
+.tre{fill:#fff}.rute{fill:#0000}.rute.gitt{fill:#5b544a14}.rute.ferdig{fill:var(--ok-myk)}.rute.provd{fill:var(--feil-myk)}
+.linje{stroke:#1c1b1a30;stroke-width:2}.brett .sadel{stroke-width:7}.brett .snor{opacity:.6}
+.prikkmerke{fill:#857d72;opacity:.3}
+.lapp{fill:var(--hvit)}.lapp.ferdig{fill:var(--ok-myk)}.tone{font-size:18px;font-weight:650;fill:var(--blekk)}.tone.ferdig{fill:var(--ok)}.tone.svak{fill:#6f685e;font-weight:500}
+.lik{fill:var(--myk);stroke:var(--fag);stroke-width:2}.her{fill:var(--fag);stroke:var(--blekk);stroke-width:2.5}
+.vei{fill:#fff;stroke:var(--strek);stroke-width:1.5;stroke-dasharray:3 3}
