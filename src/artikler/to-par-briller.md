@@ -3,6 +3,8 @@ title: Samme tro, to par briller
 fag: KRLE
 ikon: briller
 date: 2026-12-30
+tema: Kritisk tenkning
+del: 7
 ingress: Den som står utenfor, ser én ting. Den som tror, ser noe annet. Du trenger begge for å forstå religion.
 ---
 

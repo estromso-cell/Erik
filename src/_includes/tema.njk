@@ -1,0 +1,9 @@
+---
+layout: base.njk
+---
+{% from "biter.njk" import farge, flis, knapp %}
+<article style="{{ farge(fag, side.fag) }}">
+<header class="sidehode">{{ flis({ikon: ikon, title: title}) }}<div><h1>{{ title }}</h1><p class="ingress">{{ ingress }}</p><p class="dus">{{ fag }}</p></div></header>
+{{ content | safe }}
+<ol class="rader">{% for a in collections.artikler | iTema(title) %}{{ knapp(a, page.url | rot, side.fag, a.data.del) }}{% endfor %}</ol>
+</article>

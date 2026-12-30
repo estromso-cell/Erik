@@ -3,6 +3,8 @@ title: Du kan være uenig og likevel nysgjerrig
 fag: KRLE
 ikon: skjold
 date: 2026-12-30
+tema: Kritisk tenkning
+del: 3
 ingress: Å være kritisk og å tenke kritisk høres likt ut. Men det ene stopper samtalen, og det andre starter den.
 ---
 

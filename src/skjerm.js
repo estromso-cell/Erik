@@ -59,7 +59,8 @@ if (felt) {
     const q = felt.value.trim().toLowerCase();
     let antall = 0;
     for (const r of rader) {
-      const ja = (!fag || r.dataset.fag === fag) && r.textContent.toLowerCase().includes(q);
+      // Artikler i et tema ligger bak temaet, men dukker opp når man søker etter dem
+      const ja = (q || !("tema" in r.dataset)) && (!fag || r.dataset.fag === fag) && r.textContent.toLowerCase().includes(q);
       r.hidden = !ja;
       antall += ja;
     }

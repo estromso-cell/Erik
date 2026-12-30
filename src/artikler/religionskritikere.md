@@ -3,6 +3,8 @@ title: Seks tenkere som spurte om Gud
 fag: KRLE
 ikon: tid
 date: 2026-12-30
+tema: Kritisk tenkning
+del: 8
 ingress: Fra Voltaire til Dawkins har kritikken av religion forandret seg. Følg med på hvordan spørsmålet blir et annet.
 ---
 

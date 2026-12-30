@@ -3,6 +3,8 @@ title: Sitatet Voltaire aldri sa
 fag: KRLE
 ikon: lupe
 date: 2026-12-30
+tema: Kritisk tenkning
+del: 5
 ingress: Det er delt i snart hundre år, og det er feil. Slik følger du sporet tilbake til den som sa det først.
 ---
 

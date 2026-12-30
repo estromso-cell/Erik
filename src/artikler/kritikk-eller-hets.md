@@ -3,6 +3,8 @@ title: Frihet til å tro, og frihet til å si imot
 fag: KRLE
 ikon: vekt
 date: 2026-12-30
+tema: Kritisk tenkning
+del: 9
 ingress: Du har lov til å være uenig i en religion. Du har ikke lov til å si hva som helst om dem som tror. Hvor går grensen?
 ---
 

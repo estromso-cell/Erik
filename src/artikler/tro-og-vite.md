@@ -3,6 +3,8 @@ title: Å tro og å vite
 fag: KRLE
 ikon: tanke
 date: 2026-12-30
+tema: Kritisk tenkning
+del: 1
 ingress: Noe kan sjekkes, noe kan du tro, og noe kan du mene. Ser du forskjellen, er du mye vanskeligere å lure.
 ---
 

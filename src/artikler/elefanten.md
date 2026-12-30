@@ -3,6 +3,8 @@ title: Ingen ser hele elefanten
 fag: KRLE
 ikon: oye
 date: 2026-12-30
+tema: Kritisk tenkning
+del: 6
 ingress: Seks menn beskriver det samme dyret, og alle sier noe forskjellig. Hvem har rett?
 ---
 

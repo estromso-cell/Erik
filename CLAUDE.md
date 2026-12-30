@@ -19,6 +19,7 @@ Uten en slik beskjed skal ingenting inn i `main`.
 - Spillet «Ikke la deg lure» (KRLE): ett nivå per mappe, `src/programmer/ikke-la-deg-lure/nivaa-N/index.html`. Eleven handler først og får forklaringen etterpå. Utseende og spillregler er felles (`felles.css`, `felles.js`), og hver nivåfil har bare sitt eget innhold. Hvert nivå virker alene og bruker aldri svar fra et annet nivå. Læringsmålet vises tydelig, og nivået slutter med en oppsummering som knytter innholdet til målet.
 - Planen for KRLE-opplegget (nivåer, artikler, presentasjon) står i `PLAN.md`. Oppdater den når noe er ferdig.
 - Artikkel: `src/artikler/navn.md`. Felter: `title`, `fag`, `ikon`, `date`, `ingress`.
+- Tema: artikler som hører sammen, samles bak én lenke. Temaet ligger i `src/tema/navn.md`, og hver artikkel får `tema` (navnet på temaet) og `del` (nummeret i rekkefølgen). «Kritisk tenkning» følger rekkefølgen i den opprinnelige læringsstien. Listene viser temaet, ikke artiklene i det, men søk finner dem.
 - KRLE-artiklene bruker egne felt fra `stil.css`: `.tegning`, `.viktig` (det viktigste), `details` («Tenk først»), `.mal` (læringsmålet) og `.apne` (knapp til nivået). Tegningene ligger i `src/_includes/tegning-*.svg`.
 - `fag` må finnes i `src/_data/side.js`.
 - Innholdet nå er eksempler. Når ekte innhold er på plass, slettes eksemplene og `eksempel` settes til `false`.

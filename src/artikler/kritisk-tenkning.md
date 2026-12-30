@@ -3,6 +3,8 @@ title: Hva er kritisk tenkning?
 fag: KRLE
 ikon: mur
 date: 2026-12-30
+tema: Kritisk tenkning
+del: 2
 ingress: Å stoppe opp, undersøke og så bestemme seg. Det høres enkelt ut. Her er hele verktøykassa samlet.
 ---
 

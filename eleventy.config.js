@@ -9,6 +9,10 @@ export default function (cfg) {
   cfg.addCollection("apper", (c) =>
     c.getFilteredByGlob("src/apper/*.md").sort((a, b) => (a.data.rekke ?? 99) - (b.data.rekke ?? 99) || a.data.title.localeCompare(b.data.title, "nb")));
   cfg.addCollection("artikler", (c) => c.getFilteredByGlob("src/artikler/*.md").sort((a, b) => b.date - a.date));
+  // Listene viser temaer og de artiklene som ikke ligger i et tema.
+  cfg.addCollection("hylla", (c) =>
+    [...c.getFilteredByGlob("src/tema/*.md"), ...c.getFilteredByGlob("src/artikler/*.md").filter((a) => !a.data.tema)].sort((a, b) => b.date - a.date));
+  cfg.addFilter("iTema", (liste, tema) => liste.filter((a) => tema && a.data.tema === tema).sort((a, b) => a.data.del - b.data.del));
 
   // Relativ vei til roten, så siden virker uansett hvilken adresse den ligger på.
   cfg.addFilter("rot", (url) => "../".repeat(url.split("/").length - 2));
