@@ -1,4 +1,4 @@
-// Novellene, spørsmålene og tidene ligger i stories.json. Lyden ligger i lyd/ (f = amerikansk, bm = britisk).
+// Novellene, spørsmålene og tidene ligger i stories.json. Lyden ligger i lyd/ (f/m = amerikansk kvinne/mann, bf/bm = britisk kvinne/mann).
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -7,7 +7,7 @@ const PLAY='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 1l15 9-15 9z
 let S=[],cur=null,view='home',filter='all',els=[],active=-1,seek=null;
 let tk=null; // oppgavene: {ep, ans:[], guess, step:'q'|'guess'|'end'}
 const au=$('au');
-let voice=store.get('js-voice','f')==='bm'?'bm':'f';$('voice').value=voice;
+let voice=store.get('js-voice','f');if(!['f','m','bf','bm'].includes(voice))voice='f';$('voice').value=voice;
 if([...$('speed').options].some(o=>o.value===store.get('js-speed','1')))$('speed').value=store.get('js-speed','1');
 const fmt=t=>{t=Math.max(0,Math.round(t));return (t/60|0)+':'+String(t%60).padStart(2,'0')};
 const cover=s=>`<img class="omslag" src="bilder/${s.id}-cover.${s.art?'webp':'svg'}" alt="" width="480" height="720" loading="lazy">`;

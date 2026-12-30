@@ -11,7 +11,7 @@ slikTittel: Slik gjør du
 slik:
   - ["bok", "Velg en novelle", "Morsomme, hverdagslige, historiske og alvorlige."]
   - ["hore", "Les og lytt", "Avsnittet som leses opp, blir markert."]
-  - ["tid", "Finn farten", "Velg amerikansk eller britisk stemme, og hvor fort den leser."]
+  - ["tid", "Finn farten", "Fire stemmer, amerikanske og britiske. Velg også hvor fort de leser."]
 timen:
   - ["tid", "3–9 minutter", "Så lang tid tar det å høre en novelle."]
   - ["tanke", "Lytt og svar", "Én novelle har spørsmål til hver del. Flere kan komme."]

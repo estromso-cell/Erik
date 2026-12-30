@@ -10,4 +10,3 @@ permalink: index.html
 <ul class="bla">{% for a in collections.hylla | forste(10) %}{% if not a.data.erTema %}{{ kort(a, "", side.fag) }}{% endif %}{% endfor %}</ul></section>
 <section class="hylle"><h2><a href="sok.html">Fag {{ pil() }}</a></h2>
 <ul class="bla fag">{% for f in side.fag %}<li data-fag="{{ f.navn }}"><a href="sok.html#{{ f.navn }}" style="--fag:{{ f.farge }};--paa:{{ f.paa }}">{{ f.navn }}</a></li>{% endfor %}</ul></section>
-<section class="om" id="om"><h2>Om siden</h2><p>{{ side.om }}</p></section>
