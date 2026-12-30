@@ -9,8 +9,9 @@ export default {
 
   // Fagene og fargene deres. «paa» er tekstfargen oppå fagfargen.
   fag: [
-    { navn: "Matematikk", farge: "#2455e6", paa: "#ffffff" },
+    { navn: "Matematikk", farge: "#0c7480", paa: "#ffffff" },
     { navn: "Norsk", farge: "#d3263a", paa: "#ffffff" },
+    { navn: "Engelsk", farge: "#2455e6", paa: "#ffffff" },
     { navn: "Samfunnsfag", farge: "#ffc917", paa: "#14161a" },
     { navn: "KRLE", farge: "#6b2a86", paa: "#ffffff" },
     { navn: "Programmering", farge: "#0b7a4e", paa: "#ffffff" },

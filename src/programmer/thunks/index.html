@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Thunks</title>
+<meta name="description" content="A thunk is a simple question with no right answer. Draw one, think, and say what you mean.">
+<link rel="stylesheet" href="../../stil.css">
+<link rel="stylesheet" href="../engelsk.css">
+<style>
+#deck{cursor:pointer}
+.tag{position:absolute;top:20px;left:50%;transform:translateX(-50%);padding:4px 16px;border-radius:99px;background:var(--lyseblaa);font-weight:600;white-space:nowrap}
+#q{font-size:clamp(30px,min(5.4vw,9vh),66px);padding-top:28px}
+#q.spin{opacity:.5}
+#hei{display:grid;justify-items:center;gap:14px}
+#hei svg{height:clamp(130px,26vh,240px)}
+#hei p{font-size:clamp(24px,3.4vw,40px)}
+#timer{min-width:2.4em;font-weight:700;font-size:30px;font-variant-numeric:tabular-nums}
+#timer:empty{display:none}
+.regler{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}
+.regler p{margin:0;padding:16px 18px;border-radius:18px;background:#f3ede4}
+.start{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px;margin-bottom:20px;padding:0;list-style:none;font-size:20px}
+.start li{padding:12px 18px;border-radius:18px;background:#f3ede4}
+@media(max-width:760px){.app .faner button{font-size:15px}.linje{gap:2px}}
+</style>
+<script src="../../skjerm.js" defer></script>
+<script src="../engelsk.js" defer></script>
+<script src="thunks.js" defer></script>
+</head>
+<body class="app">
+<div class="lys" aria-hidden="true"><i data-lys="Engelsk" class="paa" style="--lys:#2455e6"></i></div>
+<a class="hopp" href="#innhold">Skip to the content</a>
+<header class="topp">
+<nav class="faner" aria-label="Menu"><button id="bTopics" type="button">Topics</button><button id="bAbout" type="button">What is a thunk?</button><button id="bSay" type="button">Say it in English</button></nav>
+<a class="nyest" href="../../apper/thunks.html"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M50 14c22 0 36 12 36 30S72 74 50 74c-4 0-8 0-12-1L22 86V66c-5-5-8-13-8-22 0-18 14-30 36-30z"/><path d="M50 14c22 0 36 12 36 30S72 74 50 74c-4 0-8 0-12-1L22 86V66c-5-5-8-13-8-22 0-18 14-30 36-30zM40 36c0-6 4-10 10-10s10 4 10 9c0 7-10 7-10 14M50 60v.500"/></svg></span><span><small>About the app</small><b>Thunks</b></span></a>
+</header>
+<nav class="dokk" aria-label="Shortcuts"><time class="klokke" hidden></time>
+<a href="../../apper/thunks.html" aria-label="About Thunks" title="About Thunks"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M50 14c22 0 36 12 36 30S72 74 50 74c-4 0-8 0-12-1L22 86V66c-5-5-8-13-8-22 0-18 14-30 36-30z"/><path d="M50 14c22 0 36 12 36 30S72 74 50 74c-4 0-8 0-12-1L22 86V66c-5-5-8-13-8-22 0-18 14-30 36-30zM40 36c0-6 4-10 10-10s10 4 10 9c0 7-10 7-10 14M50 60v.500"/></svg></span></a>
+<button class="full" type="button" aria-label="Full screen" title="Full screen" hidden><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 16V9h7M24 9h7v7M31 24v7h-7M16 31H9v-7"/></svg></button>
+<a class="hjem" href="../../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="3"/></svg></a></nav>
+<main id="innhold">
+<h1 class="skjult">Thunks</h1>
+<div id="deck" class="bunke"><div id="card" class="blad" aria-live="polite">
+  <span id="cat" class="tag" hidden></span>
+  <div id="hei"><svg viewBox="0 0 230 180" aria-hidden="true"><g transform="translate(20 64) scale(1.7) translate(-428 -86)"><path d="M430 148v-24q0-26 20-26t20 26v24q-20 7-40 0z" fill="#6b2a86"/><path d="M439 146v-14q0-14 11-14t11 14v14q-11 4-22 0z" fill="#e7d3ee"/><path d="M442 150v3M450 151v3M458 150v3" stroke="#e08a1e" stroke-width="4" stroke-linecap="round"/><path d="M428 86l5 9q17-10 34 0l5-9q4 34-22 34t-22-34z" fill="#7d3a99"/><circle cx="441" cy="101" r="8.5" fill="#fff"/><circle cx="459" cy="101" r="8.5" fill="#fff"/><circle cx="442.5" cy="101" r="4" fill="#1c1b1a"/><circle cx="457.5" cy="101" r="4" fill="#1c1b1a"/><path d="M446.5 107h7l-3.5 6z" fill="#e08a1e"/></g>
+    <circle cx="112" cy="70" r="6" fill="#d5dffb"/><circle cx="128" cy="56" r="9" fill="#d5dffb"/><circle cx="178" cy="42" r="40" fill="#d5dffb"/><path d="M165 33c0-9 6-14 14-14s14 5 14 13c0 10-14 10-14 20M179 64v1" fill="none" stroke="#2455e6" stroke-width="7" stroke-linecap="round"/></svg>
+    <p class="stortekst">No right answer. Only good reasons.</p></div>
+  <p class="stortekst" id="q" hidden></p>
+</div></div>
+<div class="acts">
+  <button id="bBack" type="button" disabled>Back</button>
+  <button id="bDraw" type="button" class="go">Draw a thunk</button>
+  <button id="t30" type="button">Think 30 s</button>
+  <button id="t60" type="button">Think 60 s</button>
+  <span id="timer" role="timer"></span>
+</div>
+<div class="linje"><p id="left"></p><p>Yes, no, both or neither? Say why.</p></div>
+<dialog id="dTopics" aria-labelledby="h1t">
+  <h2 id="h1t">Choose topics</h2>
+  <div class="rad-knapper" id="chips"></div>
+  <p><button type="button" class="go">Done</button></p>
+</dialog>
+<dialog id="dAbout" aria-labelledby="h2t">
+  <h2 id="h2t">What is a thunk?</h2>
+  <p>A thunk is a short, simple-looking question about everyday things that turns out to be surprisingly hard to answer. There is no right or wrong answer, only good reasons.</p>
+  <p>The idea and the name come from teacher and writer Ian Gilbert. A good thunk can be answered with <b>yes</b>, <b>no</b>, <b>both</b> or <b>neither</b>, and every one of those can be defended.</p>
+  <div class="regler">
+    <p><b>1. Think first.</b><br>Take your time before you answer.</p>
+    <p><b>2. Give a reason.</b><br>“Yes” is not an answer. “Yes, because …” is.</p>
+    <p><b>3. Listen.</b><br>Build on what others say, or disagree politely.</p>
+    <p><b>4. Change your mind.</b><br>That’s allowed. That’s thinking.</p>
+  </div>
+  <p><button type="button" class="go">Done</button></p>
+</dialog>
+<dialog id="dSay" aria-labelledby="h3t">
+  <h2 id="h3t">Say it in English</h2>
+  <ul class="start"><li>I think <b>yes</b>, because …</li><li>I think <b>no</b>, because …</li><li>It’s <b>both</b>, because on the one hand … but on the other hand …</li><li>It’s <b>neither</b>, because …</li><li><b>It depends on</b> …</li><li>I agree with … because …</li><li>I disagree with … because …</li><li>What if … ?</li><li>I used to think … but now I think …</li></ul>
+  <p><button type="button" class="go">Done</button></p>
+</dialog>
+</main>
+</body>
+</html>

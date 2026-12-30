@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Solo Mission</title>
+<meta name="description" content="Work on your own: listen, build sentences, speak and finish the mission.">
+<link rel="stylesheet" href="../../stil.css">
+<link rel="stylesheet" href="../engelsk.css">
+<style>
+.steps{display:flex;flex-wrap:wrap;gap:8px}.steps:empty{display:none}
+.steps span{padding:6px 16px;border-radius:99px;background:#fff8}
+.steps .on{background:var(--fag);color:#fff;font-weight:600}.steps .done{background:var(--lyseblaa)}.steps .done::before{content:"✓ "}
+.card.enter{animation:inn .22s ease-out}@keyframes inn{from{opacity:0;transform:translateY(8px)}}
+.card h1{font-size:clamp(30px,5vw,46px);margin-bottom:6px}
+.card{font-size:18px}
+.no{color:var(--dus);font-size:15px}
+.count{margin-bottom:10px;color:var(--dus);font-weight:600;font-size:16px}
+.emoji{font-size:clamp(60px,10vw,88px);line-height:1.15}
+.card>.go{display:block;width:100%;margin-top:22px}
+.app .play{display:inline-flex;align-items:center;gap:10px;background:var(--lyseblaa)}
+.play svg,.say svg{width:22px;height:22px;flex:none}
+.app .say{display:inline-grid;place-items:center;width:44px;min-height:44px;padding:0;background:none;border:0;box-shadow:none;color:var(--fag);vertical-align:middle}
+.q{margin:20px 0 6px;font-size:clamp(21px,3vw,26px);font-weight:700;line-height:1.25;letter-spacing:-.015em}
+.opts{display:grid;gap:10px;margin-top:10px}
+.app .opt{display:flex;align-items:center;gap:14px;padding:10px 18px;border:2px solid #e2d9cc;border-radius:20px;text-align:left;font-size:19px}
+.opt:disabled:not(.right,.wrong){opacity:.6}
+.app .opt.right{opacity:1;border-color:var(--fag);background:var(--lyseblaa)}.app .opt.wrong{opacity:1;border-color:#f08a24;background:var(--lysvarm)}
+.opt b{flex:none;width:1.6em;font-size:32px;font-weight:400;text-align:center}
+.fb{min-height:30px;margin-top:12px;font-weight:600}.fb.r{color:#1a3fb4}.fb.w{color:var(--varm)}
+.legg{margin-top:14px}.legg.ok{border-style:solid;border-color:var(--fag);background:var(--lyseblaa)}.legg .tile:disabled{opacity:1}
+.starters{display:grid;gap:8px;margin:14px 0;padding:0;list-style:none}
+.starters li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px 6px 18px;border-radius:16px;background:var(--lyseblaa);font-weight:600;font-size:19px}
+.recbtn.live{background:var(--lysvarm);border-color:#f08a24}
+audio{width:100%;max-width:440px;margin-top:10px}
+.lab{margin:18px 0 8px;font-weight:600}
+.stamp{display:inline-block;padding:6px 18px;border:3px solid var(--fag);border-radius:14px;color:var(--fag);font-weight:700;font-size:20px;transform:rotate(-3deg)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.fact{padding:14px 18px;border-radius:18px;background:#f3ede4}
+.fact i{display:block;color:var(--dus);font-size:14px;font-style:normal}.fact strong{font-size:24px}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin-top:18px;padding:0;list-style:none}
+.plan li{display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:18px;background:#f3ede4}
+.plan b{font-size:26px;font-weight:400}
+.oppdrag-t{margin-top:22px}
+.oppdrag{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.oppdrag a{display:grid;place-items:center;width:46px;height:46px;border-radius:22%;background:#f3ede4;font-weight:650}
+.oppdrag a:hover:not([aria-current]){background:var(--lyseblaa)}.oppdrag [aria-current]{background:var(--fag);color:#fff}
+table{width:100%;margin-top:12px;border-collapse:collapse;font-size:15px}th,td{padding:6px;border-bottom:1px solid #0002;text-align:left;vertical-align:top}
+.copied{margin-left:10px;color:#1a3fb4;font-weight:600}#copy{margin-top:10px}
+</style>
+<script src="../../skjerm.js" defer></script>
+<script src="../engelsk.js" defer></script>
+<script src="solo-mission.js" defer></script>
+</head>
+<body class="app">
+<div class="lys" aria-hidden="true"><i data-lys="Engelsk" class="paa" style="--lys:#2455e6"></i></div>
+<a class="hopp" href="#innhold">Skip to the content</a>
+<header class="topp">
+<nav class="faner" aria-label="Level"><button type="button" data-level="0" aria-pressed="true">Level 1</button><button type="button" data-level="1" aria-pressed="false">Level 2</button></nav>
+<a class="nyest" href="../../apper/solo-mission.html"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M28 16h52L68 36l12 20H28z"/><path d="M28 88V16h52L68 36l12 20H28M16 88h24"/></svg></span><span><small>About the app</small><b>Solo Mission</b></span></a>
+</header>
+<nav class="dokk" aria-label="Shortcuts"><time class="klokke" hidden></time>
+<a href="../../apper/solo-mission.html" aria-label="About Solo Mission" title="About Solo Mission"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M28 16h52L68 36l12 20H28z"/><path d="M28 88V16h52L68 36l12 20H28M16 88h24"/></svg></span></a>
+<button class="full" type="button" aria-label="Full screen" title="Full screen" hidden><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 16V9h7M24 9h7v7M31 24v7h-7M16 31H9v-7"/></svg></button>
+<a class="hjem" href="../../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="3"/></svg></a></nav>
+<main id="innhold" class="smal">
+<h1 class="skjult">Solo Mission</h1>
+<div class="steps" id="steps"></div>
+<div id="app"></div>
+</main>
+</body>
+</html>

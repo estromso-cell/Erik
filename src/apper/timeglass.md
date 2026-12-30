@@ -2,7 +2,7 @@
 title: Timeglass
 fag: Klasserommet
 ikon: tid
-rekke: 5
+rekke: 15
 ingress: Stor nedtelling som synes fra bakerste rad.
 lenke:
 ---

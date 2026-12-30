@@ -2,7 +2,7 @@
 title: Kartquiz
 fag: Samfunnsfag
 ikon: kart
-rekke: 3
+rekke: 13
 ingress: Plasser byer, elver og land på et blankt kart.
 lenke:
 ---

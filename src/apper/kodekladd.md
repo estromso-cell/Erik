@@ -2,7 +2,7 @@
 title: Kodekladd
 fag: Programmering
 ikon: kode
-rekke: 4
+rekke: 14
 ingress: Skriv kode til venstre og se resultatet til høyre.
 lenke:
 ---

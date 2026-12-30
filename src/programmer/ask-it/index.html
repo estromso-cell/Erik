@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Ask It</title>
+<meta name="description" content="Listen to a short text and build the questions. In English and in German.">
+<link rel="stylesheet" href="../../stil.css">
+<link rel="stylesheet" href="../engelsk.css">
+<style>
+.spiller{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.spiller>div:not(.dots){display:flex;gap:10px}
+.spiller button{min-width:60px;min-height:60px;font-size:20px}
+#play{min-width:150px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.dots i{width:30px;height:9px;border-radius:99px;background:#d8cfc2}.dots .on{background:var(--fag)}.dots .now{background:#f08a24}
+.no{display:block;margin-top:2px;color:var(--dus);font-size:15px}
+.ask{color:var(--dus)}
+.ans{margin:4px 0 14px;font-weight:700;font-size:clamp(24px,3.4vw,32px);line-height:1.15;letter-spacing:-.02em}
+.ans.q{color:var(--fag)}
+.build{display:flex;flex-wrap:wrap;align-items:center;row-gap:8px;min-height:70px;padding:9px;border:2px dashed #b9aea0;border-radius:18px;background:#f3ede4}
+.build.ok{border-style:solid;border-color:var(--fag);background:var(--lyseblaa)}
+.app .gap{width:12px;min-height:48px;padding:0;border:0;border-radius:4px;background:none;box-shadow:none}
+.app .gap.cur{width:4px;margin:0 4px;background:var(--fag)}
+.app .gap.tgt{width:28px;margin:0 2px;border:2px dashed var(--fag);background:var(--lyseblaa)}
+.app .tile.sel{border-color:var(--fag);background:var(--lyseblaa);transform:translateY(-3px)}
+.end{padding:0 6px;color:var(--dus);font-weight:700;font-size:26px}
+.help{margin-top:6px;color:var(--dus);font-size:15px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;margin-top:14px}
+.fb{margin-top:14px;padding:14px 18px;border-radius:18px;background:var(--lyseblaa)}
+.fb.bad{background:var(--lysvarm)}.fb.model{border:2px solid var(--fag);background:none}
+.fb strong{display:block;font-weight:650}
+.why{display:grid;gap:8px;margin-top:14px;padding:18px 20px;border-radius:18px;background:#f3ede4}
+.why b{color:#1a3fb4;font-weight:650}
+#task .acts{justify-content:flex-start;margin-top:18px}
+.lock,.big{padding:26px 8px;text-align:center}
+.big h2{margin-bottom:8px}.big .go{margin-top:20px}
+</style>
+<script src="../../skjerm.js" defer></script>
+<script src="../engelsk.js" defer></script>
+<script src="ask-it.js" defer></script>
+</head>
+<body class="app">
+<div class="lys" aria-hidden="true"><i data-lys="Engelsk" class="paa" style="--lys:#2455e6"></i></div>
+<a class="hopp" href="#innhold">Skip to the content</a>
+<header class="topp">
+<nav class="faner" aria-label="Language / Sprache"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="de" aria-pressed="false">Deutsch</button></nav>
+<a class="nyest" href="../../apper/ask-it.html"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 62V50a34 34 0 0 1 68 0v12"/><rect class="f" x="12" y="54" width="18" height="30" rx="8"/><rect class="f" x="70" y="54" width="18" height="30" rx="8"/><rect x="12" y="54" width="18" height="30" rx="8"/><rect x="70" y="54" width="18" height="30" rx="8"/></svg></span><span><small>About the app</small><b>Ask It</b></span></a>
+</header>
+<nav class="dokk" aria-label="Shortcuts"><time class="klokke" hidden></time>
+<a href="../../apper/ask-it.html" aria-label="About Ask It" title="About Ask It"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 62V50a34 34 0 0 1 68 0v12"/><rect class="f" x="12" y="54" width="18" height="30" rx="8"/><rect class="f" x="70" y="54" width="18" height="30" rx="8"/><rect x="12" y="54" width="18" height="30" rx="8"/><rect x="70" y="54" width="18" height="30" rx="8"/></svg></span></a>
+<button class="full" type="button" aria-label="Full screen" title="Full screen" hidden><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 16V9h7M24 9h7v7M31 24v7h-7M16 31H9v-7"/></svg></button>
+<a class="hjem" href="../../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="3"/></svg></a></nav>
+<main id="innhold" class="smal">
+<h1 class="skjult" id="ttl">Ask It</h1>
+<section class="flate spiller" aria-labelledby="lbl">
+  <h2 id="lbl">Listen to the text</h2>
+  <div>
+    <button type="button" id="restart" aria-label="From the start">⟲</button>
+    <button type="button" id="back" aria-label="Back one sentence">◀</button>
+    <button type="button" class="go" id="play">▶ Play</button>
+  </div>
+  <div class="dots" id="dots"></div>
+</section>
+<section class="flate" id="task" aria-live="polite"></section>
+<div class="linje"><p id="round">Round 1 / 20</p><p><span id="tdl">Today</span> <b id="today">0</b> <span id="tqs">questions</span></p></div>
+</main>
+</body>
+</html>
