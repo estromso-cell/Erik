@@ -4,9 +4,9 @@ Tre deler med samme innhold: **spillet** der elevene oppdager det, **artiklene**
 
 | Tema | Læreboka | Spill | Artikkel | Presentasjon |
 |---|---|---|---|---|
-| Tro, vite og mene | s. 6–7 | Nivå 1: bygget | gjenstår | gjenstår |
+| Tro, vite og mene | s. 6–7 | Nivå 1: bygget | «Å tro og å vite»: skrevet | gjenstår |
 | Å være kritisk og å tenke kritisk | s. 8–14 | ikke plassert ennå | gjenstår | gjenstår |
-| Sokrates og trippelfilteret | s. 16–17 | Nivå 2: bygget | gjenstår | gjenstår |
+| Sokrates og trippelfilteret | s. 16–17 | Nivå 2: bygget | «Tre spørsmål før du deler»: skrevet | gjenstår |
 | Generalisering og elefanten | s. 18–21 | Nivå 3 | gjenstår | gjenstår |
 | Kildekritikk | s. 22 | Nivå 4 | gjenstår | gjenstår |
 | Religionskritikk | s. 24–32 | Nivå 5 | gjenstår | gjenstår |

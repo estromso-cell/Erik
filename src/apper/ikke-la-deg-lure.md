@@ -15,9 +15,13 @@ Hvert nivå er selvstendig. Du kan ta dem i ulike timer og på ulike maskiner, f
 
 **Læringsmål:** Jeg kan forklare forskjellen på å tro og å vite, og hvorfor kritisk tenkning er viktig i møte med slike spørsmål.
 
+Les mer: [Å tro og å vite](../artikler/tro-og-vite.html)
+
 ## Nivå 2: Trippelfilteret
 
 **Læringsmål:** Jeg kan forklare hvordan Sokrates’ metode og trippelfiltertesten fungerer.
+
+Les mer: [Tre spørsmål før du deler](../artikler/trippelfilteret.html)
 
 ## I timen
 
