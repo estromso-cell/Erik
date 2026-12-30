@@ -1,0 +1,23 @@
+/* Akkordkartet: rader er tonearter, kolonner er Nashville-tall */
+body{--hjem:#fff0dc;--bort:#e3eefb;--spenning:#fbe3dd;--mellom:#efede8}
+main .flate{padding:10px 18px}.rekkekort{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+#rekke{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:58px}#rekke p{margin:0;flex:0 1 auto}
+.rekkekort .knapper{margin:0;flex:none;gap:8px}.btn:disabled{opacity:.5;cursor:default}
+.ledd{min-width:66px;height:58px;padding:0 12px;border:1px solid #1c1b1a2b;border-radius:16px;font-size:19px;font-weight:650;line-height:1.15}
+.ledd small{display:block;font-size:14px;font-weight:500}.ledd.naa{outline:3px solid var(--blekk);outline-offset:1px}
+#info{margin:0 0 2px;min-height:2.8em;line-height:1.4;font-size:17px}#info span{white-space:nowrap}#kart{-webkit-user-select:none;user-select:none}#kart button{-webkit-tap-highlight-color:#0000}#kart thead th:first-child{text-align:left;padding-left:12px}#info b{font-weight:700}
+.skyv{overflow-x:auto}
+#kart{width:100%;border-collapse:separate;border-spacing:4px 2px;table-layout:fixed}
+#kart th{padding:0;font-weight:600}#kart thead th{padding-bottom:3px;line-height:1.2;border-radius:12px}
+#kart thead b{display:block;font-size:21px;font-weight:700}#kart thead small{font-size:14px;font-weight:500;color:var(--dus)}
+#kart button{width:100%;height:clamp(28px,calc((100vh - 445px)/12),44px);padding:0;border:0;border-radius:10px;font-size:17px;font-weight:600;background:none}
+#kart th button{font-weight:700;text-align:left;padding-left:12px}
+.hjem_{background:var(--hjem)!important}.bort_{background:var(--bort)!important}.spenning_{background:var(--spenning)!important}.mellom_{background:var(--mellom)!important}
+#kart td button{box-shadow:inset 0 0 0 1px #1c1b1a14}
+#kart tr.valgt th button{background:var(--glans),var(--fag);color:var(--paa);box-shadow:var(--knapp)}
+#kart tr.valgt td button{box-shadow:inset 0 0 0 2px var(--fag)}
+#kart td button.lik{box-shadow:inset 0 0 0 2.5px var(--blekk)}
+#kart td button.her,#kart td button:active{background:var(--fag)!important;color:var(--paa);box-shadow:inset 0 0 0 2.5px var(--blekk)}
+#kart thead th.her{background:var(--myk)}
+@media(max-width:760px){.rekkekort{display:block}.rekkekort .knapper{margin-top:10px}main .flate{padding:12px}
+#kart{width:640px}#kart button{height:44px}#kart th:first-child{position:sticky;left:0;background:var(--hvit);z-index:1;width:74px}#info{min-height:6em;font-size:16px}}

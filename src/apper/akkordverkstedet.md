@@ -3,7 +3,7 @@ title: Akkordverkstedet
 fag: Musikk
 ord: [gitar, akkorder]
 ikon: gitar
-rekke: 8
+rekke: 9
 ingress: Let etter akkorder på gitarhalsen og bygg akkordrekker, og hør hvordan det klinger.
 lenke: ../programmer/akkordverkstedet/index.html
 ---
