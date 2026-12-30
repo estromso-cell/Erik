@@ -1,0 +1,81 @@
+/* Akkordbilder i Erik sitt design. Linje, faner og bakgrunn kommer fra ../../stil.css */
+body{--fag:#ff8a1f;--paa:#14161a;--strek:#857d72;--ord:#a84300;--myk:#ffe9d3;
+--ok:#0b6b43;--ok-myk:#dcf1e5;--nesten:#8a5a00;--nesten-myk:#fff1cf;--feil:#a82a1c;--feil-myk:#fbe2dc;
+--glans:radial-gradient(135% 100% at 30% -44%,#ffffff94 0,#ffffff40 99%,#fff0 100%);
+--knapp:inset 0 1.5px 1px #ffffffd9,inset 0 -2px 3px #0003,0 1px 2px #0003,0 6px 12px -6px #2a1f1080}
+.lys i{--lys:var(--fag)}
+button,select{color:inherit;touch-action:manipulation}button{cursor:pointer}
+.skjult{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.faner button{min-height:50px;padding:0 clamp(14px,1.9vw,26px);border:0;border-radius:999px;background:none;font-size:18px;font-weight:500}
+.faner button:hover{background:#5b544a17}
+.faner button[aria-pressed=true]{background:linear-gradient(#0002,#0000000d);box-shadow:inset 0 1px 3px #0003,0 1px 0 #fff9}
+.to{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.flate{background:var(--hvit);border:1px solid #fffc;border-radius:28px;box-shadow:var(--svev);padding:clamp(16px,2.2vw,28px)}
+.hode{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;margin-bottom:8px}
+.dus{margin:0}
+#sym .tips{margin-top:4px}#hand{flex:none}
+.btn,.chip,.lyd{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid #fff;background:linear-gradient(#fff,#ece7df);box-shadow:0 1px 2px #2a1f1040,0 4px 10px -5px #2a1f1066;font-size:16px;font-weight:600;transition:transform .12s}
+.btn:active,.chip:active,.lyd:active,.valg:active{transform:scale(.96)}
+.hoved,.chip[aria-current=true]{background:var(--glans),var(--fag);color:var(--paa);border-color:#0000;box-shadow:var(--knapp)}
+.lyd[aria-pressed=true],.btn[aria-pressed=true]{background:var(--myk);border-color:var(--fag)}
+.knapper{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.svar{margin-top:16px;padding:12px 16px;border-radius:16px;background:#5b544a14;min-height:50px}
+.svar.ja{background:var(--ok-myk);color:var(--ok);font-weight:600}.svar.nesten{background:var(--nesten-myk)}.svar.nei{background:var(--feil-myk)}
+.svar:empty{visibility:hidden}
+
+/* Akkordbildet */
+.bilde{width:100%;max-width:min(520px,calc((100vh - 235px)*1.05));min-width:min(100%,340px);height:auto;margin:0 auto;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:#0000;border-radius:16px}
+.bilde text{font-family:Onest,system-ui,sans-serif;text-anchor:middle;pointer-events:none}
+.navn{font-size:20px;font-weight:650;fill:var(--blekk)}.nr{font-size:15px;fill:var(--dus)}
+.snor{stroke:var(--strek)}.stav{stroke:var(--strek);stroke-width:2}.sadel{stroke:var(--blekk);stroke-width:9;stroke-linecap:round}
+.spor,.felt{fill:#0000}
+.prikk circle{fill:var(--blekk)}.prikk text{fill:#fff;font-size:23px;font-weight:650}
+.ox{font-size:29px;font-weight:600;fill:var(--blekk)}
+.prikk.ok circle{fill:var(--ok)}.prikk.nesten circle{fill:var(--nesten)}.prikk.feil circle{fill:var(--feil)}
+.ox.ok{fill:var(--ok)}.ox.feil{fill:var(--feil)}
+.klinger .spor{fill:var(--myk)}.klinger .snor{stroke:var(--fag)}
+.ring{fill:none;stroke:var(--fag);stroke-width:4}
+.pekbar,#byggBilde{cursor:pointer}
+
+/* Valgene i punktet man holder over */
+.bunn{fill:#fff;stroke:var(--fag);stroke-width:2;filter:drop-shadow(0 4px 8px #2a1f1059)}
+.ett rect{fill:var(--myk)}.ett text{font-size:20px;font-weight:650;fill:var(--blekk)}
+.ett:hover rect,.ett.paa rect{fill:var(--fag)}
+.ett.paa rect{stroke:var(--blekk);stroke-width:2}
+
+/* Symbolene */
+#symListe{list-style:none;padding:0;display:grid;gap:6px;margin-top:4px}
+#symListe li{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;padding:6px 12px 6px 8px;border-radius:16px;border:1px solid #0000;cursor:default}
+#symListe li.paa{background:var(--myk);border-color:var(--fag)}
+#symListe svg{width:52px;height:44px}
+#symListe b{display:block;font-size:17px;line-height:1.25}#symListe small{display:block;line-height:1.35}
+#symBilde[data-del=X] .ox[data-tegn="6"],#symBilde[data-del=O] .ox:not([data-tegn="6"]){fill:var(--ord);stroke:var(--fag);stroke-width:1.5}
+#symBilde[data-del=sadel] .sadel{stroke:var(--fag)}
+#symBilde[data-del=finger] .prikk:not(.svak) circle{fill:var(--ord);stroke:var(--fag);stroke-width:5}
+.vis .spor{fill:var(--myk)}.vis .snor{stroke:var(--ord)}.vis .felt{fill:var(--myk)}.vis .nr{fill:var(--ord);font-weight:700}
+.fing rect{fill:#fff;stroke:var(--strek);stroke-width:4}.fing text{font:650 34px Onest,sans-serif;text-anchor:middle;fill:var(--dus)}
+.fing.paa rect{fill:var(--fag);stroke:var(--blekk)}.fing.paa text{fill:var(--paa)}
+
+/* Les */
+#lesTekst{font-size:clamp(24px,2.5vw,32px);font-weight:700;line-height:1.18;letter-spacing:-.02em;text-wrap:balance;margin-top:6px}
+#lesValg{display:grid;gap:10px;margin-top:18px}
+.valg{display:flex;align-items:center;gap:14px;min-height:56px;padding:0 18px 0 10px;border-radius:18px;border:1px solid #1c1b1a2b;background:#fff;font-size:18px;font-weight:550;text-align:left;transition:transform .12s}
+.valg:hover{background:var(--myk);border-color:var(--fag)}
+.valg.ja{background:var(--ok-myk);border-color:var(--ok)}.valg.nei{background:var(--feil-myk);border-color:var(--feil)}
+kbd{display:inline-grid;place-items:center;min-width:32px;height:32px;padding:0 7px;border-radius:10px;background:#5b544a1c;font:600 16px Onest,sans-serif}
+
+/* Bygg */
+.valgrad{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:18px}
+#chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip.klar:not([aria-current=true]){color:var(--ok)}
+select{font:inherit;font-weight:600;min-height:48px;max-width:100%;padding:0 38px 0 18px;border:1px solid #fff;border-radius:999px;appearance:none;box-shadow:var(--svev);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12' fill='none' stroke='%231c1b1a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 2 8 8 8-8'/%3E%3C/svg%3E") no-repeat right 16px center/13px}
+#oppskrift{list-style:none;padding:0;margin-top:8px}
+#oppskrift li{display:flex;gap:14px;align-items:center;min-height:42px;border-bottom:1px solid #1c1b1a1f}
+#oppskrift b{width:82px}#oppskrift li::after{content:"✓";margin-left:auto;color:var(--ok);font-weight:700;opacity:0}
+#oppskrift .gjort::after{opacity:1}
+.rad2{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tips{margin-top:14px;font-size:16px;color:var(--dus)}
+.fing-tips{display:none}
+@media(hover:none){.mus-tips,#lesValg kbd{display:none}.fing-tips{display:block}.valg{padding-left:18px}}
+@media(max-width:900px){.to{grid-template-columns:1fr;gap:14px}.nyest{display:none}.bilde{max-width:440px}}
+@media(max-width:760px){.faner button{flex:1 1 auto;padding:0 6px;white-space:nowrap;min-height:46px;font-size:16px}.flate{border-radius:22px}}

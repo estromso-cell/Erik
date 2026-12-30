@@ -220,7 +220,6 @@ select{font:inherit;font-weight:600;min-height:48px;min-width:250px;max-width:10
 .strip .eyebrow{margin-right:2px}
 .stripgroup{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .chipset{display:flex;flex-wrap:wrap;gap:9px}
-.songpick{margin:0}
 
 /* ---------- piano ---------- */
 .piano-row{display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding:16px 20px 2px}
@@ -317,69 +316,6 @@ select{font:inherit;font-weight:600;min-height:48px;min-width:250px;max-width:10
 .ttoggle:hover{border-color:var(--line-strong)}
 .ttoggle[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
 
-/* ---------- tonestripe ---------- */
-.tones{margin:0 16px;display:flex;flex-direction:column;gap:7px;padding:12px 0 2px;border-top:1px dashed var(--line)}
-.tones[hidden]{display:none}
-.trow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-.tlabel{
-  font-size:14px;
-  color:var(--ink-muted);font-weight:600;flex:none;min-width:118px;
-}
-.tlist{display:flex;flex-wrap:wrap;gap:6px}
-.tchip{
-  display:inline-flex;align-items:baseline;gap:6px;
-  font-weight:600;font-size:16px;
-  border:1px solid var(--line);border-radius:8px;padding:2px 9px;color:var(--ink-muted);
-}
-.tchip em{font-style:normal;font-weight:500;font-size:14px;}
-.tchip.inn{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
-.tchip.mal{color:var(--ink);border-style:dashed}
-.tchip.tom{border-style:dashed;font-weight:500;font-size:15px}
-
-/* ---------- chart ---------- */
-.chart-body{padding:16px 12px 6px;display:flex;justify-content:center}
-.chart{width:100%;max-width:432px;height:auto;touch-action:manipulation}
-.chart text{font-weight:600}
-.gridline{stroke:var(--line-strong);stroke-width:2}
-.nut{stroke:var(--ink);stroke-width:9;stroke-linecap:round}
-.stringline{stroke:var(--line-strong)}
-.lbl-name{font-size:19px;fill:var(--ink)}
-.lbl-num{font-size:13px;fill:var(--ink-muted)}
-.lbl-fret{font-size:15px;fill:var(--ink-muted)}
-.tone{font-size:19px;fill:var(--ink-muted);font-weight:600}
-.tone.inn{fill:var(--accent)}
-.tone-dim{font-size:17px;fill:var(--line-strong);opacity:.55}
-.cell{fill:transparent;cursor:pointer}
-.cell:hover + .ghost, .cell:focus-visible + .ghost{opacity:1}
-.cell:focus{outline:none}
-.cell:focus-visible + .ghost{stroke:var(--focus);stroke-width:2.5;opacity:1}
-.ghost{fill:none;stroke:var(--line-strong);stroke-width:1.8;stroke-dasharray:3 4;opacity:0;pointer-events:none;transition:opacity .12s}
-.dot,.solution,.mk{pointer-events:none}
-.dot circle{fill:var(--dot)}
-.dot text{fill:var(--dot-text);font-size:20px}
-.dot{animation:pop .18s cubic-bezier(.2,1.5,.4,1)}
-@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
-.dot.st-ok circle{fill:var(--ok)}
-.dot.st-near circle{fill:var(--brass)}
-.dot.st-bad circle{fill:var(--err)}
-.dot.st-ok text,.dot.st-near text,.dot.st-bad text{fill:#fff}
-.dot.st-bad{animation:nudge .34s ease}
-@keyframes nudge{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}60%{transform:translateX(4px)}}
-.mk{font-size:22px;fill:var(--ink);font-weight:600}
-.mk.st-ok{fill:var(--ok)}
-.mk.st-bad{fill:var(--err)}
-.solution circle{fill:none;stroke:var(--ok);stroke-width:2.5;stroke-dasharray:5 4}
-.solution text{fill:var(--ok);font-size:19px}
-.solution.mkghost text{font-size:22px;opacity:.75}
-.hintring{pointer-events:none}
-.hintring circle{fill:none;stroke:var(--brass);stroke-width:2.5;stroke-dasharray:5 4}
-.hintring text{fill:var(--brass);font-size:19px;font-weight:600}
-.hintring.mkghost text{font-size:22px}
-@media (prefers-reduced-motion:reduce){
-  .dot,.dot.st-bad{animation:none}
-  *{transition-duration:.01ms !important}
-}
-
 /* ---------- feedback ---------- */
 .feedback{
   margin:4px 16px 0;padding:13px 15px;border-radius:11px;
@@ -410,42 +346,7 @@ button{font:inherit;cursor:pointer}
 .btn[hidden]{display:none}
 .btn .ic{font-size:15px}
 
-/* ---------- tool rail ---------- */
-.rail{display:flex;flex-direction:column;gap:22px;padding:18px 20px 22px}
-.rail h3{
-  margin:0 0 3px;font-size:17px;font-weight:700;
-}
-.rail .sub{margin:0 0 12px;font-size:15px;color:var(--ink-muted)}
-.hand-row{display:flex;gap:16px;align-items:flex-start}
-.hand{width:150px;flex:none;height:auto}
-.hand .seg{fill:var(--surface-2);stroke:var(--line-strong);stroke-width:2;transition:fill .15s,stroke .15s}
-.hand .tip{fill:var(--surface);stroke:var(--line-strong);stroke-width:2;transition:fill .15s,stroke .15s}
-.hand .tipnum{font-weight:600;font-size:15px;fill:var(--ink-muted);transition:fill .15s}
-.hand g.fing{cursor:pointer}
-.hand g.fing:hover .seg{stroke:var(--ink-muted)}
-.hand g.fing.on .seg{fill:var(--brass-soft);stroke:var(--brass)}
-.hand g.fing.on .tip{fill:var(--brass);stroke:var(--brass)}
-.hand g.fing.on .tipnum{fill:#fff}
-.hand .thumbseg{fill:var(--surface-2);stroke:var(--line-strong);stroke-width:2}
-
-.fingers{display:flex;flex-direction:column;gap:7px;flex:1;min-width:0}
-.fbtn{
-  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
-  background:var(--surface);border:1px solid var(--line);border-radius:10px;
-  padding:7px 11px 7px 8px;transition:border-color .15s,background .15s;
-}
-.fbtn:hover{border-color:var(--line-strong)}
-.fbtn .num{
-  width:29px;height:29px;flex:none;border-radius:50%;
-  background:var(--surface-2);border:1px solid var(--line-strong);
-  display:grid;place-items:center;
-  font-weight:600;font-size:16px;
-}
-.fbtn .nm{font-weight:600;font-size:16px;line-height:1.2}
-.fbtn[aria-pressed="true"]{border-color:var(--brass);background:var(--brass-soft)}
-.fbtn[aria-pressed="true"] .num{background:var(--brass);border-color:var(--brass);color:#fff}
-
-.tools{display:flex;flex-wrap:wrap;gap:8px}
+/* ---------- verktøy ---------- */
 .tbtn{
   background:var(--surface);border:1px solid var(--line);border-radius:10px;
   padding:8px 13px;font-weight:600;font-size:16px;display:inline-flex;align-items:center;gap:8px;
@@ -490,15 +391,6 @@ button{font:inherit;cursor:pointer}
   .ordboks{left:12px !important;right:12px;top:auto !important;bottom:14px;max-width:none}
 }
 
-.done-banner{
-  margin-top:22px;padding:18px 22px;border-radius:14px;
-  border:1px solid var(--ok);background:var(--ok-soft);color:var(--ok);
-  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
-}
-.done-banner h2{margin:0;font-size:21px;}
-.done-banner p{margin:2px 0 0;font-size:16px}
-.done-banner[hidden]{display:none}
-
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 footer{margin-top:34px;font-size:15px;color:var(--ink-muted);border-top:1px solid var(--line);padding-top:14px}
 
@@ -507,8 +399,7 @@ footer{margin-top:34px;font-size:15px;color:var(--ink-muted);border-top:1px soli
 .card-head{padding:20px 24px 16px;align-items:center}
 .card-head h2{font-size:24px}
 .oppdrag{border-radius:27px 27px 0 0}
-.rail h3,.underhode h3,.funnet h3{font-size:20px}
-.songpick{gap:8px}
+.underhode h3,.funnet h3{font-size:20px}
 .btn,.tbtn,.chip,.ttoggle,.tonechip,.tempoknapp{min-height:46px;border-radius:999px;border:1px solid #fff;background:linear-gradient(#fff,#ece7df);color:var(--ink);box-shadow:0 1px 2px #2a1f1040,0 4px 10px -5px #2a1f1066;transition:transform .12s}
 .btn{padding:0 20px;font-size:16px}
 .tonechip{min-width:56px}
@@ -518,10 +409,6 @@ footer{margin-top:34px;font-size:15px;color:var(--ink-muted);border-top:1px soli
 .chip[aria-current=true],.tonechip[aria-pressed=true],.tbtn[aria-pressed=true],.tempoknapp[aria-pressed=true]{background:var(--glans),var(--fag);color:var(--paa);border-color:#0000;box-shadow:var(--knapp)}
 .chip[aria-current=true] .chiphint,.tempoknapp[aria-pressed=true] .tk-navn,.tempoknapp[aria-pressed=true] .tk-bpm{color:var(--paa)}
 .ttoggle[aria-pressed=true]{color:var(--ink);background:var(--accent-soft);border-color:var(--fag)}
-.fbtn{min-height:50px;border-radius:16px}
-.fbtn[aria-pressed=true]{background:var(--accent-soft);border-color:var(--fag)}
-.fbtn[aria-pressed=true] .num{background:var(--glans),var(--fag);border-color:#0000;color:var(--paa)}
-.hand g.fing.on .seg{fill:var(--accent-soft);stroke:var(--accent)}.hand g.fing.on .tip{fill:var(--accent);stroke:var(--accent)}
 .grad,.slot,.slot2,.rytmekort,.progkort,.lyttkort,.feedback,.akkordvindu{border-radius:18px}
 .lyttkort .lyttlenke{border-radius:17px 17px 0 0}
 .bpmvelger{border-radius:999px;padding:4px 6px}.bpmpil{width:40px;height:40px;border-radius:50%}
@@ -547,7 +434,4 @@ footer{border-top:0;color:var(--dus);font-size:15px;padding:0 6px;max-width:76ch
 /* Halsen blas sidelengs, så rutene blir store nok til fingeren */
 .brett-body{padding-inline:16px}.brett{width:760px;max-width:none}
 .ordboks{bottom:100px}
-/* Fingrene på én rad, så skjemaet kommer nærmere */
-.hand{display:none}.fingers{flex-direction:row;gap:5px}.fbtn{flex-direction:column;gap:4px;padding:8px 2px}.fbtn .nm{font-size:14px;font-weight:500}
-.rail{gap:14px;padding-inline:14px}.rail .sub{margin-bottom:8px}
 }

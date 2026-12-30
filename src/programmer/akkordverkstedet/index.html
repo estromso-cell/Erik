@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>Akkordverkstedet</title>
-<meta name="description" content="Lær gitarakkorder: bygg grep, finn tonene på halsen og sett sammen akkordrekker, rett i nettleseren.">
+<meta name="description" content="Lær gitarhalsen: finn tonene på halsen og sett sammen akkordrekker, rett i nettleseren.">
 <link rel="stylesheet" href="../../stil.css">
 <link rel="stylesheet" href="akkordverkstedet.css">
 <script src="../../skjerm.js" defer></script>
@@ -14,92 +14,15 @@
 <div class="lys" aria-hidden="true"><i data-lys="Musikk" class="paa"></i></div>
 <a class="hopp" href="#innhold">Hopp til innholdet</a>
 <header class="topp">
-<nav class="faner" aria-label="Velg øving"><button class="modecard" data-mode="akkord" aria-label="Akkordbilder" aria-current="true"><span class="lang">Akkordbilder</span><span class="kort2">Grep</span></button><button class="modecard" data-mode="brett" aria-label="Gripebrettet" aria-current="false"><span class="lang">Gripebrettet</span><span class="kort2">Brett</span></button><button class="modecard" data-mode="fri" aria-label="Akkordvinduet" aria-current="false"><span class="lang">Akkordvinduet</span><span class="kort2">Vindu</span></button><button class="modecard" data-mode="jakt" aria-label="Akkordjakten" aria-current="false"><span class="lang">Akkordjakten</span><span class="kort2">Jakt</span></button><button class="modecard" data-mode="komp" aria-label="Akkordrekka" aria-current="false"><span class="lang">Akkordrekka</span><span class="kort2">Rekke</span></button></nav>
-<a class="nyest" href="../../apper/akkordverkstedet.html"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 18h56" stroke-width="10"/><path d="M22 18v66M50 18v66M78 18v66M22 50h56M22 82h56"/><circle cx="22" cy="66" r="10" fill="currentColor" stroke="none"/><circle cx="50" cy="66" r="10" fill="currentColor" stroke="none"/><circle cx="78" cy="35" r="10" fill="currentColor" stroke="none"/></svg></span><span><small>Om appen</small><b>Akkordverkstedet</b></span></a>
+<nav class="faner" aria-label="Velg øving"><button class="modecard" data-mode="brett" aria-label="Gripebrettet" aria-current="true"><span class="lang">Gripebrettet</span><span class="kort2">Brett</span></button><button class="modecard" data-mode="fri" aria-label="Akkordvinduet" aria-current="false"><span class="lang">Akkordvinduet</span><span class="kort2">Vindu</span></button><button class="modecard" data-mode="jakt" aria-label="Akkordjakten" aria-current="false"><span class="lang">Akkordjakten</span><span class="kort2">Jakt</span></button><button class="modecard" data-mode="komp" aria-label="Akkordrekka" aria-current="false"><span class="lang">Akkordrekka</span><span class="kort2">Rekke</span></button></nav>
+<a class="nyest" href="../../apper/akkordverkstedet.html"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24h84M8 42h84M8 60h84M8 78h84M14 18v66M46 24v54M78 24v54"/><circle cx="30" cy="42" r="10" fill="currentColor" stroke="none"/><circle cx="62" cy="60" r="10" fill="currentColor" stroke="none"/></svg></span><span><small>Om appen</small><b>Akkordverkstedet</b></span></a>
 </header>
 <nav class="dokk" aria-label="Snarveier"><time class="klokke" hidden></time>
 <a class="flis" href="#ordliste" aria-label="Ordlista" title="Ordlista"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M50 26C40 18 26 16 12 18v60c14-2 28 0 38 8 10-8 24-10 38-8V18c-14-2-28 0-38 8z"/><path d="M50 26v60"/></svg></a>
 <a class="hjem" href="../../index.html" aria-label="Hjem" title="Hjem"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="3"/></svg></a></nav>
 <main id="innhold">
 <div class="hode"><h1>Akkordverkstedet</h1><p id="tagline"></p></div>
-<section id="viewAkkord">
-
-  <nav class="strip" aria-label="Akkorder i settet">
-    <div class="songpick">
-      <label class="eyebrow" for="song">Sang eller øvingssett</label>
-      <select id="song"></select>
-    </div>
-    <div class="stripgroup">
-      <span class="eyebrow">Akkorder</span>
-      <div id="chips" class="chipset"></div>
-    </div>
-  </nav>
-
-  <div class="board">
-
-    <section class="card" aria-labelledby="oppgave">
-      <div class="card-head">
-        <h2 id="oppgave">Lag <span class="task-name" id="chordName">E-dur</span></h2>
-        <div class="head-right">
-          <button class="ttoggle" id="toggleTones" aria-pressed="true">Tonenavn på</button>
-          <span class="attempts" id="attempts"></span>
-        </div>
-      </div>
-      <div class="chart-body">
-        <svg class="chart" id="chart" viewBox="0 0 340 412" role="application"
-             aria-label="Akkordskjema. Bruk piltastene til å flytte, mellomrom for å plassere."></svg>
-      </div>
-      <div class="tones" id="tones"></div>
-      <div class="feedback" id="feedback" role="status" aria-live="polite">
-        <strong>Velg en finger, og trykk der den skal stå.</strong>
-        Bruk O for løs streng og X for streng som ikke skal spilles.
-      </div>
-      <div class="actions">
-        <button class="btn primary" id="check">Sjekk svar</button>
-        <button class="btn" id="hint">Hint</button>
-        <button class="btn" id="playMine"><span class="ic">▶</span> Spill grepet mitt</button>
-        <button class="btn" id="clear">Nullstill</button>
-        <button class="btn" id="reveal" hidden>Vis fasit</button>
-        <button class="btn" id="next" hidden>Neste akkord →</button>
-      </div>
-    </section>
-
-    <aside class="card rail" aria-label="Verktøy">
-      <div>
-        <h3>Hvilken finger?</h3>
-        <p class="sub">Velg finger først, trykk så på skjemaet.</p>
-        <div class="hand-row">
-          <svg class="hand" id="hand" viewBox="0 0 202 252" aria-hidden="true"></svg>
-          <div class="fingers" id="fingers"></div>
-        </div>
-      </div>
-
-      <div>
-        <h3>Over sadelen</h3>
-        <p class="sub">Merk strenger som skal klinge løst, og strenger du ikke skal spille.</p>
-        <div class="tools" id="tools">
-          <button class="tbtn" data-tool="O" aria-pressed="false"><span class="glyph">O</span> Løs streng</button>
-          <button class="tbtn" data-tool="X" aria-pressed="false"><span class="glyph">✕</span> Spilles ikke</button>
-          <button class="tbtn" data-tool="ERASE" aria-pressed="false"><span class="glyph">⌫</span> Fjern</button>
-        </div>
-      </div>
-
-    </aside>
-
-  </div>
-
-  <div class="done-banner" id="doneBanner" hidden>
-    <div style="flex:1;min-width:220px">
-      <h2 id="doneTitle">Alle akkordene sitter</h2>
-      <p id="doneText">Du har bygd alle grepene i settet riktig.</p>
-    </div>
-    <button class="btn" id="playSong"><span class="ic">▶</span> Spill akkordrekka</button>
-    <button class="btn" id="restart">Ta settet på nytt</button>
-  </div>
-
-</section>
-
-<section id="viewBrett" hidden>
+<section id="viewBrett">
 
   <nav class="strip" aria-label="Innstillinger for gripebrettet">
     <div class="stripgroup">
@@ -385,8 +308,7 @@
   </div>
 
   <footer>
-    Fingersettingene som godkjennes her er de vanligste. Finner du et grep du har lært annerledes, er det ikke
-    nødvendigvis feil — spør læreren. Alt regnes ut fra standard stemming: E A D G B E.
+    Alt regnes ut fra standard stemming: E A D G B E.
   </footer>
 </main>
 </body>
