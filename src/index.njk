@@ -4,7 +4,7 @@ permalink: index.html
 ---
 {% from "biter.njk" import knapp, kort, pil %}
 <h1>{{ side.tittel }}</h1>
-{% if side.eksempel %}<p class="dus">Appene og artiklene her er eksempler.</p>{% endif %}
+{% if side.eksempel %}<p class="dus">Trommevenn 2.0 er klar til bruk. De andre appene og artiklene er eksempler.</p>{% endif %}
 <ul class="rader">{% for a in collections.apper | forste(6) %}{{ knapp(a, "", side.fag) }}{% endfor %}</ul>
 <section class="hylle"><h2><a href="artikler.html">Artikler {{ pil() }}</a></h2>
 <ul class="bla">{% for a in collections.artikler | forste(10) %}{{ kort(a, "", side.fag) }}{% endfor %}</ul></section>

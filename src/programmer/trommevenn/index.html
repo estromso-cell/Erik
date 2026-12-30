@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Trommevenn 2.0</title>
+<meta name="description" content="Trommemaskin med trommeboks, loop og 808. Lag en beat eller et helt trommespor rett i nettleseren.">
+<link rel="stylesheet" href="../../stil.css">
+<link rel="stylesheet" href="trommevenn.css">
+<script src="../../skjerm.js" defer></script>
+<script src="lyder.js" defer></script>
+<script src="trommevenn.js" defer></script>
+</head>
+<body>
+<div class="lys" aria-hidden="true"><i data-lys="Musikk" class="paa"></i></div>
+<a class="hopp" href="#innhold">Hopp til innholdet</a>
+<header class="topp">
+<nav id="tabs" class="faner" aria-label="Velg modus"><button data-v="box" aria-pressed="true">Trommeboks</button><button data-v="loop" aria-pressed="false">Loop</button><button data-v="ana" aria-pressed="false">808</button></nav>
+<a class="nyest" href="../../apper/trommevenn.html"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 46v26c0 7 15 13 34 13s34-6 34-13V46"/><ellipse class="f" cx="50" cy="46" rx="34" ry="13"/><path d="M20 12 45 43M80 12 55 43M33 62v18M67 62v18"/></svg></span><span><small>Om appen</small><b>Trommevenn 2.0</b></span></a>
+</header>
+<nav class="dokk" aria-label="Snarveier"><time class="klokke" hidden></time>
+<button id="dspill" aria-label="Spill"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.500z"/></svg><svg class="stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button>
+<a class="hjem" href="../../index.html" aria-label="Hjem" title="Hjem"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="3"/></svg></a></nav>
+<main id="innhold">
+<h1 class="skjult">Trommevenn 2.0</h1>
+  <section id="box">
+    <div class="flate"><div class="bxtop">
+      <button id="bgo" aria-label="Spill"><svg class="play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button>
+      <div class="bxdisp"><b id="bxpart">–</b><span id="bxbar"></span><div id="bxdots"></div></div>
+    </div>
+    <div class="trow"><button class="tb" id="bslow" aria-label="Saktere">−</button><div class="tval"><b id="bbpm">100</b><small>BPM</small></div><button class="tb" id="bfast" aria-label="Raskere">+</button><button class="tap" id="tap">Tap tempo</button></div>
+    <div class="row"><span>Taktart</span><div class="seg s4" id="bmeter"></div></div>
+    <div class="row" id="bstylerow"><span>Beat</span><div class="seg s4" id="bstyle"></div></div>
+    <div class="row"><span>Instrumenter (velg ett eller flere)</span><div class="chips" id="binst"></div></div>
+    <div class="row"><span>Volum</span><input type="range" id="bvol" min="0" max="1" step="0.01"></div>
+    <div class="row tog"><div>Telling inn<small>Én takt med klikk før trommene starter.</small></div><input type="checkbox" id="bcount"></div>
+    <div class="row"><span>Gjenta</span><div class="seg s3" id="brep"></div></div>
+    </div><div class="flate"><h2>Sangstruktur</h2>
+    <p class="note">Trykk på nummeret for å starte fra den delen. Variasjon 1 er enklest og 4 er fullest. Fill spilles i siste takt av delen.</p>
+    <div id="parts"></div>
+    <div class="addrow"><button class="btn" id="addpart">+ Legg til del</button><button class="btn" id="fromtrack">Bruk tempo og taktart fra analysen</button></div>
+    </div>
+  </section>
+  <section id="loop">
+    <div class="flate"><div class="ltop">
+      <button id="lgo" aria-label="Spill loopen"><svg class="play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button>
+      <div class="trow lt"><button class="tb" id="lslow" aria-label="Saktere">−</button><div class="tval"><b id="lbpm">96</b><small>BPM</small></div><button class="tb" id="lfast" aria-label="Raskere">+</button><button class="tap" id="ltap">Tap</button></div>
+    </div>
+    <div class="lrow"><div class="seg s4" id="lmeter" aria-label="Taktart"></div><div class="seg s2" id="lbars" aria-label="Lengde"></div></div>
+    </div><div class="lgrid">
+      <div class="lcol flate">
+        <div class="hw"><div id="lsteps"></div><div id="lpads"></div></div>
+        <div class="addrow"><button class="btn" id="lundo">Angre</button><button class="btn" id="lbasic">Grunnbeat</button><button class="btn" id="lclear">Tøm lyden</button><button class="btn" id="lclearall">Tøm alt</button></div>
+        <p class="note">Først velger du en lyd på padsene. Så trykker du på et steg for å legge den inn, og på samme steg en gang til for å ta den bort. Hold inne et steg for aksent. Å velge lyd legger aldri inn slag. På PC: tastene A til K velger pad, mellomrom starter, og Z angrer.</p>
+      </div>
+      <div class="lcol flate">
+        <div class="fxh"><b id="lfxname"></b><select id="lsample" aria-label="Lyd"></select><button class="btn" id="lmute" aria-pressed="false">Demp</button></div>
+        <div id="lfx"></div>
+        <div class="row"><span>Romklang for hele loopen</span><div class="seg s3" id="lroom"></div></div>
+        <div class="kw" id="lswing"></div>
+        <h2>Hele loopen</h2>
+        <div class="ovw"><div id="lover"></div></div>
+      </div>
+    </div>
+  </section>
+  <section id="ana">
+    <div class="amach flate">
+      <div class="ahead">
+        <button id="ago" aria-label="Spill mønsteret"><svg class="play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button>
+        <div class="abrand">808<small>16 steg · syntetisert</small></div>
+        <div class="aled"><button class="abt" id="aslow" aria-label="Saktere">−</button><b id="abpm">112</b><small>BPM</small><button class="abt" id="afast" aria-label="Raskere">+</button></div>
+        <button id="atap">Tap</button>
+      </div>
+      <div id="aglob"></div>
+      <div class="arow"><div class="seg s3" id="apat" aria-label="Mønster"></div><div class="seg s2" id="aedit" aria-label="Rediger"></div><div class="seg s2" id="ameter" aria-label="Taktart"></div>
+        <select id="apreset" aria-label="Startmønster"><option value="">Velg startmønster</option><option value="tom">Tomt</option><option value="elektro">Elektro</option><option value="hiphop">Hiphop</option><option value="disco">Disco</option><option value="latin">Latin</option></select></div>
+      <div class="amid">
+        <div id="avoices" aria-label="Lyder"></div>
+        <div class="avbox"><h3 id="aname"></h3><div id="avk"></div><p id="aacchint" hidden>Aksentsporet gjør alle lyder på de valgte stegene sterkere. Styrken stilles med Aksent-knappen øverst.</p></div>
+      </div>
+      <div id="akeys" aria-label="Steg"></div>
+      <div class="abtns"><button class="btn" id="aclr1">Tøm denne lyden</button><button class="btn" id="aclear">Tøm alt</button></div>
+    </div>
+    <p class="note">Først velger du en lyd. Så trykker du på et steg for å legge den inn, og på samme steg en gang til for å ta den bort. Å velge lyd legger aldri inn slag. A+B veksler mellom mønster A og B hver takt, og da tømmer Tøm-knappene begge. Alle lydene lages av maskinen selv, analogt inspirert. Egen design.</p>
+  </section>
+  <p class="note kilde">Trommelyder fra <a href="https://github.com/sgossner/VCSL">Versilian Community Sample Library</a> (CC0, fri bruk). Det du lager, lagres bare på denne maskinen.</p>
+<!-- Lyttemodus fra første versjon. Skjult i 2.0, men programmet trenger feltene. -->
+<div hidden><button id="gear" aria-label="Innstillinger"></button>
+  <div id="live">
+  <section id="stage">
+    <div id="status"><span id="dot"></span><span id="stxt">Klar når du er</span></div>
+    <button id="go" aria-label="Start"><svg class="play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button>
+    <div id="info"><div><b id="bpm">–</b><small>BPM</small></div><div><b id="meter">–</b><small>Taktart</small></div><div><b id="key">–</b><small>Toneart</small></div></div>
+    <div id="tctl"><button class="tb" id="slower" aria-label="5 BPM saktere">−</button><span>Tempo</span><button class="tb" id="faster" aria-label="5 BPM raskere">+</button></div>
+    <div id="lvl" aria-label="Trommestyrke"><i></i><i></i><i></i><i></i></div>
+    <button id="act" class="act" hidden></button>
+  </section>
+  <canvas id="wave" aria-hidden="true"></canvas>
+  <p id="hint">Trykk på knappen og spill. Appen lytter, finner tempo, taktart og toneart, og lager trommer som passer.</p>
+  <div id="err"><p id="errtxt"></p><label class="btn">Velg et opptak<input type="file" accept="audio/*" class="pick"></label></div>
+  </div>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="Innstillinger">
+  <div id="panel">
+    <h2>Innstillinger <button class="icon" id="close" aria-label="Lukk">✕</button></h2>
+    <div class="row"><span>Stil (Auto lager trommer ut fra rytmen din. De faste stilene gjelder i 4/4.)</span>
+      <div class="seg" id="style">
+        <label><input type="radio" name="st" value="auto">Auto</label>
+        <label><input type="radio" name="st" value="rock">Rock</label>
+        <label><input type="radio" name="st" value="pop">Pop</label>
+        <label><input type="radio" name="st" value="ballade">Ballade</label>
+        <label><input type="radio" name="st" value="funk">Funk</label>
+      </div>
+    </div>
+    <div class="row"><span>Trommevolum</span><input type="range" id="vol" min="0" max="1" step="0.01"></div>
+    <div class="row"><span>Hvor lett den hører anslagene dine</span><input type="range" id="sens" min="0" max="1" step="0.01"></div>
+    <div class="row"><span>Trommer litt tidligere / senere (<b id="offv">0</b> ms)</span><input type="range" id="off" min="-120" max="120" step="5"></div>
+    <div class="row tog"><div>Jeg bruker hodetelefoner<small>Gir renere lyd. Uten hodetelefoner prøver nettleseren å filtrere bort trommene fra mikrofonen.</small></div><input type="checkbox" id="phones"></div>
+    <div class="row tog"><div>Lås tempoet<small>Trommene holder dagens tempo i stedet for å følge deg.</small></div><input type="checkbox" id="lock"></div>
+    <div class="row tog"><div>Følg styrken min<small>Trommene blir sterkere og travlere når du spiller hardere.</small></div><input type="checkbox" id="dyn"></div>
+    <label class="btn">Test med et lydopptak<input type="file" accept="audio/*" class="pick"></label>
+    <p class="credit">Trommelyder fra <a href="https://github.com/sgossner/VCSL">Versilian Community Sample Library</a>, lisens CC0 (fri bruk).</p>
+  </div>
+</div>
+</div>
+</main>
+</body>
+</html>

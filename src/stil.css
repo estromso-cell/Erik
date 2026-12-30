@@ -95,6 +95,7 @@ ul.rader,ul.bla{list-style:none;padding:0}
 .tekst>*{max-width:66ch}
 .tekst>*+*{margin-top:1em}
 .tekst h2{font-size:25px;margin-top:1.6em}
+.tekst>:first-child{margin-top:0}
 .tekst ul,.tekst ol{padding-left:1.4em;margin-bottom:0}
 .tekst li+li{margin-top:.35em}
 .tekst img{max-width:100%;height:auto;border-radius:16px}

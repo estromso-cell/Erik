@@ -16,6 +16,7 @@ Uten en slik beskjed skal ingenting inn i `main`.
 
 - App: `src/apper/navn.md`. Felter: `title`, `fag`, `ikon`, `rekke`, `ingress`, `lenke`. Uten kjent `ikon` vises forbokstaven. Ikonene ligger i `src/_includes/ikon.njk`.
 - App som er en egen HTML-side: legg den i `src/programmer/navn/index.html` og sett `lenke: ../programmer/navn/index.html`.
+- Apper som er egne sider skal også ha Erik sitt design: bruk `../../stil.css` og `../../skjerm.js`, og sett `--fag` og `--paa`. Se `src/programmer/trommevenn` som mønster.
 - Artikkel: `src/artikler/navn.md`. Felter: `title`, `fag`, `ikon`, `date`, `ingress`.
 - `fag` må finnes i `src/_data/side.js`.
 - Innholdet nå er eksempler. Når ekte innhold er på plass, slettes eksemplene og `eksempel` settes til `false`.
