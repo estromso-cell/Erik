@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Ikke la deg lure – finalen</title>
+<meta name="description" content="Et spill om kritisk tenkning. Finalen.">
+<link rel="stylesheet" href="../felles.css">
+</head>
+<body>
+<header><b>Finalen</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Muren din"></svg></footer>
+<script src="../felles.js"></script>
+<script>
+/* Innholdet: endre tekst og påstander her. Reglene for spillet ligger i ../felles.js */
+
+const MAL = "Jeg kan forklare hva kritisk tenkning er, og hvordan jeg vil bruke ferdigheten.";
+
+const INNLEGG = { fra: "Innlegg med 9 400 delinger", t: "DEL! Skolen forbyr juletreet fordi innvandrere klager! En lærer bekrefter det. Snart er alle tradisjonene våre borte!" };
+
+// Verktøykassa. Hvert verktøy forklares her, så finalen virker også for den som ikke har spilt de andre nivåene.
+const KASSE = {
+  tro: ["Tro, vite, mene", "Hva slags påstand er dette?"],
+  filter: ["Trippelfilteret", "Er det sant, godt og nyttig å dele?"],
+  syn: ["Bytt synsvinkel", "Blir noen få gjort til alle?"],
+  kilde: ["Kildesjekk", "Hvem står bak, og hvor er beviset?"],
+  briller: ["To par briller", "Hva betyr det for den det gjelder?"],
+  grense: ["Kritikk eller hets", "Går det mot meninger eller mennesker?"],
+};
+const verktoy = (...k) => k.map((n) => [n, ...KASSE[n]]);
+
+const BITER = [
+  { fra: "I innlegget", t: "«En lærer bekrefter det.»", rett: "kilde", valg: verktoy("kilde", "grense", "briller"),
+    hint: "Hva vet du om denne læreren?", ros: "Hvilken lærer? På hvilken skole? «En lærer» høres ut som et bevis, men er det ikke." },
+  { fra: "I innlegget", t: "«... fordi innvandrere klager!»", rett: "syn", valg: verktoy("filter", "syn", "kilde"),
+    hint: "Hvor mange mennesker er «innvandrere»?", ros: "Én gruppe får skylda for noe ingen har sett. Mange med innvandrerbakgrunn feirer dessuten jul." },
+  { fra: "I kommentarfeltet", t: "«Det burde alltid være juletre på skolen.»", rett: "tro", valg: verktoy("tro", "grense", "kilde"),
+    hint: "Se på ordet «burde».", ros: "En mening. Den kan du være enig eller uenig i, men den beviser ikke at treet er forbudt." },
+  { fra: "I kommentarfeltet", t: "«Send dem hjem, hele gjengen!»", rett: "grense", valg: verktoy("tro", "briller", "grense"),
+    hint: "Hvem er det som blir angrepet?", ros: "Dette handler ikke om et tre lenger. Det går mot hvem folk er." },
+  { fra: "I kommentarfeltet", t: "«Hva er det med juletreet som er så viktig for deg?»", rett: "briller", valg: verktoy("briller", "kilde", "filter"),
+    hint: "Hva prøver den som spør, å finne ut?", ros: "Endelig et åpent spørsmål. Den som spør, vil forstå hva treet betyr for den andre." },
+  { fra: "Fra en venn", t: "«Sendte du den til klassechatten?»", rett: "filter", valg: verktoy("syn", "briller", "filter"),
+    hint: "Hva bør du spørre om før du deler?", ros: "Vet du at det er sant? Er det godt? Er det nyttig? Hvis ikke stopper den hos deg." },
+];
+
+const UNDERSOK = [
+  ["ring", "Spør skolen", "«Vi har juletre i år også. Vi flyttet det fra gangen til aulaen, for det sto foran en rømningsvei.»"],
+  ["forst", "Finn det første innlegget", "Kontoen er to uker gammel. Den selger gensere der det står «Redd jula»."],
+  ["les", "Les alle kommentarene", "Flere hundre er sinte. Ingen skriver hvor de har det fra."],
+  ["tall", "Se på antall delinger", "9 400. Det forteller hvor mange som reagerte, ikke om det er sant."],
+];
+
+const LINJER = [
+  { t: "Kan påstanden sjekkes?", rett: "ja", valg: [["ja", "Ja"], ["nei", "Nei"]], hint: "Hva fant du ut da du undersøkte?" },
+  { t: "Er juletreet forbudt?", rett: "flyttet", valg: [["ja", "Ja"], ["flyttet", "Nei, det er flyttet"]], hint: "Hva sa skolen?" },
+  { t: "Hvorfor er det flyttet?", rett: "brann", valg: [["klage", "Noen klaget"], ["brann", "Rømningsveien"]], hint: "Hva sto treet foran?" },
+  { t: "Hvem tjener på innlegget?", rett: "konto", valg: [["konto", "Den som selger gensere"], ["skole", "Skolen"]], hint: "Hva var spesielt med kontoen?" },
+];
+
+const VENN = { fra: "En du kjenner har delt innlegget og skriver", t: "«Det er helt sykt! Hva synes du?»", rett: "b",
+  valg: [["a", "«Du lar deg lure av alt, du.»"], ["b", "«Jeg skjønner at du ble sint. Skolen sier at treet bare er flyttet, for det sto foran en rømningsvei. Vet du hvem som lagde innlegget?»"], ["c", "«Ja, helt sykt!»"]],
+  hinter: { a: "Du har rett i saken. Men hvem vil høre på deg nå?", c: "Da sprer det seg videre. Hva vet du som den andre ikke vet?" },
+  ros: "Du viser respekt, sier hva du vet, hvor du har det fra, og stiller et åpent spørsmål. Det er kritisk tenkning, høyt." };
+
+const FORKLAR = [
+  { t: "Kritisk tenkning er å undersøke og vurdere noe grundig før jeg bestemmer meg. Man spør hvor det kommer fra, og hører på flere sider. Man må også tåle å endre mening.",
+    hint: "Godt forklart. Men læringsmålet har to deler. Hvordan vil du bruke det selv?" },
+  { t: "Kritisk tenkning er å undersøke og vurdere noe grundig før jeg bestemmer meg, også det jeg selv mener. Jeg vil bruke det når jeg får lyst til å dele noe med en gang. Da stopper jeg, ser hva slags påstand det er, og sjekker hvem som står bak. Hvis noen sier «alle innvandrere», spør jeg hvem de egentlig har snakket med.",
+    rett: true, ros: "Dette svarer på hele læringsmålet: Det forklarer hva kritisk tenkning <b>er</b>, og det viser med <b>egne eksempler</b> hvordan ferdigheten kan <b>brukes</b>." },
+  { t: "Kritisk tenkning er viktig fordi det er mye falske nyheter. Jeg vil være kritisk til alt.",
+    hint: "Dette er tynt. Den som er kritisk til alt, har også sluttet å undersøke." },
+];
+
+const LAERT = [
+  ["Kritisk tenkning", "Du undersøker og vurderer før du bestemmer deg. Du gjør det for å komme fram til noe du kan stå for, ikke for å vinne.", (s) => ({ del: "I starten ville du dele innlegget. Så undersøkte du det.", ligg: "Du lot innlegget ligge i starten. Etterpå fant du ut hvorfor det var klokt.", sjekk: "Du ville undersøke med en gang, og du fant ut hva som var sant." })[s.forst]],
+  ["Se hva slags påstand det er", "Noe kan sjekkes, noe er tro, og noe er meninger.", () => "«Det burde alltid være juletre» var en mening, ikke et bevis."],
+  ["Følg sporet", "Spør hvem som står bak, og hvor beviset er. Gå helt tilbake til starten.", () => "Kontoen var to uker gammel og solgte gensere."],
+  ["Pass på menneskene", "Er noen få gjort til alle? Går det mot meninger eller mennesker? Kan det skade å dele?", () => "«Innvandrere» fikk skylda for en rømningsvei."],
+  ["Snakk så andre vil høre", "Vis respekt, si hva du vet, og still et åpent spørsmål.", () => "«Vet du hvem som lagde innlegget?»"],
+];
+
+const KAN = {
+  nei: "Det er greit. Les punktene over en gang til, og velg det ene du er mest usikker på. Ta det nivået på nytt.",
+  vei: "Se bort fra skjermen. Fullfør denne setningen: «Neste gang jeg får lyst til å dele noe med en gang, skal jeg ...»",
+  ja: "Da er du klar til å møte en påstand helt uten hjelp. Lær bort ett av verktøyene til en hjemme i kveld.",
+};
+
+const KILDER = [
+  ["Kritisk tenkning", "Store norske leksikon", "https://snl.no/kritisk_tenkning"],
+  ["Kritisk tenkning, verktøyene og læringsmålet", "læreboka Unibok 10, kapittel 1"],
+  ["Skolen, juletreet, innlegget og kommentarene", "funnet på til spillet"],
+];
+
+lagSpill({ nokkel: "lure8", forste: "innlegg", ny: { forst: null, funnet: [] },
+bygg: ({ s, scene, lagre, vis, til, humor, stein, nederst, kort, knapper, velg, SVAR, sporsmal, prove, forklar, slutt }) => ({
+  innlegg() {
+    vis(`${kort(INNLEGG)}<p class="stor">Hva gjør du?</p>${knapper([["del", "Deler det"], ["ligg", "Lar det ligge"], ["sjekk", "Undersøker det"]])}`);
+    velg((v) => { s.forst = v; stein(); til("kassa"); });
+  },
+  kassa() {
+    const t = { del: "Du ville dele det. Mange gjorde det samme. La oss se om det holder.", ligg: "Du lot det ligge. Men 9 400 andre delte det. La oss se om det holder.", sjekk: "Godt valg. La oss se om det holder." }[s.forst];
+    vis(`<h1>Dette er finalen</h1><p class="stor">${t} Du har seks verktøy. Nå må du velge selv.</p><div class="verktoy"><div class="to">${Object.values(KASSE).map(([n, q]) => `<div><b>${n}</b>${q}</div>`).join("")}</div></div><p class="stor"><b>Målet på dette nivået:</b> Du skal kunne forklare hva kritisk tenkning er, og hvordan du vil bruke det.</p>`);
+    nederst("Ta fra hverandre innlegget", () => til("biter"));
+  },
+  biter: () => sporsmal(BITER[s.i], "Hvilket verktøy trenger du mest?", BITER[s.i].valg, () => (s.i === BITER.length - 1 ? til("undersok") : til("biter", s.i + 1))),
+  undersok() {
+    vis(`<h1>Finn ut hva som er sant</h1><p class="stor">Du rekker tre ting. Hva gjør du?</p><div class="valg">${UNDERSOK.map(([v, n]) => `<button data-v="${v}"><span>${n}</span></button>`).join("")}</div><div class="samtale" aria-live="polite"></div>`);
+    const alle = [...scene.querySelectorAll(".valg button")], funn = scene.querySelector(".samtale");
+    const tegn = () => {
+      funn.innerHTML = s.funnet.map((v) => { const u = UNDERSOK.find((x) => x[0] === v); return `<p><b>${u[1]}:</b> ${u[2]}</p>`; }).join("");
+      alle.forEach((b) => (b.disabled = s.funnet.length > 2 || s.funnet.includes(b.dataset.v)));
+      if (s.funnet.length < 3) return;
+      const igjen = UNDERSOK.find((x) => !s.funnet.includes(x[0]));
+      funn.insertAdjacentHTML("beforeend", `<p class="meg">En venn sjekket det siste. <b>${igjen[1]}:</b> ${igjen[2]}</p>`);
+      nederst("Jeg vet nok nå", () => til("prove"));
+      const v = scene.querySelector(".videre"); v.focus({ preventScroll: true }); v.scrollIntoView({ block: "nearest" });
+    };
+    velg((v) => { s.funnet = [...s.funnet, v]; lagre(); if (s.funnet.length < 3) stein(); tegn(); });
+    tegn();
+  },
+  prove: () => prove({ tittel: "Hva kom du fram til?", tekst: "Bruk det du fant ut.", linjer: LINJER,
+    ros: "<b>Saken er løst.</b> Et tre ble flyttet noen meter. Resten var sinne som noen tjente penger på.", videre: () => til("svar") }),
+  svar: () => sporsmal(VENN, "Hva svarer du?", VENN.valg, () => til("egen")),
+  egen() {
+    vis(`<h1>Nå er det din tur, på ordentlig</h1><p class="stor">Finn en påstand du har sett på mobilen denne uka. Ikke si hvem du har den fra. Gå sammen med en i klassen, og bruk ark og blyant.</p><div class="verktoy"><div class="to"><div><b>1. Skriv den ned</b>Hva er det som blir påstått?</div><div><b>2. Velg to verktøy</b>Hva spør de om?</div><div><b>3. Undersøk</b>Finn minst én kilde til.</div><div><b>4. Konkluder</b>Hva vet dere, og hva vet dere ikke?</div></div></div>`);
+    nederst("Vi har en konklusjon", () => { stein(); til("forklar"); });
+  },
+  forklar: () => forklar(MAL, FORKLAR, () => til("slutt")),
+  slutt: () => slutt({ mal: MAL, laert: LAERT, kan: KAN, kilder: KILDER }),
+}) });
+</script>
+</body>
+</html>

@@ -74,7 +74,7 @@ Noe som gjør deg sint eller sjokkert, har du lyst til å dele med en gang. Det 
 
 Et godt svar forklarer både hvordan Sokrates spurte og hva de tre filtrene er, og viser det med et eksempel.
 
-<a class="apne" href="../programmer/ikke-la-deg-lure/nivaa-2/index.html">Spill nivå 2: Trippelfilteret</a>
+<a class="apne" href="../programmer/ikke-la-deg-lure/nivaa-3/index.html">Spill nivå 3: Trippelfilteret</a>
 
 ## Kilder
 

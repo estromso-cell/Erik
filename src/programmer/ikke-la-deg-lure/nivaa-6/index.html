@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Ikke la deg lure – nivå 6: To par briller</title>
+<meta name="description" content="Et spill om kritisk tenkning. Nivå 6: To par briller.">
+<link rel="stylesheet" href="../felles.css">
+</head>
+<body>
+<header><b>Nivå 6: To par briller</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Muren din"></svg></footer>
+<script src="../felles.js"></script>
+<script>
+/* Innholdet: endre tekst og påstander her. Reglene for spillet ligger i ../felles.js */
+
+const MAL = "Jeg kan forklare hva religionskritikk er, hvordan den har utviklet seg fra opplysningstiden til i dag, og forskjellen på innenfra- og utenfra-perspektiv.";
+
+const START = "Folk står i kø foran et bord. Hver av dem får en tynn bit brød og en liten slurk å drikke. Så går de tilbake og setter seg.";
+const INNE = "Jeg går fram til nattverd. Her er jeg ikke alene. Gud er nær, og jeg får begynne på nytt.";
+
+const BRILLER = [["inne", "Innenfra", "Fra en som selv tror"], ["ute", "Utenfra", "Fra en som ser på"]];
+const SORTER = [
+  { t: "«Forskeren telte hvor mange som ba i moskeen hver fredag.»", rett: "ute", hint: "Får du vite hva bønnen betyr for dem som ber?",
+    ros: "Forskeren beskriver det som kan ses og telles. Det er nyttig, men det er ikke alt." },
+  { t: "«I ramadan kommer jeg nærmere Gud, og nærmere familien min.»", rett: "inne", hint: "Hvem er «jeg» her?",
+    ros: "En som tror, forteller hva fasten betyr. Det kan du ikke telle deg fram til." },
+];
+// Kritikk kan også komme fra begge steder
+const KRITIKK = [
+  { t: "«Jeg er med i kirken, og jeg synes den er altfor streng. Jeg vil forandre den.»", rett: "inne", hint: "Er personen med i kirken eller ikke?",
+    ros: "Kritikk innenfra. Den som er med, vil ofte forandre, ikke rive ned." },
+  { t: "«Jeg tror ikke på Gud, og jeg mener at religion gir svar som ingen kan teste.»", rett: "ute", hint: "Tror personen selv?",
+    ros: "Kritikk utenfra. En som ikke tror på noen gud, kalles <b>ateist</b>. En som mener at vi ikke kan vite det, kalles <b>agnostiker</b>." },
+  { t: "«Jeg er kristen, og jeg synes kirken har tilpasset seg for mye.»", rett: "inne", hint: "Hva sier personen om seg selv først?",
+    ros: "Også innenfra, men kritikken går motsatt vei. Folk med samme tro er ikke alltid enige." },
+];
+
+// Tidsreisen. Teksten i kortet er forenklet, ikke sitater.
+const TENKERE = [
+  { fra: "Voltaire (1694–1778), fransk forfatter", t: "Ingen skal straffes fordi de tror noe annet enn kirken sier.", sp: "Hva er han mest kritisk til?", rett: "makt",
+    valg: [["makt", "Makta til kirken"], ["gud", "At folk tror på Gud"], ["vit", "Vitenskapen"]],
+    hinter: { gud: "Han trodde selv at det finnes en Gud. Hvem er det som straffer?", vit: "Tvert imot. Hvem er det som straffer?" },
+    ros: "Voltaire levde i <b>opplysningstiden</b>. Da ville mange at folk skulle bruke fornuften og velge tro selv." },
+  { fra: "Immanuel Kant (1724–1804), tysk filosof", t: "Fornuften er et godt verktøy, men den kan verken bevise eller motbevise at Gud finnes.", sp: "Hva mener han?", rett: "grense",
+    valg: [["grense", "Fornuften har en grense"], ["ikke", "Gud finnes ikke"], ["slutt", "Vi bør slutte å tenke"]],
+    hinter: { ikke: "Les ordet «motbevise» en gang til.", slutt: "Han kaller fornuften et godt verktøy. Men hva kan den ikke gjøre?" },
+    ros: "Kant mente likevel at troen på Gud kan gi mening til det å gjøre det rette." },
+  { fra: "Ludwig Feuerbach (1804–1872), tysk filosof", t: "Det var ikke Gud som skapte mennesket. Det var mennesket som skapte Gud.", sp: "Hva er Gud, ifølge ham?", rett: "bilde",
+    valg: [["bilde", "Et bilde av det vi ønsker å være"], ["natur", "En kraft i naturen"], ["konge", "En konge som levde før"]],
+    hint: "Tenk på hvordan Gud ofte blir beskrevet: sterk, god og evig. Hvem kunne ønske seg det?",
+    ros: "Nå har spørsmålet endret seg. Han spør ikke bare om kirkens makt, men om hvor Gud kommer fra." },
+  { fra: "Karl Marx (1818–1883), tysk tenker", t: "Religion er opium for folket.", sp: "Opium var et smertestillende middel. Hva mener han?", rett: "demper",
+    valg: [["demper", "Religion demper smerten, men fjerner ikke problemet"], ["gift", "Religion er gift som folk dør av"], ["dyrt", "Religion er dyrt"]],
+    hint: "Hva skjer med en vond tann hvis du bare tar smertestillende?",
+    ros: "Marx mente at fattige burde kjempe for et bedre liv nå, og ikke vente på himmelen. Dette er et ekte sitat, fra 1844." },
+  { fra: "Sigmund Freud (1856–1939), lege i Østerrike", t: "Gud ligner på en sterk far som passer på oss når verden er utrygg.", sp: "Hvorfor tror folk, ifølge Freud?", rett: "trygg",
+    valg: [["trygg", "De ønsker seg trygghet"], ["bevis", "De har sett bevis"], ["tvang", "De blir tvunget"]],
+    hint: "Hva trenger et lite barn når det er redd?",
+    ros: "Han kalte religion ønsketenkning. Men at vi ønsker noe, sier ikke om det er sant eller usant." },
+  { fra: "Richard Dawkins (født 1941), britisk biolog", t: "Vi bør bygge på det som kan observeres og testes.", sp: "Hva ville han spurt en som tror?", rett: "bevis",
+    valg: [["bevis", "Hvor er bevisene?"], ["feire", "Hvordan feirer dere jul?"], ["far", "Hvem har makta i kirken?"]],
+    hint: "Se på ordet «testes».",
+    ros: "I dag handler mye om religion og vitenskap. Mange svarer Dawkins at de to stiller ulike spørsmål: «Hvordan ble verden til?» og «Hva er meningen med livet?»" },
+];
+
+const NAVN = [["v", "Voltaire"], ["f", "Feuerbach"], ["m", "Marx"], ["d", "Dawkins"]];
+const LINJER = [
+  { t: "«Gud er alt det vi skulle ønske at vi var.»", rett: "f", valg: NAVN, hint: "Hvem mente at mennesket har skapt Gud?" },
+  { t: "«Krev bedre lønn nå. Ikke vent på himmelen!»", rett: "m", valg: NAVN, hint: "Hvem mente at religion bare demper smerten?" },
+  { t: "«Vis meg et forsøk som støtter det.»", rett: "d", valg: NAVN, hint: "Hvem ville bygge på det som kan testes?" },
+  { t: "«Ingen prest skal bestemme hva naboen min tror.»", rett: "v", valg: NAVN, hint: "Hvem var mest kritisk til makta til kirken?" },
+];
+
+const FORKLAR = [
+  { t: "Religionskritikk er å kritisere folk som er religiøse. Marx sa at religion er opium for folket, og Dawkins er ateist.",
+    hint: "Dette er tynt. Religionskritikk handler om lære, tradisjon og makt, ikke om å ta folk. Og hva betyr sitatet?" },
+  { t: "Religionskritikk er å undersøke og vurdere religioners lære, tradisjoner og makt. I opplysningstiden kritiserte Voltaire makta til kirken. Senere spurte Feuerbach, Marx og Freud hvorfor folk tror, og i dag spør Dawkins etter bevis. Kritikken kan komme utenfra, som fra en ateist, eller innenfra, som fra en kristen som vil forandre kirken sin.",
+    rett: true, ros: "Dette svarer på hele læringsmålet: hva religionskritikk <b>er</b>, hvordan den har <b>utviklet seg</b>, og forskjellen på <b>innenfra og utenfra</b>, med eksempler." },
+  { t: "Religionskritikk er å se på religion med et kritisk blikk. Innenfra er når en som selv tror, vil forandre noe. Utenfra er når en som ikke tror, kritiserer.",
+    hint: "Dette er et godt svar om perspektivene. Men læringsmålet spør også om utviklingen. Hva skjedde fra Voltaire til i dag?" },
+];
+
+const LAERT = [
+  ["Innenfra", "Du prøver å forstå hva noe betyr for den som tror. Du trenger ikke å være enig.", () => "«Her er jeg ikke alene. Jeg får begynne på nytt.»"],
+  ["Utenfra", "Du beskriver eller vurderer religionen uten å gå ut fra at troen er sann.", () => "Folk sto i kø og fikk en tynn bit brød."],
+  ["Religionskritikk", "Å undersøke og vurdere lære, tradisjoner og makt i religioner. Kritikken kan komme innenfra eller utenfra.", () => "Én ville gjøre kirken mindre streng. Én syntes den hadde tilpasset seg for mye."],
+  ["Opplysningstiden", "På 1700-tallet handlet det mest om fornuft, frihet og makta til kirken.", () => "Voltaire ville at folk skulle få velge tro selv. Kant viste hvor fornuften stopper."],
+  ["1800- og 1900-tallet", "Nå ble spørsmålet: Hvorfor tror folk, og hva gjør religionen med dem?", () => "Feuerbach: et ønskebilde. Marx: smertestillende. Freud: trygghet."],
+  ["I dag", "Mye handler om religion og vitenskap. Noen mener at de er i konflikt, og andre at de svarer på ulike spørsmål.", () => "Dawkins spør: Hvor er bevisene?"],
+];
+
+const KAN = {
+  nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.",
+  vei: "Se bort fra skjermen. Fortell om tre av tenkerne i riktig rekkefølge. Si hva hver av dem spurte om. Der du stopper opp, er det du må øve på.",
+  ja: "Test deg selv: Hvilken av tenkerne synes du har det beste poenget? Hva ville en som tror, svart?",
+};
+
+const KILDER = [
+  ["Voltaire", "Store norske leksikon", "https://snl.no/Voltaire"],
+  ["Kant", "Store norske leksikon", "https://snl.no/Immanuel_Kant"],
+  ["Marx og Feuerbach", "Store norske leksikon", "https://snl.no/religion_er_opium_for_folket"],
+  ["Freud", "Internet Encyclopedia of Philosophy (engelsk)", "https://iep.utm.edu/freud-r/"],
+  ["Dawkins", "Store norske leksikon", "https://snl.no/Richard_Dawkins"],
+  ["Innenfra og utenfra", "læreboka Unibok 10, kapittel 1"],
+  ["Tankene til tenkerne er forenklet. Bare setningen om opium er et sitat. De andre utsagnene", "funnet på til spillet"],
+];
+
+lagSpill({ nokkel: "lure6", forste: "koen", ny: { forst: null, igjen: null },
+bygg: ({ s, vis, til, humor, stein, nederst, kort, knapper, velg, sporsmal, prove, forklar, slutt }) => ({
+  koen() {
+    vis(`${kort({ fra: "Du ser dette gjennom et vindu", t: START })}<p class="stor">Hva er det som skjer?</p>${knapper([["mat", "De får en liten smaksprøve"], ["mer", "Noe som betyr mye for dem"], ["vet", "Aner ikke"]])}`);
+    velg((v) => { s.forst = v; stein(); til("inn"); });
+  },
+  inn() {
+    const t = { mat: "Smaksprøve var ikke dumt, ut fra det du så. Men hør hva en av dem i køen sier.", mer: "Godt sett. Hør hva en av dem i køen sier.", vet: "Det er vanskelig å se utenfra. Hør hva en av dem i køen sier." }[s.forst];
+    vis(`<h1>Gå inn døra</h1><p class="stor">${t}</p>${kort({ fra: "En i køen", t: INNE })}<p class="stor">Begge beskrivelsene er sanne. Det var brillene som var forskjellige.</p>`);
+    humor("glad");
+    nederst("Videre", () => til("verktoy"));
+  },
+  verktoy() {
+    vis(`<h1>Du fikk to par briller</h1><div class="verktoy"><div class="to"><div><b>Innenfra</b>Hva betyr det for den som tror?</div><div><b>Utenfra</b>Hva ser en som ikke selv deltar?</div></div></div><p class="stor"><b>Målet på dette nivået:</b> Du skal kunne bruke begge brillene, og forklare hva religionskritikk er og hvordan den har forandret seg.</p>`);
+    nederst("Prøv brillene", () => til("sorter"));
+  },
+  sorter: () => sporsmal(SORTER[s.i], "Hvilke briller er dette?", BRILLER, () => (s.i ? til("kritikk") : til("sorter", 1))),
+  kritikk() {
+    if (s.i === 0 && !s.lest) {
+      vis(`<h1>Nå blir det kritisk</h1><p class="stor"><b>Religionskritikk</b> er å undersøke og vurdere det en religion lærer, gjør og bestemmer. Det er ikke det samme som å angripe dem som tror.</p><p class="stor">Kritikken kan også komme innenfra eller utenfra. Ser du forskjellen?</p>`);
+      nederst("Hør på tre stemmer", () => { s.lest = true; til("kritikk"); });
+      return;
+    }
+    sporsmal(KRITIKK[s.i], "Hvor kommer kritikken fra?", BRILLER, () => (s.i === KRITIKK.length - 1 ? til("reise") : til("kritikk", s.i + 1)));
+  },
+  reise() {
+    vis(`<h1>Bli med på en tidsreise</h1><p class="stor">Du skal møte seks tenkere, fra 1700-tallet til i dag. Alle spurte om religion, men de spurte ikke om det samme.</p><p class="stor"><b>Følg med på dette:</b> Hvordan forandrer spørsmålet seg?</p>`);
+    nederst("Reis til 1700-tallet", () => til("tenker"));
+  },
+  tenker() {
+    const q = TENKERE[s.i];
+    sporsmal(q, q.sp, q.valg, () => (s.i === TENKERE.length - 1 ? til("prove") : til("tenker", s.i + 1)));
+  },
+  prove: () => prove({ tittel: "Nå må du klare deg selv", tekst: "Fire elever har lånt hver sin tenker. Hvem snakker?", linjer: LINJER,
+    ros: "<b>Alle fire.</b> Samme tema, men helt ulike spørsmål.", videre: () => til("igjen") }),
+  igjen() {
+    vis(`${kort({ fra: "I kantina", t: "En i klassen lukker øynene og folder hendene før maten. Du har aldri lagt merke til det før." })}<p class="stor">Hva gjør du?</p>${knapper([["rart", "Sier at det ser rart ut"], ["spor", "Spør hva det betyr"], ["stille", "Sier ingenting"]])}`);
+    velg((v) => { s.igjen = v; til("speil"); });
+  },
+  speil() {
+    const [h, t] = s.igjen === "spor" ? ["Du ber om å få låne brillene", "Nå kan du få vite noe du ikke kan se utenfra. Du trenger ikke å være enig for å forstå."]
+      : s.igjen === "rart" ? ["Det er utenfra-brillene", "Mye ser rart ut utenfra, også det du selv gjør. Hva kunne du spurt om i stedet?"]
+      : ["Det er også greit", "Alle har rett til å spise i fred. Lurer du på det, kan du spørre vennlig en annen gang."];
+    vis(`<h1>${h}</h1><p class="stor">${t}</p>`);
+    nederst("Videre", () => til("forklar"));
+  },
+  forklar: () => forklar(MAL, FORKLAR, () => til("snakk")),
+  snakk() {
+    vis(`<h1>Gjør det vanlige rart</h1><p class="stor">Legg fra deg skjermen litt, og snu deg til en i klassen.</p><div class="verktoy"><div class="to"><div><b>Først utenfra</b>Beskriv noe dere gjør i Norge, som om du kom fra en annen planet. For eksempel: «En gang i året går de i gata og roper mens de vifter med tøystykker.»</div><div><b>Så innenfra</b>Den andre gjetter hva det er, og forteller hva det betyr for dem som er med.</div></div></div><p class="stor">Bytt roller. Hva mistet dere i den første beskrivelsen?</p>`);
+    nederst("Vi har gjort det", () => { stein(); til("slutt"); });
+  },
+  slutt: () => slutt({ mal: MAL, laert: LAERT, kan: KAN, kilder: KILDER }),
+}) });
+</script>
+</body>
+</html>

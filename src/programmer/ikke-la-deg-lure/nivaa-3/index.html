@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Ikke la deg lure – nivå 3: Trippelfilteret</title>
+<meta name="description" content="Et spill om kritisk tenkning. Nivå 3: Trippelfilteret.">
+<link rel="stylesheet" href="../felles.css">
+</head>
+<body>
+<header><b>Nivå 3: Trippelfilteret</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Muren din"></svg></footer>
+<script src="../felles.js"></script>
+<script>
+/* Innholdet: endre tekst og meldinger her. Reglene for spillet ligger i ../felles.js */
+
+const MAL = "Jeg kan forklare hvordan Sokrates’ metode og trippelfiltertesten fungerer.";
+
+const RYKTE = { fra: "Melding fra en venn", t: "Hørt om han nye i parallellklassen? Han ble kastet ut av den gamle skolen sin! Ikke si at det kom fra meg." };
+const HANDLING = [["send", "Sende den videre"], ["stopp", "La den ligge"], ["spor", "Spørre hvordan vennen vet det"]];
+
+// Verktøyet: ett filter om gangen, brukt på det samme ryktet
+const FILTRE = [
+  { navn: "Er det sant?", rett: "vet", valg: [["ja", "Ja"], ["nei", "Nei"], ["vet", "Det vet jeg ikke"]],
+    hinter: { ja: "Du vet nå at det var feil. Men hva kunne du vite da du fikk meldingen?", nei: "Nå vet du det. Men hva kunne du vite da du fikk meldingen?" },
+    ros: "Da du fikk meldingen, visste du det ikke. Vennen ville til og med skjule hvor det kom fra. Dette er <b>sannhetsfilteret</b>." },
+  { navn: "Er det godt?", rett: "nei", valg: [["ja", "Ja"], ["nei", "Nei"]],
+    hint: "Hvordan ville han nye hatt det hvis han leste meldingen?",
+    ros: "Nei. Det kan skade ham, og han får ikke svare for seg. Dette er <b>godhetsfilteret</b>." },
+  { navn: "Er det nyttig?", rett: "nei", valg: [["ja", "Ja"], ["nei", "Nei"]],
+    hint: "Hvem får det bedre av å vite dette?",
+    ros: "Nei. Ingen trenger å vite det, og det hjelper ingen. Dette er <b>nyttefilteret</b>." },
+];
+
+// Samtalen: Hva ville Sokrates spurt om?
+const SAMTALE = [
+  { sier: "Alle vet at han nye er farlig.", rett: "c",
+    valg: [["a", "«Slutt å tulle!»"], ["b", "«Du tror på alt, du.»"], ["c", "«Hvordan vet du det?»"]],
+    hinter: { a: "Da stopper samtalen. Hvilken replikk får vennen til å tenke selv?", b: "Da blir vennen sur, og dere finner ikke ut noe. Hvilken replikk er et åpent spørsmål?" },
+    ros: "Et åpent spørsmål. Du sier ikke at vennen tar feil. Du ber om grunnen." },
+  { sier: "Nina sa det.", rett: "a",
+    valg: [["a", "«Hvordan vet Nina det?»"], ["b", "«Nina lyver alltid.»"], ["c", "«Å, da stemmer det nok.»"]],
+    hinter: { b: "Det er et angrep på Nina. Det sier ingenting om han nye. Hva kan du spørre om?", c: "Nå slutter du å spørre. Vet du egentlig noe mer om han nye?" },
+    ros: "Svaret ble møtt med et nytt spørsmål. Vennen svarer: «Hun hadde hørt det av noen. Nei, egentlig vet vi jo ikke.»" },
+];
+
+const FILTERVALG = [["sant", "Sannhet"], ["godt", "Godhet"], ["nyttig", "Nytte"], ["ingen", "Ingen, den slipper gjennom"]];
+// Fem meldinger: Hvilket filter stopper den?
+const SAKER = [
+  { fra: "Innlegg med mange delinger", t: "Butikkene har sluttet å selge påskeegg fordi de er mot kristne høytider!", rett: "sant",
+    hint: "Kunne du sjekket dette i butikken?",
+    ros: "Sannhetsfilteret. Ryktet har gått i sosiale medier, men det stemmer ikke. Den som blir sint, deler fort og sjekker sjelden." },
+  { fra: "I klassechatten", t: "Se! Et ekte bilde av læreren vår som sover med åpen munn på bussen.", rett: "godt",
+    hint: "Bildet er ekte. Men ville du delt det hvis læreren sto ved siden av deg?",
+    ros: "Godhetsfilteret. At noe er sant, er ikke nok. Det kan fortsatt såre." },
+  { fra: "I klassechatten klokka 23.40", t: "Tallerkenene i kantina er 23 centimeter brede. Jeg har målt.", rett: "nyttig",
+    hint: "Det er sant, og det skader ingen. Hva er igjen?",
+    ros: "Nyttefilteret. Sant og ufarlig, men 25 stykker trenger ikke å bli vekket av det." },
+  { fra: "Fra skolen", t: "Brannalarmen går i morgen klokka ti. Det er bare en øvelse.", rett: "ingen",
+    hint: "Hvem har sendt den, og hvem får bruk for den?",
+    ros: "Den slipper gjennom. Skolen vet det selv, det skader ingen, og det er nyttig å vite." },
+];
+// Et viktig unntak: noe vondt som likevel må sies
+const UNNTAK = { fra: "Du har sett det selv", t: "En i klassen blir mobbet i en gruppechat.", rett: "voksen",
+  hinter: { alle: "Hjelper det den som blir mobbet, at alle får vite det?", ingen: "Det er vondt, men er det unyttig å si fra? Hvem kan hjelpe?" },
+  ros: "Riktig. Det er sant, og det hjelper å si det til <b>den rette</b>. Filteret skal stoppe rykter, ikke viktige ting." };
+
+// Prøven
+const INNLEGG = { fra: "Video med 48 000 visninger", t: "SJOKK! Forskere har bevist at religiøse er mindre intelligente. DEL hvis du tør!" };
+const LINJER = [
+  { t: "Er det sant?", rett: "vet", valg: [["ja", "Ja"], ["vet", "Vet ikke ennå"]], hint: "Har du sett hvilke forskere det er snakk om?" },
+  { t: "Er det godt?", rett: "nei", valg: [["ja", "Ja"], ["nei", "Nei, det kan skade"]], hint: "Tenk på en klassekamerat som er religiøs og ser videoen." },
+  { t: "Er det nyttig å dele?", rett: "nei", valg: [["ja", "Ja"], ["nei", "Nei"]], hint: "Hva ønsker den som skriver «DEL hvis du tør»?" },
+];
+
+const FORKLAR = [
+  { t: "Sokrates var en gresk filosof som fant opp trippelfilteret. Det handler om å ikke spre rykter.",
+    hint: "Dette er tynt. Filteret ble laget av andre, lenge etter Sokrates. Og hvordan fungerer det?" },
+  { t: "Sokrates stilte spørsmål, og svarene møtte han med nye spørsmål. Slik fant folk ut hva de egentlig visste. Trippelfilteret er laget senere og bruker samme idé: Er det sant, godt og nyttig? Får jeg et rykte om en på skolen, spør jeg først hvordan noen vet det. Vet jeg ikke om det er sant, og det kan skade, deler jeg det ikke.",
+    rett: true, ros: "Dette svarer på hele læringsmålet: Det forklarer <b>metoden</b> og <b>de tre filtrene</b>, og det viser med et <b>eksempel</b> hvordan de brukes." },
+  { t: "Trippelfilteret er tre spørsmål: Er det sant? Er det godt? Er det nyttig? Hvis noen sender meg et rykte, kan jeg bruke spørsmålene før jeg deler det.",
+    hint: "Dette er et godt svar om filteret. Men læringsmålet har to deler. Hva med Sokrates’ metode?" },
+];
+
+const LAERT = [
+  ["Sokrates’ metode", "Still et spørsmål, hør på svaret, og still et nytt spørsmål. Da oppdager vi hva vi vet, og hva vi bare tror.", () => "«Hvordan vet du det?» fikk vennen til å si: «Egentlig vet vi jo ikke.»"],
+  ["Er det sant?", "Hvor kommer det fra, og kan det sjekkes et annet sted? «Vet ikke» er et godt svar.", () => "Ingen visste hvor ryktet om han nye kom fra."],
+  ["Er det godt?", "Kan det skade noen? Ville du sagt det med personen til stede?", () => "Bildet av læreren var ekte, men det kunne såre."],
+  ["Er det nyttig?", "Hjelper det noen å vite det? Hvem er den rette å si det til?", () => "Mobbingen måtte sies, men til en voksen og ikke til alle."],
+  ["Hvor kommer filteret fra?", "Noen har laget trippelfilteret senere, med inspirasjon fra Sokrates. Selv skrev han ingenting.", () => "Et av svarene du kunne velge, sa at Sokrates fant det opp. Det var feil."],
+];
+
+const KAN = {
+  nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.",
+  vei: "Se bort fra skjermen. Si de tre spørsmålene høyt, og forklar hva Sokrates gjorde når han fikk et svar. Der du stopper opp, er det du må øve på.",
+  ja: "Test deg selv: Finn noe du har fått tilsendt eller sett denne uka. Kjør det gjennom filteret, og forklar hva du kom fram til.",
+};
+
+const KILDER = [
+  ["Sokrates", "Store norske leksikon", "https://snl.no/Sokrates"],
+  ["Trippelfilteret og ryktet om påskeegg", "læreboka Unibok 10, kapittel 1"],
+  ["Ryktet om han nye, og de andre meldingene", "funnet på til spillet"],
+];
+
+/* Spillet, steg for steg */
+lagSpill({ nokkel: "lure3", forste: "melding", ny: { forst: null, igjen: null },
+bygg: ({ s, scene, vis, til, humor, stein, nederst, kort, knapper, velg, sporsmal, prove, forklar, slutt }) => ({
+  melding() {
+    vis(`${kort(RYKTE)}<p class="stor">Hva gjør du?</p>${knapper(HANDLING)}`);
+    velg((v) => { s.forst = v; stein(); til("spredning"); });
+  },
+  spredning() {
+    const start = { send: "Du sendte den til tre. Se hva som skjer hvis alle gjør som deg.", stopp: "Den stoppet hos deg. Se hva som skjer hvis andre sender den til tre hver.", spor: "Bra spørsmål. Imens sender andre den til tre hver. Se hva som skjer." }[s.forst];
+    vis(`<h1>Ryktet har fått bein</h1><p class="stor" id="tekst">${start}</p><div class="prikker" role="img" aria-label="Personer som har hørt ryktet">${"<i></i>".repeat(40)}</div><p class="stor" aria-live="polite" id="antall">1 person kjenner ryktet.</p>`);
+    const p = [...scene.querySelectorAll(".prikker i")], antall = [1, 4, 13, 40];
+    let runde = 0;
+    const tegn = () => p.forEach((e, n) => e.classList.toggle("pa", n < antall[runde]));
+    tegn();
+    nederst("Én runde til", () => {
+      runde++; tegn();
+      scene.querySelector("#antall").textContent = `${antall[runde]} personer kjenner ryktet.`;
+      if (runde < 3) return;
+      humor("lurer");
+      scene.querySelector("#antall").innerHTML = "40 personer kjenner ryktet. <b>Men det var ikke sant.</b> Familien flyttet fordi moren fikk ny jobb. Hvor mange av de 40 får vite det?";
+      scene.querySelector(".videre").remove();
+      nederst("Videre", () => til("filter"));
+      scene.querySelector(".videre").focus({ preventScroll: true });
+      scene.querySelector(".videre").scrollIntoView({ block: "nearest" });
+    });
+  },
+  filter() {
+    const f = FILTRE[s.i];
+    sporsmal(f, `Spørsmål ${s.i + 1} av 3: <b>${f.navn}</b>`, f.valg, () => (s.i === 2 ? til("verktoy") : til("filter", s.i + 1)), kort(RYKTE));
+  },
+  verktoy() {
+    vis(`<h1>Du fikk trippelfilteret</h1><p class="stor">Tre spørsmål før du tror på noe, og før du deler det.</p><div class="verktoy"><div class="to"><div><b>Sant?</b>Hvordan vet jeg det?</div><div><b>Godt?</b>Kan det skade noen?</div><div><b>Nyttig?</b>Hjelper det noen?</div></div></div><p class="stor"><b>Målet på dette nivået:</b> Du skal kunne forklare hvordan filteret virker, og hvordan Sokrates brukte spørsmål. Det var han som ga noen ideen.</p>`);
+    nederst("Møt Sokrates", () => til("sokrates"));
+  },
+  sokrates() {
+    vis(`<h1>Mannen som bare spurte</h1><p class="stor">Sokrates levde i Aten for rundt 2400 år siden. Han ga sjelden svar. Han stilte spørsmål til folk som var skråsikre, helt til de oppdaget hvor lite de visste.</p><p class="stor">Nå skal du gjøre som ham.</p>`);
+    nederst("Start samtalen", () => til("samtale"));
+  },
+  samtale() {
+    const p = SAMTALE[s.i];
+    const for_ = SAMTALE.slice(0, s.i).map((q) => `<p>${q.sier}</p><p class="meg">${q.valg.find(([v]) => v === q.rett)[1].slice(1, -1)}</p>`).join("");
+    sporsmal(p, "Hva ville Sokrates sagt?", p.valg, () => (s.i ? til("saker") : til("samtale", 1)), `<h1>Hva sier du til vennen?</h1><div class="samtale">${for_}<p>${p.sier}</p></div>`);
+  },
+  saker() {
+    const siste = s.i === SAKER.length - 1;
+    sporsmal(SAKER[s.i], "Hvilket filter stopper denne?", FILTERVALG, () => (siste ? til("unntak") : til("saker", s.i + 1)));
+  },
+  unntak() {
+    sporsmal(UNNTAK, "Hva gjør du?", [["alle", "Forteller det til alle"], ["voksen", "Sier det til en voksen"], ["ingen", "Sier ingenting"]], () => til("prove"));
+  },
+  prove: () => prove({
+    tittel: "Nå må du klare deg selv",
+    tekst: "Denne dukker opp på mobilen din. Bruk hele filteret.",
+    foran: kort(INNLEGG), linjer: LINJER,
+    ros: "<b>Alle tre.</b> «Bevist» er et stort ord uten en kilde. Innlegget setter også en hel gruppe i bås, og det vil helst bare bli delt.",
+    videre: () => til("igjen"),
+  }),
+  igjen() {
+    vis(`<h1>Ryktet er tilbake</h1>${kort({ ...RYKTE, fra: "Samme melding, fra en annen venn" })}<p class="stor">Hva gjør du nå?</p>${knapper(HANDLING)}`);
+    velg((v) => { s.igjen = v; til("speil"); });
+  },
+  speil() {
+    const [h, t] = s.igjen === "send" ? ["Kjør den gjennom filteret først", "Du vet ikke om det er sant. Det kan skade, og det hjelper ingen. Ville du sagt det mens han sto der?"]
+      : s.igjen === "spor" ? ["Det ville Sokrates også gjort", s.forst === "send" ? "I starten sendte du ryktet videre. Nå spør du etter grunnen. Da kan det stoppe hos vennen også." : "Når du spør, må vennen tenke selv. Da kan ryktet stoppe hos flere enn deg."]
+      : ["Ryktet stopper hos deg", s.forst === "send" ? "I starten sendte du det videre. Nå lar du det ligge. Vil du stoppe det hos vennen også, kan du spørre: «Hvordan vet du det?»" : "Godt. Vil du stoppe det hos vennen også, kan du spørre: «Hvordan vet du det?»"];
+    vis(`<h1>${h}</h1><p class="stor">${t}</p>`);
+    nederst("Videre", () => til("forklar"));
+  },
+  forklar: () => forklar(MAL, FORKLAR, () => til("snakk")),
+  snakk() {
+    vis(`<h1>Vær Sokrates i ett minutt</h1><p class="stor">Legg fra deg skjermen litt, og snu deg til en i klassen.</p><div class="verktoy"><div class="to"><div><b>Den ene</b>sier noe hen er helt sikker på. For eksempel: «Alle bør ha lekser.»</div><div><b>Den andre</b>får bare stille spørsmål. Start med: «Hvorfor mener du det?»</div></div></div><p class="stor">Bytt etter ett minutt. Snakk til slutt om hva som skjedde: Ble dere like sikre, eller mindre sikre?</p>`);
+    nederst("Vi har gjort det", () => { stein(); til("slutt"); });
+  },
+  slutt: () => slutt({ mal: MAL, laert: LAERT, kan: KAN, kilder: KILDER }),
+}) });
+</script>
+</body>
+</html>

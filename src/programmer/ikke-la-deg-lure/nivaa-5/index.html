@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Ikke la deg lure – nivå 5: Kildesjekken</title>
+<meta name="description" content="Et spill om kritisk tenkning. Nivå 5: Kildesjekken.">
+<link rel="stylesheet" href="../felles.css">
+</head>
+<body>
+<header><b>Nivå 5: Kildesjekken</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Muren din"></svg></footer>
+<script src="../felles.js"></script>
+<script>
+/* Innholdet: endre tekst og påstander her. Reglene for spillet ligger i ../felles.js */
+
+const MAL = "Jeg kan forklare hva bekreftelsestendens er, og bruke fire spørsmål til å sjekke en kilde.";
+
+// Tallregelen: 2, 4, 6. Regelen er bare at tallene stiger. trygg = passer med det de fleste gjetter
+const TESTER = [
+  { t: "8, 10, 12", ja: true, trygg: true },
+  { t: "6, 4, 2", ja: false },
+  { t: "20, 22, 24", ja: true, trygg: true },
+  { t: "1, 2, 3", ja: true },
+  { t: "5, 10, 50", ja: true },
+];
+
+const OV = [
+  { t: "Du mener at lekser er bortkastet. Nå skal du finne ut om det stemmer. Hva søker du på?", rett: "c",
+    valg: [["a", "«Lekser er bortkastet»"], ["b", "«Hvorfor lekser er dumt»"], ["c", "«Hvilken effekt har lekser?»"]],
+    hinter: { a: "Hva slags treff får du da? Vil noen av dem si deg imot?", b: "Dette søket har allerede bestemt svaret. Hvilket søk er åpent?" },
+    ros: "Det åpne søket kan gi deg både ja og nei. De andre leter bare etter folk som er enige med deg." },
+  { t: "En artikkel sier at yndlingsartisten din har stjålet en låt. Du blir irritert. Hva gjør du?", rett: "b",
+    valg: [["a", "Hopper over den, den er sikkert falsk"], ["b", "Sjekker den like nøye som en jeg liker"], ["c", "Tror på den, for den er på trykk"]],
+    hinter: { a: "Ville du hoppet over en artikkel som skrøt av artisten?", c: "At noe står i en artikkel, er ikke nok. Hva kan du gjøre?" },
+    ros: "Det er rettferdig. Vi sjekker ofte strengt det vi misliker, og slapt det vi liker." },
+];
+
+const SITAT = { fra: "Bilde med 12 000 likerklikk", t: "«Jeg er uenig i det du sier, men jeg vil til døden forsvare din rett til å si det.» Voltaire" };
+
+// Fire spor. Eleven åpner ett om gangen.
+const SPOR = [
+  { navn: "Hvem", sp: "Hvem står bak bildet?", spor: "Kontoen heter «Dagens visdom». Det står ikke hvem som driver den.", rett: "ukjent",
+    valg: [["voltaire", "Voltaire"], ["ukjent", "Det får jeg ikke vite"], ["ekspert", "En ekspert på Voltaire"]],
+    hint: "Les hva som står om kontoen, og ikke hva du håper.",
+    ros: "Når avsenderen er skjult, må du sjekke ekstra godt." },
+  { navn: "Hvorfor", sp: "Hvorfor er det laget?", spor: "Under bildet står det: «Følg oss! Kjøp plakaten for 199 kroner.»", rett: "selge",
+    valg: [["laere", "For å lære meg historie"], ["selge", "For å få følgere og selge"], ["advare", "For å advare meg"]],
+    hint: "Hva ber de deg om å gjøre?",
+    ros: "Det gjør ikke sitatet falskt. Men de tjener på at det er fint, ikke på at det er riktig." },
+  { navn: "Når", sp: "Når kom setningen?", spor: "Voltaire døde i 1778. Den eldste boka noen har funnet setningen i, kom ut i 1906.", rett: "etter",
+    valg: [["mens", "Mens Voltaire levde"], ["etter", "Over hundre år etter at han døde"], ["ukjent", "Det går ikke an å si noe om"]],
+    hint: "Regn ut hvor mange år det er fra 1778 til 1906.",
+    ros: "Det er 128 år. Nå begynner det å bli rart." },
+  { navn: "Hvor", sp: "Hvor er beviset?", spor: "Boka fra 1906 er skrevet av Evelyn Beatrice Hall. Hun ville forklare hvordan Voltaire tenkte, og brukte sine egne ord.", rett: "hall",
+    valg: [["voltaire", "Voltaire skrev setningen"], ["hall", "Hall skrev setningen"], ["ingen", "Ingen skrev den"]],
+    hint: "Hvem sine ord står i boka?",
+    ros: "Der er svaret. Hall satte setningen i anførselstegn, og folk trodde at det var et sitat." },
+];
+
+const FIRE = [["hvem", "Hvem står bak?"], ["hvorfor", "Hvorfor er det laget?"], ["nar", "Når er det fra?"], ["hvor", "Hvor er beviset?"]];
+const SAKER = [
+  { fra: "Bilde delt i dag", t: "Se på oversvømmelsen! Dette skjer akkurat nå!", under: "Bildet er ekte, men det er femten år gammelt.", rett: "nar",
+    hint: "Bildet er ekte. Hva er det da som ikke stemmer?", ros: "Et ekte bilde kan også lure deg, når det er satt inn i feil tid." },
+  { fra: "Anonym konto", t: "Muslimer har ikke lov til å bruke håndsprit!", under: "Innlegget viser ikke til noen ting.", rett: "hvor",
+    hint: "Hva mangler når noen bare sier det?", ros: "Beviset mangler, og påstanden er feil. Forbudet handler om å drikke alkohol, og mange muslimer bruker håndsprit. Se også hvem som blir satt i bås." },
+  { fra: "Svar fra en KI", t: "Voltaire skrev dette i et brev i 1763.", under: "Svaret høres sikkert ut, men viser ikke til noe brev.", rett: "hvor",
+    hint: "Hva ville du bedt om å få se?", ros: "En KI kan svare helt sikkert og likevel ta feil. Be om kilden, og åpne den selv." },
+];
+
+const INNLEGG = { fra: "Sponset innlegg fra Rosinkompaniet", t: "Ny studie: Rosiner gir 40 prosent bedre hukommelse! Bestill din skoleeske i dag." };
+const LINJER = [
+  { t: "Hvem står bak?", rett: "selger", valg: [["forsker", "En forsker"], ["selger", "En som selger rosiner"]], hint: "Se hva som står over innlegget." },
+  { t: "Hvorfor er det laget?", rett: "selge", valg: [["info", "For å informere"], ["selge", "For å selge"]], hint: "Hva ber de deg om å gjøre til slutt?" },
+  { t: "Når er studien fra?", rett: "ukjent", valg: [["i ar", "I år"], ["ukjent", "Det står ikke"]], hint: "«Ny» er ikke en dato." },
+  { t: "Hvor er beviset?", rett: "mangler", valg: [["studie", "I studien"], ["mangler", "Det mangler"]], hint: "Kan du finne studien og lese den?" },
+];
+
+const IGJEN = { fra: "Bilde med 30 000 likerklikk", t: "«Den som aldri gjør lekser, blir et geni.» Albert Einstein" };
+
+const FORKLAR = [
+  { t: "Bekreftelsestendens er at jeg legger mest merke til det som passer med det jeg allerede tror. Derfor må jeg være ekstra nøye når jeg er enig. Da spør jeg hvem som står bak, hvorfor det er laget, når det er fra, og hvor beviset er. Sitatet fra Voltaire falt på de to siste, for det dukket opp i en bok av en annen i 1906.",
+    rett: true, ros: "Dette svarer på hele læringsmålet: Det <b>forklarer</b> fella, bruker <b>de fire spørsmålene</b> og viser det med et <b>eksempel</b>." },
+  { t: "Man må sjekke kilder på internett, for det er mye falskt der. Man bør bruke kjente nettsider.",
+    hint: "Dette er tynt. Hvordan sjekker du? Og hva er bekreftelsestendens?" },
+  { t: "Jeg spør hvem som står bak, hvorfor det er laget, når det er fra, og hvor beviset er. Rosinreklamen hadde ikke noe bevis.",
+    hint: "Du kan de fire spørsmålene. Men læringsmålet har to deler. Hva med fella i ditt eget hode?" },
+];
+
+const LAERT = [
+  ["Bekreftelsestendens", "Vi legger mest merke til det som passer med det vi allerede tror. Det gjelder alle.", (s) => s.trygge > 1 ? "Du testet begge rekkene som lignet mest på 2, 4, 6. De ga deg bare ja." : "2, 4, 6 så ut som partall. De tryggeste testene hadde bare gitt deg ja."],
+  ["Motgiften", "Let etter det som kan vise at du tar feil. Spør: Hva ville fått meg til å endre mening?", () => "Å søke på «Hvilken effekt har lekser?» kan gi deg både ja og nei."],
+  ["Hvem og hvorfor", "Finn ut hvem som står bak, og hva de vil ha deg til å gjøre.", () => "«Dagens visdom» solgte plakater. Rosinkompaniet solgte rosiner."],
+  ["Når og hvor", "Finn ut når det er fra, og let etter beviset. Følg sporet helt tilbake til den som sa det først.", () => "Sitatet er fra 1906, og det er Hall som skrev det."],
+  ["Fella og kilden henger sammen", "Du sjekker dårligst når du er enig. Derfor trenger du spørsmålene mest da.", () => "Sitatet er klokt og fint. Det var derfor det var så lett å tro på."],
+];
+
+const KAN = {
+  nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.",
+  vei: "Se bort fra skjermen. Si de fire spørsmålene, og forklar hvorfor du sjekker dårligst når du er enig. Der du stopper opp, er det du må øve på.",
+  ja: "Test deg selv: Finn et sitat på nettet som du liker. Klarer du å finne ut hvor det kommer fra?",
+};
+
+const KILDER = [
+  ["Sitatet", "Quote Investigator (engelsk)", "https://quoteinvestigator.com/2015/06/01/defend-say/"],
+  ["Tallregelen er laget etter et kjent forsøk av psykologen Peter Wason", "Store norske leksikon", "https://snl.no/bekreftelsestendens"],
+  ["Håndsprit", "Full Fact (engelsk)", "https://fullfact.org/health/leicester-covid-outbreak-islam/"],
+  ["Einstein-sitatet, rosinene og de andre meldingene", "funnet på til spillet"],
+];
+
+lagSpill({ nokkel: "lure5", forste: "regel", ny: { testet: [], trygge: 0, gjett: null, forst: null, igjen: null },
+bygg: ({ s, scene, lagre, vis, til, humor, stein, nederst, kort, knapper, velg, SVAR, sporsmal, prove, forklar, slutt }) => ({
+  regel() {
+    vis(`<div class="kort"><p>2, 4, 6</p></div><p class="stor">Jeg har en hemmelig regel, og disse tallene følger den. <b>Velg tre rekker du vil teste.</b> Så gjetter du regelen.</p><div class="valg">${TESTER.map((q, n) => `<button data-v="${n}"><span>${q.t}</span><small></small></button>`).join("")}</div>`);
+    const alle = [...scene.querySelectorAll(".valg button")];
+    const tegn = () => {
+      alle.forEach((b, n) => { if (s.testet.includes(n)) { b.disabled = true; b.classList.add("testet"); b.lastChild.textContent = TESTER[n].ja ? "Ja, følger regelen" : "Nei, følger den ikke"; } });
+      if (s.testet.length < 3) return;
+      alle.forEach((b) => (b.disabled = true));
+      if (!scene.querySelector(".videre")) { nederst("Gjett regelen", () => til("gjett")); const v = scene.querySelector(".videre"); v.focus({ preventScroll: true }); v.scrollIntoView({ block: "nearest" }); }
+    };
+    velg((v) => { s.testet = [...s.testet, +v]; s.trygge = s.testet.filter((n) => TESTER[n].trygg).length; lagre(); tegn(); });
+    tegn();
+  },
+  gjett() {
+    vis(`<h1>Hva er regelen?</h1><p class="stor">Du testet ${s.testet.map((n) => `<b>${TESTER[n].t}</b> (${TESTER[n].ja ? "ja" : "nei"})`).join(", ").replace(/, (?=<b>[^<]*<\/b>[^<]*$)/, " og ")}.</p>${knapper([["to", "Tallene øker med to"], ["stiger", "Tallene blir større og større"], ["vet", "Jeg vet ikke sikkert ennå"]])}`);
+    velg((v) => { s.gjett = v; stein(); til("fella"); });
+  },
+  fella() {
+    const h = { to: "Ikke helt", stiger: "Det var regelen!", vet: "Et ærlig svar" }[s.gjett];
+    const t = s.trygge > 1 ? "Du valgte begge rekkene som ligner mest på 2, 4, 6. Slike tester gir bare ja. Du blir sikrere, men du vet ikke mer."
+      : s.trygge === 1 ? "Du testet noe som kunne gå galt. Det er de testene som lærer deg noe."
+      : "Du styrte unna de tryggeste testene. De fleste velger dem, og da får de bare ja.";
+    vis(`<h1>${h}</h1><p class="stor">Regelen var bare at hvert tall er større enn det forrige. 1, 2, 3 følger den, og 5, 10, 50 også.</p><p class="stor">${t}</p><div class="verktoy"><div class="to"><div><b>Bekreftelsestendens</b>Vi leter etter det som passer med det vi allerede tror.</div><div><b>Motgiften</b>Spør: Hva ville fått meg til å endre mening?</div></div></div><p class="stor"><b>Målet på dette nivået:</b> Du skal kunne forklare denne fella, og sjekke en kilde med fire spørsmål.</p>`);
+    humor(s.gjett === "to" ? "lurer" : "glad");
+    nederst("Bruk motgiften", () => til("ov"));
+  },
+  ov: () => sporsmal(OV[s.i], "Hva er lurest?", OV[s.i].valg, () => (s.i ? til("sitat") : til("ov", 1)), `<h1>${OV[s.i].t}</h1>`),
+  sitat() {
+    vis(`${kort(SITAT)}<p class="stor">Du skal ha en presentasjon om ytringsfrihet, og dette passer perfekt. Bruker du det?</p>${knapper([["ja", "Ja, det er jo kjempebra"], ["nei", "Nei"], ["sjekk", "Jeg vil sjekke det først"]])}`);
+    velg((v) => { s.forst = v; stein(); til("spor"); });
+  },
+  spor() {
+    const q = SPOR[s.i];
+    sporsmal(q, q.sp, q.valg, () => (s.i === 3 ? til("falskt") : til("spor", s.i + 1)),
+      `<h1>Spor ${s.i + 1} av 4: ${q.navn}?</h1><div class="kort melding"><small>Du finner dette</small><p>${q.spor}</p></div>`);
+  },
+  falskt() {
+    const t = { ja: "Du ville brukt det med en gang. Det er lett når sitatet er bra.", nei: "Du sa nei. Nå har du en grunn også.", sjekk: "Du ville sjekke først, og det lønte seg." }[s.forst];
+    vis(`<h1>Voltaire sa det aldri</h1><p class="stor">${t} Setningen har blitt delt som et Voltaire-sitat i snart hundre år.</p><div class="verktoy"><div class="to"><div><b>Hvem</b>står bak?</div><div><b>Hvorfor</b>er det laget?</div><div><b>Når</b>er det fra?</div><div><b>Hvor</b>er beviset?</div></div></div><p class="stor">Du kan fortsatt bruke setningen. Men da må du skrive at det var Evelyn Beatrice Hall som skrev den.</p>`);
+    nederst("Bruk de fire spørsmålene", () => til("saker"));
+  },
+  saker() {
+    const q = SAKER[s.i];
+    sporsmal(q, "Hvilket spørsmål avslører denne?", FIRE, () => (s.i === SAKER.length - 1 ? til("prove") : til("saker", s.i + 1)), `${kort(q)}<p class="stor">${q.under}</p>`);
+  },
+  prove: () => prove({ tittel: "Nå må du klare deg selv", tekst: "Bruk alle fire spørsmålene på denne.", foran: kort(INNLEGG), linjer: LINJER,
+    ros: "<b>Fire av fire.</b> Kanskje er rosiner bra for deg. Men dette innlegget har ikke vist det.", videre: () => til("igjen") }),
+  igjen() {
+    vis(`${kort(IGJEN)}<p class="stor">Du har ikke gjort leksene. Hva gjør du med denne?</p>${knapper([["ja", "Deler den!"], ["nei", "Lar den ligge"], ["sjekk", "Leter etter hvor det står"]])}`);
+    velg((v) => { s.igjen = v; til("speil"); });
+  },
+  speil() {
+    const [h, t] = s.igjen === "sjekk" ? ["Du følger sporet", "Du lette selv om sitatet passet deg godt. Det er nettopp da det er vanskeligst."]
+      : s.igjen === "nei" ? ["Den stopper hos deg", "Bra. Vil du være helt sikker, kan du spørre: Hvor er beviset?"]
+      : ["Fella slo igjen", "Det passet jo så godt! Men hvor er beviset?"];
+    vis(`<h1>${h}</h1><p class="stor">${t}</p><p class="stor">Einstein har aldri sagt dette. Vi fant det på.</p>`);
+    nederst("Videre", () => til("forklar"));
+  },
+  forklar: () => forklar(MAL, FORKLAR, () => til("snakk")),
+  snakk() {
+    vis(`<h1>Lur en i klassen, og bli avslørt</h1><p class="stor">Legg fra deg skjermen litt, og snu deg til en i klassen.</p><div class="verktoy"><div class="to"><div><b>Den ene</b>sier to ting hen har lest på nettet. Én er sann, og én er funnet på.</div><div><b>Den andre</b>får stille de fire spørsmålene. Så gjetter hen hvilken som er falsk.</div></div></div><p class="stor">Bytt roller. Hvilket av spørsmålene avslørte mest?</p>`);
+    nederst("Vi har gjort det", () => { stein(); til("slutt"); });
+  },
+  slutt: () => slutt({ mal: MAL, laert: LAERT, kan: KAN, kilder: KILDER }),
+}) });
+</script>
+</body>
+</html>

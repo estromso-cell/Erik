@@ -8,4 +8,10 @@
 {%- elif navn == "mur" %}<path class="f" d="M14 40h72v44H14z"/><path d="M14 40h72v44H14zM14 62h72M50 40v22M32 62v22M68 62v22M26 40V20h22v20"/>
 {%- elif navn == "filter" %}<path class="f" d="M14 18h72L60 50v34l-20-10V50z"/><path d="M14 18h72L60 50v34l-20-10V50z"/>
 {%- elif navn == "tanke" %}<path class="f" d="M50 14c22 0 36 12 36 30S72 74 50 74c-4 0-8 0-12-1L22 86V66c-5-5-8-13-8-22 0-18 14-30 36-30z"/><path d="M50 14c22 0 36 12 36 30S72 74 50 74c-4 0-8 0-12-1L22 86V66c-5-5-8-13-8-22 0-18 14-30 36-30zM40 36c0-6 4-10 10-10s10 4 10 9c0 7-10 7-10 14M50 60v.500"/>
+{%- elif navn == "skjold" %}<path class="f" d="M50 12q18 10 34 10 0 46-34 66-34-20-34-66 16 0 34-10z"/><path d="M50 12q18 10 34 10 0 46-34 66-34-20-34-66 16 0 34-10zM36 50l11 11 19-22"/>
+{%- elif navn == "oye" %}<path class="f" d="M8 50q42-52 84 0-42 52-84 0z"/><path d="M8 50q42-52 84 0-42 52-84 0zM50 36a14 14 0 1 0 .1 0z"/>
+{%- elif navn == "lupe" %}<path class="f" d="M42 14a28 28 0 1 0 .1 0z"/><path d="M42 14a28 28 0 1 0 .1 0zM63 63l23 23"/>
+{%- elif navn == "briller" %}<path class="f" d="M27 38a18 18 0 1 0 .1 0zM73 38a18 18 0 1 0 .1 0z"/><path d="M27 38a18 18 0 1 0 .1 0zM73 38a18 18 0 1 0 .1 0zM45 54q5-6 10 0M9 52l4-22M91 52l-4-22"/>
+{%- elif navn == "tid" %}<path class="f" d="M50 12a38 38 0 1 0 .1 0z"/><path d="M50 12a38 38 0 1 0 .1 0zM50 28v23l15 10"/>
+{%- elif navn == "vekt" %}<path class="f" d="M18 28L8 56h20zM82 28L72 56h20z"/><path d="M50 14v70M32 86h36M18 28h64M18 28L8 56h20zM82 28L72 56h20z"/>
 {%- else %}<text x="50" y="70" text-anchor="middle" font-size="60" font-weight="700" fill="currentColor" stroke="none">{{ tittel | first }}</text>{% endif %}</svg>{% endmacro %}

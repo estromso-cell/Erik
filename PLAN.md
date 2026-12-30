@@ -2,16 +2,18 @@
 
 Tre deler med samme innhold: **spillet** der elevene oppdager det, **artiklene** der de kan lese mer, og **presentasjonen** læreren bruker i klassen. Alle tre skal ha samme design, de samme ordene og de samme eksemplene.
 
+Alle nivåene og artiklene er bygget. Presentasjonen gjenstår, og Erik vil ta den til slutt.
+
 | Tema | Læreboka | Spill | Artikkel | Presentasjon |
 |---|---|---|---|---|
-| Tro, vite og mene | s. 6–7 | Nivå 1: bygget | «Å tro og å vite»: skrevet | gjenstår |
-| Å være kritisk og å tenke kritisk | s. 8–14 | ikke plassert ennå | gjenstår | gjenstår |
-| Sokrates og trippelfilteret | s. 16–17 | Nivå 2: bygget | «Tre spørsmål før du deler»: skrevet | gjenstår |
-| Generalisering og elefanten | s. 18–21 | Nivå 3 | gjenstår | gjenstår |
-| Kildekritikk | s. 22 | Nivå 4 | gjenstår | gjenstår |
-| Religionskritikk | s. 24–32 | Nivå 5 | gjenstår | gjenstår |
-| Ytringsfrihet, religionsfrihet, kritikk og hets | s. 34–38 | Nivå 6 | gjenstår | gjenstår |
-| Alt sammen, uten hjelp | hele kapittelet | Finalen | – | gjenstår |
+| Tro, vite og mene | s. 6–7 | Nivå 1: Tro eller vite | Å tro og å vite | gjenstår |
+| Å være kritisk og å tenke kritisk | s. 10–14 | Nivå 2: Å tenke kritisk | Du kan være uenig og likevel nysgjerrig | gjenstår |
+| Sokrates og trippelfilteret | s. 16–17 | Nivå 3: Trippelfilteret | Tre spørsmål før du deler | gjenstår |
+| Mangfold og generalisering | s. 18–21 | Nivå 4: Elefanten | Ingen ser hele elefanten | gjenstår |
+| Bekreftelsestendens og kildekritikk | s. 17 og 21–22 | Nivå 5: Kildesjekken | Sitatet Voltaire aldri sa | gjenstår |
+| Religionskritikk | s. 24–32 | Nivå 6: To par briller | Samme tro, to par briller. Seks tenkere som spurte om Gud | gjenstår |
+| Ytringsfrihet, religionsfrihet, kritikk og hets | s. 34–38 | Nivå 7: Kritikk eller hets | Frihet til å tro, og frihet til å si imot | gjenstår |
+| Hva kritisk tenkning er, alt sammen | s. 8–10 og hele kapittelet | Finalen (nivaa-8) | Hva er kritisk tenkning? | gjenstår |
 
 ## Felles for alt
 
