@@ -1,10 +1,10 @@
 ---
-title: Frihet til å tro, og frihet til å si imot
+title: Kritikk eller hets
 fag: KRLE
 ikon: vekt
 date: 2026-12-30
 tema: Kritisk tenkning
-del: 9
+del: 8
 ingress: Du har lov til å være uenig i en religion. Du har ikke lov til å si hva som helst om dem som tror. Hvor går grensen?
 ---
 
@@ -75,7 +75,7 @@ Her finnes det ingen fasit. Når politiet passer på en slik demonstrasjon, bety
 
 Et godt svar forklarer begge frihetene, sier hvor grensen går, og har et eksempel på hver side av den.
 
-<a class="apne" href="../programmer/ikke-la-deg-lure/nivaa-7/index.html">Spill nivå 7: Kritikk eller hets</a>
+<a class="apne" href="../programmer/ikke-la-deg-lure/nivaa-8/index.html">Spill nivå 8: Kritikk eller hets</a>
 
 ## Kilder
 

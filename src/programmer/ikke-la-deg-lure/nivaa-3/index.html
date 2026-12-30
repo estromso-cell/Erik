@@ -104,7 +104,7 @@ const KILDER = [
 ];
 
 /* Spillet, steg for steg */
-lagSpill({ nokkel: "lure3", forste: "melding", ny: { forst: null, igjen: null },
+lagSpill({ nokkel: "steg3", forste: "melding", ny: { forst: null, igjen: null },
 bygg: ({ s, scene, vis, til, humor, stein, nederst, kort, knapper, velg, sporsmal, prove, forklar, slutt }) => ({
   melding() {
     vis(`${kort(RYKTE)}<p class="stor">Hva gjør du?</p>${knapper(HANDLING)}`);
@@ -124,27 +124,27 @@ bygg: ({ s, scene, vis, til, humor, stein, nederst, kort, knapper, velg, sporsma
       humor("lurer");
       scene.querySelector("#antall").innerHTML = "40 personer kjenner ryktet. <b>Men det var ikke sant.</b> Familien flyttet fordi moren fikk ny jobb. Hvor mange av de 40 får vite det?";
       scene.querySelector(".videre").remove();
-      nederst("Videre", () => til("filter"));
+      nederst("Videre", () => til("sokrates"));
       scene.querySelector(".videre").focus({ preventScroll: true });
       scene.querySelector(".videre").scrollIntoView({ block: "nearest" });
     });
   },
-  filter() {
-    const f = FILTRE[s.i];
-    sporsmal(f, `Spørsmål ${s.i + 1} av 3: <b>${f.navn}</b>`, f.valg, () => (s.i === 2 ? til("verktoy") : til("filter", s.i + 1)), kort(RYKTE));
-  },
-  verktoy() {
-    vis(`<h1>Du fikk trippelfilteret</h1><p class="stor">Tre spørsmål før du tror på noe, og før du deler det.</p><div class="verktoy"><div class="to"><div><b>Sant?</b>Hvordan vet jeg det?</div><div><b>Godt?</b>Kan det skade noen?</div><div><b>Nyttig?</b>Hjelper det noen?</div></div></div><p class="stor"><b>Målet på dette nivået:</b> Du skal kunne forklare hvordan filteret virker, og hvordan Sokrates brukte spørsmål. Det var han som ga noen ideen.</p>`);
-    nederst("Møt Sokrates", () => til("sokrates"));
-  },
   sokrates() {
-    vis(`<h1>Mannen som bare spurte</h1><p class="stor">Sokrates levde i Aten for rundt 2400 år siden. Han ga sjelden svar. Han stilte spørsmål til folk som var skråsikre, helt til de oppdaget hvor lite de visste.</p><p class="stor">Nå skal du gjøre som ham.</p>`);
+    vis(`<h1>Mannen som bare spurte</h1><p class="stor">Sokrates levde i Aten for rundt 2400 år siden. Han ga sjelden svar. Han stilte spørsmål til folk som var skråsikre, helt til de oppdaget hvor lite de visste.</p><p class="stor"><b>Målet på dette nivået:</b> Du skal kunne forklare hvordan Sokrates brukte spørsmål, og hvordan trippelfilteret virker.</p><p class="stor">Vi begynner med å gjøre som ham.</p>`);
     nederst("Start samtalen", () => til("samtale"));
   },
   samtale() {
     const p = SAMTALE[s.i];
     const for_ = SAMTALE.slice(0, s.i).map((q) => `<p>${q.sier}</p><p class="meg">${q.valg.find(([v]) => v === q.rett)[1].slice(1, -1)}</p>`).join("");
-    sporsmal(p, "Hva ville Sokrates sagt?", p.valg, () => (s.i ? til("saker") : til("samtale", 1)), `<h1>Hva sier du til vennen?</h1><div class="samtale">${for_}<p>${p.sier}</p></div>`);
+    sporsmal(p, "Hva ville Sokrates sagt?", p.valg, () => (s.i ? til("filter") : til("samtale", 1)), `<h1>Hva sier du til vennen?</h1><div class="samtale">${for_}<p>${p.sier}</p></div>`);
+  },
+  filter() {
+    const f = FILTRE[s.i];
+    sporsmal(f, `${s.i ? "" : "Sokrates spurte. Her er tre spørsmål til samme rykte. "}Spørsmål ${s.i + 1} av 3: <b>${f.navn}</b>`, f.valg, () => (s.i === 2 ? til("verktoy") : til("filter", s.i + 1)), kort(RYKTE));
+  },
+  verktoy() {
+    vis(`<h1>Du fikk trippelfilteret</h1><p class="stor">Tre spørsmål før du tror på noe, og før du deler det.</p><div class="verktoy"><div class="to"><div><b>Sant?</b>Hvordan vet jeg det?</div><div><b>Godt?</b>Kan det skade noen?</div><div><b>Nyttig?</b>Hjelper det noen?</div></div></div><p class="stor">Sokrates laget det ikke selv. Noen har laget det senere, med ideen fra ham.</p>`);
+    nederst("Bruk filteret", () => til("saker"));
   },
   saker() {
     const siste = s.i === SAKER.length - 1;

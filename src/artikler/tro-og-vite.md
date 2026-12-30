@@ -1,5 +1,5 @@
 ---
-title: Å tro og å vite
+title: Tro eller vite
 fag: KRLE
 ikon: tanke
 date: 2026-12-30
@@ -16,12 +16,6 @@ Så hvordan kan noen være så sikre på noe som er feil?
 
 <p class="viktig">Å være sikker er ikke det samme som å vite.</p>
 
-## Å vite
-
-Når du vet noe, stemmer det, og du har gode grunner. **Grunnene kan andre sjekke.** At ramadan varer i omtrent en måned, vet vi. Du kan slå det opp eller spørre noen som faster.
-
-Legg merke til at påstanden handler om religion. Det betyr ikke at den er tro. Mye om religion kan vi vite.
-
 ## Å tro
 
 Ordet «tro» har to betydninger, og de blandes hele tiden:
@@ -29,7 +23,13 @@ Ordet «tro» har to betydninger, og de blandes hele tiden:
 - **«Jeg tror bussen går åtte.»** Du har ikke sjekket ennå, men du kan gjøre det.
 - **«Jeg tror på Gud.»** Dette handler om tillit og overbevisning. Det kan verken bevises eller motbevises.
 
-Den andre typen er ikke en dårligere utgave av å vite. Mange finner håp og mening i troen sin, og svar på spørsmål som ingen måling kan avgjøre.
+Den andre typen er ikke dårligere, bare annerledes. Mange finner håp og mening i troen sin, og svar på spørsmål som ingen måling kan avgjøre.
+
+## Å vite
+
+Når du vet noe, stemmer det, og du har gode grunner. **Grunnene kan andre sjekke.** At ramadan varer i omtrent en måned, vet vi. Du kan slå det opp eller spørre noen som faster.
+
+Legg merke til at påstanden handler om religion. Det betyr ikke at den er tro. Mye om religion kan vi vite.
 
 ## Å mene
 

@@ -2,18 +2,21 @@
 
 Tre deler med samme innhold: **spillet** der elevene oppdager det, **artiklene** der de kan lese mer, og **presentasjonen** læreren bruker i klassen. Alle tre skal ha samme design, de samme ordene og de samme eksemplene.
 
-Alle nivåene og artiklene er bygget. Presentasjonen gjenstår, og Erik vil ta den til slutt.
+**Grunnprinsipp:** Spill, artikler og presentasjon har samme rekkefølge, samme nummer og samme navn. Rekkefølgen følger den opprinnelige læringsstien. Også inni hvert steg kommer innholdet i samme rekkefølge. Endres den ett sted, endres den overalt.
 
-| Tema | Læreboka | Spill | Artikkel | Presentasjon |
-|---|---|---|---|---|
-| Tro, vite og mene | s. 6–7 | Nivå 1: Tro eller vite | Å tro og å vite | gjenstår |
-| Å være kritisk og å tenke kritisk | s. 10–14 | Nivå 2: Å tenke kritisk | Du kan være uenig og likevel nysgjerrig | gjenstår |
-| Sokrates og trippelfilteret | s. 16–17 | Nivå 3: Trippelfilteret | Tre spørsmål før du deler | gjenstår |
-| Mangfold og generalisering | s. 18–21 | Nivå 4: Elefanten | Ingen ser hele elefanten | gjenstår |
-| Bekreftelsestendens og kildekritikk | s. 17 og 21–22 | Nivå 5: Kildesjekken | Sitatet Voltaire aldri sa | gjenstår |
-| Religionskritikk | s. 24–32 | Nivå 6: To par briller | Samme tro, to par briller. Seks tenkere som spurte om Gud | gjenstår |
-| Ytringsfrihet, religionsfrihet, kritikk og hets | s. 34–38 | Nivå 7: Kritikk eller hets | Frihet til å tro, og frihet til å si imot | gjenstår |
-| Hva kritisk tenkning er, alt sammen | s. 8–10 og hele kapittelet | Finalen (nivaa-8) | Hva er kritisk tenkning? | gjenstår |
+Alle nivåene og artiklene er bygget. Presentasjonen gjenstår. Den tas til slutt fordi den er den røde tråden på storskjermen og skal bygge på de andre.
+
+| Steg | Navn (likt i alle ressursene) | Læringsstien og læreboka | Rekkefølgen inni steget |
+|---|---|---|---|
+| 1 | Tro eller vite | Del 1, s. 6–7 | tro → vite → mene → hvorfor det er viktig |
+| 2 | Å tenke kritisk | Del 2, s. 8–14 | hva kritisk tenkning er → fire steg → være eller tenke kritisk → åpne spørsmål → forsvarsverket |
+| 3 | Trippelfilteret | Del 3, s. 16–17 | ryktet → Sokrates → filteret → hvem laget det |
+| 4 | Kildesjekken | Del 3, s. 17 og 21–22 | bekreftelsestendens → søk → Voltaire-sitatet → fire spørsmål → rykter og KI |
+| 5 | Elefanten | Del 3, s. 18–21 | elefanten → mangfold → generalisering → reparere setninger |
+| 6 | To par briller | Del 4, s. 24–25 | nattverd → innenfra og utenfra → religionskritikk → ateist og agnostiker → Copernicus |
+| 7 | Seks tenkere | Del 4, s. 26–32 | La Barre → Voltaire → Kant → Feuerbach → Marx → Freud → Dawkins → tro og vitenskap |
+| 8 | Kritikk eller hets | Del 5, s. 34–38 | to kommentarer → to friheter → kritikk eller hets → Wergeland → når friheter kolliderer |
+| 9 | Vis hva du kan | Del 6, hele kapittelet | juletre-innlegget → verktøykassa → undersøke → svare en venn |
 
 ## Felles for alt
 

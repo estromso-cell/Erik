@@ -1,20 +1,36 @@
 ---
-title: Sitatet Voltaire aldri sa
+title: Kildesjekken
 fag: KRLE
 ikon: lupe
 date: 2026-12-30
 tema: Kritisk tenkning
-del: 5
-ingress: Det er delt i snart hundre år, og det er feil. Slik følger du sporet tilbake til den som sa det først.
+del: 4
+ingress: Mange har delt sitatet, men det er feil. Lær å se fella i ditt eget hode, og følg sporet tilbake til den som sa det først.
 ---
 
 <div class="tegning">{% include "tegning-lupe.svg" %}</div>
 
+Prøv dette på en venn. Si: «Jeg har en hemmelig regel, og 2, 4, 6 følger den. Si flere tall, så svarer jeg ja eller nei.»
+
+De fleste sier 8, 10, 12 og så 20, 22, 24. De får ja hver gang og blir sikre på at tallene må øke med to. Men regelen er bare at tallene blir større.
+
+**De testet bare det de allerede trodde på.**
+
+## Fella i ditt eget hode
+
+Dette heter **bekreftelsestendens**. Vi legger mest merke til det som passer med det vi tror fra før. Det gjelder alle, både dem som er religiøse og dem som ikke er det, og både deg og meg.
+
+<p class="viktig">Motgiften er ett spørsmål: Hva ville fått meg til å endre mening?</p>
+
+Pass også på hva du søker etter. «Hvorfor lekser er dumt» gir deg folk som er enige. «Hvilken effekt har lekser?» kan gi deg begge deler.
+
+## Sitatet Voltaire aldri sa
+
 > «Jeg er uenig i det du sier, men jeg vil til døden forsvare din rett til å si det.»
 
-Kjempefint sitat. Søker du på det, står det ofte at den franske forfatteren Voltaire sa det. Skal du holde en presentasjon om ytringsfrihet, passer det perfekt.
+Kjempefint sitat. Søker du på det, står det ofte at den franske forfatteren Voltaire sa det. Skal du holde en presentasjon om ytringsfrihet, passer det perfekt. **Men Voltaire skrev det aldri.**
 
-**Men Voltaire skrev det aldri.**
+Hvorfor har så mange trodd på det? Fordi det er klokt, og fordi vi **vil** at det skal være ekte. Fella igjen.
 
 ## Fire spørsmål
 
@@ -27,27 +43,11 @@ Slik kunne du funnet det ut:
 
 Du kan godt bruke setningen. Men da må du skrive at det er Hall som har skrevet den.
 
-<p class="viktig">Følg sporet helt tilbake til den som sa det først.</p>
-
 <details><summary>Tenk først: Tre nettsider sier det samme. Er det da tre bevis?</summary>
 
 Ikke nødvendigvis. Kanskje har alle tre kopiert fra det samme stedet. Da har du én kilde, sett tre ganger.
 
 </details>
-
-## Fella i ditt eget hode
-
-Hvorfor har så mange trodd på sitatet? Fordi det er klokt, og fordi vi **vil** at det skal være ekte.
-
-Prøv dette på en venn. Si: «Jeg har en hemmelig regel, og 2, 4, 6 følger den. Si flere tall, så svarer jeg ja eller nei.» De fleste sier 8, 10, 12 og så 20, 22, 24. De får ja hver gang og blir sikre på at tallene må øke med to.
-
-Men regelen er bare at tallene blir større. **De testet bare det de allerede trodde på.**
-
-Dette heter **bekreftelsestendens**. Vi legger mest merke til det som passer med det vi tror fra før. Det gjelder alle, både dem som er religiøse og dem som ikke er det, og både deg og meg.
-
-<p class="viktig">Motgiften er ett spørsmål: Hva ville fått meg til å endre mening?</p>
-
-Har du ikke noe svar, har du kanskje bestemt deg uten grunner. Pass også på hva du søker etter. «Hvorfor lekser er dumt» gir deg folk som er enige. «Hvilken effekt har lekser?» kan gi deg begge deler.
 
 ## Vær ekstra nøye når det brenner
 
@@ -55,10 +55,12 @@ Rykter om religion sprer seg fort, for de gjør folk sinte. Du har kanskje sett 
 
 Du kan også spørre en KI. Men en KI kan svare helt sikkert og likevel ta feil. **Be om kilden, og åpne den selv.**
 
+<p class="viktig">Følg sporet helt tilbake til den som sa det først.</p>
+
 ## Snakk sammen
 
-1. Finn et sitat på nettet som du liker. Klarer dere å finne ut hvor det kommer fra?
-2. Hva er du så sikker på at du aldri har sjekket det?
+1. Hva er du så sikker på at du aldri har sjekket det?
+2. Finn et sitat på nettet som du liker. Klarer dere å finne ut hvor det kommer fra?
 3. Er det verre å dele noe falskt som er fint, enn noe falskt som er stygt? Hvorfor?
 
 ## Kan du dette nå?
@@ -67,7 +69,7 @@ Du kan også spørre en KI. Men en KI kan svare helt sikkert og likevel ta feil.
 
 Et godt svar forklarer fella, bruker de fire spørsmålene og viser det med et eksempel.
 
-<a class="apne" href="../programmer/ikke-la-deg-lure/nivaa-5/index.html">Spill nivå 5: Kildesjekken</a>
+<a class="apne" href="../programmer/ikke-la-deg-lure/nivaa-4/index.html">Spill nivå 4: Kildesjekken</a>
 
 ## Kilder
 

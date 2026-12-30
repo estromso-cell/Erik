@@ -1,10 +1,10 @@
 ---
-title: Samme tro, to par briller
+title: To par briller
 fag: KRLE
 ikon: briller
 date: 2026-12-30
 tema: Kritisk tenkning
-del: 7
+del: 6
 ingress: Den som står utenfor, ser én ting. Den som tror, ser noe annet. Du trenger begge for å forstå religion.
 ---
 
@@ -64,9 +64,9 @@ Copernicus arbeidet selv for kirken, og han sluttet ikke å tro. Læreboka bruke
 
 ## Kan du dette nå?
 
-<p class="mal"><small>Læringsmålet</small>Jeg kan forklare hva religionskritikk er, hvordan den har utviklet seg fra opplysningstiden til i dag, og forskjellen på innenfra- og utenfra-perspektiv.</p>
+<p class="mal"><small>Læringsmålet</small>Jeg kan forklare hva religionskritikk er, og forskjellen på innenfra- og utenfra-perspektiv.</p>
 
-Denne artikkelen dekker første og siste del av målet. Utviklingen leser du om i [Seks tenkere som spurte om Gud](religionskritikere.html).
+Et godt svar forklarer hva religionskritikk er, og viser forskjellen på innenfra og utenfra med et eksempel.
 
 <a class="apne" href="../programmer/ikke-la-deg-lure/nivaa-6/index.html">Spill nivå 6: To par briller</a>
 
@@ -74,5 +74,5 @@ Denne artikkelen dekker første og siste del av målet. Utviklingen leser du om 
 
 - Unibok 10, kapittel 1, s. 24–25
 - [Ateisme](https://snl.no/ateisme), Store norske leksikon
-- [Agnostisisme](https://snl.no/agnostisisme), Store norske leksikon
+- [Agnostiker](https://snl.no/agnostiker), Store norske leksikon
 - [Nicolaus Copernicus](https://snl.no/Nicolaus_Copernicus), Store norske leksikon

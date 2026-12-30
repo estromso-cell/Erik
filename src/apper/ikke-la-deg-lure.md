@@ -9,55 +9,61 @@ lenke: ../programmer/ikke-la-deg-lure/index.html
 
 Du får en påstand med en gang og må bestemme deg. Forklaringen kommer etterpå, og med den får du et verktøy du kan bruke videre.
 
-Hvert nivå er selvstendig. Du kan ta dem i ulike timer og på ulike maskiner, for ingenting må huskes fra et nivå til et annet.
+Hvert nivå er selvstendig. Du kan ta dem i ulike timer og på ulike maskiner, for ingenting må huskes fra et nivå til et annet. Nivåene og artiklene i [Kritisk tenkning](../artikler/tema/kritisk-tenkning.html) har samme navn og samme rekkefølge.
 
 ## Nivå 1: Tro eller vite
 
 **Læringsmål:** Jeg kan forklare forskjellen på å tro og å vite, og hvorfor kritisk tenkning er viktig i møte med slike spørsmål.
 
-Les mer: [Å tro og å vite](../artikler/tro-og-vite.html)
+[Les artikkelen](../artikler/tro-og-vite.html)
 
 ## Nivå 2: Å tenke kritisk
 
 **Læringsmål:** Jeg kan forklare forskjellen på å tenke kritisk og å være kritisk, og hvordan kritisk tenkning kan være et personlig forsvarsverk.
 
-Les mer: [Du kan være uenig og likevel nysgjerrig](../artikler/tenke-kritisk.html)
+[Les artikkelen](../artikler/tenke-kritisk.html)
 
 ## Nivå 3: Trippelfilteret
 
 **Læringsmål:** Jeg kan forklare hvordan Sokrates’ metode og trippelfiltertesten fungerer.
 
-Les mer: [Tre spørsmål før du deler](../artikler/trippelfilteret.html)
+[Les artikkelen](../artikler/trippelfilteret.html)
 
-## Nivå 4: Elefanten
-
-**Læringsmål:** Jeg kan forklare hvorfor det er viktig å unngå generalisering, og hvordan fortellingen om de seks mennene og elefanten er et bilde på mangfoldets betydning.
-
-Les mer: [Ingen ser hele elefanten](../artikler/elefanten.html)
-
-## Nivå 5: Kildesjekken
+## Nivå 4: Kildesjekken
 
 **Læringsmål:** Jeg kan forklare hva bekreftelsestendens er, og bruke fire spørsmål til å sjekke en kilde.
 
-Les mer: [Sitatet Voltaire aldri sa](../artikler/kildesjekk.html)
+[Les artikkelen](../artikler/kildesjekk.html)
+
+## Nivå 5: Elefanten
+
+**Læringsmål:** Jeg kan forklare hvorfor det er viktig å unngå generalisering, og hvordan fortellingen om de seks mennene og elefanten er et bilde på mangfoldets betydning.
+
+[Les artikkelen](../artikler/elefanten.html)
 
 ## Nivå 6: To par briller
 
-**Læringsmål:** Jeg kan forklare hva religionskritikk er, hvordan den har utviklet seg fra opplysningstiden til i dag, og forskjellen på innenfra- og utenfra-perspektiv.
+**Læringsmål:** Jeg kan forklare hva religionskritikk er, og forskjellen på innenfra- og utenfra-perspektiv.
 
-Les mer: [Samme tro, to par briller](../artikler/to-par-briller.html) og [Seks tenkere som spurte om Gud](../artikler/religionskritikere.html)
+[Les artikkelen](../artikler/to-par-briller.html)
 
-## Nivå 7: Kritikk eller hets
+## Nivå 7: Seks tenkere
+
+**Læringsmål:** Jeg kan forklare hvordan religionskritikken har utviklet seg fra opplysningstiden til i dag.
+
+[Les artikkelen](../artikler/religionskritikere.html)
+
+## Nivå 8: Kritikk eller hets
 
 **Læringsmål:** Jeg kan forklare hva ytringsfrihet og religionsfrihet er, og hva som skiller religionskritikk fra hets.
 
-Les mer: [Frihet til å tro, og frihet til å si imot](../artikler/kritikk-eller-hets.html)
+[Les artikkelen](../artikler/kritikk-eller-hets.html)
 
-## Finalen
+## Nivå 9: Vis hva du kan
 
 **Læringsmål:** Jeg kan forklare hva kritisk tenkning er, og hvordan jeg vil bruke ferdigheten.
 
-Les mer: [Hva er kritisk tenkning?](../artikler/kritisk-tenkning.html)
+[Les artikkelen](../artikler/kritisk-tenkning.html)
 
 ## I timen
 

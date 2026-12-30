@@ -3,146 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>Ikke la deg lure – nivå 7: Kritikk eller hets</title>
-<meta name="description" content="Et spill om kritisk tenkning. Nivå 7: Kritikk eller hets.">
+<title>Ikke la deg lure – nivå 7: Seks tenkere</title>
+<meta name="description" content="Et spill om kritisk tenkning. Nivå 7: Seks tenkere.">
 <link rel="stylesheet" href="../felles.css">
 </head>
 <body>
-<header><b>Nivå 7: Kritikk eller hets</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<header><b>Nivå 7: Seks tenkere</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
 <main id="scene"></main>
 <footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Muren din"></svg></footer>
 <script src="../felles.js"></script>
 <script>
 /* Innholdet: endre tekst og påstander her. Reglene for spillet ligger i ../felles.js */
 
-const MAL = "Jeg kan forklare hva ytringsfrihet og religionsfrihet er, og hva som skiller religionskritikk fra hets.";
+const MAL = "Jeg kan forklare hvordan religionskritikken har utviklet seg fra opplysningstiden til i dag.";
 
-const EN = { fra: "Kommentar 1", t: "Jeg synes det er galt at noen trossamfunn ikke lar kvinner bli ledere." };
-const TO = { fra: "Kommentar 2", t: "Folk med den troen hører ikke hjemme i Norge. Kast dem ut!" };
-const STA = [["sta", "La den stå"], ["slett", "Slett den"]];
+const START = { fra: "Frankrike, 1766", t: "En ung mann går forbi en religiøs prosesjon uten å ta av seg hatten. Hva skjer med ham?" };
 
-const TYPER = [["kritikk", "Kritikk", "Mot det noen mener eller gjør"], ["hets", "Hets", "Mot hvem noen er"]];
-const SORTER = [
-  { t: "«Religiøse ledere har for mye makt.»", rett: "kritikk", hint: "Handler dette om makt, eller om hvem folk er?",
-    ros: "Kritikk av makt. Akkurat det skal ytringsfriheten beskytte." },
-  { t: "«Sånne som dem kan man ikke stole på.»", rett: "hets", hint: "Hva har «sånne som dem» gjort?",
-    ros: "Her får en hel gruppe skylda, bare for hvem de er." },
-  { t: "«Jeg tror ikke på Gud, og jeg synes bønn er bortkastet tid.»", rett: "kritikk", hint: "Det kan såre. Men hva er det personen er uenig i?",
-    ros: "Det kan såre en som ber, men det handler om en handling og en tro. Å bli såret er ikke det samme som å bli hetset." },
-  { t: "«De er som rotter, og bør fjernes.»", rett: "hets", hint: "Hva gjør det med mennesker å bli kalt dyr?",
-    ros: "Dette tar menneskeverdet fra folk. I 2020 mente Høyesterett at en ytring om muslimer og rotter var straffbar." },
-  { t: "«Fortellingen om skapelsen kan ikke leses som naturvitenskap.»", rett: "kritikk", hint: "Nevner setningen noen mennesker?",
-    ros: "Dette handler om hvordan en tekst skal forstås. Mange kristne mener det samme." },
+// Tidsreisen. Teksten i kortet er forenklet, ikke sitater.
+const TENKERE = [
+  { fra: "Voltaire (1694–1778), fransk forfatter", t: "Ingen skal straffes fordi de tror noe annet enn kirken sier.", sp: "Hva er han mest kritisk til?", rett: "makt",
+    valg: [["makt", "Makta til kirken"], ["gud", "At folk tror på Gud"], ["vit", "Vitenskapen"]],
+    hinter: { gud: "Han trodde selv at det finnes en Gud. Hvem er det som straffer?", vit: "Tvert imot. Hvem er det som straffer?" },
+    ros: "Voltaire levde i <b>opplysningstiden</b>. Da ville mange at folk skulle bruke fornuften og velge tro selv." },
+  { fra: "Immanuel Kant (1724–1804), tysk filosof", t: "Fornuften er et godt verktøy, men den kan verken bevise eller motbevise at Gud finnes.", sp: "Hva mener han?", rett: "grense",
+    valg: [["grense", "Fornuften har en grense"], ["ikke", "Gud finnes ikke"], ["slutt", "Vi bør slutte å tenke"]],
+    hinter: { ikke: "Les ordet «motbevise» en gang til.", slutt: "Han kaller fornuften et godt verktøy. Men hva kan den ikke gjøre?" },
+    ros: "Kant mente likevel at troen på Gud kan gi mening til det å gjøre det rette." },
+  { fra: "Ludwig Feuerbach (1804–1872), tysk filosof", t: "Det var ikke Gud som skapte mennesket. Det var mennesket som skapte Gud.", sp: "Hva er Gud, ifølge ham?", rett: "bilde",
+    valg: [["bilde", "Et bilde av det vi ønsker å være"], ["natur", "En kraft i naturen"], ["konge", "En konge som levde før"]],
+    hint: "Tenk på hvordan Gud ofte blir beskrevet: sterk, god og evig. Hvem kunne ønske seg det?",
+    ros: "Nå har spørsmålet endret seg. Han spør ikke bare om kirkens makt, men om hvor Gud kommer fra." },
+  { fra: "Karl Marx (1818–1883), tysk tenker", t: "Religion er opium for folket.", sp: "Opium var et smertestillende middel. Hva mener han?", rett: "demper",
+    valg: [["demper", "Religion demper smerten, men fjerner ikke problemet"], ["gift", "Religion er gift som folk dør av"], ["dyrt", "Religion er dyrt"]],
+    hint: "Hva skjer med en vond tann hvis du bare tar smertestillende?",
+    ros: "Marx mente at fattige burde kjempe for et bedre liv nå, og ikke vente på himmelen. Dette er et ekte sitat, fra 1844." },
+  { fra: "Sigmund Freud (1856–1939), lege i Østerrike", t: "Gud ligner på en sterk far som passer på oss når verden er utrygg.", sp: "Hvorfor tror folk, ifølge Freud?", rett: "trygg",
+    valg: [["trygg", "De ønsker seg trygghet"], ["bevis", "De har sett bevis"], ["tvang", "De blir tvunget"]],
+    hint: "Hva trenger et lite barn når det er redd?",
+    ros: "Han kalte religion ønsketenkning. Men at vi ønsker noe, sier ikke om det er sant eller usant." },
+  { fra: "Richard Dawkins (født 1941), britisk biolog", t: "Vi bør bygge på det som kan observeres og testes.", sp: "Hva ville han spurt en som tror?", rett: "bevis",
+    valg: [["bevis", "Hvor er bevisene?"], ["feire", "Hvordan feirer dere jul?"], ["far", "Hvem har makta i kirken?"]],
+    hint: "Se på ordet «testes».",
+    ros: "I dag handler mye om religion og vitenskap. Mange svarer Dawkins at de to stiller ulike spørsmål: «Hvordan ble verden til?» og «Hva er meningen med livet?»" },
 ];
 
-const FRIHETER = [["ytring", "Ytringsfrihet"], ["religion", "Religionsfrihet"], ["begge", "Begge"]];
-const RETT = [
-  { t: "En elev går i moskeen hver fredag.", rett: "religion", hint: "Hva er det eleven gjør: sier en mening, eller lever ut en tro?",
-    ros: "Religionsfriheten beskytter retten til å leve ut troen din." },
-  { t: "En avis skriver at statsministeren gjør en dårlig jobb.", rett: "ytring", hint: "Har dette noe med tro å gjøre?",
-    ros: "Ytringsfriheten er viktigst når den brukes mot dem som har makt." },
-  { t: "En jente slutter å tro, og forteller det åpent på nettet.", rett: "begge", hint: "Hun gjør to ting. Hvilke?",
-    ros: "Hun har rett til å slutte å tro, og hun har rett til å si det. Frihetene trenger hverandre." },
+const NAVN = [["v", "Voltaire"], ["f", "Feuerbach"], ["m", "Marx"], ["d", "Dawkins"]];
+const LINJER = [
+  { t: "«Gud er alt det vi skulle ønske at vi var.»", rett: "f", valg: NAVN, hint: "Hvem mente at mennesket har skapt Gud?" },
+  { t: "«Krev bedre lønn nå. Ikke vent på himmelen!»", rett: "m", valg: NAVN, hint: "Hvem mente at religion bare demper smerten?" },
+  { t: "«Vis meg et forsøk som støtter det.»", rett: "d", valg: NAVN, hint: "Hvem ville bygge på det som kan testes?" },
+  { t: "«Ingen prest skal bestemme hva naboen min tror.»", rett: "v", valg: NAVN, hint: "Hvem var mest kritisk til makta til kirken?" },
 ];
 
-const TORG = { rett: "to", valg: [["to", "Retten til å ytre seg, og hensynet til dem det rammer"], ["en", "Bare retten til å ytre seg"], ["ingen", "Ingen, for dette er alltid forbudt"]],
-  hinter: { en: "Hvem andre er på torget, og hvordan er det for dem?", ingen: "I Norge er det som hovedregel lov, sier politiet. Så hva er det som er vanskelig?" },
-  ros: "To viktige hensyn drar hver sin vei. Da finnes det ikke noe enkelt svar." };
-const STANDPUNKT = {
-  tillat: ["Du lar det skje", "Du verner ytringsfriheten, også når den er stygg. Den som er uenig, vil si: «Er det rettferdig at de som tror, må tåle å bli skremt på sitt eget torg?»"],
-  flytt: ["Du flytter dem", "Du prøver å verne begge deler. Den som er uenig, vil si: «Hvis staten kan flytte alt som sårer, hvem får da stå på torget?»"],
-  forby: ["Du sier nei", "Du verner dem som blir rammet. Den som er uenig, vil si: «Skal vi også forby andre protester som sårer noen?»"],
+// Hvordan spørsmålet forandret seg
+const SPM = [["makt", "Hvem skal bestemme?"], ["hvorfor", "Hvorfor tror folk?"], ["bevis", "Hvor er bevisene?"]];
+const UTVIKLING = [
+  { t: "1700-tallet: Voltaire", rett: "makt", valg: SPM, hint: "Hva var han mest kritisk til?" },
+  { t: "1800- og 1900-tallet: Feuerbach, Marx og Freud", rett: "hvorfor", valg: SPM, hint: "Et ønskebilde, noe som demper smerte, og trygghet. Hva forklarer de?" },
+  { t: "I dag: Dawkins", rett: "bevis", valg: SPM, hint: "Hva ville han bygge på?" },
+];
+
+const HVEM = [["vit", "Vitenskapen"], ["tro", "Tro og livssyn"]];
+const SVARER = [
+  { t: "Hvor gammel er jorda?", rett: "vit", hint: "Kan det undersøkes og måles?", ros: "Det kan måles. Mange som tror på Gud, er enige i det forskerne har funnet ut." },
+  { t: "Hva gir livet mitt mening?", rett: "tro", hint: "Hvilket forsøk kunne gitt deg svaret?", ros: "Det finnes ikke noe forsøk som avgjør dette. Du kan også finne svar uten å være religiøs." },
+];
+
+const FORSVAR = {
+  v: ["Voltaire", "En som tror, kan være helt enig med ham. Mange religiøse har også kjempet for at folk skal få velge tro selv."],
+  k: ["Kant", "Noen som tror, er enige. Andre mener at de kan kjenne Gud på andre måter enn med fornuften."],
+  f: ["Feuerbach", "En som tror, kan svare: «At vi lager oss bilder av Gud, beviser ikke at Gud er funnet på.»"],
+  m: ["Marx", "En som tror, kan svare: «Troen har også fått folk til å kjempe mot urett. Martin Luther King var prest.»"],
+  s: ["Freud", "En som tror, kan svare: «At jeg ønsker meg trygghet, betyr ikke at det jeg tror på, er feil.»"],
+  d: ["Dawkins", "En som tror, kan svare: «Ikke alt som er viktig, kan testes. Kan du måle kjærlighet?»"],
 };
 
-const LINJER = [
-  { t: "«Jeg er helt uenig med kirken om abort.»", rett: "sta", valg: STA, hint: "Er det en mening om hva kirken lærer?" },
-  { t: "«Alle som tror på sånt, er søppel.»", rett: "slett", valg: STA, hint: "Hvem blir kalt søppel?" },
-  { t: "«Jeg blir lei meg når troen min blir kalt tull. Kan vi snakke om det?»", rett: "sta", valg: STA, hint: "Her svarer noen på kritikk. Er det hets?" },
-  { t: "«Vi vet hvor de møtes. Noen burde ta dem.»", rett: "slett", valg: STA, hint: "Hva ligger i ordene «ta dem»?" },
-];
-
 const FORKLAR = [
-  { t: "Ytringsfrihet er at jeg kan si hva jeg vil. Religionsfrihet er at jeg kan tro på Gud.",
-    hint: "Dette er tynt. Kan du si absolutt alt? Og hva med dem som ikke tror?" },
-  { t: "Ytringsfrihet er retten til å si det jeg mener. Religionsfrihet er retten til å tro, la være å tro og leve ut troen. Religionskritikk er lov, og hets kan være straffbart.",
-    hint: "Frihetene er godt forklart. Men hva er det som skiller kritikk fra hets?" },
-  { t: "Ytringsfrihet er retten til å si det jeg mener, også når andre er uenige. Religionsfrihet er retten til å tro, la være å tro og leve ut troen. Kritikk går mot det noen mener eller gjør, som «jeg er uenig i at kvinner ikke får lede». Hets går mot hvem folk er, som «sånne hører ikke hjemme her».",
-    rett: true, ros: "Dette svarer på hele læringsmålet: Det forklarer <b>begge frihetene</b> og <b>skillet</b>, og det har <b>eksempler</b> på begge sider av grensen." },
+  { t: "Før var det mange som trodde på Gud, men nå er det mange som er kritiske. Marx sa at religion er opium for folket, og Dawkins er ateist.",
+    hint: "Dette er tynt. Du nevner to navn, men hva var det som forandret seg?" },
+  { t: "Voltaire, Kant, Feuerbach, Marx, Freud og Dawkins var kritiske til religion. Voltaire levde på 1700-tallet, og Dawkins lever i dag.",
+    hint: "Rekkefølgen er riktig. Men læringsmålet spør om utviklingen. Hva spurte de om, og hvordan endret det seg?" },
+  { t: "I opplysningstiden handlet kritikken mest om makt. Voltaire mente at kirken ikke skulle straffe folk for det de trodde. På 1800- og 1900-tallet ble spørsmålet hvorfor folk tror. Marx sa at religion demper smerten uten å fjerne problemet. I dag handler mye om vitenskap, som når Dawkins spør etter bevis.",
+    rett: true, ros: "Dette svarer på læringsmålet: Det viser <b>hvordan spørsmålet forandret seg</b>, i riktig rekkefølge og med <b>eksempler</b>." },
 ];
 
 const LAERT = [
-  ["Ytringsfrihet", "Retten til å si det du mener, og til å få vite hva andre mener. Den står i Grunnloven § 100. Trusler og hatefulle ytringer kan likevel være straffbare.", () => "Avisa kunne skrive at statsministeren gjorde en dårlig jobb."],
-  ["Religionsfrihet", "Retten til å tro, bytte tro eller la være å tro, og til å leve ut troen. Grunnloven § 16 handler om dette.", () => "En elev gikk i moskeen. En annen sluttet å tro. Begge hadde rett til det."],
-  ["Kritikk", "Går mot det noen mener, lærer eller gjør. Den kan være skarp og såre, og likevel være lov.", () => "«Jeg synes det er galt at noen trossamfunn ikke lar kvinner bli ledere.»"],
-  ["Hets", "Går mot hvem folk er. Den tar menneskeverdet fra en gruppe, eller sprer hat og frykt.", () => "«Folk med den troen hører ikke hjemme i Norge.»"],
-  ["Frihetene trenger hverandre", "Uten ytringsfrihet kan ingen fortelle om troen sin, og ingen kan kritisere den. Vil du ha frihet selv, må du tåle at andre bruker sin.", () => "Hun som sluttet å tro, trengte begge."],
+  ["Før kritikken ble fri", "Det kunne være farlig å gå imot kirken. Det var dette opplysningstiden tok et oppgjør med.", () => "La Barre ble dømt til døden i 1766."],
+  ["Opplysningstiden", "På 1700-tallet handlet det mest om fornuft, frihet og makta til kirken.", () => "Voltaire ville at folk skulle få velge tro selv. Kant viste hvor fornuften stopper."],
+  ["1800- og 1900-tallet", "Nå ble spørsmålet: Hvorfor tror folk, og hva gjør religionen med dem?", () => "Feuerbach: et ønskebilde. Marx: smertestillende. Freud: trygghet."],
+  ["I dag", "Mye handler om religion og vitenskap. Noen mener at de er i konflikt, og andre at de svarer på ulike spørsmål.", () => "Dawkins spør: Hvor er bevisene?"],
+  ["Kritikken kan også vurderes", "En tenker er ikke riktig bare fordi hen er kjent. Spør hva en som tror, ville svart.", (s) => s.best ? `Du valgte ${FORSVAR[s.best][0]}, og fikk høre et motargument.` : "Hver av dem fikk et motargument."],
 ];
 
 const KAN = {
   nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.",
-  vei: "Se bort fra skjermen. Forklar skillet mellom kritikk og hets, og gi ett eksempel på hver. Der du stopper opp, er det du må øve på.",
-  ja: "Test deg selv: Finn et eksempel som er vanskelig å plassere. Hva gjør det vanskelig?",
+  vei: "Se bort fra skjermen. Fortell om tre av tenkerne i riktig rekkefølge. Si hva hver av dem spurte om. Der du stopper opp, er det du må øve på.",
+  ja: "Test deg selv: Hva tror du neste spørsmål blir? Hva vil folk spørre religionene om i 2050?",
 };
 
 const KILDER = [
-  ["Hatefulle ytringer (straffeloven § 185)", "Store norske leksikon", "https://snl.no/hatefulle_ytringer"],
-  ["Ytringsfrihet", "Store norske leksikon", "https://snl.no/ytringsfrihet"],
-  ["Religionsfrihet", "Store norske leksikon", "https://snl.no/religionsfrihet"],
-  ["Brenning av hellige bøker, og dommen fra 2020", "politiet", "https://www.politiet.no/en/aktuelt-tall-og-fakta/aktuelt/news/2022/07/07/brenning-av-pride-og-koran/"],
-  ["Wergeland og jødeparagrafen", "Stortinget", "https://stortinget.no/no/Stortinget-og-demokratiet/Grunnloven/grunnloven-18142014/wergeland-og-stortinget/wergeland-og-jodeparagrafen/"],
-  ["Kommentarene", "funnet på til spillet. En domstol ser alltid på hele saken før den avgjør hva som er straffbart"],
+  ["La Barre", "Wikipedia (engelsk)", "https://en.wikipedia.org/wiki/Fran%C3%A7ois-Jean_de_la_Barre"],
+  ["Voltaire", "Store norske leksikon", "https://snl.no/Voltaire"],
+  ["Kant", "Store norske leksikon", "https://snl.no/Immanuel_Kant"],
+  ["Marx og Feuerbach", "Store norske leksikon", "https://snl.no/religion_er_opium_for_folket"],
+  ["Freud", "Internet Encyclopedia of Philosophy (engelsk)", "https://iep.utm.edu/freud-r/"],
+  ["Dawkins", "Store norske leksikon", "https://snl.no/Richard_Dawkins"],
+  ["Tankene til tenkerne er forenklet. Bare setningen om opium er et sitat. De andre utsagnene", "funnet på til spillet"],
 ];
 
-lagSpill({ nokkel: "lure7", forste: "en", ny: { en: null, to: null, verdt: null, mener: null },
+lagSpill({ nokkel: "steg7", forste: "hatten", ny: { forst: null, best: null },
 bygg: ({ s, vis, til, humor, stein, nederst, kort, knapper, velg, sporsmal, prove, forklar, slutt }) => ({
-  en() {
-    vis(`${kort(EN)}<p class="stor">Du styrer kommentarfeltet i skoleavisa. Hva gjør du med denne?</p>${knapper(STA)}`);
-    velg((v) => { s.en = v; stein(); til("to"); });
+  hatten() {
+    vis(`${kort(START)}${knapper([["ingen", "Ingenting"], ["bot", "Han må betale en bot"], ["dod", "Han blir dømt til døden"]])}`);
+    velg((v) => { s.forst = v; stein(); til("dommen"); });
   },
-  to() {
-    vis(`${kort(TO)}<p class="stor">Og denne?</p>${knapper(STA)}`);
-    velg((v) => { s.to = v; stein(); til("grensen"); });
+  dommen() {
+    vis(`<h1>Han ble dømt til døden</h1><p class="stor">${s.forst === "dod" ? "Du hadde rett." : "Det er vanskelig å tro på i dag."} Han het François-Jean de la Barre og var 20 år. Han ble også anklaget for å ha hånet Gud. Forfatteren Voltaire ble rasende og skrev mot dommen.</p><p class="stor">I dag kan hvem som helst kritisere religion på nettet. <b>Hva skjedde på veien?</b></p>`);
+    humor("lurer");
+    nederst("Finn det ut", () => til("reise"));
   },
-  grensen() {
-    const riktig = s.en === "sta" && s.to === "slett";
-    const [h, t] = riktig ? ["Du trakk grensen riktig", "Du lot den første stå og slettet den andre. Men kan du forklare hvorfor?"]
-      : s.en === "slett" && s.to === "slett" ? ["Du slettet begge", "Den andre måtte bort. Men den første er en lovlig mening, selv om noen blir sure av den."]
-      : s.en === "sta" ? ["Du lot begge stå", "Den første er en lovlig mening. Men den andre angriper mennesker for hvem de er. Den bør bort."]
-      : ["Det ble motsatt", "Den første er en lovlig mening. Den andre angriper mennesker for hvem de er."];
-    vis(`<h1>${h}</h1><p class="stor">${t}</p><div class="verktoy"><div class="to"><div><b>Kritikk</b>Går mot det noen mener, lærer eller gjør.</div><div><b>Hets</b>Går mot hvem folk er.</div></div></div><p class="stor"><b>Målet på dette nivået:</b> Du skal kunne forklare denne grensen, og hva ytringsfrihet og religionsfrihet er.</p>`);
-    humor(riktig ? "glad" : "lurer");
-    nederst("Prøv grensen", () => til("sorter"));
+  reise() {
+    vis(`<h1>Følg spørsmålet</h1><p class="stor">Du skal møte seks tenkere, fra 1700-tallet til i dag. Alle spurte om religion, men de spurte ikke om det samme.</p><div class="verktoy"><div class="to"><div><b>Hva spør de om?</b>Makt, tro eller bevis?</div><div><b>Hva ville en som tror, svart?</b>Kritikk kan også vurderes.</div></div></div><p class="stor"><b>Målet på dette nivået:</b> Du skal kunne forklare hvordan religionskritikken har forandret seg fra opplysningstiden til i dag.</p>`);
+    nederst("Reis til 1700-tallet", () => til("tenker"));
   },
-  sorter: () => sporsmal(SORTER[s.i], "Kritikk eller hets?", TYPER, () => (s.i === SORTER.length - 1 ? til("friheter") : til("sorter", s.i + 1))),
-  friheter() {
-    vis(`<h1>To friheter, side om side</h1><div class="verktoy"><div class="to"><div><b>Ytringsfrihet</b>Du kan si det du mener, også når andre er uenige.</div><div><b>Religionsfrihet</b>Du kan tro, la være å tro, og leve ut troen din.</div></div></div><p class="stor">Begge står i Grunnloven. Ingen av dem gir deg rett til å true eller hetse.</p>`);
-    nederst("Bruk dem", () => til("rett"));
+  tenker() {
+    const q = TENKERE[s.i];
+    sporsmal(q, q.sp, q.valg, () => (s.i === TENKERE.length - 1 ? til("prove") : til("tenker", s.i + 1)));
   },
-  rett: () => sporsmal(RETT[s.i], "Hvilken frihet handler dette om?", FRIHETER, () => (s.i === RETT.length - 1 ? til("wergeland") : til("rett", s.i + 1))),
-  wergeland() {
-    vis(`<h1>Dikteren som ikke ga seg</h1><p class="stor">I 1814 sto det i Grunnloven at jøder ikke fikk komme inn i Norge. Henrik Wergeland skrev dikt og artikler for å få det bort. Stortinget sa nei i 1842. Han døde i 1845, og samme år sa Stortinget nei igjen.</p><p class="stor"><b>Var det bortkastet å skrive?</b></p>${knapper([["ja", "Ja"], ["nei", "Nei"]])}`);
-    velg((v) => { s.verdt = v; stein(); til("seks"); });
-  },
-  seks() {
-    vis(`<h1>Seks år etter at han døde</h1><p class="stor">I 1851 sa Stortinget ja, og forbudet ble fjernet. ${s.verdt === "ja" ? "Det så bortkastet ut i 1845. Men tekstene hans levde videre." : "Wergeland fikk aldri se det selv."}</p><p class="stor">Han var ikke jøde. Han brukte <b>sin</b> ytringsfrihet for at <b>andre</b> skulle få frihet.</p>`);
-    humor("glad");
-    nederst("Videre", () => til("torget"));
-  },
-  torget: () => sporsmal(TORG, "Hva står mot hverandre her?", TORG.valg, () => til("bestem"), kort({ fra: "En vanskelig sak", t: "Noen vil brenne en hellig bok på torget. Politiet må bestemme hva som skal skje." })),
-  bestem() {
-    vis(`<h1>Hva mener du?</h1><p class="stor">Her finnes det ingen fasit. Kloke folk er uenige. Velg det du heller mot.</p>${knapper([["tillat", "La det skje"], ["flytt", "Flytt dem til et annet sted"], ["forby", "Si nei"]])}`);
-    velg((v) => { s.mener = v; til("mot"); });
+  prove: () => prove({ tittel: "Nå må du klare deg selv", tekst: "Fire elever har lånt hver sin tenker. Hvem snakker?", linjer: LINJER,
+    ros: "<b>Alle fire.</b> Samme tema, men helt ulike spørsmål.", videre: () => til("utvikling") }),
+  utvikling: () => prove({ tittel: "Hvordan forandret spørsmålet seg?", tekst: "Finn spørsmålet som passer best til hver tid.", linjer: UTVIKLING,
+    ros: "<b>Der er utviklingen.</b> Fra makta til kirken, via hvorfor folk tror, til bevis.", videre: () => til("svarer") }),
+  svarer: () => sporsmal(SVARER[s.i], "Hvem kan svare best på dette?", HVEM, () => (s.i ? til("best") : til("svarer", 1)), `<h1>Tro og vitenskap</h1>${kort(SVARER[s.i])}`),
+  best() {
+    vis(`<h1>Hvem av de seks har det beste poenget?</h1><p class="stor">Her finnes det ingen fasit.</p>${knapper(Object.entries(FORSVAR).map(([v, [n]]) => [v, n]))}`);
+    velg((v) => { s.best = v; stein(); til("mot"); });
   },
   mot() {
-    const [h, t] = STANDPUNKT[s.mener];
-    vis(`<h1>${h}</h1><p class="stor">${t}</p><p class="stor"><b>Hva svarer du på det?</b> Tenk ut én setning før du går videre.</p>`);
-    nederst("Jeg har et svar", () => til("prove"));
+    vis(`<h1>Du valgte ${FORSVAR[s.best][0]}</h1><p class="stor">${FORSVAR[s.best][1]}</p><p class="stor"><b>Hva svarer du på det?</b> Tenk ut én setning før du går videre.</p>`);
+    nederst("Jeg har et svar", () => til("forklar"));
   },
-  prove: () => prove({ tittel: "Nå må du klare deg selv", tekst: "Kommentarfeltet koker. Hva skal stå, og hva må bort?", linjer: LINJER,
-    ros: "<b>Alle fire.</b> Uenigheten fikk leve, og ingen måtte tåle hets.", videre: () => til("forklar") }),
   forklar: () => forklar(MAL, FORKLAR, () => til("snakk")),
   snakk() {
-    vis(`<h1>Lag en regel for klassen</h1><p class="stor">Legg fra deg skjermen litt, og gå sammen to eller tre.</p><div class="verktoy"><div class="to"><div><b>Først</b>Fortell hva du mente om saken på torget, og hvorfor. De andre sier det beste argumentet imot.</div><div><b>Så</b>Skriv én regel sammen: Hvordan kan vi være sterkt uenige i denne klassen uten at noen blir hetset?</div></div></div>`);
+    vis(`<h1>Lån en tenker</h1><p class="stor">Legg fra deg skjermen litt, og snu deg til en i klassen.</p><div class="verktoy"><div class="to"><div><b>Den ene</b>er en av de seks, og forklarer hva hen mener om religion.</div><div><b>Den andre</b>er en som tror, og svarer med respekt.</div></div></div><p class="stor">Bytt roller. Hvilket argument var vanskeligst å svare på?</p>`);
     nederst("Vi har gjort det", () => { stein(); til("slutt"); });
   },
   slutt: () => slutt({ mal: MAL, laert: LAERT, kan: KAN, kilder: KILDER }),

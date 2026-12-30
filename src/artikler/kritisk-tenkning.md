@@ -1,11 +1,11 @@
 ---
-title: Hva er kritisk tenkning?
+title: Vis hva du kan
 fag: KRLE
 ikon: mur
 date: 2026-12-30
 tema: Kritisk tenkning
-del: 2
-ingress: Å stoppe opp, undersøke og så bestemme seg. Det høres enkelt ut. Her er hele verktøykassa samlet.
+del: 9
+ingress: Et innlegg gjør deg sint. Nå henter du fram alle verktøyene og finner ut hva som er sant.
 ---
 
 <div class="tegning">{% include "tegning-mur.svg" %}</div>
@@ -14,25 +14,16 @@ ingress: Å stoppe opp, undersøke og så bestemme seg. Det høres enkelt ut. He
 
 Kjenner du at du reagerer? Kanskje blir du sint på skolen. Kanskje blir du sint på den som skrev det. **Det er akkurat nå kritisk tenkning begynner.**
 
-<p class="viktig">Kritisk tenkning er å undersøke og vurdere noe grundig før du bestemmer deg.</p>
-
-Målet er ikke å vinne eller å være imot. Målet er å komme fram til noe du kan stå for, fordi du har gode grunner.
-
-## Fire steg, og fire feller
-
-1. **Se.** Hva står det egentlig? Fella er å se det du venter å se.
-2. **Tolk.** Hva betyr det? Fella er å tolke alt slik at det passer med det du allerede tror.
-3. **Trekk en slutning.** Hva følger av dette? Fella er å tro at noe er årsaken, bare fordi to ting skjedde samtidig.
-4. **Handle.** Hva gjør du nå? Fella er å gjøre det mens du fortsatt er sint.
+Du trenger å stoppe opp, undersøke og så bestemme deg. Og nå har du verktøy til det.
 
 ## Verktøykassa
 
-Her er seks verktøy. Du trenger sjelden alle på en gang.
+Her er seks verktøy, i den rekkefølgen du har møtt dem. Du trenger sjelden alle på en gang.
 
 - **Tro, vite, mene:** Hva slags påstand er dette? [Les mer](tro-og-vite.html)
 - **Trippelfilteret:** Er det sant, godt og nyttig å dele? [Les mer](trippelfilteret.html)
-- **Bytt synsvinkel:** Blir noen få gjort til alle? [Les mer](elefanten.html)
 - **Kildesjekk:** Hvem står bak, og hvor er beviset? [Les mer](kildesjekk.html)
+- **Bytt synsvinkel:** Blir noen få gjort til alle? [Les mer](elefanten.html)
 - **To par briller:** Hva betyr det for den det gjelder? [Les mer](to-par-briller.html)
 - **Kritikk eller hets:** Går det mot meninger eller mennesker? [Les mer](kritikk-eller-hets.html)
 
@@ -76,11 +67,11 @@ Hva har det sterke svaret som det greie mangler?
 
 Et godt svar forklarer hva det er med egne ord, og sier når og hvordan du selv vil bruke det.
 
-<a class="apne" href="../programmer/ikke-la-deg-lure/nivaa-8/index.html">Spill finalen</a>
+<a class="apne" href="../programmer/ikke-la-deg-lure/nivaa-9/index.html">Spill nivå 9: Vis hva du kan</a>
 
 ## Kilder
 
-- Unibok 10, kapittel 1, s. 8–10
+- Unibok 10, kapittel 1
 - [Kritisk tenkning](https://snl.no/kritisk_tenkning), Store norske leksikon
 
 Historien om juletreet er funnet på.

@@ -1,16 +1,18 @@
 ---
-title: Seks tenkere som spurte om Gud
+title: Seks tenkere
 fag: KRLE
 ikon: tid
 date: 2026-12-30
 tema: Kritisk tenkning
-del: 8
+del: 7
 ingress: Fra Voltaire til Dawkins har kritikken av religion forandret seg. Følg med på hvordan spørsmålet blir et annet.
 ---
 
 <div class="tegning">{% include "tegning-tidslinje.svg" %}</div>
 
-For 300 år siden kunne det være farlig å si hva du trodde på. I dag ligger skarp religionskritikk åpent på YouTube. Hva skjedde på veien?
+Frankrike, 1766. En ung mann går forbi en religiøs prosesjon uten å ta av seg hatten. Han blir også anklaget for å ha hånet Gud. **Han blir dømt til døden.** Han het François-Jean de la Barre og var 20 år.
+
+I dag ligger skarp religionskritikk åpent på YouTube. Hva skjedde på veien?
 
 <p class="viktig">Se etter dette: Alle seks spør om religion, men de spør ikke om det samme.</p>
 
@@ -18,7 +20,7 @@ For 300 år siden kunne det være farlig å si hva du trodde på. I dag ligger s
 
 I **opplysningstiden** ville mange at folk skulle bruke fornuften og ikke bare gjøre som konger og kirker sa.
 
-**Voltaire** (1694–1778) var en fransk forfatter. Han kjempet mot at folk ble straffet for å tro noe annet enn kirken. Han trodde selv at det finnes en Gud. Det var **makta og intoleransen** han ville til livs.
+**Voltaire** (1694–1778) var en fransk forfatter. Han skrev mot dommen over La Barre, og han kjempet mot at folk ble straffet for å tro noe annet enn kirken. Han trodde selv at det finnes en Gud. Det var **makta og intoleransen** han ville til livs.
 
 **Immanuel Kant** (1724–1804) var en tysk filosof. Han mente at fornuften er et godt verktøy, men at den har en grense. Den kan **verken bevise eller motbevise** at Gud finnes. Likevel mente han at troen på Gud kan gi mening til det å gjøre det rette.
 
@@ -67,15 +69,16 @@ Mange er uenige med ham. De sier at vitenskap og religion svarer på ulike spør
 
 ## Kan du dette nå?
 
-<p class="mal"><small>Læringsmålet</small>Jeg kan forklare hva religionskritikk er, hvordan den har utviklet seg fra opplysningstiden til i dag, og forskjellen på innenfra- og utenfra-perspektiv.</p>
+<p class="mal"><small>Læringsmålet</small>Jeg kan forklare hvordan religionskritikken har utviklet seg fra opplysningstiden til i dag.</p>
 
-Denne artikkelen dekker utviklingen. Resten av målet leser du om i [Samme tro, to par briller](to-par-briller.html).
+Et godt svar viser hvordan spørsmålet forandret seg, i riktig rekkefølge, og bruker minst to av tenkerne som eksempler.
 
-<a class="apne" href="../programmer/ikke-la-deg-lure/nivaa-6/index.html">Spill nivå 6: To par briller</a>
+<a class="apne" href="../programmer/ikke-la-deg-lure/nivaa-7/index.html">Spill nivå 7: Seks tenkere</a>
 
 ## Kilder
 
 - Unibok 10, kapittel 1, s. 26–32
+- [François-Jean de la Barre](https://en.wikipedia.org/wiki/Fran%C3%A7ois-Jean_de_la_Barre), Wikipedia (engelsk)
 - [Voltaire](https://snl.no/Voltaire), Store norske leksikon
 - [Immanuel Kant](https://snl.no/Immanuel_Kant), Store norske leksikon
 - [Religion er opium for folket](https://snl.no/religion_er_opium_for_folket), Store norske leksikon

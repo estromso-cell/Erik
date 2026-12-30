@@ -19,6 +19,12 @@ const MAL = "Jeg kan forklare forskjellen på å tenke kritisk og å være kriti
 
 const START = { fra: "Melding fra en venn", t: "En i klassen sier at hen fikk bedre karakter fordi hen sov med en krystall under puta. Haha!" };
 
+// Kritisk tenkning steg for steg, og fella på veien
+const FELLE = { fra: "Eleven med krystallen", t: "Jeg sov med krystallen, og så fikk jeg bedre karakter. Altså var det krystallen som hjalp.", rett: "slutt",
+  valg: [["se", "Se"], ["tolk", "Tolke"], ["slutt", "Trekke en slutning"], ["handle", "Handle"]],
+  hinter: { se: "Krystallen lå der, og karakteren ble bedre. Det så eleven riktig. Hva kom etterpå?", tolk: "Karakteren ble faktisk bedre. Se på ordet «altså».", handle: "Her har ingen gjort noe ennå. Hva er det eleven kommer fram til?" },
+  ros: "To ting skjedde samtidig. Det betyr ikke at den ene førte til den andre. Kanskje var det søvnen." };
+
 // Runde 1: Hvem har dømt på forhånd, og hvem undersøker?
 const INNSTILLING = [["er", "Er kritisk", "Dommen kommer først"], ["tenker", "Tenker kritisk", "Undersøker først"]];
 const SORTER = [
@@ -55,7 +61,7 @@ const SPOR = [
 ];
 
 // Runde 3: Forsvarsverket
-const VAKTER = [["hvorfor", "Hvorfor mener jeg det jeg mener?"], ["pavirke", "Prøver noen å påvirke meg?"], ["ikke", "Hva blir ikke sagt?"]];
+const VAKTER = [["pavirke", "Prøver noen å påvirke meg?"], ["ikke", "Hva blir ikke sagt?"], ["hvorfor", "Hvorfor mener jeg det jeg mener?"]];
 const ANGREP = [
   { fra: "Nettbutikk", t: "SISTE SJANSE! 50 andre ser på disse skoene akkurat nå!", rett: "pavirke",
     hint: "Hva vil butikken at du skal gjøre, og hvor fort?",
@@ -88,6 +94,7 @@ const FORKLAR = [
 ];
 
 const LAERT = [
+  ["Kritisk tenkning", "Du undersøker og vurderer før du bestemmer deg: Du ser, tolker, trekker en slutning og handler.", () => "Krystallen og karakteren kom samtidig, men det beviste ingenting."],
   ["Å være kritisk", "Du dømmer først. Du leter etter feil, og ofte handler det om personen og ikke om saken.", () => "«Sånt er det bare dumme folk som tror på.»"],
   ["Å tenke kritisk", "Du undersøker først. Du kan være uenig og likevel nysgjerrig, og du tåler å endre mening.", () => "«Jeg tviler. Men hva er grunnen din?»"],
   ["Åpne spørsmål", "Et åpent spørsmål inviterer til et svar. Et lukket spørsmål har dommen innebygd.", () => "«Hva betyr det for deg å faste?» ga deg mer enn «Hvordan orker du?»"],
@@ -103,11 +110,12 @@ const KAN = {
 
 const KILDER = [
   ["Kritisk tenkning", "Store norske leksikon", "https://snl.no/kritisk_tenkning"],
+  ["De fire stegene", "etter Store norske leksikon", "https://snl.no/kritisk_tenkning"],
   ["Å være kritisk og å tenke kritisk, og bildet med immunforsvaret", "læreboka Unibok 10, kapittel 1"],
   ["Meldingene og historiene", "funnet på til spillet"],
 ];
 
-lagSpill({ nokkel: "lure2", forste: "melding", ny: { forst: null, igjen: null },
+lagSpill({ nokkel: "steg2", forste: "melding", ny: { forst: null, igjen: null },
 bygg: ({ s, vis, til, humor, stein, nederst, kort, knapper, velg, sporsmal, prove, forklar, slutt }) => ({
   melding() {
     vis(`${kort(START)}<p class="stor">Hva svarer du?</p>${knapper([["le", "«Haha, for noe tull!»"], ["tro", "«Oi, det må jeg prøve!»"], ["spor", "«Hva gjorde hen ellers før prøven?»"]])}`);
@@ -117,16 +125,21 @@ bygg: ({ s, vis, til, humor, stein, nederst, kort, knapper, velg, sporsmal, prov
     const t = { le: "Du kan ha rett om krystallen. Men dommen kom før du visste noe, og da gikk du glipp av resten.", tro: "Du sa ja med en gang. Da gikk du glipp av resten.", spor: "Godt spurt. Du dømte ikke, og du svelget det ikke. Derfor fikk du vite resten." }[s.forst];
     vis(`<h1>Det var mer i historien</h1><div class="samtale"><p>Jeg legger krystallen på puta og mobilen på kjøkkenet. Så leser jeg i en halvtime og sover hele natta.</p></div><p class="stor">${t}</p><p class="stor"><b>Hva tror du egentlig hjalp?</b> Det kan du finne ut. Men bare hvis du spør.</p>`);
     humor(s.forst === "spor" ? "glad" : "lurer");
-    nederst("Videre", () => til("verktoy"));
+    nederst("Videre", () => til("steg"));
   },
+  steg() {
+    vis(`<h1>Hva er kritisk tenkning?</h1><p class="stor">Du undersøker og vurderer noe grundig, fra flere sider, før du bestemmer deg.</p><div class="verktoy"><div class="to"><div><b>1. Se</b>Hva er det egentlig jeg ser?</div><div><b>2. Tolke</b>Hva betyr det?</div><div><b>3. Trekke en slutning</b>Hva følger av dette?</div><div><b>4. Handle</b>Hva gjør jeg nå?</div></div></div><p class="stor"><b>Målet på dette nivået:</b> Du skal kunne forklare forskjellen på å tenke kritisk og å være kritisk, og hvordan kritisk tenkning kan beskytte deg.</p>`);
+    nederst("Finn fella", () => til("felle"));
+  },
+  felle: () => sporsmal(FELLE, "I hvilket steg gikk det galt?", FELLE.valg, () => til("verktoy")),
   verktoy() {
-    vis(`<h1>To ting som høres like ut</h1><div class="verktoy"><div class="to"><div><b>Å være kritisk</b>Du dømmer først og leter etter feil.</div><div><b>Å tenke kritisk</b>Du undersøker først. Så bestemmer du deg.</div></div></div><p class="stor"><b>Målet på dette nivået:</b> Du skal kunne forklare forskjellen på de to, og hvordan kritisk tenkning kan beskytte deg.</p>`);
+    vis(`<h1>To ting som høres like ut</h1><div class="verktoy"><div class="to"><div><b>Å være kritisk</b>Du dømmer først og leter etter feil.</div><div><b>Å tenke kritisk</b>Du undersøker først. Så bestemmer du deg.</div></div></div><p class="stor">Begge kan tvile like mye. Forskjellen er hva de gjør med tvilen.</p>`);
     nederst("Prøv verktøyet", () => til("sorter"));
   },
   sorter: () => sporsmal(SORTER[s.i], "Hva gjør den som sier dette?", INNSTILLING, () => (s.i === SORTER.length - 1 ? til("spor") : til("sorter", s.i + 1))),
   spor: () => sporsmal(SPOR[s.i], "Hvilken replikk er mest undersøkende?", SPOR[s.i].valg, () => (s.i ? til("vakter") : til("spor", 1))),
   vakter() {
-    vis(`<h1>Bygg et forsvarsverk</h1><p class="stor">Kroppen har et immunforsvar mot sykdom. Tankene dine trenger også vakter. Her er tre:</p><div class="verktoy"><div class="to"><div><b>Hvorfor mener jeg det jeg mener?</b></div><div><b>Prøver noen å påvirke meg?</b></div><div><b>Hva blir ikke sagt?</b></div></div></div>`);
+    vis(`<h1>Bygg et forsvarsverk</h1><p class="stor">Kroppen har et immunforsvar mot sykdom. Tankene dine trenger også vakter. Her er tre:</p><div class="verktoy"><div class="to"><div><b>Prøver noen å påvirke meg?</b></div><div><b>Hva blir ikke sagt?</b></div><div><b>Hvorfor mener jeg det jeg mener?</b></div></div></div>`);
     nederst("Sett ut vaktene", () => til("angrep"));
   },
   angrep: () => sporsmal(ANGREP[s.i], "Hvilken vakt trenger du mest nå?", VAKTER, () => (s.i === ANGREP.length - 1 ? til("prove") : til("angrep", s.i + 1))),

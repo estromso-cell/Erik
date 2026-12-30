@@ -1,10 +1,10 @@
 ---
-title: Ingen ser hele elefanten
+title: Elefanten
 fag: KRLE
 ikon: oye
 date: 2026-12-30
 tema: Kritisk tenkning
-del: 6
+del: 5
 ingress: Seks menn beskriver det samme dyret, og alle sier noe forskjellig. Hvem har rett?
 ---
 
@@ -67,7 +67,7 @@ Du kan fortsatt si noe om grupper. «Mange muslimer faster i ramadan» er helt g
 
 Et godt svar forklarer hva som skjer i fortellingen, hva den er et bilde på, og hvorfor generalisering er et problem. Ta med et eget eksempel.
 
-<a class="apne" href="../programmer/ikke-la-deg-lure/nivaa-4/index.html">Spill nivå 4: Elefanten</a>
+<a class="apne" href="../programmer/ikke-la-deg-lure/nivaa-5/index.html">Spill nivå 5: Elefanten</a>
 
 ## Kilder
 

@@ -1,10 +1,10 @@
 ---
-title: Tre spørsmål før du deler
+title: Trippelfilteret
 fag: KRLE
 ikon: filter
 date: 2026-12-30
 tema: Kritisk tenkning
-del: 4
+del: 3
 ingress: Sokrates stilte spørsmål til folk som var skråsikre. Med trippelfilteret kan du gjøre det samme når et rykte dukker opp.
 ---
 
