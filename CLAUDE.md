@@ -21,8 +21,9 @@ Uten en slik beskjed skal ingenting inn i `main`.
 - Planen for KRLE-opplegget (nivåer, artikler, presentasjon) står i `PLAN.md`. Oppdater den når noe er ferdig.
 - Artikkel: `src/artikler/navn.md`. Felter: `title`, `fag`, `ikon`, `date`, `ingress`.
 - Tema: artikler som hører sammen, samles bak én lenke. Temaet ligger i `src/tema/navn.md`, og hver artikkel får `tema` (navnet på temaet) og `del` (nummeret i rekkefølgen). «Kritisk tenkning» følger rekkefølgen i den opprinnelige læringsstien. Listene viser temaet, ikke artiklene i det, men søk finner dem.
+- Et tema er et **hovedemne**. Det står alltid til venstre (eller øverst på mobil), stort og i fagets farge. Appene som hører til, står til høyre med en linje inn til emnet og teksten «Hører til …». En app knyttes til emnet med `tema` i `src/apper/navn.md`. Lages av `emne` i `biter.njk` og er likt på forsiden, under Apper og i søk.
 - Artikler i et tema har også `tegning` (bildet på kortet), `mal` (læringsmålet, skrives bare her) og `nivaa` (lenke til spillnivået). Kortene lages av `steg` i `biter.njk`, og brukes både på temasiden og på appsiden.
-- En appside skal være kort, bilder og ikoner, ikke en tekstvegg. Felter i `src/apper/navn.md`: `tegning` (stort bilde), `slik` og `timen` (tre faktakort hver: ikon, overskrift, tekst), `stegFra` (nivåkort fra et tema) og `knapp` (teksten på knappen).
+- En appside skal være kort, bilder og ikoner, ikke en tekstvegg. Felter i `src/apper/navn.md`: `tegning` (stort bilde), `slik` og `timen` (tre faktakort hver: ikon, overskrift, tekst), `slikTittel` (overskrift i stedet for «Slik spiller du»), `nivaaer: true` (nivåkort fra hovedemnet i `tema`) og `knapp` (teksten på knappen).
 - KRLE-artiklene bruker egne felt fra `stil.css`: `.tegning`, `.viktig` (det viktigste), `details` («Tenk først»), `.mal` (læringsmålet) og `.apne` (knapp til nivået). Tegningene ligger i `src/_includes/tegning-*.svg`.
 - `fag` må finnes i `src/_data/side.js`.
 - Innholdet nå er eksempler. Når ekte innhold er på plass, slettes eksemplene og `eksempel` settes til `false`.

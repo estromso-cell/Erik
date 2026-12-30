@@ -7,8 +7,9 @@ ingress: Bli så god til å tenke kritisk at du kan møte en påstand helt uten 
 lenke: ../programmer/ikke-la-deg-lure/index.html
 knapp: Start spillet
 tegning: spill
-# Kortene med nivåer hentes fra artiklene i dette temaet
-stegFra: Kritisk tenkning
+# Hovedemnet appen hører til. Med nivaaer: true vises kort for hvert steg i emnet.
+tema: Kritisk tenkning
+nivaaer: true
 # Hver linje: ikon, overskrift, tekst
 slik:
   - [tanke, Velg først, Du får en påstand og må bestemme deg med en gang.]

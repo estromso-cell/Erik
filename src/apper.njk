@@ -3,6 +3,6 @@ layout: base.njk
 permalink: apper.html
 title: Apper
 ---
-{% from "biter.njk" import knapp %}
+{% from "biter.njk" import emne, knapp %}
 <h1>Apper</h1>
-<ul class="rader">{% for a in collections.apper %}{{ knapp(a, "", side.fag) }}{% endfor %}</ul>
+<ul class="rader">{% for t in collections.emner %}{{ emne(t, collections.apper, "", side.fag) }}{% endfor %}{% for a in collections.andreApper %}{{ knapp(a, "", side.fag) }}{% endfor %}</ul>

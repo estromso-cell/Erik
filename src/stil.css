@@ -56,6 +56,22 @@ ul.rader,ol.trinn,ul.bla{list-style:none;padding:0}
 .rad b{font-size:20px;line-height:1.25}
 .rad small{line-height:1.4;margin-top:3px}
 
+/* Hovedemne til venstre, en linje, og appene som hører til, til høyre */
+.emne{--mellom:clamp(36px,5vw,72px);--luft:14px;grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:var(--mellom);margin-bottom:6px}
+.emne .rad small:first-child{margin:0 0 2px}
+.emne .merke{font-weight:600}
+.grener{position:relative;list-style:none;padding:0;display:grid;gap:var(--luft)}
+.grener li{position:relative}
+.grener::before,.grener li::before,.grener li::after{content:"";position:absolute;background:var(--fag);border-radius:3px}
+.grener::before,.grener li::before{top:calc(50% - 2.5px);height:5px;width:calc(var(--mellom)/2 + 2px)}
+.grener::before{left:calc(var(--mellom)*-1)}
+.grener li::before{left:calc(var(--mellom)/-2 - 2px)}
+.grener li::after{left:calc(var(--mellom)/-2 - 2.5px);width:5px;top:0;bottom:calc(var(--luft)*-1)}
+.grener li:not(:only-child)::after{border-radius:0}
+.grener li:first-child::after{top:50%}
+.grener li:last-child::after{top:0;bottom:50%}
+.grener li:only-child::after{content:none}
+
 /* Rader som blas sidelengs */
 .hylle{margin-top:44px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
 .hylle h2 a{display:inline-flex;align-items:center;gap:12px;min-height:44px}
@@ -168,6 +184,10 @@ box-shadow:inset 0 1.5px 1px #ffffffd9,inset 0 -2px 3px #0003,0 1px 2px #0003,0 
 .topp>*,.dokk,.om,.tekst,#sokefelt,.piler button{border:1px solid #fffc;box-shadow:var(--svev)}
 .faner a[aria-current]{background:linear-gradient(#0002,#0000000d);box-shadow:inset 0 1px 3px #0003,0 1px 0 #fff9}
 .klokke{background:radial-gradient(130% 100% at 30% -44%,#ffffff29 99%,#fff0),#c04400;box-shadow:inset 0 1px 0 #fff9,0 4px 10px -3px #c84800}
+.rad.hoved{color:var(--paa);background:radial-gradient(130% 100% at 32% -46%,#ffffff70 0,#ffffff2e 99.3%,#fff0 100%),linear-gradient(#0000 55%,#0000002e),var(--fag)}
+.hoved small{color:inherit}
+.hoved b{font-size:clamp(23px,2.5vw,32px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.hoved .flis{width:clamp(76px,8.4vw,112px)}
 /* Løft og lysglimt når man peker, gir etter når man trykker */
 .rad::after,.kort::after,.fag a::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,#fff0 40%,#fff9 50%,#fff0 60%);transform:translateX(-110%)}
 @media(hover:hover){.rad:hover,.kort:hover,.fag a:hover{transform:translateY(-4px) scale(1.012)}
@@ -194,7 +214,14 @@ body{padding:0 16px 120px}
 .dokk a{width:52px}.dokk .hjem{margin-top:0;order:-1}
 .rader,.trinn{grid-template-columns:1fr}.rader{gap:10px}
 .stort{border-radius:20px}
-.rad{border-radius:18px}.rad b{font-size:18px}
+/* Linjen går nedover, og appene rykkes inn under hovedemnet */
+.emne{--luft:10px;grid-template-columns:1fr;gap:var(--luft)}
+.grener{margin-left:34px}
+.grener::before{content:none}
+.grener li::before{left:-20px;width:20px}
+.grener li::after,.grener li:first-child::after,.grener li:last-child::after,.grener li:only-child::after{content:"";left:-20px;top:calc(var(--luft)*-1);bottom:50%}
+.grener li:not(:last-child)::after{bottom:0}
+.rad{border-radius:18px}.rad b{font-size:18px}.rad.hoved b{font-size:23px}
 .hylle{margin-top:34px}
 .bla{grid-auto-columns:minmax(220px,1fr)}.fag{grid-auto-columns:minmax(150px,1fr)}
 }

@@ -53,7 +53,7 @@ for (const rad of document.querySelectorAll(".bla")) {
 const felt = document.getElementById("sokefelt");
 if (felt) {
   const knapper = [...document.querySelectorAll(".fagvalg button")];
-  const rader = [...document.querySelectorAll("#treff li")];
+  const rader = [...document.querySelectorAll("#treff>li")];
   let fag = "";
   const vis = () => {
     const q = felt.value.trim().toLowerCase();
