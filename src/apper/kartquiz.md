@@ -3,8 +3,17 @@ title: Kartquiz
 fag: Samfunnsfag
 ikon: kart
 rekke: 13
-ingress: Plasser byer, elver og land på et blankt kart.
-lenke:
+ingress: "Finn land, hovedsteder, flagg og elver på kartet over Europa."
+lenke: ../programmer/kartquiz/index.html
+knapp: Åpne kartet
+tegning: kartquiz
+# Hver linje: ikon, overskrift, tekst
+slik:
+  - [kart, Finn stedet, "Et navn eller et flagg kommer opp. Trykk der det hører hjemme."]
+  - [flamme, Bygg streak, "Hvert riktige svar på rad gir ett poeng mer enn det forrige."]
+  - [skjold, Unngå feil, "Bommer du, begynner streaken på nytt. Alt riktig gir makspoeng."]
+timen:
+  - [tid, Oppstart, "Norden har åtte steder og passer godt til de første minuttene."]
+  - [gruppe, Sammen på tavla, "Klassen blir enig før én trykker. Hvor lang streak klarer dere?"]
+  - [tanke, Øv på det vanskelige, "Etter runden kan elevene øve bare på stedene de bommet på."]
 ---
-
-Velg et område, og plasser navnene der de hører hjemme. Etterpå ser du hvor langt unna du var.

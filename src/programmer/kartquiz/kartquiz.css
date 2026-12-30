@@ -1,0 +1,114 @@
+/* Kartquiz. Legges oppå stil.css. Kartet har mørk bunn og lyse land, så prikkene synes godt. */
+body.app{--fag:#ffc917;--paa:#14161a;--morkt:#3a3a3f;--riktig:#1fd35f;display:flex;flex-direction:column;min-height:100dvh;padding-bottom:var(--kant)}
+.app main,.app .topp{width:100%}
+.app .topp{position:static;padding-bottom:18px}
+.app .nyest{margin-left:auto}
+.skjult{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.dokk button{display:grid;place-items:center;width:58px;height:58px;border:0;border-radius:16px;background:none;cursor:pointer}
+.dokk button:hover{background:#5b544a1c}
+.dokk button svg{width:40px}
+
+/* Velg quiz */
+.helt{display:flex;justify-content:space-between;gap:16px;min-height:clamp(200px,30vw,330px);padding:clamp(22px,3.4vw,44px);border-radius:28px 28px 0 0;background:var(--morkt);color:#fff;clip-path:polygon(0 0,100% 0,100% 100%,0 80%);overflow:hidden}
+.helt h1{font-size:clamp(38px,6vw,76px)}
+.helt p{max-width:16em;margin-top:8px;font-size:clamp(17px,1.9vw,22px);line-height:1.4}
+.helt img{flex:none;width:clamp(150px,30vw,330px);height:auto;align-self:start;margin:clamp(-26px,-2vw,-10px) calc(-1*clamp(22px,3.4vw,44px)) 0 0}
+#liste{margin-top:clamp(4px,1vw,14px)}
+#liste a.rad{padding-left:22px}
+#liste a.rad::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--rekord,#0000)}
+.rekord{font-weight:600;color:var(--blekk)}
+
+/* Tavla over kartet */
+#spill{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0}
+.spiller{height:100dvh;min-height:460px}
+.tavle{display:flex;flex-wrap:wrap;align-items:center;gap:8px clamp(16px,3vw,40px);padding:10px 24px 14px;border:1px solid #fffc;border-radius:24px;background:var(--hvit);box-shadow:var(--svev);font-variant-numeric:tabular-nums}
+.tavle b{font-size:26px;font-weight:700;line-height:1.1}
+.tavle small{font-size:16px}
+.streak{display:flex;align-items:center;gap:8px}
+.streak svg{width:26px;opacity:.35;transform-origin:50% 90%;transition:transform .2s ease-out}
+.streak.tent svg{opacity:1}
+.antall{margin-left:auto}
+.spor{flex:1 0 100%;display:flex;gap:2px;height:10px}
+.spor i{flex:1;border-radius:3px;background:#ddd5c8}
+.spor .ja{background:#12a84a}
+.spor .nei{background:#c8321f;transform:scaleY(.5)}
+
+/* Kartet */
+.kart{position:relative;flex:1;min-height:0;border-radius:28px;background:var(--morkt);box-shadow:0 2px 4px #2a1f1014,0 16px 36px -12px #2a1f1066;overflow:hidden}
+#svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+#svg.drar{cursor:grabbing}
+#lag path{vector-effect:non-scaling-stroke}
+#resten{fill:#55555b}
+#land path{stroke:#3a3a3f;stroke-width:.8;stroke-linejoin:round}
+#land .f1{fill:#6fc1bd}#land .f2{fill:#9bcb78}#land .f3{fill:#ffb06a}#land .f4{fill:#ffc97c}#land .f5{fill:#f7d3c9}#land .f6{fill:#a6d3b1}#land .f7{fill:#f5bcb0}
+#land .ute,.elvekart #land path{fill:#6d6d74}
+.elvekart #land path{fill:#e6dcc8;stroke:#a89d89}
+@media(hover:hover){.landkart #land .med:hover{fill-opacity:.8}}
+#elver path{fill:none;stroke:#2560d8;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+#elver .ja{stroke:#0c8a3c}#elver .vist{stroke:#c8321f}
+#merker{pointer-events:none}
+#merker g{outline:none}
+#merker .ring{fill:#6b6b70;fill-opacity:.32}
+#merker .prikk{fill:#e8197d;stroke:#fff;stroke-width:1.5}
+#merker g:focus-visible .ring{fill-opacity:.2;stroke:#14161a;stroke-width:4}
+#merker .hake{display:none;stroke:#14161a;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#merker .hake circle{fill:var(--riktig)}
+#merker .vist .hake circle{fill:#ff9d3c}
+#merker .vist .hake .v,#merker .ja .hake .u{display:none}
+#merker .ja .hake,#merker .vist .hake{display:block}
+#merker .ja>circle,#merker .vist>circle{display:none}
+#merker .blink .ring{fill:#fff;fill-opacity:.75;stroke:#e8197d;stroke-width:3;animation:puls .8s ease-in-out infinite alternate}
+@keyframes puls{from{transform:scale(1)}to{transform:scale(1.9)}}
+.skilt{position:absolute;top:0;left:24px;width:min(23%,300px);display:grid;justify-items:start;pointer-events:none}
+#sporsmal{padding:10px 24px 14px;border-radius:0 0 22px 22px;background:#1b1b1e;color:#fff;font-size:clamp(24px,3vw,38px);font-weight:650;letter-spacing:-.02em;line-height:1.2}
+#sporsmal img{display:block;height:clamp(64px,11vh,110px);width:auto;margin:4px 0;border-radius:6px;box-shadow:0 0 0 1px #fff6}
+#svar{margin-top:8px;padding:6px 18px;border-radius:18px;background:#fdfcfa;color:var(--blekk);font-weight:600;line-height:1.35;box-shadow:0 6px 16px -6px #000a}
+#svar:empty{visibility:hidden}
+#svar.ja{background:#c9f7d8}#svar.nei{background:#ffd9d1}
+.zoom{position:absolute;left:12px;bottom:12px;display:flex;gap:8px}
+.zoom button{display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:var(--hvit);box-shadow:0 4px 12px -4px #000a;font-size:26px;font-weight:600;line-height:1;cursor:pointer}
+.zoom svg{width:28px}
+.zoom button:disabled{opacity:.45;cursor:default}
+
+/* Resultatet */
+dialog{width:min(92vw,560px);max-height:88dvh;padding:clamp(22px,4vw,38px);border:1px solid #fff;border-radius:28px;background:var(--hvit);color:var(--blekk);box-shadow:0 30px 80px -20px #000b;text-align:center;overflow:auto}
+dialog::backdrop{background:#1b1b1e8c}
+dialog>svg{width:84px;margin:0 auto 10px}
+.sum{margin-top:10px;font-size:19px}
+.sum b{font-size:clamp(46px,9vw,68px);font-weight:750;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+#sluttTekst{margin-top:10px}
+#bom h3{margin:22px 0 10px;font-size:18px}
+#bomliste{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:0;list-style:none}
+#bomliste li{padding:4px 14px;border-radius:99px;background:#f3ede4;font-weight:550}
+dialog .valg{justify-content:center;padding-top:26px}
+dialog .valg>*{display:grid;place-items:center;min-height:48px;padding:0 22px;border:1px solid #fff;border-bottom-color:#0002;border-radius:99px;background:linear-gradient(#fff,#f8f4ee);box-shadow:0 1px 2px #2a1f1026,0 8px 16px -10px #2a1f1080;font-weight:600;cursor:pointer}
+dialog .valg .go{border-color:#0000;background:linear-gradient(#ffffff4d,#0000 60%),var(--fag);color:var(--paa);font-weight:650}
+
+/* Smal eller høy skjerm: spørsmålet får sin egen linje over kartet, så det aldri dekker et land */
+@media(max-width:760px),(max-aspect-ratio:5/4){
+.kart{display:flex;flex-direction:column}
+#svg{position:static;flex:1;min-height:0;height:0}
+.skilt{position:static;order:-1;flex:none;width:100%;height:92px;padding:8px 12px;grid-auto-flow:row;align-content:center;justify-items:center;background:#1b1b1e;color:#fff;text-align:center}
+#sporsmal{padding:0;background:none;font-size:26px}
+#svar{margin-top:4px;padding:2px 12px;font-size:15px;line-height:1.3;box-shadow:none}
+.skilt:has(img){grid-auto-flow:column;justify-content:center;align-items:center;gap:14px}
+.skilt:has(img) #svar{margin:0;text-align:left}
+#sporsmal img{height:66px;margin:0}
+}
+@media(max-width:760px){
+#inn,#ut,#helt:disabled{display:none!important}
+.antall{display:none}
+.spiller{min-height:420px}
+body.app{padding-bottom:104px}
+.app .topp{padding-bottom:10px}
+.app .dokk button.full{display:none}
+.spiller .faner a{min-height:40px}
+#spill{gap:8px}
+.tavle{padding:8px 16px 10px;border-radius:18px;gap:6px 14px}
+.tavle b{font-size:22px}.tavle small{font-size:15px}.streak svg{width:20px}
+.kart{border-radius:20px}
+.spor{gap:1px;height:8px}
+.helt{margin-inline:-16px;border-radius:0;margin-top:-4px}
+}
+/* Lav skjerm: samle tavla på én linje */
+@media(max-height:560px) and (min-width:761px){.app .topp{padding-bottom:8px}.tavle{flex-wrap:nowrap;padding-block:6px}.tavle p{white-space:nowrap}.spor{flex:1;order:1}.antall{order:2}}
