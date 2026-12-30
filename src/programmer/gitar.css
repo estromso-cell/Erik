@@ -70,7 +70,7 @@ kbd{display:inline-grid;place-items:center;min-width:32px;height:32px;padding:0 
 .chip.klar:not([aria-current=true]){color:var(--ok)}
 select{font:inherit;font-weight:600;min-height:48px;max-width:100%;padding:0 38px 0 18px;border:1px solid #fff;border-radius:999px;appearance:none;box-shadow:var(--svev);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12' fill='none' stroke='%231c1b1a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 2 8 8 8-8'/%3E%3C/svg%3E") no-repeat right 16px center/13px}
 #oppskrift{list-style:none;padding:0;margin-top:8px}
-#oppskrift li{display:flex;gap:14px;align-items:center;min-height:42px;border-bottom:1px solid #1c1b1a1f}
+#oppskrift li{display:flex;gap:14px;align-items:center;min-height:34px;border-bottom:1px solid #1c1b1a1f}
 #oppskrift b{width:82px}#oppskrift li::after{content:"✓";margin-left:auto;color:var(--ok);font-weight:700;opacity:0}
 #oppskrift .gjort::after{opacity:1}
 .rad2{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -79,3 +79,6 @@ select{font:inherit;font-weight:600;min-height:48px;max-width:100%;padding:0 38p
 @media(hover:none){.mus-tips,#lesValg kbd{display:none}.fing-tips{display:block}.valg{padding-left:18px}}
 @media(max-width:900px){.to{grid-template-columns:1fr;gap:14px}.nyest{display:none}.bilde{max-width:440px}}
 @media(max-width:760px){.faner button{flex:1 1 auto;padding:0 6px;white-space:nowrap;min-height:46px;font-size:16px}.flate{border-radius:22px}}
+.barre{fill:var(--fag);stroke:var(--blekk);stroke-width:2}
+#formtips{margin:10px 0 0}
+.hode .lyd{flex:none;white-space:nowrap}

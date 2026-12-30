@@ -29,7 +29,13 @@ function ramme(svg) {
   svg.innerHTML = s;
 }
 function tegn(svg, grep, status = {}) {
-  svg.querySelector(".tegn").innerHTML = STRENG.map((n, k) => {
+  // Ligger samme finger over flere strenger i ett bånd, tegnes den som en strek
+  let strek = "";
+  for (let f = 1; f <= 4; f++) for (let b = 1; b <= BAND; b++) {
+    const k = [...STRENG.keys()].filter((i) => grep[STRENG[i]]?.band === b && grep[STRENG[i]].finger === f);
+    if (k.length > 1) strek += `<rect class="barre" x="${kx(k[0]) - R}" y="${midtY(b) - 15}" width="${(k.at(-1) - k[0]) * SG + 2 * R}" height="30" rx="15"/>`;
+  }
+  svg.querySelector(".tegn").innerHTML = strek + STRENG.map((n, k) => {
     const v = grep[n], kl = status[n] || "";
     if (!v) return "";
     if (v.band) return `<g class="prikk ${kl}" data-tegn="${n}"><circle cx="${kx(k)}" cy="${midtY(v.band)}" r="${R}"/><text x="${kx(k)}" y="${midtY(v.band) + 8}">${v.finger}</text></g>`;
@@ -93,7 +99,7 @@ for (const r of document.querySelectorAll("#symListe li")) {
 $("symHor").onclick = () => spill(sym, C_DUR);
 
 /* ---------- 2 les bildet ---------- */
-const LES = ["Em", "Am", "E", "A", "D", "G", "C", "Dm", "A7", "E7", "D7", "B7"];
+const LES = ["E", "Em", "E7", "A", "Am", "A7", "Am7", "D", "Dm", "D7", "G", "C"];
 const les = $("lesBilde"), ANTALL = 10;
 let q, nr, rette, forst, laast, sist = "", type = 0, videre;
 const beskriv = (v) =>
@@ -181,7 +187,7 @@ const byg = $("byggBilde");
 let sett = 0, idx = 0, grep = {}, status = {}, klart = new Set(), oppskrift = true;
 let ved = null;      // punktet markøren står over: { kol, band, stort }
 let hvil = false;    // etter et valg vises symbolet til markøren flyttes videre
-const akkord = () => AKKORDER[SANGER[sett].akkorder[idx]];
+const akkord = () => AKKORDER[SETT[sett].akkorder[idx]];
 const lik = (a, b) => a === b || (!!a?.band && a.band === b?.band && a.finger === b?.finger);
 const treff = (l) => STRENG.reduce((s, n) => s + (lik(grep[n], l[n]) ? 2 : grep[n]?.band && grep[n].band === l[n]?.band ? 1 : 0), 0);
 const maal = () => akkord().losninger.map(tilGrep).reduce((a, b) => (treff(b) > treff(a) ? b : a));
@@ -199,15 +205,27 @@ function tegnVelger() {
       <text x="${cx + b / 4}" y="${cy + h / rader / 2 + (stort ? 11 : 7)}" ${stort ? 'style="font-size:32px"' : ""}>${v === "X" ? "✕" : v}</text></g>`;
   }).join("");
 }
+/* I et barregrep dekker fingeren alt mellom ytterpunktene, så eleven setter bare den første og den siste strengen */
+function leggBarre() {
+  for (const n of STRENG) if (grep[n]?.auto) delete grep[n];
+  if (!akkord().form) return;
+  for (let f = 4; f; f--) for (let b = 1; b <= BAND; b++) {
+    const s = STRENG.filter((n) => grep[n]?.band === b && grep[n].finger === f && !grep[n].auto);
+    if (s.length > 1) for (let n = s[0]; n > s.at(-1); n--) grep[n] ||= { band: b, finger: f, auto: true };
+  }
+}
 function sett1(n, band, v) {
   const ny = v === "O" || v === "X" ? v : v && { band, finger: v };
   if (!ny || lik(grep[n], ny)) delete grep[n];
   else { grep[n] = ny; slaa(n, ny); }
+  leggBarre();
   hvil = true;
   bedom();
 }
 function bedom() {
-  const m = maal(), fullt = STRENG.every((n) => grep[n]);
+  const m = maal();
+  // En streng som bare er dekket av barregrepet, mangler fortsatt en finger hvis det skal stå noe annet der
+  const mangler = STRENG.filter((n) => !grep[n] || (grep[n].auto && !lik(grep[n], m[n]))), fullt = !mangler.length;
   status = {};
   const feil = [];
   let andre = 0;
@@ -219,7 +237,7 @@ function bedom() {
   tegn(byg, grep, status);
   tegnVelger();
   document.querySelectorAll("#oppskrift li").forEach((l) => l.classList.toggle("gjort", lik(grep[l.dataset.n], m[l.dataset.n])));
-  const f = $("byggSvar"), igjen = STRENG.filter((n) => !grep[n]).length;
+  const f = $("byggSvar"), igjen = mangler.length;
   f.className = "svar";
   $("neste").classList.remove("hoved");
   if (!fullt) f.textContent = igjen === 6 ? "Alle seks strengene skal ha et tegn." : `${igjen} ${igjen === 1 ? "streng" : "strenger"} igjen.`;
@@ -228,29 +246,31 @@ function bedom() {
   else {
     f.className = "svar ja";
     klart.add(idx);
-    const ferdig = klart.size === SANGER[sett].akkorder.length;
-    f.textContent = ferdig ? "Riktig. Nå har du bygd alle grepene i settet." : `Riktig, dette er ${akkord().fullt}.`;
+    const ferdig = klart.size === SETT[sett].akkorder.length;
+    f.textContent = ferdig ? "Riktig. Nå har du bygd alle disse grepene." : `Riktig, dette er ${akkord().fullt}${akkord().form ? ` med ${akkord().form}-form` : ""}.`;
     $("neste").classList.add("hoved");
     chips();
     spiller.push(setTimeout(() => spill(byg, { ...grep }, 90), 450));
   }
 }
 function chips() {
-  $("chips").innerHTML = SANGER[sett].akkorder.map((a, i) => `<button class="chip${klart.has(i) ? " klar" : ""}" data-i="${i}" aria-current="${i === idx}">${AKKORDER[a].fullt}${klart.has(i) ? '<span aria-label="ferdig"> ✓</span>' : ""}</button>`).join("");
+  $("chips").innerHTML = SETT[sett].akkorder.map((a, i) => `<button class="chip${klart.has(i) ? " klar" : ""}" data-i="${i}" aria-current="${i === idx}">${AKKORDER[a].form ? AKKORDER[a].form + "-form" : AKKORDER[a].fullt}${klart.has(i) ? '<span aria-label="ferdig"> ✓</span>' : ""}</button>`).join("");
   $("chips").querySelectorAll("button").forEach((b) => (b.onclick = () => { idx = +b.dataset.i; nyttGrep(); }));
 }
 function nyttGrep() {
   stans();
   grep = {};
   ved = null;
-  $("byggNavn").textContent = akkord().fullt;
-  const m = tilGrep(akkord().losninger[0]);
+  const a = akkord(), m = tilGrep(a.losninger[0]);
+  $("formtips").hidden = !a.form;
+  if (a.form) $("formtips").textContent = `Sett 1 på streng ${a.fra} og streng 1, så dekker pekefingeren alt imellom. Flytter du hele grepet to bånd ut, blir det ${a.flytt}.`;
+  $("byggNavn").textContent = a.form ? `${a.fullt} med ${a.form}-form` : a.fullt;
   $("oppskrift").innerHTML = STRENG.map((n) => `<li data-n="${n}"><b>Streng ${n}</b>${m[n] === "O" ? "åpen streng" : m[n] === "X" ? "mutet streng" : `${FINGER[m[n].finger]} i ${m[n].band}. bånd`}</li>`).join("");
   chips();
   bedom();
 }
 function neste() {
-  const n = SANGER[sett].akkorder.length;
+  const n = SETT[sett].akkorder.length;
   for (let k = 1; k <= n; k++) if (!klart.has((idx + k) % n)) { idx = (idx + k) % n; return nyttGrep(); }
   klart.clear();
   idx = 0;
@@ -283,8 +303,7 @@ byg.addEventListener("click", (e) => {
   hvil = false;
   tegnVelger();
 });
-SANGER.forEach((s, i) => $("sett").add(new Option(s.tittel, i)));
-$("sett").value = sett = SANGER.findIndex((s) => s.gruppe !== "Sanger");
+SETT.forEach((s, i) => $("sett").add(new Option(s.tittel, i)));
 $("sett").onchange = (e) => { sett = +e.target.value; idx = 0; klart.clear(); nyttGrep(); };
 $("visOppskrift").onclick = (e) => {
   oppskrift = !oppskrift;

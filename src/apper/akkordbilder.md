@@ -12,7 +12,7 @@ lenke: ../programmer/akkordbilder/index.html
 
 - **Symbolene:** Hold markøren over bildet, og se hva hver strek, prikk og bokstav betyr.
 - **Les bildet:** Ti korte spørsmål om hva bildet ber deg gjøre.
-- **Bygg grepet:** Sett tegnene inn i et tomt bilde. Appen sjekker svaret når alle strengene har et tegn.
+- **Bygg grepet:** Sett tegnene inn i et tomt bilde. Velg mellom dur, moll, septim og barregrep. Appen sjekker svaret når alle strengene har et tegn.
 
 ## Greit å vite
 
