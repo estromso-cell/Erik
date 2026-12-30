@@ -219,7 +219,7 @@ body{padding:0 16px 120px}
 .grener{margin-left:34px}
 .grener::before{content:none}
 .grener li::before{left:-20px;width:20px}
-.grener li::after,.grener li:first-child::after,.grener li:only-child::after{content:"";left:-20px;top:calc(var(--luft)*-1);bottom:50%}
+.grener li::after,.grener li:first-child::after,.grener li:last-child::after,.grener li:only-child::after{content:"";left:-20px;top:calc(var(--luft)*-1);bottom:50%}
 .grener li:not(:last-child)::after{bottom:0}
 .rad{border-radius:18px}.rad b{font-size:18px}.rad.hoved b{font-size:23px}
 .hylle{margin-top:34px}
