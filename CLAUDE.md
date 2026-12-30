@@ -26,6 +26,13 @@ Uten en slik beskjed skal ingenting inn i `main`.
 - Fonter og skript ligger på egen side, ikke hos tredjepart, av hensyn til personvern.
 - Bruk relative lenker (filteret `rot`), siden nettsiden ligger under `/Erik/`.
 
+## Andre KI-tjenester
+
+- Gemini: `python3 verktoy/gemini.py "oppgave"` (`--fil` legger ved en tekstfil, `--ut` lagrer svaret). Brukes til mye tekst og enkle førsteutkast, eller når eieren ber om det. Små oppgaver gjøres direkte. Se alltid over fakta og språk før noe brukes på nettsiden.
+- Nøkkelen ligger i skymiljøet «Erik» og finnes ikke i repoet. Bruk gratiskvoten: si fra når den er brukt opp, og ikke foreslå betaling uten å forklare kostnaden.
+- Pollo: bilder, lyd og video. Si hva det koster i kreditter og få ja først.
+- Send aldri elevnavn, elevtekster eller vurderinger til noen av dem.
+
 ## Design
 
 Eieren har valgt et utseende etter bilskjermen i CarPlay/Spotify, med de fargerike appikonene fra retningen «Ikoner»:
