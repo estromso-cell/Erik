@@ -236,7 +236,8 @@ function bedom() {
   }
   tegn(byg, grep, status);
   tegnVelger();
-  document.querySelectorAll("#oppskrift li").forEach((l) => l.classList.toggle("gjort", lik(grep[l.dataset.n], m[l.dataset.n])));
+  // Oppskriften viser fingersettingen som ligger nærmest det eleven har satt
+  $("oppskrift").innerHTML = STRENG.map((n) => `<li class="${lik(grep[n], m[n]) ? "gjort" : ""}"><b>Streng ${n}</b>${m[n] === "O" ? "åpen streng" : m[n] === "X" ? "mutet streng" : `${FINGER[m[n].finger]} i ${m[n].band}. bånd`}</li>`).join("");
   const f = $("byggSvar"), igjen = mangler.length;
   f.className = "svar";
   $("neste").classList.remove("hoved");
@@ -257,15 +258,16 @@ function chips() {
   $("chips").innerHTML = SETT[sett].akkorder.map((a, i) => `<button class="chip${klart.has(i) ? " klar" : ""}" data-i="${i}" aria-current="${i === idx}">${AKKORDER[a].form ? AKKORDER[a].form + "-form" : AKKORDER[a].fullt}${klart.has(i) ? '<span aria-label="ferdig"> ✓</span>' : ""}</button>`).join("");
   $("chips").querySelectorAll("button").forEach((b) => (b.onclick = () => { idx = +b.dataset.i; nyttGrep(); }));
 }
+const visTips = () => ($("formtips").hidden = !(akkord().form || (akkord().tips && oppskrift)));
 function nyttGrep() {
   stans();
   grep = {};
   ved = null;
-  const a = akkord(), m = tilGrep(a.losninger[0]);
-  $("formtips").hidden = !a.form;
+  const a = akkord();
+  visTips();
+  $("formtips").textContent = a.tips || "";
   if (a.form) $("formtips").textContent = `Sett 1 på streng ${a.fra} og streng 1, så dekker pekefingeren alt imellom. Flytter du hele grepet to bånd ut, blir det ${a.flytt}.`;
   $("byggNavn").textContent = a.form ? `${a.fullt} med ${a.form}-form` : a.fullt;
-  $("oppskrift").innerHTML = STRENG.map((n) => `<li data-n="${n}"><b>Streng ${n}</b>${m[n] === "O" ? "åpen streng" : m[n] === "X" ? "mutet streng" : `${FINGER[m[n].finger]} i ${m[n].band}. bånd`}</li>`).join("");
   chips();
   bedom();
 }
@@ -311,6 +313,7 @@ $("visOppskrift").onclick = (e) => {
   e.currentTarget.textContent = oppskrift ? "Skjul" : "Vis";
   $("oppskrift").hidden = !oppskrift;
   $("utenat").hidden = oppskrift;
+  visTips();
 };
 $("neste").onclick = neste;
 $("byggHor").onclick = () => spill(byg, grep);

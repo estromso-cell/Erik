@@ -38,9 +38,11 @@ const AKKORDER = {
             { grep:[{streng:5,band:3,finger:3},{streng:4,band:2,finger:2},{streng:2,band:1,finger:1}],
               apne:[3,1], dempet:[6] }
           ]},
-  /* F uten barregrep: fire strenger, der pekefingeren dekker streng 2 og 1. */
-  'F':  { fullt:'F-dur',  losninger:[
+  /* F uten barregrep: enten dekker pekefingeren streng 2 og 1, eller så brukes alle fire fingrene. */
+  'F':  { fullt:'F-dur',  tips:'To måter fungerer: La pekefingeren dekke streng 2 og 1, eller bruk alle fire fingrene. Oppskriften følger måten du velger.', losninger:[
             { grep:[{streng:4,band:3,finger:3},{streng:3,band:2,finger:2},{streng:2,band:1,finger:1},{streng:1,band:1,finger:1}],
+              apne:[], dempet:[6,5] },
+            { grep:[{streng:4,band:3,finger:4},{streng:3,band:2,finger:3},{streng:2,band:1,finger:1},{streng:1,band:1,finger:2}],
               apne:[], dempet:[6,5] }
           ]},
   'Em': { fullt:'E-moll', losninger:[
