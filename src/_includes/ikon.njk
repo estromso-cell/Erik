@@ -19,4 +19,6 @@
 {%- elif navn == "hore" %}<path d="M16 62V50a34 34 0 0 1 68 0v12"/><rect class="f" x="12" y="54" width="18" height="30" rx="8"/><rect class="f" x="70" y="54" width="18" height="30" rx="8"/><rect x="12" y="54" width="18" height="30" rx="8"/><rect x="70" y="54" width="18" height="30" rx="8"/>
 {%- elif navn == "oppdrag" %}<path class="f" d="M28 16h52L68 36l12 20H28z"/><path d="M28 88V16h52L68 36l12 20H28M16 88h24"/>
 {%- elif navn == "flamme" %}<path class="f" d="M50 10c4 20 26 26 26 48a26 26 0 0 1-52 0c0-12 6-20 12-26 1 8 4 12 8 14 2-12 0-24 6-36z"/><path d="M50 10c4 20 26 26 26 48a26 26 0 0 1-52 0c0-12 6-20 12-26 1 8 4 12 8 14 2-12 0-24 6-36z"/>
+{%- elif navn == "bok" %}<path class="f" d="M50 26q-16-12-38-8v58q22-4 38 8z"/><path d="M50 26q-16-12-38-8v58q22-4 38 8 16-12 38-8V18q-22-4-38 8zM50 26v58"/>
+{%- elif navn == "lyd" %}<path class="f" d="M14 38h16l22-18v60L30 62H14z"/><path d="M14 38h16l22-18v60L30 62H14zM66 38q10 12 0 24M78 26q20 24 0 48"/>
 {%- else %}<text x="50" y="70" text-anchor="middle" font-size="60" font-weight="700" fill="currentColor" stroke="none">{{ tittel | first }}</text>{% endif %}</svg>{% endmacro %}

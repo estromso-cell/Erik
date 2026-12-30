@@ -1,8 +1,7 @@
 // Innstillinger for hele nettsiden.
 export default {
-  navn: "Erik",
+  navn: "Apper og artikler",
   tittel: "Apper og artikler for ungdomsskolen",
-  om: "Jeg heter Erik og jobber på en ungdomsskole. Her samler jeg appene jeg har laget, og artikler om hvordan de kan brukes.",
 
   // Viser «dette er eksempler» på siden. Sett til false når innholdet er ekte.
   eksempel: true,

@@ -2,7 +2,7 @@
 title: Timeglass
 fag: Klasserommet
 ikon: tid
-rekke: 6
+rekke: 8
 ingress: Stor nedtelling som synes fra bakerste rad.
 lenke: ../programmer/timeglass/index.html
 knapp: Åpne timeglasset
