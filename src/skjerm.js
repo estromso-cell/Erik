@@ -26,6 +26,25 @@ document.addEventListener("pointerover", pek, { passive: true });
 document.addEventListener("focusin", pek);
 document.documentElement.addEventListener("pointerleave", () => tenn(hvile));
 
+// Navnelapp ved siden av menyen når man peker med mus eller bruker tastatur
+const lapp = document.createElement("div");
+lapp.className = "navnelapp";
+lapp.setAttribute("aria-hidden", "true");
+document.body.append(lapp);
+const visLapp = (e) => {
+  const k = e.target.closest?.(".dokk a,.dokk button");
+  const ja = k && (e.type === "focusin" ? k.matches(":focus-visible") : e.pointerType === "mouse");
+  lapp.classList.toggle("vis", !!ja);
+  if (!ja) return;
+  k.removeAttribute("title"); // ellers viser nettleseren navnet en gang til
+  lapp.textContent = k.getAttribute("aria-label");
+  const r = k.getBoundingClientRect();
+  lapp.style.top = `${r.top + r.height / 2}px`;
+};
+document.addEventListener("pointerover", visLapp, { passive: true });
+document.addEventListener("focusin", visLapp);
+document.documentElement.addEventListener("pointerleave", () => lapp.classList.remove("vis"));
+
 // Fagnavnet øverst tones bort når man ruller, så det ikke blandes med innholdet. Menyen viser fortsatt faget.
 const rull = () => document.body.classList.toggle("rullet", scrollY > 8);
 addEventListener("scroll", rull, { passive: true });

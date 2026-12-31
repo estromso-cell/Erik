@@ -62,6 +62,12 @@ main>.rader:first-of-type{margin-top:28px}
 .fagknapp .flis .ikon{width:100%}
 .fagknapp small{font-size:16.5px;font-weight:600;letter-spacing:-.015em;line-height:1;color:inherit}
 .fagapper a[aria-current]{background:color-mix(in srgb,var(--fag) 26%,#fff)}
+/* Med mus: bare symbolet. Navnet kommer fram ved siden av når man peker (navnelappen fra skjerm.js).
+   Uten mus, på mobil og nettbrett, står navnet i knappen. */
+@media(hover:hover) and (min-width:761px){body{--dokk:88px}.dokk .fagknapp{width:62px;height:62px;border-radius:17px}.fagknapp .flis{width:40px}.fagknapp small{display:none}}
+.navnelapp{position:fixed;z-index:5;left:calc(var(--kant) + var(--dokk) + 10px);padding:9px 18px;border:1px solid #fffc;border-radius:999px;background:var(--hvit);box-shadow:var(--svev);font-size:18px;font-weight:600;line-height:1.3;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-8px,-50%);transition:opacity .12s,transform .12s ease-out}
+.navnelapp.vis{opacity:1;transform:translate(0,-50%)}
+@media(max-width:760px){.navnelapp{display:none}}
 .fagknapp~.hjem{flex:none}
 /* Inne i et fag: appene under faget. Ikonene krymper så alle får plass på lave skjermer. */
 .dokk .fagapper{flex:0 1 auto;display:flex;flex-direction:column;align-items:center;gap:4px;width:76px;padding:0 0 12px;overflow:hidden auto;scrollbar-width:none}
@@ -78,7 +84,7 @@ main>.rader:first-of-type{margin-top:28px}
 .faggruppe h2 .flis{width:44px}
 .faggruppe .rader{margin-top:14px}
 .dokk:has(.fagknapp){gap:10px}
-@media(max-height:620px) and (min-width:761px){.dokk .fagknapp{height:62px;gap:3px}.fagknapp .flis{width:28px}.fagknapp small{font-size:15px}.dokk:has(.fagknapp){gap:6px}}
+@media(max-height:620px) and (min-width:761px){.dokk .fagknapp{height:56px;gap:3px}.fagknapp .flis{width:28px}.fagknapp small{font-size:15px}.dokk:has(.fagknapp){gap:6px}}
 
 /* Avlange knapper */
 ul.rader,ol.trinn,ul.bla{list-style:none;padding:0}

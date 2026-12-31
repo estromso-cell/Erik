@@ -54,7 +54,7 @@ Uten en slik beskjed skal ingenting inn i `main`.
 Eieren har valgt et utseende etter bilskjermen i CarPlay/Spotify, med de fargerike appikonene fra retningen «Ikoner»:
 
 - Fast snarveislinje til venstre (nederst på mobil) med klokke øverst og hjem-knapp nederst. Mellom dem:
-  - Forsiden og fellessidene (Apper, Artikler, Søk): alle fagene. Hvert fag er én blank knapp i fagets farge med ikon og navn inni. Ingen apper her.
+  - Forsiden og fellessidene (Apper, Artikler, Søk): alle fagene. Hvert fag er én blank knapp i fagets farge med bare symbolet. Navnet kommer fram i en hvit lapp ved siden av når man peker med mus (gjelder også appene). På mobil og nettbrett, der man ikke kan peke, står navnet i knappen. Ingen apper her.
   - Inne i et fag (fagsiden, artikler, appsider og selve appene): faget rett under klokken, og appene i faget nedover under det. Appikonene er tydelig mindre enn fagknappen. Appen man er i, er markert.
 - Fagnavnet står alltid stort rett på bakgrunnen inne i et fag: som overskrift på fagsiden, ellers ved siden av fanene. «Ikke la deg lure» har ikke meny, bare fagnavnet øverst.
 - Fagsidene lages av `src/fag.njk` og har samme topp som appsidene (stort ikon, navn, kort tekst). Siden Apper er sortert etter fag.

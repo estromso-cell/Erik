@@ -10,7 +10,7 @@ export default {
   // «paa» er tekstfargen oppå fagfargen. «emneord» er knaggene på alle lenker i faget (ellers brukes navnet).
   // «kort» er navnet under ikonet når fagnavnet er for langt. «ikkeFag» holder området utenfor menyen.
   fag: [
-    { navn: "Engelsk", ikon: "ord", farge: "#2455e6", paa: "#ffffff", emneord: ["Engelsk", "Engelsk fordypning"] },
+    { navn: "Engelsk", ikon: "unionjack", farge: "#2455e6", paa: "#ffffff", emneord: ["Engelsk", "Engelsk fordypning"] },
     { navn: "KRLE", ikon: "stearinlys", farge: "#6b2a86", paa: "#ffffff" },
     { navn: "Musikk", ikon: "note", farge: "#ff8a1f", paa: "#14161a" },
     { navn: "Produksjon for scene", kort: "Scene", ikon: "scene", farge: "#c4213a", paa: "#ffffff" },
