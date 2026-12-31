@@ -12,7 +12,7 @@
 <div class="lys" aria-hidden="true">{# Ett lyslag per fag. Det første er det vanlige lyset. #}<i data-lys=""{% if not fag %} class="paa"{% endif %} style="--lys:#f2a65a"></i>{% for f in side.fag %}<i data-lys="{{ f.navn }}"{% if f.navn == fag %} class="paa"{% endif %} style="--lys:{{ f.farge }}"></i>{% endfor %}</div>
 <a class="hopp" href="#innhold">Hopp til innholdet</a>
 <header class="topp">
-<nav class="faner" aria-label="Hovedmeny">{% for f in [["Hjem", "index.html", "/index.html"], ["Apper", "apper.html", "/apper"], ["Artikler", "artikler.html", "/artikler"], ["Søk", "sok.html", "/sok"]] %}<a href="{{ r }}{{ f[1] }}"{% if f[2] in page.url or (loop.first and page.url == '/') %} aria-current="{{ 'page' if loop.first or page.url == '/' + f[1] else 'true' }}"{% endif %}>{{ f[0] }}</a>{% endfor %}</nav>
+<nav class="faner" aria-label="Hovedmeny">{% for f in [["Hjem", "index.html", "/index.html"], ["Fag", "fag.html", "/fag"], ["Apper", "apper.html", "/apper"], ["Artikler", "artikler.html", "/artikler"], ["Søk", "sok.html", "/sok"]] %}<a href="{{ r }}{{ f[1] }}"{% if f[2] in page.url or (loop.first and page.url == '/') %} aria-current="{{ 'page' if loop.first or page.url == '/' + f[1] else 'true' }}"{% endif %}>{{ f[0] }}</a>{% endfor %}</nav>
 {% if mittFag and not erFagside %}<a class="fagnavn" href="{{ r }}fag/{{ fag | slugify }}.html">{{ fag }}</a>{% endif %}
 {% for a in collections.hylla | forste(1) %}<a class="nyest" data-fag="{{ a.data.fag }}" href="{{ r }}{{ a.url | replace('/', '', 1) }}" style="{{ farge(a.data.fag, side.fag) }}">{{ flis(a.data) }}<span><small>{{ "Nytt tema" if a.data.erTema else "Nyeste artikkel" }}</small><b>{{ a.data.title }}</b></span>{{ pil() }}</a>{% endfor %}
 </header>

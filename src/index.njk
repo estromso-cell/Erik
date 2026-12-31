@@ -2,10 +2,10 @@
 layout: base.njk
 permalink: index.html
 ---
-{% from "biter.njk" import emne, knapp, kort, pil, flis %}
-<h1 class="skjult">{{ side.navn }}</h1>
-<h2>Fag og spill</h2>
-<ul class="fagrad">{% for f in collections.fagsider %}<li><a aria-label="{{ f.navn }}" href="fag/{{ f.navn | slugify }}.html" data-fag="{{ f.navn }}" style="--fag:{{ f.farge }};--paa:{{ f.paa }}">{{ flis({ ikon: f.ikon, title: f.navn }) }}<b><span class="langt">{{ f.navn }}</span>{% if f.kort %}<span class="kortnavn" aria-hidden="true">{{ f.kort }}</span>{% endif %}</b></a></li>{% endfor %}</ul>
+{% from "biter.njk" import emne, fagkort, knapp, kort, pil %}
+<h1 class="skjult">Hjem</h1>
+<h2><a class="videre" href="fag.html">Fag {{ pil() }}</a></h2>
+{{ fagkort(collections, "", side.fag, true) }}
 <h2 class="neste"><a class="videre" href="apper.html">Apper {{ pil() }}</a></h2>
 <ul class="rader">{% for t in collections.emner %}{{ emne(t, collections.apper, "", side.fag) }}{% endfor %}{% for a in collections.andreApper | forste(10) %}{{ knapp(a, "", side.fag) }}{% endfor %}</ul>
 <section class="hylle"><h2><a href="artikler.html">Artikler {{ pil() }}</a></h2>
