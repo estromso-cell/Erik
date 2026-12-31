@@ -33,6 +33,12 @@ Alle nivåene og artiklene er bygget. Presentasjonen gjenstår. Den tas til slut
 - Egne eksempler. Læreboka er forlagets, så den kopieres ikke. Vis til sidetall.
 - Alle fakta har en kilde.
 
+## Kan du dette, har du god kontroll
+
+Et fast grep i alle hovedemnene, bestemt av Erik: Eleven får vite nøyaktig hva som skal til. Lista står på siden til hovedemnet, i samme rekkefølge som stegene. Presentasjonen viser de samme punktene, med samme ord.
+
+I Kritisk tenkning bygger lista på Eriks tolv punkter «Til vurdering» fra Google Sites-siden hans. Punktet til steg 4, Kildesjekken, er lagt til fra artikkelen, for det manglet i de tolv.
+
 ## Artiklene
 
 Én per tema i `src/artikler/`, med fag KRLE. Hver artikkel virker alene, starter med noe å lure på og slutter med læringsmålet.
@@ -71,3 +77,23 @@ Rød tråd: Hva gjør mennesker når de gamle svarene ikke lenger holder?
 ## De fire verktøyene
 
 Skill mellom handling og tro → skill mellom opplevelse og forklaring → spør om påstanden kan testes → si hvem du snakker om.
+
+## Kan du dette, har du god kontroll (utkast)
+
+Samme grep som i Kritisk tenkning. Punktene bygger på ressursbanken, presentasjonen og målene for prøven, og legges inn når rekkefølgen er godkjent. «Jeg kan forklare …»
+
+- Steg 1: hva nyreligiøsitet er, og hvorfor den vokste fram på slutten av 1800-tallet
+- Steg 1: hva som skiller teosofi, antroposofi og New Age
+- Steg 2: hva et holistisk verdensbilde er, og hva «energi» betyr i nyreligiøsitet og i naturfag
+- Steg 3: hvordan sjelevandring forstås på ulike måter
+- Steg 4: hva meditasjon, yoga, kanalisering, astrologi, manifestering og healing går ut på
+- Steg 4: hvorfor man ikke kan lese tro ut av det noen gjør
+- Steg 4: hvilke påstander som kan testes, og hvilke som er tro
+- Steg 5: hva dypøkologi, nysjamanisme og wicca er, og hvorfor naturen er viktig for dem
+- Steg 6: hvem de religiøse spesialistene er, og hvordan nyreligiøsitet vises i medier og populærkultur
+- Steg 6: hva skeptikerne sier, og hva tilhengerne svarer
+- Steg 6: hvorfor en opplevelse kan være ekte selv om forklaringen er feil
+- Steg 7: hva et livssyn er, og forskjellen på et religiøst og et ikke-religiøst livssyn
+- Steg 7: hva livssynshumanisme er, og hva Human-Etisk Forbund gjør
+- Steg 8: hva et naturalistisk livssyn og evolusjonsteorien går ut på, og hva «teori» betyr i vitenskapen
+- Steg 8: ulike syn på om man kan tro på Gud og på evolusjonen

@@ -239,6 +239,22 @@ box-shadow:inset 0 1.5px 1px #ffffffd9,inset 0 -2px 3px #0003,0 1px 2px #0003,0 
 .apne:active{transform:scale(.96)}
 @media(hover:hover){.apne:hover{transform:translateY(-2px)}}
 
+/* «Kan du dette, har du god kontroll» */
+#kontroll{scroll-margin-top:90px}
+.kontroll{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,28px);margin-top:18px}
+.kontroll>.kort{display:flex;flex-direction:column;padding:20px;transform:none!important}
+.kontroll>.kort::after{content:none}
+.kontroll .navn{margin-top:0}
+.kontroll fieldset{border:0;padding:0;margin:14px 0 18px;min-width:0}
+.kontroll legend{padding:0;color:var(--dus)}
+.kontroll label{display:flex;gap:14px;padding:10px 0;line-height:1.4;cursor:pointer}
+.kontroll input{flex:none;width:28px;height:28px;margin:0;accent-color:var(--fag);cursor:pointer}
+.kontroll .valg{margin-top:auto}
+.teller{display:inline-block;margin-top:16px;padding:10px 22px;border-radius:999px;background:color-mix(in srgb,var(--fag) 11%,#fff);font-weight:650}
+.teller[hidden]{display:none}
+.teller.alt{background:var(--fag);color:var(--paa)}
+@media(max-width:760px){.kontroll{grid-template-columns:1fr}}
+
 @media(max-width:1000px){.nyest{max-width:250px}.nyest small{display:none}}
 /* Mobil: snarveislinjen flyttes ned til tommelen */
 @media(max-width:760px){

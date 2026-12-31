@@ -13,3 +13,10 @@
 <span class="navn">{{ flis(d) }}<span><small>{{ "Nivå" if spill else "Artikkel" }} {{ d.del }}</small><b>{{ d.title }}</b></span></span>
 {% if spill %}<span class="maal"><small>Læringsmål</small>{{ d.mal }}</span><span class="valg"><a class="apne" href="{{ r }}{{ d.nivaa }}" aria-label="Spill nivå {{ d.del }}: {{ d.title }}">Spill</a><a class="apne lys-knapp" href="{{ til }}" aria-label="Les artikkelen {{ d.title }}">Les artikkelen</a></span></div>{% else %}<span class="maal">{{ d.ingress }}</span>{{ knagger(d, fag) }}</a>{% endif %}</li>{% endmacro %}
 {% macro fakta(liste) %}<ul class="rader tre">{% for f in liste %}<li><div class="rad fast">{{ flis({ ikon: f[0], title: f[1] }) }}<span><b>{{ f[1] }}</b><small>{{ f[2] }}</small></span></div></li>{% endfor %}</ul>{% endmacro %}
+{# «Kan du dette, har du god kontroll»: punktene står i feltet kontroll på hovedemnet, ett kort per steg i samme rekkefølge. #}
+{% macro kontroll(liste, artikler, r) %}<section id="kontroll"><h2 class="neste">Kan du dette, har du god kontroll</h2>
+<p class="ingress">Forklar hvert punkt høyt, med egne ord og et eksempel. Klarer du det, krysser du av. Står du fast, går du tilbake til steget.</p>
+<p class="teller" role="status" hidden></p>
+<ul class="kontroll">{% for k in liste %}{% for a in artikler %}{% if a.data.del == k.del %}<li class="kort"><span class="navn">{{ flis(a.data) }}<span><small>Steg {{ k.del }}</small><b>{{ a.data.title }}</b></span></span>
+<fieldset><legend>Jeg kan forklare</legend>{% for p in k.kan %}<label><input type="checkbox" autocomplete="off"><span>{{ p }}</span></label>{% endfor %}</fieldset>
+<span class="valg"><a class="apne lys-knapp" href="{{ r }}{{ a.url | replace('/', '', 1) }}" aria-label="Les igjen: {{ a.data.title }}">Les igjen</a>{% if a.data.nivaa %}<a class="apne lys-knapp" href="{{ r }}{{ a.data.nivaa }}" aria-label="Spill igjen: nivå {{ k.del }}, {{ a.data.title }}">Spill igjen</a>{% endif %}</span></li>{% endif %}{% endfor %}{% endfor %}</ul></section>{% endmacro %}
