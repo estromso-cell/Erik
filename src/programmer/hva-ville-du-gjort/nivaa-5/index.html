@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Hva ville du gjort? Nivå 5: Pliktetikk: hva hvis alle gjorde det?</title>
+<meta name="description" content="Et spill om filosofi og etikk. Nivå 5: Pliktetikk: hva hvis alle gjorde det?">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 5: Pliktetikk: hva hvis alle gjorde det?</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Broen din"></svg></footer>
+<template data-tegning="regel"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const ALLE = [["j", "Ja"], ["n", "Nei"]];
+const MID = [["m", "Bare et middel"], ["r", "Med respekt"]];
+const SS = [["s", "Styrke"], ["v", "Svakhet"]];
+
+lagSpill({ nokkel: "gjort5", bilde: "bro", mal: "Jeg kan forklare Kants to regler og bruke pliktetikk på en situasjon.", lop: [
+  { type: "velg", husk: "genser", h: "Bursdagsgaven", kort: { fra: "Tanten din", t: "Jeg har strikket den selv! Likte du den?" }, p: "Genseren er grønn og klør noe forferdelig. Hva svarer du?", valg: [["l", "Ja, den er kjempefin!"], ["s", "Nei, den klør."], ["t", "Så snilt at du har strikket til meg!"]],
+    etter: { l: "Tante smiler. Men det var ikke sant. Var det galt?", s: "Ærlig. Men tante ser litt lei seg ut. Var det rett?", t: "Lurt. Det er sant, men du svarte ikke helt på det hun spurte om." } },
+  { type: "tekst", h: "Er en snill løgn greit?", p: ["En tysk filosof var helt klar på det. Han het Immanuel Kant.", "<b>Målet på dette nivået:</b> Du skal kunne forklare Kants to regler og bruke pliktetikk på en situasjon."], knapp: "Spør Kant" },
+  { type: "sp", fra: "Du", t: "Men tante ble jo glad av løgnen!", sp: "Hva svarer Kant?", rett: "v", valg: [["v", "Det gjør ikke løgnen riktig"], ["b", "Da var det en god løgn"], ["g", "Bare gi genseren videre"]],
+    hint: "Kant ser på viljen bak handlingen, ikke på hvordan det går.", ros: "For <b>Kant</b> er noe rett eller galt <b>i seg selv</b>. En løgn blir ikke riktig av at det går bra." },
+  { type: "sp", h: "Plikt", t: "Du har lovet å passe lillebror. Nå har du slett ikke lyst.", sp: "Hva sier pliktetikken?", rett: "h", valg: [["h", "Hold det du har lovet"], ["l", "Gjør det du har lyst til"], ["v", "Gjør det alle andre ville gjort"]],
+    hint: "Hører du ordet plikt i navnet?", ros: "<b>Pliktetikk</b> sier at vi har plikter uansett om vi har lyst. Det er <b>fornuften</b> som skal styre, ikke følelsene." },
+  { type: "sp", h: "Regel 1", t: "Du har glemt lommeboka og vurderer å snike på bussen. Det er jo bare én billett.", sp: "Kant spør: Hva hvis alle gjorde det?", rett: "i", valg: [["i", "Da ville det ikke gått noen busser"], ["b", "Da ville det blitt billigere"], ["n", "Ingenting ville skjedd"]],
+    hint: "Hvem skulle betalt sjåføren?", ros: "Du kan ikke ønske at alle gjør det, så da er det galt at du gjør det. Regelen kalles <b>det kategoriske imperativ</b>." },
+  { type: "prove", h: "Test regelen", p: "Kan du ønske at alle gjorde dette?", linjer: [
+    { t: "Kaste søppel på gata", rett: "n", valg: ALLE, hint: "Se for deg gata." },
+    { t: "Hjelpe en som har falt", rett: "j", valg: ALLE, hint: "Hva om det var du som falt?" },
+    { t: "Love noe uten å mene det", rett: "n", valg: ALLE, hint: "Hva ville et løfte vært verdt?" }], ros: "Regel 1: <b>Gjør bare det du kan ønske at alle gjør.</b>" },
+  { type: "finn", h: "Hvem gjelder regelen for?", p: "Trykk på alle menneskene regelen gjelder for.", bilde: "regel", ros: "<b>Ingen har unntak</b>, heller ikke du.", steder: [
+    ["Personen til venstre", 300, 265, 76, true, "Ja, for denne personen."],
+    ["Den ene under taket", 591, 295, 42, true, "Ja, for denne personen også."],
+    ["Den andre under taket", 652, 295, 42, true, "Ja, for denne personen også."],
+    ["Ugla", 792, 310, 42, false, "Kant tenkte på mennesker. Ugla slipper unna."]] },
+  { type: "sp", h: "Regel 2", fra: "Noen sier om deg", t: "Jeg er bare venn med hen fordi jeg får hjelp til leksene.", sp: "Hva er galt, ifølge Kant?", rett: "v", valg: [["v", "Du blir brukt som et verktøy"], ["l", "Lekser skal gjøres alene"], ["i", "Ingenting, begge får noe ut av det"]],
+    hint: "Hva skjer med vennskapet når leksene er ferdige?", ros: "Regel 2: <b>Bruk aldri et menneske bare som et middel.</b> Et middel er et verktøy for å oppnå noe annet." },
+  { type: "prove", h: "Middel eller respekt?", p: "Legg merke til det lille ordet «bare».", linjer: [
+    { t: "Du er hyggelig mot en du ikke liker, for å få være med på hytta.", rett: "m", valg: MID, hint: "Hva er det egentlig du vil ha?" },
+    { t: "Du får hjelp av en venn, og du er der for vennen din også.", rett: "r", valg: MID, hint: "Bryr du deg om mer enn hjelpen?" },
+    { t: "Du hilser på sjåføren når du går på bussen.", rett: "r", valg: MID, hint: "Sjåføren kjører deg. Ser du også mennesket?" }], ros: "Vi trenger hjelp av hverandre hele tiden. Det er greit, så lenge vi også ser <b>mennesket</b>." },
+  { type: "velg", husk: "dor", h: "Når plikter krasjer", kort: { t: "En venninne gjemmer seg hos deg. En som vil skade henne, banker på: «Er hun her?»" }, p: "Du har plikt til å ikke lyve og plikt til å beskytte. Hva gjør du?", valg: [["l", "Lyver: «Nei»"], ["s", "Sier sannheten"], ["h", "Åpner ikke og ringer etter hjelp"]],
+    etter: { l: "Du brøt én plikt for å holde en annen. Mange ville gjort det samme. Kant hadde fått det vanskelig.", s: "Du holdt én plikt og brøt en annen. Mange vil si at det å beskytte henne veier tyngst.", h: "Et tredje valg. Er noen i fare på ordentlig, ringer du politiet på 112." } },
+  { type: "prove", h: "Styrke eller svakhet?", p: "Hva er dette ved pliktetikken?", linjer: [
+    { t: "Ingen kan ofres for at det skal gå bra for flertallet.", rett: "s", valg: SS, hint: "Er det trygt å vite?" },
+    { t: "To plikter kan krasje, og da er svaret uklart.", rett: "v", valg: SS, hint: "Husk den som banket på." },
+    { t: "Alle mennesker har like stor verdi.", rett: "s", valg: SS, hint: "Er det en god ting å bygge på?" }], ros: "Pliktetikken gir hvert menneske et <b>sterkt vern</b>." },
+  { type: "forklar", svar: [
+    { t: "Kant mente at man alltid skal følge loven og aldri lyve.", hint: "Hva var de to reglene hans?" },
+    { t: "Kants regler er: Gjør bare det du kan ønske at alle gjør, og bruk aldri et menneske bare som et middel.", hint: "Begge reglene er på plass. Nå må du bruke dem på noe." },
+    { t: "Kant sa: Gjør bare det du kan ønske at alle gjør, og bruk aldri noen bare som et middel. Hvis jeg sniker på bussen, kan jeg ikke ønske at alle gjør det, så da er det galt. Hvis jeg bare er venn med noen for leksenes skyld, bruker jeg dem.", rett: true, ros: "Du forklarer <b>begge reglene</b> og <b>bruker</b> dem." }] },
+  { type: "snakk", h: "En hvit løgn", verktoy: [["En er Kant", "og sier at du aldri kan lyve til tante."], ["En er uenig", "og forsvarer den hvite løgnen."]], p: "Finnes det et svar som både er sant og snilt?" },
+  { type: "slutt", laert: [
+    ["Pliktetikk", "Noe er rett eller galt i seg selv, uansett hvordan det går.", (s) => ({ l: "Du sa at genseren var kjempefin.", s: "Du sa at genseren klør.", t: "Du takket for omtanken." }[s.genser] ?? "Genseren fra tante.")],
+    ["Regel 1", "Gjør bare det du kan ønske at alle gjør. Det kategoriske imperativ.", () => "Bussen som sluttet å gå."],
+    ["Regel 2", "Bruk aldri et menneske bare som et middel.", () => "Vennen som bare ville ha leksehjelp."],
+    ["Styrke", "Hvert menneske har et sterkt vern.", () => "Ingen kan ofres for flertallet."],
+    ["Svakhet", "Plikter kan krasje.", (s) => ({ l: "Du løy for å beskytte venninna di.", s: "Du sa sannheten til den som banket på.", h: "Du åpnet ikke og ringte etter hjelp." }[s.dor] ?? "Den som banket på døra.")]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si de to reglene med egne ord.", ja: "Test deg selv: Bruk begge reglene på det å dele et bilde av noen uten å spørre." },
+    kilder: [["Læreboka", "Unibok 8, kapittel 3, s. 130–131"], ["Pliktetikk", "Store norske leksikon", "https://snl.no/pliktetikk"], ["Immanuel Kant", "Store norske leksikon", "https://snl.no/Immanuel_Kant"], ["Det kategoriske imperativ", "Store norske leksikon", "https://snl.no/det_kategoriske_imperativ"], ["Tanten, bussen og venninna", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

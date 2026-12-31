@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Filosofi og etikk
 del: 3
 tegning: torg
+nivaa: programmer/hva-ville-du-gjort/nivaa-3/index.html
 mal: "Jeg kan skille mellom fakta, meninger og fordommer og bruke det i en god samtale."
 ingress: "Han sa at han ikke visste noe. Derfor ble han husket i over 2400 år."
 ---
@@ -59,6 +60,8 @@ En god samtale handler like mye om å lytte som å snakke. Når du er uenig med 
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer hvordan Sokrates brukte spørsmål for å undersøke sannhet, skiller tydelig mellom fakta, meninger og fordommer, og forklarer at stereotypier er forenklede bilder som hindrer oss i å se enkeltmennesker.
+
+<a class="apne" href="../programmer/hva-ville-du-gjort/nivaa-3/index.html">Spill nivå 3: Tenk selv, lytt til andre</a>
 
 ## Kilder
 

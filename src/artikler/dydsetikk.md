@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Filosofi og etikk
 del: 4
 tegning: vaner
+nivaa: programmer/hva-ville-du-gjort/nivaa-4/index.html
 mal: "Jeg kan forklare hva dydsetikk er, og bruke den på en situasjon."
 ingress: "Ingen er født modig. Hvordan blir man det?"
 ---
@@ -64,6 +65,8 @@ En svakhet er at teorien ikke alltid gir deg et klart svar på hva du skal gjør
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer at dyder er gode vaner vi øver opp, at den gylne middelvei er balansen mellom ytterpunkter, og at teorien har styrken ved å se hele mennesket, men svakheten ved å mangle faste regler.
+
+<a class="apne" href="../programmer/hva-ville-du-gjort/nivaa-4/index.html">Spill nivå 4: Dydsetikk: hvem vil jeg bli?</a>
 
 ## Kilder
 

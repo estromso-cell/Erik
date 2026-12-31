@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Filosofi og etikk
 del: 5
 tegning: regel
+nivaa: programmer/hva-ville-du-gjort/nivaa-5/index.html
 mal: "Jeg kan forklare Kants to regler og bruke pliktetikk på en situasjon."
 ingress: "Er det lov å lyve for å være snill?"
 ---
@@ -63,6 +64,8 @@ En svakhet er at regler noen ganger kan krasje. Tenk deg at en venninne gjemmer 
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer Kants to regler om allmenn lov og menneskeverd, og viser hvordan pliktetikk kan være både en beskyttelse for individet og utfordrende når plikter krasjer.
+
+<a class="apne" href="../programmer/hva-ville-du-gjort/nivaa-5/index.html">Spill nivå 5: Pliktetikk: hva hvis alle gjorde det?</a>
 
 ## Kilder
 

@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Filosofi og etikk
 del: 1
 tegning: tenkeren
+nivaa: programmer/hva-ville-du-gjort/nivaa-1/index.html
 mal: "Jeg kan forklare hva filosofi er, og forskjellen på etikk og moral."
 ingress: "Hvorfor er vi til? Google vet ikke."
 ---
@@ -74,6 +75,8 @@ Tenk deg at du finner en mobiltelefon på setet i bussen. Du ser at ingen andre 
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar må forklare at filosofi er kjærlighet til visdom og undersøkelse av eksistensielle spørsmål, og at etikk er selve tenkningen over rett og galt mens moral er hvordan vi faktisk velger å handle.
+
+<a class="apne" href="../programmer/hva-ville-du-gjort/nivaa-1/index.html">Spill nivå 1: De store spørsmålene</a>
 
 ## Kilder
 

@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Filosofi og etikk
 del: 7
 tegning: dilemma
+nivaa: programmer/hva-ville-du-gjort/nivaa-7/index.html
 mal: "Jeg kan forklare hva et etisk dilemma er, og se det med tre etiske briller."
 ingress: "Når begge valgene er dårlige, hva gjør du da?"
 ---
@@ -59,6 +60,8 @@ Når du har gått gjennom disse punktene, står du fortsatt igjen med valget sel
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer at et etisk dilemma er et valg mellom to ubehagelige alternativer, og viser hvordan konsekvensetikk, pliktetikk og dydsetikk gir ulike måter å vurdere valget på.
+
+<a class="apne" href="../programmer/hva-ville-du-gjort/nivaa-7/index.html">Spill nivå 7: Etiske dilemmaer</a>
 
 ## Kilder
 

@@ -140,3 +140,11 @@ footer svg{position:absolute;left:50%;bottom:0;width:900px;height:195px;margin-l
 .rekke .rett i{border-color:#fff;border-style:solid}
 @media(max-width:600px){.scenebilde{border-radius:20px}}
 @media(max-height:700px) and (min-width:601px){.scenebilde{width:min(100%,640px)}}
+/* Skala mellom to ytterpunkter */
+.skala{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;justify-items:center;gap:12px 0;max-width:640px;margin:8px 0;padding:24px 8px;border-radius:28px;background:linear-gradient(#0002,#0002) center 46px/80% 4px no-repeat,#fdfcfa;box-shadow:0 2px 4px #2a1f1014,0 18px 36px -16px #2a1f1066}
+.skala button{width:48px;height:48px;padding:0;border:4px solid var(--fag);border-radius:50%;background:#fdfcfa;transition:transform .15s}
+.skala button[aria-pressed=true]{background:var(--fag);transform:scale(1.200)}
+.skala button:disabled{opacity:1}
+.skala button:disabled[aria-pressed=false]{border-color:#c9c0d0}
+.skala b{grid-column:1/3;justify-self:start;padding:0 16px}
+.skala b:last-child{grid-column:4/6;justify-self:end;text-align:right}

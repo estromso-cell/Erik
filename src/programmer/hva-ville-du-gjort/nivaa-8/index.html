@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Hva ville du gjort? Nivå 8: Toleranse og ansvar</title>
+<meta name="description" content="Et spill om filosofi og etikk. Nivå 8: Toleranse og ansvar.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 8: Toleranse og ansvar</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Broen din"></svg></footer>
+<template data-tegning="klode-hender"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const NETT = [["u", "Uenighet"], ["h", "Hets"]];
+const TRA = [["t", "Toleranse"], ["r", "Respekt"], ["a", "Aksept"]];
+const RETT = [["j", "Rettferdig"], ["n", "Urettferdig"]];
+
+lagSpill({ nokkel: "gjort8", bilde: "bro", mal: "Jeg kan forklare toleranse, respekt og aksept, og hva ansvarsetikk handler om.", lop: [
+  { type: "velg", husk: "nett", h: "Under en dansevideo", kort: { fra: "Kommentar fra en du kjenner", t: "Så flau du er. Slutt!" }, p: "Hva gjør du?", valg: [["s", "Skriver noe fint til den som danser"], ["k", "Skriver noe stygt tilbake"], ["b", "Blar videre"]],
+    etter: { s: "Én fin kommentar kan veie tungt når man er alene.", k: "Du ville forsvare noen. Men nå er det to stygge kommentarer der.", b: "Det gjør de fleste. Hva tror du den som danser, tenker når ingen sier noe?" } },
+  { type: "tekst", h: "Hva må du finne deg i?", p: ["Og hva bør du selv la være å si? Etterpå skal du tenke enda større: på dem som ikke er født ennå.", "<b>Målet på dette nivået:</b> Du skal kunne forklare toleranse, respekt og aksept, og hva ansvarsetikk handler om."], knapp: "Tilbake til kommentarfeltet" },
+  { type: "prove", h: "Uenig eller slem?", p: "Hva er dette?", linjer: [
+    { t: "«Jeg synes sangen passet dårlig til dansen.»", rett: "u", valg: NETT, hint: "Handler det om dansen eller om personen?" },
+    { t: "«Folk som deg burde ikke få være på nett.»", rett: "h", valg: NETT, hint: "Hvem er det som blir angrepet?" },
+    { t: "«Jeg er helt uenig i det du sier i videoen, og her er hvorfor.»", rett: "u", valg: NETT, hint: "Får du en begrunnelse?" }], ros: "Du har rett til å si hva du mener, men ikke til å <b>true, hetse eller diskriminere</b>." },
+  { type: "prove", h: "Tre ord som ligner", p: "<b>Toleranse:</b> å tåle noe du er uenig i. <b>Respekt:</b> å se at den andre er like mye verdt. <b>Aksept:</b> å godta noe slik det er.", linjer: [
+    { t: "«Jeg er helt uenig, men du har rett til å mene det.»", rett: "t", valg: TRA, hint: "Liker personen meningen?" },
+    { t: "«Du er som du er, og det er helt fint.»", rett: "a", valg: TRA, hint: "Vil personen forandre noe?" },
+    { t: "«Du er like mye verdt som meg, uansett hva du mener.»", rett: "r", valg: TRA, hint: "Hvilket ord handler om menneskeverd?" }], ros: "Du kan <b>tåle</b> en mening uten å like den, og <b>respektere</b> mennesket som har den." },
+  { type: "skala", husk: "trompet", h: "Naboen øver", kort: { t: "Hver dag klokka fem spiller naboen trompet. Falskt." }, p: "Hvor står du?", fra: "Må stoppes", til: "Helt fint", trinn: ["Da vil du ha slutt på det. Hva om naboen sa det samme om musikken din?", "Du er nær å klage. Kan dere bli enige om et tidspunkt?", "Du liker det ikke, men du lar naboen øve. Det er <b>toleranse</b>.", "Du er nesten blitt vant til det. Toleransen er på vei til å bli aksept.", "Naboen er som naboen er. Det er <b>aksept</b>."] },
+  { type: "sp", h: "Når ord sårer", t: "Noen sier: «Du må tåle at jeg truer deg. Vi har jo ytringsfrihet.»", sp: "Stemmer det?", rett: "n", valg: [["n", "Nei, toleranse har en grense"], ["j", "Ja, alt er lov å si"], ["h", "Ja, hvis det er på nett"]],
+    hint: "Er en trussel en mening?", ros: "Å tåle meninger betyr <b>ikke at du må godta alt</b>. Blir du truet, skal du si det til en voksen." },
+  { type: "sp", h: "Tenk større", t: "Vi skal dekke behovene våre i dag uten å ødelegge for dem som kommer etter oss.", sp: "Hva kalles det?", rett: "b", valg: [["b", "Bærekraftig utvikling"], ["t", "Toleranse"], ["f", "Forbruk"]],
+    hint: "Tåler jorda å bære det vi gjør?", ros: "<b>Bærekraft</b> er også etikk. Det handler om hva som er rett og galt overfor andre." },
+  { type: "prove", h: "Rettferdig?", p: "Hva synes du? Ta stilling, og sjekk.", linjer: [
+    { t: "De som slipper ut minst, rammes ofte hardest.", rett: "n", valg: RETT, hint: "Har de laget problemet?" },
+    { t: "De som ikke er født, får ikke være med og bestemme, men må leve med følgene.", rett: "n", valg: RETT, hint: "Ville du syntes det var greit hvis det var deg?" }], ros: "Derfor sier mange at vi har et ansvar for <b>dem som ikke kan si fra selv</b>." },
+  { type: "finn", h: "Hvem holder?", p: "Hvem kan både ta vare på jorda og ødelegge den? Trykk to steder.", bilde: "klode-hender", ros: "<b>Vi mennesker</b> har makten. Hva følger med den?", steder: [
+    ["Hånden til venstre", 315, 325, 66, true, "Ja, denne hånden."],
+    ["Hånden til høyre", 588, 325, 66, true, "Ja, denne hånden."],
+    ["Jorda", 450, 185, 92, false, "Den blir holdt. Hvem holder?"],
+    ["Ugla", 760, 310, 42, false, "Ugla må leve med det menneskene velger."]] },
+  { type: "sp", h: "Hans Jonas", fra: "Filosof, 1903–1993", t: "Jo mer makt vi har til å ødelegge …", sp: "Hvordan fortsetter han?", rett: "a", valg: [["a", "desto større ansvar har vi"], ["m", "desto mer kan vi tillate oss"], ["r", "desto rikere blir vi"]],
+    hint: "Hva følger med makt?", ros: "Det kalles <b>ansvarsetikk</b>. Jonas mente at moderne teknologi gjør oss så mektige at vi må være ekstra <b>forsiktige</b>." },
+  { type: "velg", husk: "vane", h: "Din tur", p: "Alt teller ikke like mye, men alt er valg. Hva kunne du tenkt deg å endre?", valg: [["k", "Bruke klærne lenger"], ["r", "Gå eller sykle mer"], ["i", "Ingenting. De store må begynne"]],
+    etter: { k: "Hva ville gjort det lettere?", r: "Hva ville gjort det lettere?", i: "Stater og store firmaer har mer makt, og da mer ansvar, ville Jonas sagt. Har du noe ansvar også?" } },
+  { type: "forklar", svar: [
+    { t: "Toleranse, respekt og aksept er å være snill mot alle. Ansvarsetikk er å kildesortere.", hint: "De tre ordene betyr ikke det samme. Og hva mente Jonas?" },
+    { t: "Toleranse er å tåle det jeg er uenig i. Respekt er å se at alle er like mye verdt. Aksept er å godta noe slik det er.", hint: "Tre gode forklaringer. Hva med ansvarsetikken?" },
+    { t: "Toleranse er å tåle noe jeg er uenig i, respekt er å se at alle er like mye verdt, og aksept er å godta noe slik det er. Ansvarsetikk, som hos Hans Jonas, sier at jo mer makt vi har, desto større ansvar har vi, også for dem som ikke er født.", rett: true, ros: "Du skiller <b>de tre ordene</b> og forklarer <b>ansvarsetikken</b>." }] },
+  { type: "snakk", h: "Et brev fra framtida", verktoy: [["Året er 2126.", "En på din alder skriver til deg."], ["Si høyt", "tre setninger fra brevet: én takk, ett spørsmål og ett ønske."]], p: "Hva ville du svart?" },
+  { type: "slutt", laert: [
+    ["Toleranse", "Å tåle noe du er uenig i.", (s) => (s.trompet === undefined ? "Naboen med trompeten." : s.trompet < 2 ? "Du syntes at trompeten måtte stoppes, eller nesten." : s.trompet === 2 ? "Du likte ikke trompeten, men lot naboen øve." : "Du syntes at trompeten var helt fin, eller nesten.")],
+    ["Respekt", "Å se at den andre er like mye verdt.", () => "«Uansett hva du mener.»"],
+    ["Aksept", "Å godta noe eller noen slik de er.", () => "«Du er som du er.»"],
+    ["Grensen", "Trusler og hets er ikke noe du må tåle.", (s) => ({ s: "Du skrev noe fint til den som danset.", k: "Du skrev noe stygt tilbake.", b: "Du bladde videre." }[s.nett] ?? "Kommentaren under dansevideoen.")],
+    ["Ansvarsetikk", "Jo mer makt, desto større ansvar, også for framtida. Hans Jonas.", () => "Hendene rundt jorda."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Lag ett eksempel på toleranse og ett på aksept.", ja: "Test deg selv: Forklar hva Hans Jonas ville sagt om kunstig intelligens." },
+    kilder: [["Læreboka", "Unibok 8, kapittel 3, s. 138–144"], ["Ytringsfrihet", "Store norske leksikon", "https://snl.no/ytringsfrihet"], ["Bærekraftig utvikling", "Store norske leksikon", "https://snl.no/b%C3%A6rekraftig_utvikling"], ["Etikk", "Store norske leksikon", "https://snl.no/etikk"], ["Videoen, trompeten og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

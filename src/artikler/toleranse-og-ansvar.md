@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Filosofi og etikk
 del: 8
 tegning: klode-hender
+nivaa: programmer/hva-ville-du-gjort/nivaa-8/index.html
 mal: "Jeg kan forklare toleranse, respekt og aksept, og hva ansvarsetikk handler om."
 ingress: "Må du like alt du tåler?"
 ---
@@ -65,6 +66,8 @@ Jonas mente at jo mer makt vi har til å ødelegge naturen eller framtiden, dest
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer forskjellen på toleranse, respekt og aksept, og beskriver hvordan ansvarsetikk handler om at vår makt til å påvirke framtiden gir oss en plikt til å handle bærekraftig.
+
+<a class="apne" href="../programmer/hva-ville-du-gjort/nivaa-8/index.html">Spill nivå 8: Toleranse og ansvar</a>
 
 ## Kilder
 

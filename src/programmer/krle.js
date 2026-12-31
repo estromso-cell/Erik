@@ -1,4 +1,4 @@
-// Felles spillregler for KRLE-spillene («Ikke la deg lure», «På jakt etter svar», «Spor overalt» og «En god gjest»).
+// Felles spillregler for KRLE-spillene («Ikke la deg lure», «På jakt etter svar», «Spor overalt», «En god gjest» og «Hva ville du gjort?»).
 // Et nivå kaller lagSpill({...}) med sitt eget innhold: enten med bygg (egne steg), eller med lop (en liste med steg, se nederst). Hvert nivå har sitt eget navn på lagringen,
 // og leser aldri noe fra et annet nivå. Svarene ligger bare i fanen og forsvinner når den lukkes.
 const lagSpill = ({ nokkel, ny, lop, mal, forste = lop && "n0", bygg = stegFra(lop, mal), bilde = "mur" }) => {
@@ -9,7 +9,7 @@ const s = NY();
 try { Object.assign(s, JSON.parse(sessionStorage.getItem(nokkel) || "{}")); } catch {}
 const lagre = () => { try { sessionStorage.setItem(nokkel, JSON.stringify(s)); } catch {} };
 
-/* Bildet nederst: muren, treet, stavkirken eller glassvinduet, og ugla */
+/* Bildet nederst: muren, treet, stavkirken, glassvinduet eller broen, og ugla */
 const FARGER = ["#c9a56f", "#b98f5b", "#d6b683", "#a98252"];
 const RADER = [5, 4, 5];
 const steiner = RADER.flatMap((n, r) => Array.from({ length: n }, (_, k) => ({ x: 450 - n * 48 + k * 96, y: 122 - r * 28, r })).sort((a, b) => Math.abs(a.x - 402) - Math.abs(b.x - 402))); // midten først, så ugla får stå
@@ -52,7 +52,12 @@ const GLASS = [
   ["M517.9 73.1L563.1 27.9A160 160 0 0 1 597.8 79.8L538.7 104.3A96 96 0 0 0 517.9 73.1z", "#e08a1e"],
   ["M538.7 104.3L597.8 79.8A160 160 0 0 1 610.0 141.0L546.0 141.0A96 96 0 0 0 538.7 104.3z", "#6b2a86"],
 ];
+// Broen: 14 planker fra land til land. Ugla står alltid på den siste planken.
+const PLANKE = Array.from({ length: 14 }, (_, n) => ({ x: 268 + n * 26, y: 118 - Math.sin(((n + .5) / 14) * Math.PI) * 34 }));
 const BILDE = {
+  bro: { navn: "Broen din", ord: "planker", ugle: (n) => (n > 13 ? [204, -22] : n ? [PLANKE[n - 1].x + 13 - 450, PLANKE[n - 1].y - 148] : [-204, -22]),
+    tegn: () => `<path d="M0 150v-6q225-10 450-4t450-2v12z" fill="#5b8fb5" opacity=".7"/><path d="M0 150v-20q130-10 268-8l-8 28zM900 150v-20q-130-10-268-8l8 28z" fill="#7f9468"/>` +
+      PLANKE.map(({ x, y }, n) => `<g class="stein">${n % 3 === 1 ? `<path d="M${x + 13} ${y}V148" stroke="#5a3420" stroke-width="6"/>` : ""}<path d="M${x + 13} ${y}v-30" stroke="#8a6236" stroke-width="4"/><path d="M${x} ${y - 28}h26" stroke="#c04400" stroke-width="4" stroke-linecap="round"/><rect x="${x + 1}" y="${y}" width="24" height="9" rx="3" fill="${n % 2 ? "#8a6236" : "#a87a45"}"/></g>`).join("") },
   // Ugla ser på fra den ene siden og bytter side halvveis
   vindu: { navn: "Glassvinduet ditt", ord: "glassbiter", ugle: (n) => (n > 6 ? [204, -4] : [-204, -4]),
     tegn: () => BAKKE + `<path d="M284 145V141a166 166 0 0 1 332 0v4z" fill="#3a2a1c" opacity=".18"/>` + GLASS.map(([d, f]) => `<g class="stein"><path d="${d}" fill="${f}" stroke="#3a2a1c" stroke-width="4" stroke-linejoin="round"/></g>`).join("") + `<path d="M280 141h340v9H280z" fill="#3a2a1c"/>` },
@@ -191,6 +196,7 @@ const tegning = (navn) => `<div class="scenebilde">${document.querySelector(`[da
    prove   { h, p, linjer, ros }
    finn    { h, p, bilde, steder, ros }        let i en tegning. Hvert sted: [navn, x, y, radius, rett, tekst] på en flate som er 900 x 380
    rekke   { h, p, ledd, hint, ros }           trykk på kortene i riktig rekkefølge. ledd skrives i riktig rekkefølge
+   skala   { h, p, kort, fra, til, trinn, rett, husk }  fem punkter mellom to ytterpunkter. trinn = svaret til hvert punkt. Uten rett er alle svar gode
    egen    { vis(api, videre) }                egne små eksperimenter
    forklar { svar }, snakk { h, p, verktoy }, slutt { laert, kan, kilder } */
 const stegFra = (lop, mal) => (api) => {
@@ -262,6 +268,17 @@ const stegFra = (lop, mal) => (api) => {
         b.disabled = true; b.classList.add("rett"); b.style.order = neste; b.firstChild.textContent = ++neste;
         svar.innerHTML = "";
         if (neste === q.ledd.length) { stein(); etter(svar, q.ros, videre); }
+      }));
+    },
+    skala(q, videre) {
+      vis(`${topp(q)}<div class="skala">${q.trinn.map((_, n) => `<button aria-pressed="false" aria-label="Punkt ${n + 1} av ${q.trinn.length} fra «${q.fra}» til «${q.til}»"></button>`).join("")}<b>${q.fra}</b><b>${q.til}</b></div>${SVAR}`);
+      const svar = scene.querySelector(".svar"), alle = [...scene.querySelectorAll(".skala button")];
+      alle.forEach((b, n) => (b.onclick = () => {
+        alle.forEach((k) => k.setAttribute("aria-pressed", k === b));
+        if (q.rett !== undefined && n !== q.rett) { api.humor("lurer"); svar.innerHTML = `<p>${q.trinn[n]}</p>`; return; }
+        if (q.husk) s[q.husk] = n;
+        alle.forEach((k) => (k.disabled = true));
+        stein(); etter(svar, q.trinn[n], videre);
       }));
     },
     egen: (q, videre) => q.vis(api, videre),
