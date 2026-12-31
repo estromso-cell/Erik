@@ -26,6 +26,18 @@ async function fagIProgrammer(ut) {
   }
 }
 
+// KRLE-spillene bruker de samme tegningene som artiklene. De ligger bare i src/_includes og legges inn her.
+async function tegningerIProgrammer(ut) {
+  for (const f of await readdir(`${ut}/programmer`, { recursive: true })) {
+    if (!f.endsWith(".html")) continue;
+    const fil = `${ut}/programmer/${f}`;
+    let html = await readFile(fil, "utf8");
+    const steder = [...html.matchAll(/<template data-tegning="([\w-]+)"><\/template>/g)];
+    for (const [hele, navn] of steder) html = html.replace(hele, `<template data-tegning="${navn}">${await readFile(`src/_includes/tegning-${navn}.svg`, "utf8")}</template>`);
+    if (steder.length) await writeFile(fil, html);
+  }
+}
+
 // Stil og skript får et merke i adressen som endres når filen endres. Uten det kan nettleseren vise
 // en ny side med gammel stil, fordi den tar vare på filene en stund.
 async function merkFiler(ut) {
@@ -59,6 +71,7 @@ export default function (cfg) {
     "node_modules/stockfish/Copying.txt": "programmer/sjakk/gpl.txt"
   });
   cfg.on("eleventy.after", async ({ directories }) => {
+    await tegningerIProgrammer(directories.output);
     await fagIProgrammer(directories.output);
     await merkFiler(directories.output);
   });

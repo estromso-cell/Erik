@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Spor overalt – nivå 9: Vis hva du kan</title>
+<meta name="description" content="Et spill om kristendom og kulturarv. Nivå 9: Vis hva du kan.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 9: Vis hva du kan</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Stavkirken din"></svg></footer>
+<template data-tegning="kasse-kristendom-og-kulturarv"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const INNSIKT = [["1", "Ulik betydning"], ["2", "Det gamle blir med"], ["3", "Mer enn tro"], ["4", "Arv for alle"]];
+const VERKTOY = [["b", "Hva betyr det for deg?"], ["s", "Smarts sju punkter"], ["a", "Arv eller tro?"], ["h", "Hvem er glemt?"]];
+const AT = [["a", "Arv"], ["t", "Tro"]];
+const SIDE = [["b", "Behold"], ["n", "Lag nytt"]];
+
+lagSpill({ nokkel: "spor9", bilde: "kirke", mal: "Jeg kan bruke det jeg har lært om kristendom og kulturarv til å undersøke et spor i nærmiljøet, se det fra flere sider og begrunne hva jeg selv mener.", lop: [
+  { type: "velg", husk: "forst", h: "Striden om kommunevåpenet", kort: { fra: "Lokalavisa", t: "Våpenet vårt har et kors og en helgen. Nå vil noen bytte det ut." }, p: "Hva tenker du med en gang?", valg: [["b", "Behold det"], ["n", "Lag et nytt"], ["v", "Jeg må vite mer"]] },
+  { type: "tekst", bilde: "kasse-kristendom-og-kulturarv", h: "Nå henter du fram alt du kan", p: (s) => [{ b: "Du vil beholde det. Kan du begrunne det?", n: "Du vil ha et nytt. Kan du begrunne det?", v: "God start." }[s.forst] + " Du får ingen nye begreper her, bare en ordentlig sak.", "<b>Målet på dette nivået:</b> Du skal kunne bruke det du har lært til å undersøke et spor, se det fra flere sider og begrunne hva du selv mener."], knapp: "Hent innsiktene" },
+  { type: "prove", h: "De fire innsiktene", p: "Hvilken innsikt passer til hva?", linjer: [
+    { t: "Korset er tro for henne og pynt for ham.", rett: "1", valg: INNSIKT, hint: "Hva er likt, og hva er ulikt?" },
+    { t: "Det er drager på stavkirken.", rett: "2", valg: INNSIKT, hint: "Hvilken tid kommer dragene fra?" },
+    { t: "Jula har mat, sanger, følelser og fellesskap.", rett: "3", valg: INNSIKT, hint: "Handler alt dette om hva folk tror?" },
+    { t: "Jeg er muslim, og øksen er på passet mitt også.", rett: "4", valg: INNSIKT, hint: "Hvem eier historien til et land?" }], ros: "<b>Alle fire.</b> Dette er kjernen i hele emnet." },
+  { type: "prove", h: "De fire verktøyene", p: "Hvilket verktøy trenger du for å finne ut dette?", linjer: [
+    { t: "Hva tenker folk i bygda når de ser korset?", rett: "b", valg: VERKTOY, hint: "Du må spørre dem som ser det." },
+    { t: "Er det et bilde av historien, eller en bekjennelse?", rett: "a", valg: VERKTOY, hint: "To ord som er lette å blande." },
+    { t: "Hvem bor her uten å kjenne seg igjen?", rett: "h", valg: VERKTOY, hint: "Hvem er ikke med i bildet?" },
+    { t: "Er det en ting, en fortelling eller et ritual?", rett: "s", valg: VERKTOY, hint: "Hvilket verktøy deler religion i flere sider?" }], ros: "Verktøykassa er full. Nå skal du ut og undersøke." },
+  { type: "sp", h: "Spør folk", fra: "En nabo", t: "Jeg er ikke kristen, men det våpenet er hjemme for meg.", sp: "Hva er korset for henne?", rett: "t", valg: [["t", "Tilhørighet"], ["k", "Et tegn på kristen tro"], ["i", "Ingenting"]],
+    hint: "Hun sier hva hun ikke er. Hva sier hun at det er?", ros: "Samme tegn, en annen mening. Derfor må du <b>spørre</b>." },
+  { type: "sp", h: "Bruk Smart", t: "Helgenen i våpenet skal ha hjulpet folk i bygda for lenge siden.", sp: "Hvilket av Smarts punkter er det?", rett: "f", valg: [["f", "Fortelling"], ["r", "Ritual"], ["e", "Regel"]],
+    hint: "«For lenge siden …» Hva begynner slik?", ros: "Våpenet er en <b>ting</b> som bærer på en <b>fortelling</b>." },
+  { type: "prove", h: "Arv eller tro?", p: "Hva handler argumentet mest om?", linjer: [
+    { t: "«Bygda fikk navnet sitt etter helgenen.»", rett: "a", valg: AT, hint: "Må du være kristen for å synes at det er interessant?" },
+    { t: "«Korset verner oss.»", rett: "t", valg: AT, hint: "Hva må du mene er sant for å si dette?" },
+    { t: "«Merket er eldre enn veien og skolen.»", rett: "a", valg: AT, hint: "Handler det om historie eller om Gud?" }], ros: "Noen ganger er det begge deler. Da må du si det." },
+  { type: "sp", h: "Hvem er glemt?", t: "I kommunen bor det også folk med andre livssyn, og samer som var her lenge før våpenet.", sp: "Hva er et godt spørsmål å stille?", rett: "k", valg: [["k", "Kjenner alle seg igjen i våpenet?"], ["f", "Hvorfor flytter de ikke?"], ["i", "Det er vel ikke så nøye?"]],
+    hint: "Hva ville du ønsket at noen spurte deg om?", ros: "En fortelling tar med noen og glemmer andre. Det gjelder et nytt våpen også." },
+  { type: "prove", h: "Se det fra flere sider", p: "Hvem ville sagt hva?", linjer: [
+    { t: "«Historien forsvinner ikke fordi vi liker den eller ikke.»", rett: "b", valg: SIDE, hint: "Vil denne personen ta vare på det gamle?" },
+    { t: "«Kommunen skal være for alle, uansett tro.»", rett: "n", valg: SIDE, hint: "Hva er problemet med korset for denne personen?" },
+    { t: "«Folk kjenner det igjen og er glad i det.»", rett: "b", valg: SIDE, hint: "Er dette en grunn til å bytte?" }], ros: "Begge sider har et poeng. Nå er det din tur." },
+  { type: "velg", husk: "sist", h: "Ta stilling", kort: { t: "Kommunestyret spør ungdomsrådet. Det er deg." }, p: "Hva sier du?", valg: [["b", "Behold våpenet"], ["n", "Lag et nytt"], ["g", "Gammelt på museet, nytt på brevene"]],
+    etter: { b: "Hva sier du til dem som ikke kjenner seg igjen?", n: "Hva sier du til naboen som mister «hjemme»?", g: "Et kompromiss. Hvem blir fornøyd, og hvem blir det ikke?" } },
+  { type: "forklar", svar: [
+    { t: "Vi må beholde det gamle kommunevåpenet fordi det er fint.", hint: "Dette er en mening uten begrunnelse. Hva har du lært som du kan bruke?" },
+    { t: "Vi bør bytte det ut fordi det har et kors og en helgen. Ikke alle i kommunen er kristne.", hint: "Dette er greit. Men hva ville den andre siden sagt?" },
+    { t: "Korset og helgenen er tro for noen og lokalhistorie for andre. Våpenet forteller hvor bygda kommer fra. Samtidig skal kommunen være for alle, også dem med et annet livssyn. Jeg ville tatt vare på det gamle på museet og laget et nytt til daglig bruk.", rett: true, ros: "Du <b>undersøker</b>, ser det <b>fra flere sider</b> og <b>begrunner</b> det du mener. Du kan være uenig med svaret og likevel lære av det." }] },
+  { type: "snakk", h: "Finn et spor der du bor", verktoy: [["Velg en ting", "et stedsnavn, et merke, en bygning eller en skikk. Ikke en person dere kjenner."], ["Bruk to verktøy", "og si hva dere finner ut."]], p: "Bør sporet bli, endres eller forklares bedre?" },
+  { type: "slutt", laert: [
+    ["Ulik betydning", "Et symbol kan bety ulike ting for ulike mennesker.", () => "Naboen som ikke er kristen, men er glad i våpenet."],
+    ["Det gamle blir med", "Ny tro visker ikke ut alt det gamle.", () => "Dragene på stavkirken."],
+    ["Mer enn tro", "Religion er også fortellinger, ting, følelser og fellesskap.", () => "Fortellingen om helgenen."],
+    ["Arv for alle", "Du kan ta vare på arven uten å dele troen.", () => "Øksen på passet."],
+    ["Hvem er glemt?", "En fortelling tar med noen og glemmer andre.", () => "Dem som ikke kjenner seg igjen."],
+    ["Å ta stilling", "Se flere sider først. Si så hva du mener, og hvorfor.", (s) => `${{ b: "Først ville du beholde våpenet.", n: "Først ville du ha et nytt.", v: "Først ville du vite mer." }[s.forst] ?? ""} ${{ b: "Til slutt beholdt du det.", n: "Til slutt valgte du et nytt.", g: "Til slutt valgte du begge deler." }[s.sist] ?? ""}`]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si de fire verktøyene, og bruk ett av dem på flagget.", ja: "Test deg selv: Gå til «Kan du dette, har du god kontroll» på siden til emnet. Hvor mange punkter kan du krysse av?" },
+    kilder: [["Læreboka", "Unibok 8, kapittel 1, s. 5–37"], ["Kommunen, våpenet og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

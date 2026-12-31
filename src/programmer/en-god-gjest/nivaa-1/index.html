@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>En god gjest – nivå 1: Hva er hellig?</title>
+<meta name="description" content="Et spill om hellige hus, steder og tekster. Nivå 1: Hva er hellig?.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 1: Hva er hellig?</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Glassvinduet ditt"></svg></footer>
+<template data-tegning="hellig"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const HVA = [["h", "Handling"], ["d", "Dag"], ["m", "Menneske"]];
+const BRUK = [["r", "Religion"], ["v", "Hverdag"]];
+const BLIKK = [["i", "Innenfra"], ["u", "Utenfra"]];
+
+lagSpill({ nokkel: "gjest1", bilde: "vindu", mal: "Jeg kan forklare hva ordet hellig betyr, i religion og i hverdagen.", lop: [
+  { type: "velg", husk: "ting", h: "Noen har sølt", kort: { t: "Det er saft over hele gulvet, og du finner ingen klut." }, p: "Hva ville du aldri ha tørket opp med?", valg: [["d", "Favorittdrakta mi"], ["b", "Den gamle bamsen min"], ["f", "Bildet av bestefar"]],
+    etter: { d: "Men den er jo laget av stoff, akkurat som en klut. Hva er det som stopper deg?", b: "Men den er jo laget av stoff, akkurat som en klut. Hva er det som stopper deg?", f: "Men det er jo bare papir, akkurat som tørkerull. Hva er det som stopper deg?" } },
+  { type: "tekst", h: "Du skal på besøk", p: ["I dette spillet er du gjest hos folk som har noe hellig. Du leter, velger og får forklaringen etterpå. For hvert steg får du en glassbit i vinduet nederst.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva ordet hellig betyr, i religion og i hverdagen."], knapp: "Kom inn" },
+  { type: "sp", t: "Noen tråkker på bildet av bestefar. Papiret er nesten ikke verdt noe.", sp: "Hvorfor blir du lei deg?", rett: "b", valg: [["b", "På grunn av det bildet betyr"], ["p", "På grunn av prisen"], ["m", "På grunn av papiret"]],
+    hint: "Ville du blitt like lei deg for et tomt ark?", ros: "En ting blir ikke spesiell av det den er laget av, men av <b>hva den betyr for deg</b>. Slik er det også i religioner." },
+  { type: "finn", h: "Tre ting på hylla", p: "Én av tingene ligner på det mange religioner leser hellige ord i. Trykk på den.", bilde: "hellig", ros: "Bibelen, Koranen, Vedaene og Tripitaka er <b>hellige tekster</b>.", steder: [
+    ["Boka", 680, 300, 72, true, "Ja, boka!"],
+    ["Bamsen", 220, 290, 66, false, "Bamsen kan bety mye for noen, men ingen leser i den."],
+    ["Lyset", 450, 265, 56, false, "Lys brukes i mange religioner. Men her leter du etter noe å lese i."],
+    ["Ugla", 820, 315, 40, false, "Ugla er gjest, akkurat som deg."]] },
+  { type: "sp", h: "Hellig i religion", t: "Noe er satt til side fra det vanlige, fordi det har med det guddommelige å gjøre.", sp: "Hva kalles det vanlige, som ikke er hellig?", rett: "p", valg: [["p", "Profant"], ["g", "Galt"], ["f", "Forbudt"]],
+    hint: "Er det noe feil med en helt vanlig tirsdag?", ros: "Det hverdagslige kalles <b>profant</b>. Det betyr ikke at det er dårlig, bare at det er vanlig." },
+  { type: "prove", h: "Mer enn steder og bøker", p: "Også dette kan være hellig. Hva er det?", linjer: [
+    { t: "En dåp", rett: "h", valg: HVA, hint: "Er dåp noe man gjør, eller noe man er?" },
+    { t: "En helgen", rett: "m", valg: HVA, hint: "Hva er en helgen?" },
+    { t: "Første juledag", rett: "d", valg: HVA, hint: "Står den i kalenderen?" }], ros: "Steder, tekster, <b>handlinger, dager og mennesker</b> kan alle være hellige." },
+  { type: "sp", h: "Søndag klokka 18", fra: "Fra stua", t: "Ikke forstyrr! Fotballkampen er hellig!", sp: "Hva betyr hellig her?", rett: "v", valg: [["v", "Viktig, og skal være i fred"], ["g", "At kampen handler om Gud"], ["k", "At kampen spilles i en kirke"]],
+    hint: "Ber noen, eller vil noen bare se ferdig?", ros: "Utenfor religion betyr <b>hellig</b> at noe er ekstra viktig for noen." },
+  { type: "prove", h: "Hvilken betydning?", p: "Brukes ordet hellig her om religion eller om hverdag?", linjer: [
+    { t: "«Middagshvilen til mormor er hellig.»", rett: "v", valg: BRUK, hint: "Ber mormor, eller sover hun?" },
+    { t: "«Koranen er en hellig tekst for muslimer.»", rett: "r", valg: BRUK, hint: "Har teksten med Gud å gjøre?" },
+    { t: "«Fredagstacoen er hellig hos oss.»", rett: "v", valg: BRUK, hint: "Hva skjer hvis den blir avlyst?" }], ros: "Samme ord, to betydninger. Begge handler om noe man vil ha <b>respekt</b> for." },
+  { type: "prove", h: "Innenfra eller utenfra?", p: "Hvem snakker: en som tror selv, eller en som beskriver?", linjer: [
+    { t: "«Dette stedet er hellig. Her er Gud nær.»", rett: "i", valg: BLIKK, hint: "Tror den som snakker, på dette selv?" },
+    { t: "«Dette stedet er hellig for dem.»", rett: "u", valg: BLIKK, hint: "Legg merke til de to siste ordene." },
+    { t: "«Mange kommer hit for å be.»", rett: "u", valg: BLIKK, hint: "Sier setningen hva den som snakker, tror?" }], ros: "Med et <b>innenfrablikk</b> ser du med øynene til en som tror. Med et <b>utenfrablikk</b> beskriver du det du ser. I KRLE øver du på begge." },
+  { type: "velg", husk: "sokk", h: "Første besøk", kort: { fra: "Skilt ved døra", t: "Ta av deg skoene." }, p: "Du har et stort hull i sokken. Hva gjør du?", valg: [["a", "Tar av skoene likevel"], ["b", "Beholder skoene på"], ["s", "Spør om hjelp"]],
+    etter: { a: "Tåa får litt luft, og verten ser at du respekterer reglene.", b: "Forståelig, men for dem som bruker rommet, kan det være sårende. Hva kunne du gjort i stedet?", s: "Lurt. Den som spør, viser respekt." } },
+  { type: "sp", t: "Rommet er vakkert, og du har lyst til å ta et bilde. Noen sitter og ber.", sp: "Hva gjør en god gjest?", rett: "s", valg: [["s", "Spør først"], ["t", "Tar bildet uten blits"], ["l", "Later som om det er en selfie"]],
+    hint: "Hvem bestemmer hjemme hos andre?", ros: "Lav stemme, følg reglene, spør først. <b>Du trenger ikke å tro det samme for å vise respekt.</b>" },
+  { type: "forklar", svar: [
+    { t: "Hellig betyr at noe er gammelt og dyrt, som en kirke.", hint: "Er det alderen og prisen som gjør noe hellig?" },
+    { t: "Hellig betyr at noe har med det guddommelige å gjøre, for eksempel en tekst eller et tempel.", hint: "Dette er riktig om religion. Men målet sier også «i hverdagen»." },
+    { t: "I religion er noe hellig når det har med det guddommelige å gjøre og er skilt fra det vanlige, som en hellig bok. I hverdagen sier vi at noe er hellig når det er ekstra viktig for oss og skal være i fred, som en fotballkamp.", rett: true, ros: "Du forklarer <b>begge betydningene</b> og har et eksempel til hver." }] },
+  { type: "snakk", h: "Husregler", verktoy: [["Lag tre regler", "for gjester på et sted som betyr mye for deg."], ["Forklar", "hvorfor reglene er der."]], p: "Hvilken regel ville en gjest ikke ha skjønt uten forklaring?" },
+  { type: "slutt", laert: [
+    ["Hellig i religion", "Noe som har med det guddommelige å gjøre, og som er skilt fra det vanlige.", () => "Boka på hylla."],
+    ["Profant", "Det vanlige og hverdagslige.", () => "En helt vanlig tirsdag."],
+    ["Hellig i hverdagen", "Noe som er ekstra viktig for noen og skal være i fred.", () => "Fotballkampen og middagshvilen."],
+    ["Betydning, ikke pris", "En ting blir spesiell av det den betyr.", (s) => ({ d: "Du ville aldri ha brukt favorittdrakta di som klut.", b: "Du ville aldri ha brukt bamsen din som klut.", f: "Du ville aldri ha brukt bildet av bestefar som klut." }[s.ting] ?? "Tingen du aldri ville ha brukt som klut.")],
+    ["Innenfra og utenfra", "Å se med øynene til en som tror, eller å beskrive det du ser.", () => "«Hellig» og «hellig for dem»."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si én ting som er hellig i en religion, og én ting som er hellig i hverdagen din.", ja: "Test deg selv: Beskriv et hellig sted først utenfra og så innenfra." },
+    kilder: [["Læreboka", "Unibok 8, kapittel 2, s. 38–40"], ["Hellig", "Store norske leksikon", "https://snl.no/hellig"], ["Saften, skiltet og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

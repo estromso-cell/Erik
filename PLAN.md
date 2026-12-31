@@ -2,8 +2,8 @@
 
 1. **Kritisk tenkning**: spill og artikler er ute. Presentasjonen gjenstår.
 2. **Nyreligiøsitet og livssyn**: hovedemnet, artiklene og spillet «På jakt etter svar» er bygget. Presentasjonen gjenstår. Rekkefølgen står lenger ned.
-3. **Kristendom og kulturarv**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
-4. **Hellige hus, steder og tekster**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+3. **Kristendom og kulturarv**: hovedemnet, artiklene og spillet «Spor overalt» er bygget. Presentasjonen gjenstår.
+4. **Hellige hus, steder og tekster**: hovedemnet, artiklene og spillet «En god gjest» er bygget. Presentasjonen gjenstår.
 5. **Filosofi og etikk**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
 6. **Mangfold og bærekraft**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
 7. **Høytider og tradisjoner**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
@@ -109,7 +109,7 @@ Samme grep som i Kritisk tenkning. Punktene bygger på ressursbanken, presentasj
 
 # Hovedemne 3: Kristendom og kulturarv
 
-Bygger på Unibok 8, kapittel 1. Hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+Bygger på Unibok 8, kapittel 1. Hovedemnet, artiklene og spillet «Spor overalt» er bygget med de samme ni stegene. Presentasjonen gjenstår.
 
 **Den røde tråden:** Hvorfor finner vi spor av kristendommen overalt i Norge, også der ingen tenker på dem?
 
@@ -133,7 +133,7 @@ Kontrollpunktene står i `src/tema/kristendom-og-kulturarv.md`.
 
 # Hovedemne 4: Hellige hus, steder og tekster
 
-Bygger på Unibok 8, kapittel 2. Hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+Bygger på Unibok 8, kapittel 2. Hovedemnet, artiklene og spillet «En god gjest» er bygget med de samme ni stegene. Presentasjonen gjenstår.
 
 **Den røde tråden:** Hva er det som gjør at noe er hellig for noen, og hvordan møter vi det med respekt?
 

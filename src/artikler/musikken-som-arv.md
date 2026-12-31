@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Kristendom og kulturarv
 del: 8
 tegning: noter
+nivaa: programmer/spor-overalt/nivaa-8/index.html
 mal: "Jeg kan forklare hvordan kristen tro har satt spor i musikken, fra Bach til i dag."
 ingress: "Kan en sang om en elv være en hemmelig drøm om frihet?"
 ---
@@ -71,6 +72,8 @@ Dette merkes ofte i måten artistene synger på, eller i ordene de velger. Noen 
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar må forklare at salmer er sanger til gudstjenesten, at spirituals og gospel ga håp og uttrykte følelser, og at kristne spor finnes i alt fra klassiske verk til dagens pop og hiphop.
+
+<a class="apne" href="../programmer/spor-overalt/nivaa-8/index.html">Spill nivå 8: Musikken som arv</a>
 
 ## Kilder
 

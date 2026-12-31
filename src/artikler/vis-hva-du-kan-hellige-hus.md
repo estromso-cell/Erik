@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Hellige hus, steder og tekster
 del: 9
 tegning: kasse-hellige-hus-steder-og-tekster
+nivaa: programmer/en-god-gjest/nivaa-9/index.html
 mal: "Jeg kan bruke det jeg har lært om hellige hus, steder og tekster til å undersøke et sted, sammenligne og vise respekt."
 ingress: "Klassen skal på besøk. Vet du nok til å være en god gjest?"
 ---
@@ -80,6 +81,8 @@ Hva har det sterke svaret som det greie mangler?
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar viser at du kan bruke kunnskap om hellige hus og tekster til å foreslå løsninger som inkluderer ulike mennesker og deres behov. Gå gjerne gjennom [«Kan du dette, har du god kontroll»](tema/hellige-hus-steder-og-tekster.html#kontroll) til slutt.
+
+<a class="apne" href="../programmer/en-god-gjest/nivaa-9/index.html">Spill nivå 9: Vis hva du kan</a>
 
 ## Kilder
 

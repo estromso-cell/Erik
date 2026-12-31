@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Hellige hus, steder og tekster
 del: 4
 tegning: synagoge
+nivaa: programmer/en-god-gjest/nivaa-4/index.html
 mal: "Jeg kan beskrive en synagoge og forklare hvorfor Jerusalem og Vestmuren er viktige for jøder."
 ingress: "Hvorfor brenner det alltid et lys foran skapet?"
 ---
@@ -67,6 +68,8 @@ Det finnes synagoger i både Oslo og Trondheim. Synagogen i Trondheim er verdens
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar beskriver innholdet i synagogen som arken og Toraen, forklarer at Jerusalem er et hellig midtpunkt, og beskriver Vestmuren som en rest av muren rundt tempelplassen.
+
+<a class="apne" href="../programmer/en-god-gjest/nivaa-4/index.html">Spill nivå 4: Synagogen</a>
 
 ## Kilder
 

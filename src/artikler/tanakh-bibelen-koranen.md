@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Hellige hus, steder og tekster
 del: 6
 tegning: tre-boker
+nivaa: programmer/en-god-gjest/nivaa-6/index.html
 mal: "Jeg kan forklare hva Tanakh, Bibelen og Koranen er, og hvordan de blir brukt og lest."
 ingress: "Tre bøker, én stamfar. Hvor like er de?"
 ---
@@ -78,6 +79,8 @@ Slike ulike måter å lese på finnes i både jødedommen, kristendommen og isla
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar må forklare de tre delene i Tanakh og de to delene i Bibelen, hva Koranen og hadith er i islam, og vise at tekster kan leses både bokstavelig og ut fra tiden de ble skrevet i.
+
+<a class="apne" href="../programmer/en-god-gjest/nivaa-6/index.html">Spill nivå 6: Tanakh, Bibelen og Koranen</a>
 
 ## Kilder
 

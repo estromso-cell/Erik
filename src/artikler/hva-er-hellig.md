@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Hellige hus, steder og tekster
 del: 1
 tegning: hellig
+nivaa: programmer/en-god-gjest/nivaa-1/index.html
 mal: "Jeg kan forklare hva ordet hellig betyr, i religion og i hverdagen."
 ingress: "Hva eier du som ingen får tulle med?"
 ---
@@ -73,6 +74,8 @@ Du kan enkelt vise respekt i praksis når du besøker steder som er hellige for 
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar inneholder en forklaring på at ordet hellig betyr noe som er knyttet til det guddommelige og skilt fra det vanlige, samt eksempler på hvordan ordet brukes både i religioner og i hverdagen.
+
+<a class="apne" href="../programmer/en-god-gjest/nivaa-1/index.html">Spill nivå 1: Hva er hellig?</a>
 
 ## Kilder
 

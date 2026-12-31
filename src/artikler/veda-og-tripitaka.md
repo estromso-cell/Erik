@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Hellige hus, steder og tekster
 del: 7
 tegning: palmeblad
+nivaa: programmer/en-god-gjest/nivaa-7/index.html
 mal: "Jeg kan forklare hva slags hellige tekster som finnes i hinduismen og buddhismen."
 ingress: "Hvordan husker man en bok i mange hundre år uten å skrive den ned?"
 ---
@@ -71,6 +72,8 @@ Buddhismen har heller ikke én enkelt bok som alle er enige om. Den mest kjente 
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar inneholder forklaringer på hva Veda, Bhagavadgita og Tripitaka er, samt en refleksjon rundt hvorfor hinduismen og buddhismen ikke har én felles hellig bok.
+
+<a class="apne" href="../programmer/en-god-gjest/nivaa-7/index.html">Spill nivå 7: Veda og Tripitaka</a>
 
 ## Kilder
 

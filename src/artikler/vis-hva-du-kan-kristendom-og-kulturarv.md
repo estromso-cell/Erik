@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Kristendom og kulturarv
 del: 9
 tegning: kasse-kristendom-og-kulturarv
+nivaa: programmer/spor-overalt/nivaa-9/index.html
 mal: "Jeg kan bruke det jeg har lært om kristendom og kulturarv til å undersøke et spor i nærmiljøet, se det fra flere sider og begrunne hva jeg selv mener."
 ingress: "Et kors på et smykke, en øks på et pass. Nå henter du fram alt du har lært."
 ---
@@ -80,6 +81,8 @@ Hva har det sterke svaret som det greie mangler?
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar viser at du kan undersøke et spor i nærmiljøet, se det fra flere sider og begrunne hva du selv mener. Gå gjerne gjennom [«Kan du dette, har du god kontroll»](tema/kristendom-og-kulturarv.html#kontroll) til slutt.
+
+<a class="apne" href="../programmer/spor-overalt/nivaa-9/index.html">Spill nivå 9: Vis hva du kan</a>
 
 ## Kilder
 

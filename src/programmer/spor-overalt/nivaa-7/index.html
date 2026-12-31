@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Spor overalt – nivå 7: Løven, loven og kongen</title>
+<meta name="description" content="Et spill om kristendom og kulturarv. Nivå 7: Løven, loven og kongen.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 7: Løven, loven og kongen</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Stavkirken din"></svg></footer>
+<template data-tegning="love"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const PARAGRAF = [["2", "§ 2"], ["4", "§ 4"], ["16", "§ 16"]];
+const SIDE = [["f", "For regelen"], ["m", "Mot regelen"]];
+
+lagSpill({ nokkel: "spor7", bilde: "kirke", mal: "Jeg kan forklare hvor vi finner kristne spor i riksvåpenet og Grunnloven, og drøfte om de bør være der.", lop: [
+  { type: "finn", h: "Sporet på passet", p: "Dette våpenet står på passet. Én ting i bildet tilhørte en helgen. Trykk på den.", bilde: "love", ros: "Løven holder den samme øksen på hvert norske pass.", steder: [
+    ["Øksen", 490, 135, 44, true, "Ja, øksen til Olav den hellige!"],
+    ["Krona", 435, 80, 34, false, "Krona viser at dette er kongens løve. Se på det løven holder."],
+    ["Løven", 405, 200, 64, false, "Løven viser styrke. Men hva holder den?"],
+    ["Lovboka", 680, 268, 66, false, "Loven kommer vi til. Se på våpenet."],
+    ["Ugla", 220, 308, 40, false, "Hun er klok, men ikke helgen."]] },
+  { type: "tekst", h: "Norge er fullt av spor", p: ["De er i våpenet, i loven og på slottet. Bør de være der? Det skal du få bestemme til slutt.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hvor vi finner kristne spor i riksvåpenet og Grunnloven, og drøfte om de bør være der."], knapp: "Tilbake til år 1280" },
+  { type: "sp", h: "Kongen vil ha nytt våpen", fra: "Kong Eirik, rundt 1280", t: "Gi løven øksen til Olav den hellige!", sp: "Hvorfor ville han det?", rett: "o", valg: [["o", "For å vise at han styrte på vegne av Olav"], ["s", "For å vise at han var god til å hogge ved"], ["f", "Fordi alle løver har øks"]],
+    hint: "Olav ble kalt Norges evige konge. Hva får en konge ut av å ligne på ham?", ros: "Olav ble kalt <b>Norges evige konge</b>. Med øksen sa Eirik: Jeg styrer for ham." },
+  { type: "sp", t: "Mange konger i Europa hadde en løve i våpenet sitt.", sp: "Hva sto løven for?", rett: "b", valg: [["b", "Styrke, og for kristne også Jesus"], ["d", "Bare et dyr de likte"], ["v", "At det fantes løver i Norge"]],
+    hint: "Hva er et symbol?", ros: "Ett bilde, to betydninger: <b>makt</b> og <b>kristen tro</b>." },
+  { type: "prove", h: "Finn sporet i Grunnloven", p: "§ 2 handler om verdier, § 4 om kongen og § 16 om religionsfrihet. Hvor står hva?", linjer: [
+    { t: "«Verdigrunnlaget forblir vår kristne og humanistiske arv.»", rett: "2", valg: PARAGRAF, hint: "Hvilken paragraf handler om verdier?" },
+    { t: "Kongen skal alltid være evangelisk-luthersk.", rett: "4", valg: PARAGRAF, hint: "Hvem handler det om?" },
+    { t: "Alle har rett til å utøve troen sin fritt.", rett: "16", valg: PARAGRAF, hint: "Hva heter det når alle kan tro som de vil?" }], ros: "Tre paragrafer om tro. To løfter fram kristendommen, og én verner alle." },
+  { type: "sp", t: "Vår kristne og humanistiske arv.", sp: "Hva betyr «humanistisk» her?", rett: "m", valg: [["m", "At mennesket og menneskets verdi står i sentrum"], ["d", "At man er mot religion"], ["h", "At man er snill med dyr"]],
+    hint: "Hvilket ord hører du inni «humanistisk»?", ros: "Paragrafen nevner altså <b>to</b> røtter, ikke bare én." },
+  { type: "rekke", h: "Fra løve til folkekirke", p: "Trykk på kortene i riktig rekkefølge.", hint: "Våpenet er eldst. Loven kom i 1814.", ledd: ["Løven får øksen", "Norge får sin egen grunnlov", "Ordningen med statskirke blir avskaffet"], ros: "Rundt <b>1280</b>, <b>1814</b> og <b>2012</b>. Nå heter Den norske kirke <b>folkekirke</b> i Grunnloven." },
+  { type: "sp", h: "Hva er nytt?", t: "En moské, en kirke og et humanistisk forbund søker om støtte fra staten.", sp: "Hva sier § 16?", rett: "l", valg: [["l", "Alle skal støttes på lik linje"], ["k", "Bare kirken får støtte"], ["i", "Ingen får støtte"]],
+    hint: "Paragrafen verner alle.", ros: "Kirken har et eget navn i loven, men <b>alle tros- og livssynssamfunn</b> skal støttes på lik linje." },
+  { type: "prove", h: "Må kongen ha en bestemt tro?", p: "Dette er § 4. Hører argumentet til for eller mot?", linjer: [
+    { t: "«Det knytter kongen til historien vår.»", rett: "f", valg: SIDE, hint: "Vil denne personen beholde det som var?" },
+    { t: "«Alle andre får velge selv. Hvorfor ikke han?»", rett: "m", valg: SIDE, hint: "Hva er urettferdig her?" },
+    { t: "«Kongen skal være konge for alle, også dem med en annen tro.»", rett: "m", valg: SIDE, hint: "Er dette fornøyd med regelen?" },
+    { t: "«En tradisjon samler folk, også dem som ikke tror.»", rett: "f", valg: SIDE, hint: "Hva synes denne personen om tradisjoner?" }], ros: "Begge sider har <b>gode</b> argumenter. Nå er det din tur." },
+  { type: "velg", husk: "stem", h: "Du sitter på Stortinget", kort: { fra: "Avstemning", t: "Skal vi fjerne regelen om at kongen må være evangelisk-luthersk?" }, p: "Hva stemmer du?", valg: [["j", "Ja, fjern den"], ["n", "Nei, behold den"]],
+    etter: { j: "Den andre siden sier: «Da mister vi et bånd til historien.» Hva svarer du?", n: "Den andre siden sier: «Kongen er den eneste i landet uten full trosfrihet.» Hva svarer du?" } },
+  { type: "forklar", svar: [
+    { t: "I riksvåpenet er det en løve med øks. I Grunnloven står det noe om kristendom. Det bør fjernes.", hint: "Hvorfor er øksen et kristent spor? Og hva sier de som er uenige?" },
+    { t: "Øksen i riksvåpenet tilhørte Olav den hellige. Grunnloven nevner kristen og humanistisk arv, og sier at kongen må være luthersk.", hint: "Du har funnet sporene. Men målet sier også «drøfte»." },
+    { t: "Øksen i riksvåpenet er Olav den helliges. Grunnloven nevner kristen og humanistisk arv, og kongen må være luthersk. Noen mener det bør være slik fordi det er historien vår. Andre mener at kongen også bør få velge selv. Jeg synes trosfrihet veier tyngst, men øksen kan bli.", rett: true, ros: "Du <b>forklarer</b> sporene, viser <b>begge sider</b> og sier hva <b>du</b> mener. Du kan mene det motsatte og ha et like godt svar." }] },
+  { type: "snakk", h: "Bytt side", verktoy: [["Først", "sier du hva du stemte, og hvorfor."], ["Så", "argumenterer du ett minutt for den andre siden."]], p: "Hvilket argument var vanskeligst å svare på?" },
+  { type: "slutt", laert: [
+    ["Riksvåpenet", "Løven holder øksen til Olav den hellige.", () => "Sporet på passet."],
+    ["Grunnloven § 2", "Verdigrunnlaget er vår kristne og humanistiske arv.", () => "To røtter, ikke bare én."],
+    ["Grunnloven § 4", "Kongen skal være evangelisk-luthersk.", (s) => ({ j: "Du stemte for å fjerne regelen.", n: "Du stemte for å beholde regelen." }[s.stem] ?? "Avstemningen på Stortinget.")],
+    ["Grunnloven § 16", "Alle har religionsfrihet, og alle livssyn støttes på lik linje.", () => "Moskeen, kirken og forbundet."],
+    ["Å drøfte", "Vis begge sider før du sier hva du mener.", () => "Fire argumenter om kongen."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si ett argument for og ett mot regelen om kongen.", ja: "Test deg selv: Bør øksen bli i våpenet? Gi et argument til hver side." },
+    kilder: [["Læreboka", "Unibok 8, kapittel 1, s. 32–33"], ["Norges riksvåpen", "Store norske leksikon", "https://snl.no/Norges_riksv%C3%A5pen"], ["Grunnloven", "Lovdata", "https://lovdata.no/dokument/NL/lov/1814-05-17"], ["Den norske kirke", "Store norske leksikon", "https://snl.no/Den_norske_kirke"], ["Avstemningen og argumentene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>
