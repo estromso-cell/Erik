@@ -1,7 +1,7 @@
 # Plan for hovedemnene i KRLE
 
 1. **Kritisk tenkning**: spill og artikler er ute. Presentasjonen gjenstår.
-2. **Nyreligiøsitet og livssyn**: hovedemnet og artiklene er bygget. Spillet og presentasjonen gjenstår. Rekkefølgen står nederst.
+2. **Nyreligiøsitet og livssyn**: hovedemnet, artiklene og spillet «På jakt etter svar» er bygget. Presentasjonen gjenstår. Rekkefølgen står nederst.
 
 Begge er egne hovedemner under KRLE og følger samme grunnprinsipp og designlest.
 
@@ -51,7 +51,7 @@ En side på nettsiden til å vise på tavla, delt i de samme temaene, så lærer
 
 Eget hovedemne på linje med Kritisk tenkning. Alt vi lager (spill, artikler, presentasjon, podkast, begrepsøving og prøve) har samme rekkefølge, nummer og navn, også inni hvert steg.
 
-**Status:** Rekkefølgen under er godkjent av Erik 31. desember 2026 og gjelder i alt vi lager. Siden til hovedemnet, de ni artiklene og «Kan du dette, har du god kontroll» er bygget og lagt ut. Spillet står for tur, og presentasjonen kommer til slutt. Den følger de fire øktene, temaene i ressursbanken og kapittel 2 i læreboka. Steg 9 er nytt, etter mønster fra Kritisk tenkning.
+**Status:** Rekkefølgen under er godkjent av Erik 31. desember 2026 og gjelder i alt vi lager. Siden til hovedemnet, de ni artiklene og «Kan du dette, har du god kontroll» er bygget og lagt ut. Spillet «På jakt etter svar» er bygget med de samme ni stegene. Presentasjonen kommer til slutt. Den følger de fire øktene, temaene i ressursbanken og kapittel 2 i læreboka. Steg 9 er nytt, etter mønster fra Kritisk tenkning.
 
 Rød tråd: Hva gjør mennesker når de gamle svarene ikke lenger holder?
 

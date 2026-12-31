@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Nyreligiøsitet og livssyn
 del: 2
 tegning: nett
+nivaa: programmer/pa-jakt-etter-svar/nivaa-2/index.html
 mal: "Jeg kan forklare hva et holistisk verdensbilde er, og hva «energi» betyr i nyreligiøsitet og i naturfag."
 ingress: "Du kommer inn i et rom og kjenner at noe er galt. Hva er det du kjenner?"
 ---
@@ -67,6 +68,8 @@ Mange tror at universet gir deg tilbake det du sender ut. Tenk positivt, så kom
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer holisme med et eksempel, og viser forskjellen på de to betydningene av «energi». Den ene kan måles, den andre kan ikke.
+
+<a class="apne" href="../programmer/pa-jakt-etter-svar/nivaa-2/index.html">Spill nivå 2: Verdensbilde og energi</a>
 
 ## Kilder
 

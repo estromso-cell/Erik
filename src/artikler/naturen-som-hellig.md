@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Nyreligiøsitet og livssyn
 del: 5
 tegning: skog
+nivaa: programmer/pa-jakt-etter-svar/nivaa-5/index.html
 mal: "Jeg kan forklare hva dypøkologi, nysjamanisme og wicca er, og hvorfor naturen er viktig for dem."
 ingress: "Har et tre verdi hvis ingen har bruk for det?"
 ---
@@ -68,6 +69,8 @@ Det høres enkelt ut. Prøv den på disse:
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer de tre retningene hver for seg, og sier hva de har felles i synet på naturen.
+
+<a class="apne" href="../programmer/pa-jakt-etter-svar/nivaa-5/index.html">Spill nivå 5: Naturen som hellig</a>
 
 ## Kilder
 

@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Nyreligiøsitet og livssyn
 del: 8
 tegning: livstre
+nivaa: programmer/pa-jakt-etter-svar/nivaa-8/index.html
 mal: "Jeg kan forklare hva et naturalistisk livssyn og evolusjonsteorien er, hva «teori» betyr i vitenskapen, og ulike syn på tro og evolusjon."
 ingress: "«Det er jo bare en teori.» Den setningen betyr noe helt annet i et laboratorium enn i friminuttet."
 ---
@@ -74,6 +75,8 @@ I USA har striden havnet i retten. I 1925 ble læreren John Scopes dømt for å 
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer naturlig utvalg med egne ord, viser de to betydningene av «teori», og gjengir minst to syn på tro og evolusjon.
+
+<a class="apne" href="../programmer/pa-jakt-etter-svar/nivaa-8/index.html">Spill nivå 8: Darwin, evolusjon og ordet «teori»</a>
 
 ## Kilder
 

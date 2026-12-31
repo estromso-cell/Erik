@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Nyreligiøsitet og livssyn
 del: 9
 tegning: kasse
+nivaa: programmer/pa-jakt-etter-svar/nivaa-9/index.html
 mal: "Jeg kan bruke det jeg har lært om nyreligiøsitet og livssyn til å undersøke et eksempel, se det fra flere sider og begrunne hva jeg selv mener."
 ingress: "Et smykke som gir deg bedre karakterer? Nå henter du fram alt du har lært."
 ---
@@ -82,6 +83,8 @@ Du har møtt mange måter å svare på de store spørsmålene på. Du trenger ik
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar bruker fagord fra emnet, viser minst to sider av saken og ender med en mening som er begrunnet. Gå gjerne gjennom [«Kan du dette, har du god kontroll»](tema/nyreligiositet.html#kontroll) til slutt.
+
+<a class="apne" href="../programmer/pa-jakt-etter-svar/nivaa-9/index.html">Spill nivå 9: Vis hva du kan</a>
 
 ## Kilder
 

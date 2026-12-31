@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Nyreligiøsitet og livssyn
 del: 7
 tegning: kompass
+nivaa: programmer/pa-jakt-etter-svar/nivaa-7/index.html
 mal: "Jeg kan forklare hva et livssyn er, skille mellom religiøse og ikke-religiøse livssyn, og gjøre rede for livssynshumanismen og Human-Etisk Forbund."
 ingress: "Du har et livssyn, enten du har tenkt over det eller ikke. Det viser seg når du må velge."
 ---
@@ -74,6 +75,8 @@ Forbundet arbeider også for at staten skal behandle alle livssyn likt.
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer livssyn med egne ord, viser forskjellen på religiøst og ikke-religiøst, og nevner hva Human-Etisk Forbund tror på og gjør.
+
+<a class="apne" href="../programmer/pa-jakt-etter-svar/nivaa-7/index.html">Spill nivå 7: Livssyn med og uten religion</a>
 
 ## Kilder
 
