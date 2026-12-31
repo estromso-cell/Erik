@@ -3,6 +3,7 @@ title: En god gjest
 fag: KRLE
 ikon: hender
 rekke: 0.7
+date: 2026-12-31T13:48:12Z
 ingress: Gå på besøk i kirker, moskeer, synagoger og templer, og finn ut hva som er hellig og hvorfor.
 lenke: ../programmer/en-god-gjest/index.html
 knapp: Start spillet
