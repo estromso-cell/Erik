@@ -1,5 +1,6 @@
 {% macro ikon(navn, tittel) %}<svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
 {%- if navn == "brok" %}<path class="f" d="M50 50V14a36 36 0 0 1 36 36z"/><path d="M50 50V14a36 36 0 1 0 36 36z"/><path d="M50 50 24.500 75.500M50 50v36M50 50H14"/>
+{%- elif navn == "sjakk" %}<path class="f" d="M21 72h58l5 14H16z"/><path d="M29 72Q30 58 46 43L25 52 15 42 35 16 34 7 48 15Q81 19 74 72M37 30h1"/>
 {%- elif navn == "ord" %}<path class="f" d="M14 18h72v48H48L30 84V66H14z"/><path d="m38 56 12-28 12 28M42.500 47h15"/>
 {%- elif navn == "kart" %}<path d="M36 66 14 74v14l72-1V72l-22-7"/><path class="f" d="M50 78S26 54 26 36a24 24 0 0 1 48 0c0 18-24 42-24 42z"/><circle cx="50" cy="36" r="8"/>
 {%- elif navn == "kode" %}<rect class="f" x="12" y="18" width="76" height="64" rx="8"/><path d="m34 38-12 12 12 12M66 38l12 12-12 12M55 34 45 66"/>

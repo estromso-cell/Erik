@@ -1,4 +1,15 @@
 export default function (cfg) {
+  for (const variant of ["19-single", "19-lite-single"]) {
+    for (const ext of ["js", "wasm"]) {
+      const file = `stockfish-${variant}.${ext}`;
+      cfg.addPassthroughCopy({ [`node_modules/stockfish/bin/${file}`]: `programmer/sjakk/${file}` });
+    }
+  }
+  cfg.addPassthroughCopy({
+    "node_modules/chess.js/dist/esm/chess.js": "programmer/sjakk/chess.js",
+    "node_modules/chess.js/LICENSE": "programmer/sjakk/chess.txt",
+    "node_modules/stockfish/Copying.txt": "programmer/sjakk/gpl.txt"
+  });
   // Skriften ligger på vår egen side, så ingen besøksdata sendes til Google.
   cfg.addPassthroughCopy({ "node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2": "skrift.woff2" });
   cfg.addPassthroughCopy({ "src/stil.css": "stil.css", "src/skjerm.js": "skjerm.js", "src/bilder": "bilder" });
