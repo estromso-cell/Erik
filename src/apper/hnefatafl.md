@@ -3,6 +3,7 @@ title: Hnefatafl
 fag: Spill
 ikon: hnefatafl
 rekke: 20
+date: 2026-12-31T09:03:22Z
 ingress: "Vikingenes brettspill. Hjelp kongen ut, eller steng ham inne."
 lenke: ../programmer/hnefatafl/index.html
 knapp: Åpne brettet

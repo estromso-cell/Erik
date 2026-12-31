@@ -3,6 +3,7 @@ title: Akkordjakten
 fag: Musikk
 ikon: gitar
 rekke: 15
+date: 2026-12-31T08:12:50Z
 ingress: Samme akkord finnes mange steder på gitarhalsen. Finn så mange du klarer.
 lenke: ../programmer/akkordjakten/index.html
 knapp: Start jakten

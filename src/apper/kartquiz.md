@@ -3,6 +3,7 @@ title: Kartquiz
 fag: Samfunnsfag
 ikon: kart
 rekke: 9
+date: 2026-12-29T12:11:24Z
 ingress: "Finn land, hovedsteder, flagg og elver i alle verdensdeler."
 lenke: ../programmer/kartquiz/index.html
 knapp: Velg verdensdel

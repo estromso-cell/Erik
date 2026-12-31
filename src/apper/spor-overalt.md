@@ -3,6 +3,7 @@ title: Spor overalt
 fag: KRLE
 ikon: lupe
 rekke: 0.6
+date: 2026-12-31T12:26:57Z
 ingress: Let etter drager, kors og en helgens øks, og finn ut hvorfor sporene er der.
 lenke: ../programmer/spor-overalt/index.html
 knapp: Start spillet

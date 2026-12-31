@@ -3,6 +3,7 @@ title: Gripebrettet
 fag: Musikk
 ikon: hals
 rekke: 12
+date: 2026-12-30T19:20:54Z
 ingress: Lær hvor tonene ligger på gitarhalsen. Se mønsteret, finn tonen og fyll ut resten selv.
 lenke: ../programmer/gripebrettet/index.html
 knapp: Åpne gripebrettet

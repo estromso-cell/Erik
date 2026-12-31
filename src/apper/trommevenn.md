@@ -3,6 +3,7 @@ title: Trommevenn 2.0
 fag: Musikk
 ikon: tromme
 rekke: 10
+date: 2026-12-30T19:20:54Z
 ingress: Trommemaskin i nettleseren. Lag en beat, en loop eller et helt trommespor å spille til.
 lenke: ../programmer/trommevenn/index.html
 knapp: Start trommene

@@ -3,6 +3,7 @@ title: Forbidden Words
 fag: Engelsk
 ikon: teip
 rekke: 3
+date: 2026-12-30T18:46:23Z
 ingress: "Forklar ordet på engelsk uten å si de forbudte ordene. De andre gjetter."
 lenke: ../programmer/forbidden-words/index.html
 knapp: Start spillet

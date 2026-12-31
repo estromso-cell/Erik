@@ -3,6 +3,7 @@ title: Ikke la deg lure
 fag: KRLE
 ikon: mur
 rekke: 0
+date: 2026-12-30T15:44:16Z
 ingress: Bli så god til å tenke kritisk at du kan møte en påstand helt uten hjelp.
 lenke: ../programmer/ikke-la-deg-lure/index.html
 knapp: Start spillet

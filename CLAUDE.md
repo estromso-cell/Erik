@@ -14,7 +14,7 @@ Uten en slik beskjed skal ingenting inn i `main`.
 
 ## Innhold
 
-- App: `src/apper/navn.md`. Felter: `title`, `fag`, `ikon`, `rekke`, `ingress`, `lenke`. Uten kjent `ikon` vises forbokstaven. Ikonene ligger i `src/_includes/ikon.njk`.
+- App: `src/apper/navn.md`. Felter: `title`, `fag`, `ikon`, `rekke`, `date`, `ingress`, `lenke`. `date` er tidspunktet appen ble laget (`2026-12-31T10:54:42Z`) og må alltid med, for forsiden viser de nyeste. Uten kjent `ikon` vises forbokstaven. Ikonene ligger i `src/_includes/ikon.njk`.
 - App som er en egen HTML-side: legg den i `src/programmer/navn/index.html` og sett `lenke: ../programmer/navn/index.html`.
 - De engelske appene (`just-talk`, `thunks`, `forbidden-words`, `ask-it`, `solo-mission`, `solo-mission-listening`, `short-stories`) bruker `stil.css` og `skjerm.js` fra nettsiden, og deler `src/programmer/engelsk.css` og `engelsk.js`. Grensesnittet er på engelsk, appsiden på norsk. Kort og spørsmål redigeres øverst i hver apps `.js`-fil. Novellene ligger i `short-stories/stories.json` med fire opplesninger hver i `lyd/`. Endres teksten i en novelle, må lyden og tidene (`times`) lages på nytt.
 - Spillet «Ikke la deg lure» (KRLE): ett nivå per mappe, `src/programmer/ikke-la-deg-lure/nivaa-N/index.html`. Eleven handler først og får forklaringen etterpå. Utseende og spillregler er felles for KRLE-spillene (`src/programmer/krle.css` og `krle.js`), og hver nivåfil har bare sitt eget innhold. Hvert nivå virker alene og bruker aldri svar fra et annet nivå. Læringsmålet vises tydelig, og nivået slutter med en oppsummering som knytter innholdet til målet.
@@ -69,7 +69,7 @@ Eieren har valgt et utseende etter bilskjermen i CarPlay/Spotify, med de fargeri
 - Fagsidene lages av `src/fag.njk` og har samme topp som appsidene (stort ikon, navn, kort tekst). Siden Apper er sortert etter fag.
 - Stil og skript får et merke i adressen ved bygging, så ingen ser nye sider med gammel stil. Gjelder alle HTML-sider, også appene.
 - Menyen og fagnavnet lages bare i `base.njk` og legges inn i appene i `src/programmer` når siden bygges (`eleventy.config.js`). Skriv dem aldri inn i appene for hånd.
-- Forsiden har denne rekkefølgen, bestemt av eieren: Fag (alle fagene på en linje, også på mobil), Apper, Artikler. Ingen overskrift eller slagord over. Fagene er kort laget av `fagkort` i `biter.njk`, som også brukes på siden Fag (`src/fagoversikt.njk`).
+- Forsiden har denne rekkefølgen, bestemt av eieren: Fag (alle fagene på en linje, også på mobil), Nyeste apper, Nyeste artikler. Bare de fire nyeste av hver, og ingen hovedemner. Alt ligger på sidene Apper og Artikler. Ingen overskrift eller slagord over. Fagene er kort laget av `fagkort` i `biter.njk`, som også brukes på siden Fag (`src/fagoversikt.njk`).
 - Faner i en hvit, rund linje øverst: Hjem, Fag, Apper, Artikler, Søk. Nyeste artikkel vises øverst til høyre.
 - Avlange knapper i to kolonner, og rader som blas sidelengs.
 - Dybde og glans, valgt av eieren som en blanding av tre forslag:
