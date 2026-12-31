@@ -62,6 +62,9 @@ body.app{--fag:#ffc917;--paa:#14161a;--morkt:#3a3a3f;--riktig:#1fd35f;display:fl
 .skilt{position:absolute;top:0;left:24px;width:min(23%,300px);display:grid;justify-items:start;pointer-events:none}
 #sporsmal{padding:10px 24px 14px;border-radius:0 0 22px 22px;background:#1b1b1e;color:#fff;font-size:clamp(24px,3vw,38px);font-weight:650;letter-spacing:-.02em;line-height:1.2}
 #sporsmal img{display:block;height:clamp(64px,11vh,110px);width:auto;margin:4px 0;border-radius:6px;box-shadow:0 0 0 1px #fff6}
+/* Land og hovedsteder: flagget står sammen med navnet */
+#sporsmal.begge{display:grid;gap:4px}
+#sporsmal.begge img{height:clamp(44px,8vh,76px)}
 #svar{margin-top:8px;padding:6px 18px;border-radius:18px;background:#fdfcfa;color:var(--blekk);font-weight:600;line-height:1.35;box-shadow:0 6px 16px -6px #000a}
 #svar:empty{visibility:hidden}
 #svar.ja{background:#c9f7d8}#svar.nei{background:#ffd9d1}
@@ -91,9 +94,11 @@ dialog .valg .go{border-color:#0000;background:linear-gradient(#ffffff4d,#0000 6
 .skilt{position:static;order:-1;flex:none;width:100%;height:92px;padding:8px 12px;grid-auto-flow:row;align-content:center;justify-items:center;background:#1b1b1e;color:#fff;text-align:center}
 #sporsmal{padding:0;background:none;font-size:26px}
 #svar{margin-top:4px;padding:2px 12px;font-size:15px;line-height:1.3;box-shadow:none}
-.skilt:has(img){grid-auto-flow:column;justify-content:center;align-items:center;gap:14px}
-.skilt:has(img) #svar{margin:0;text-align:left}
+.skilt:has(>:not(.begge)>img){grid-auto-flow:column;justify-content:center;align-items:center;gap:14px}
+.skilt:has(>:not(.begge)>img) #svar{margin:0;text-align:left}
 #sporsmal img{height:66px;margin:0}
+#sporsmal.begge{grid-auto-flow:column;align-items:center;gap:12px}
+#sporsmal.begge img{height:36px;border-radius:4px}
 }
 @media(max-width:760px){
 #inn,#ut,#helt:disabled{display:none!important}
@@ -112,3 +117,4 @@ body.app{padding-bottom:104px}
 }
 /* Lav skjerm: samle tavla på én linje */
 @media(max-height:560px) and (min-width:761px){.app .topp{padding-bottom:8px}.tavle{flex-wrap:nowrap;padding-block:6px}.tavle p{white-space:nowrap}.spor{flex:1;order:1}.antall{order:2}}
+@media(max-width:374px){#sporsmal.begge{font-size:21px;gap:8px}.skilt{height:98px}}

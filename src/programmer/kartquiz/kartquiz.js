@@ -4,14 +4,15 @@ const NORDEN = { DK: "Danmark", FI: "Finland", FO: "Færøyene", GL: "Grønland"
 const BYER = { AL: "Tirana", AD: "Andorra la Vella", BY: "Minsk", BE: "Brussel", BA: "Sarajevo", BG: "Sofia", DK: "København", EE: "Tallinn", FI: "Helsingfors", FR: "Paris", GR: "Aten", IE: "Dublin", IS: "Reykjavik", IT: "Roma", XK: "Pristina", HR: "Zagreb", CY: "Nikosia", LV: "Riga", LI: "Vaduz", LT: "Vilnius", LU: "Byen Luxembourg", MT: "Valletta", MD: "Chișinău", MC: "Byen Monaco", ME: "Podgorica", NL: "Amsterdam", MK: "Skopje", NO: "Oslo", PL: "Warszawa", PT: "Lisboa", RO: "București", RU: "Moskva", SM: "Byen San Marino", RS: "Beograd", SK: "Bratislava", SI: "Ljubljana", ES: "Madrid", GB: "London", CH: "Bern", SE: "Stockholm", CZ: "Praha", TR: "Ankara", DE: "Berlin", UA: "Kyiv", HU: "Budapest", AT: "Wien" };
 const ELVER = Object.fromEntries(Object.keys(KART.elver).map((e) => [e, e]));
 
+// flagg: "navn" viser flagget sammen med navnet, "alene" viser bare flagget
 const QUIZER = [
-  { id: "norden", navn: "Norden", tekst: "Fem land og tre områder med selvstyre", type: "land", svar: NORDEN, boks: KART.boks.norden,
+  { id: "norden", navn: "Norden", tekst: "Fem land og tre områder med selvstyre", type: "land", flagg: "navn", svar: NORDEN, boks: KART.boks.norden,
     ikon: '<path d="M14 26h72v48H14z"/><path class="f" d="M14 26h20v18H14zM50 26h36v18H50zM14 58h20v16H14zM50 58h36v16H50z"/><path d="M34 26v48M50 26v48M14 44h72M14 58h72"/>' },
-  { id: "land", navn: "Land", tekst: "Alle landene i Europa", type: "land", svar: LAND,
+  { id: "land", navn: "Land", tekst: "Alle landene i Europa", type: "land", flagg: "navn", svar: LAND,
     ikon: '<path class="f" d="M50 12a38 38 0 1 0 0 76 38 38 0 0 0 0-76z"/><path d="M50 12a38 38 0 1 0 0 76 38 38 0 0 0 0-76zM12 50h76M50 12c-24 22-24 54 0 76M50 12c24 22 24 54 0 76"/>' },
-  { id: "hovedsteder", navn: "Hovedsteder", tekst: "Finn byen på kartet", type: "by", svar: BYER,
+  { id: "hovedsteder", navn: "Hovedsteder", tekst: "Finn byen på kartet", type: "by", flagg: "navn", svar: BYER,
     ikon: '<path class="f" d="M34 86V34l16-18 16 18v52z"/><path d="M34 86V34l16-18 16 18v52M34 54H14v32h72V54H66M50 44v2M50 60v2M44 86V74h12v12"/>' },
-  { id: "flagg", navn: "Flagg", tekst: "Se flagget, finn landet", type: "land", flagg: true, svar: LAND,
+  { id: "flagg", navn: "Flagg", tekst: "Se flagget, finn landet", type: "land", flagg: "alene", svar: LAND,
     ikon: '<path d="M22 12v78"/><path class="f" d="M22 18c20-10 34 12 58 0v38c-24 12-38-10-58 0z"/><path d="M22 18c20-10 34 12 58 0v38c-24 12-38-10-58 0"/>' },
   { id: "elver", navn: "Elver", tekst: "Kjente elver, fra Glomma til Donau", type: "elv", svar: ELVER, boks: [0, 200, 1110, 780],
     ikon: '<path class="f" d="M36 12c30 18-22 32 4 48 16 10 10 20 0 28h32c12-12 10-28-6-38-20-12 22-22-4-38z"/><path d="M36 12c30 18-22 32 4 48 16 10 10 20 0 28M62 12c26 16-16 26 4 38 16 10 18 26 6 38"/>' },
@@ -249,9 +250,14 @@ const spor = () => {
   if (quiz.flagg) {
     const b = new Image();
     b.src = `flagg/${naa().toLowerCase()}.svg`;
-    b.alt = "Hvilket land har dette flagget?";
-    $("sporsmal").replaceChildren(b);
-  } else $("sporsmal").textContent = quiz.svar[naa()] + "?";
+    const navn = quiz.flagg === "navn";
+    b.alt = navn ? "" : "Hvilket land har dette flagget?";
+    $("sporsmal").className = navn ? "begge" : "";
+    $("sporsmal").replaceChildren(b, ...(navn ? [quiz.svar[naa()] + "?"] : []));
+  } else {
+    $("sporsmal").className = "";
+    $("sporsmal").textContent = quiz.svar[naa()] + "?";
+  }
 };
 
 // Småområder som hører til et land når hele Europa spilles
@@ -316,7 +322,7 @@ const svarMed = (k) => {
     streak = 0;
     if (!bommet.includes(rett)) bommet.push(rett);
     forsok++;
-    if (forsok === 1) si(`Det var ${quiz.svar[k]}. Streaken begynner på nytt. Prøv igjen!`, "nei");
+    if (forsok === 1) si(`Det var ${quiz.svar[k]}. Ny streak, prøv igjen!`, "nei");
     else {
       si(`Det var ${quiz.svar[k]}. Trykk der det blinker.`, "nei");
       maal.get(rett).merke.setAttribute("class", "blink");
