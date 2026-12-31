@@ -3,6 +3,7 @@ title: Sudoku
 fag: Spill
 ikon: sudoku
 rekke: 21
+date: 2026-12-31T09:03:22Z
 ingress: "Seks nivåer, og hint som forklarer hvorfor."
 lenke: ../programmer/sudoku/index.html
 knapp: Åpne sudoku

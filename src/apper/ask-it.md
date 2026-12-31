@@ -3,6 +3,7 @@ title: Ask It
 fag: Engelsk
 ikon: hore
 rekke: 4
+date: 2026-12-30T18:46:23Z
 ingress: "Lytt til en kort tekst og bygg spørsmålene som passer til svarene. På engelsk og tysk."
 lenke: ../programmer/ask-it/index.html
 knapp: Start å lytte

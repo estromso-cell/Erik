@@ -76,7 +76,7 @@ export default function (cfg) {
     c.getFilteredByGlob("src/apper/*.md").sort((a, b) => (a.data.rekke ?? 99) - (b.data.rekke ?? 99) || a.data.title.localeCompare(b.data.title, "nb")));
   cfg.addCollection("artikler", (c) => c.getFilteredByGlob("src/artikler/*.md").sort((a, b) => b.date - a.date));
   // Hovedemner, og appene som ikke hører til et av dem
-  // «emnerMedApp» brukes der det handler om apper: forsiden og siden Apper
+  // «emnerMedApp» brukes på siden Apper
   cfg.addCollection("emnerMedApp", (c) => {
     const tema = c.getFilteredByGlob("src/apper/*.md").map((a) => a.data.tema);
     return c.getFilteredByGlob("src/tema/*.md").filter((t) => tema.includes(t.data.title)).sort((a, b) => (a.data.rekke ?? 99) - (b.data.rekke ?? 99));
@@ -89,6 +89,12 @@ export default function (cfg) {
   // Listene viser temaer og de artiklene som ikke ligger i et tema.
   cfg.addCollection("hylla", (c) =>
     [...c.getFilteredByGlob("src/tema/*.md"), ...c.getFilteredByGlob("src/artikler/*.md").filter((a) => !a.data.tema)].sort((a, b) => b.date - a.date));
+  // Forsiden viser bare de nyeste. Kom flere hovedemner samme dag, vises første steg i hvert av dem, ikke fire steg fra det samme.
+  cfg.addCollection("nyesteApper", (c) => c.getFilteredByGlob("src/apper/*.md").sort((a, b) => b.date - a.date || a.data.title.localeCompare(b.data.title, "nb")));
+  cfg.addCollection("nyesteArtikler", (c) => {
+    const tema = Object.fromEntries(c.getFilteredByGlob("src/tema/*.md").map((t) => [t.data.title, t.data.rekke ?? 0]));
+    return c.getFilteredByGlob("src/artikler/*.md").sort((a, b) => b.date - a.date || (a.data.del ?? 0) - (b.data.del ?? 0) || (tema[b.data.tema] ?? 99) - (tema[a.data.tema] ?? 99));
+  });
   cfg.addFilter("iTema", (liste, tema) => liste.filter((a) => tema && a.data.tema === tema).sort((a, b) => (a.data.del ?? 0) - (b.data.del ?? 0)));
 
   // Relativ vei til roten, så siden virker uansett hvilken adresse den ligger på.

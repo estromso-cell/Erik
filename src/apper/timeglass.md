@@ -3,6 +3,7 @@ title: Timeglass
 fag: Klasserommet
 ikon: tid
 rekke: 8
+date: 2026-12-29T12:11:24Z
 ingress: Stor nedtelling som synes fra bakerste rad.
 lenke: ../programmer/timeglass/index.html
 knapp: Åpne timeglasset

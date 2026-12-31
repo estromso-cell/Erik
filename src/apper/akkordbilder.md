@@ -3,6 +3,7 @@ title: Akkordbilder
 fag: Musikk
 ikon: grep
 rekke: 11
+date: 2026-12-30T19:20:54Z
 ingress: Lær å lese akkordbilder. Finn ut hva symbolene betyr, og bygg grepene selv.
 lenke: ../programmer/akkordbilder/index.html
 knapp: Åpne akkordbilder

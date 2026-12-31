@@ -3,6 +3,7 @@ title: På jakt etter svar
 fag: KRLE
 ikon: tre
 rekke: 0.5
+date: 2026-12-31T08:56:44Z
 ingress: Møt mennesker som tror på energi, engler, naturen eller mennesket selv, og finn ut hva du mener.
 lenke: ../programmer/pa-jakt-etter-svar/index.html
 knapp: Start spillet
