@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Hellige hus, steder og tekster
 del: 8
 tegning: bonn
+nivaa: programmer/en-god-gjest/nivaa-8/index.html
 mal: "Jeg kan forklare hva bønn er, og sammenligne hvordan mennesker ber i ulike religioner."
 ingress: "Kan man be uten å si et ord?"
 ---
@@ -67,6 +68,8 @@ Mange bruker gjenstander for å holde fokus under bønnen. Slike ting kan hjelpe
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer forskjellen på personlig og fast bønn, beskriver hvordan ulike gjenstander som bønnetepper og kjeder hjelper de troende, og viser at bønn kan være både en samtale og en form for indre ro.
+
+<a class="apne" href="../programmer/en-god-gjest/nivaa-8/index.html">Spill nivå 8: Bønn</a>
 
 ## Kilder
 

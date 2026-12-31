@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>En god gjest – nivå 2: Kirken: ett hus, mange måter</title>
+<meta name="description" content="Et spill om hellige hus, steder og tekster. Nivå 2: Kirken: ett hus, mange måter.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 2: Kirken: ett hus, mange måter</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Glassvinduet ditt"></svg></footer>
+<template data-tegning="rom-kirke"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const HUS = [["b", "Bedehus"], ["m", "Megakirke"]];
+const KAT = [["h", "Helgen"], ["r", "Relikvie"], ["k", "Korsvei"]];
+const RETNING = [["p", "Protestantisk"], ["k", "Katolsk"], ["o", "Ortodoks"]];
+
+lagSpill({ nokkel: "gjest2", bilde: "vindu", mal: "Jeg kan beskrive en kirke og forklare forskjeller på protestantiske, katolske og ortodokse kirker.", lop: [
+  { type: "finn", h: "Vannet er klart", p: "En baby skal døpes, og familien er på vei inn. Hvor skal de gå? Trykk.", bilde: "rom-kirke", ros: "I gamle dager sto den ofte nær inngangen. Dåpen var veien inn.", steder: [
+    ["Skåla på fot", 594, 278, 56, true, "Ja, <b>døpefonten</b>! Der er vannet til dåpen."],
+    ["Benkene", 170, 295, 90, false, "Der sitter gjestene. Hvor er vannet?"],
+    ["Talerstolen", 440, 220, 58, false, "Derfra snakker presten. Hvor er vannet?"],
+    ["Bordet med lys", 774, 260, 80, false, "Det er viktig, men det er ikke noe vann der."],
+    ["Ugla", 334, 315, 34, false, "Ugla er allerede våt etter turen hit."]] },
+  { type: "tekst", h: "Ett hus, mange måter", p: ["Noen kirker er nesten tomme. Andre er fulle av gull. Snart ser du hvorfor.", "<b>Målet på dette nivået:</b> Du skal kunne beskrive en kirke og forklare forskjeller på protestantiske, katolske og ortodokse kirker."], knapp: "Se deg rundt" },
+  { type: "finn", h: "Preken", p: "Presten skal holde tale. Hvor?", bilde: "rom-kirke", ros: "Den store delen av rommet, der folk sitter, kalles <b>skipet</b>.", steder: [
+    ["Talerstolen", 440, 220, 62, true, "Ja, <b>prekestolen</b>!"],
+    ["Benkene", 170, 295, 90, false, "Der sitter de som hører på."],
+    ["Døpefonten", 594, 278, 52, false, "Døpefonten er til dåp."],
+    ["Bordet med lys", 774, 260, 80, false, "Nesten. Derfra leder presten gudstjenesten, men talen holdes et annet sted."]] },
+  { type: "finn", h: "Det viktigste bordet", p: "Dette er et bord, men ingen spiser middag her. Trykk på det.", bilde: "rom-kirke", ros: "Presten leder gudstjenesten derfra. <b>Dåp og nattverd</b> forener de fleste kristne retninger.", steder: [
+    ["Bordet med lys", 774, 262, 88, true, "Ja, <b>alteret</b>!"],
+    ["Benkene", 170, 295, 90, false, "Benker er til å sitte på."],
+    ["Prekestolen", 440, 220, 58, false, "Prekestolen er til taler."],
+    ["Døpefonten", 594, 278, 52, false, "Døpefonten er til dåp."]] },
+  { type: "sp", t: "En ny kirke er ferdig bygd. Før den tas i bruk, blir rommet gjort hellig med spesielle ritualer.", sp: "Hva heter det?", rett: "v", valg: [["v", "Å vigsle kirken"], ["s", "Å selge kirken"], ["d", "Å døpe kirken"]],
+    hint: "Et litt annet ord brukes når to gifter seg: vielse.", ros: "Når kirken er <b>vigslet</b>, er rommet satt til side for noe annet enn hverdagen." },
+  { type: "sp", h: "Den første døra", t: "Hvite vegger, lite pynt og en prekestol som er lett å se. Dette er en protestantisk kirke.", sp: "Hvorfor er det så enkelt her?", rett: "o", valg: [["o", "Ordene skal få oppmerksomheten"], ["r", "De hadde ikke råd til maling"], ["f", "De er ikke ferdige"]],
+    hint: "Hva ser du best i rommet?", ros: "I mange <b>protestantiske</b> kirker er ordet og prekenen det viktigste. Da skal ingenting forstyrre." },
+  { type: "prove", h: "Kristne hus uten spir", p: "Bedehus eller megakirke?", linjer: [
+    { t: "Band, storskjerm og lyskastere", rett: "m", valg: HUS, hint: "Hvilket hus kan minne om en konsertsal?" },
+    { t: "Et enkelt hus som ble vanlig i Norge på 1800-tallet", rett: "b", valg: HUS, hint: "Fantes det storskjermer da?" },
+    { t: "Folk kan møtes uten at en prest er til stede", rett: "b", valg: HUS, hint: "Hvilket hus er lite og enkelt?" }], ros: "Begge brukes av kristne. <b>Det er bruken, ikke spiret, som teller.</b>" },
+  { type: "sp", h: "Den andre døra", t: "Her er det statuer, et eget alter for jomfru Maria og et lite skap som heter tabernakel.", sp: "Hva ligger i skapet?", rett: "n", valg: [["n", "Nattverdbrødet"], ["k", "Nøklene til kirken"], ["p", "Klærne til presten"]],
+    hint: "Det har med måltidet ved alteret å gjøre.", ros: "Et <b>tabernakel</b> er et godt spor når du vil kjenne igjen en <b>katolsk</b> kirke. Den øverste lederen er paven i Roma." },
+  { type: "prove", h: "Mer i den katolske kirken", p: "Hva er hva?", linjer: [
+    { t: "Bilder som viser veien mot korsfestelsen", rett: "k", valg: KAT, hint: "Hvilket ord har «vei» i seg?" },
+    { t: "Et menneske som kirken mener har levd nær Gud", rett: "h", valg: KAT, hint: "Hvem er det ofte statuer av?" },
+    { t: "En rest etter en hellig person", rett: "r", valg: KAT, hint: "Det ordet som står igjen." }], ros: "Noen katolikker ber en <b>helgen</b> om å be til Gud for seg." },
+  { type: "sp", h: "Den tredje døra", t: "Røkelse, sterke farger og gull. En hel vegg av bilder skiller alteret fra resten av rommet.", sp: "Hva heter veggen?", rett: "i", valg: [["i", "Ikonostas"], ["t", "Tapet"], ["p", "Prekestol"]],
+    hint: "Bildene på veggen heter ikoner.", ros: "<b>Ikoner</b> er hellige bilder, og <b>ikonostasen</b> er veggen av dem. Presten går gjennom porter i den. Dette er en <b>ortodoks</b> kirke, og mange steder står folk under hele gudstjenesten." },
+  { type: "prove", h: "Tre dører", p: "Hvilken kirke er du i?", linjer: [
+    { t: "Du ser et tabernakel og en korsvei.", rett: "k", valg: RETNING, hint: "Hvor var det statuer og helgener?" },
+    { t: "Du ser en ikonostas.", rett: "o", valg: RETNING, hint: "Hvor var det en vegg av bilder?" },
+    { t: "Du ser enkle, hvite vegger og en tydelig prekestol.", rett: "p", valg: RETNING, hint: "Hvor skulle ingenting forstyrre ordene?" }], ros: "Rommet viser hva hver retning legger mest vekt på. Men det finnes unntak, så si <b>«ofte»</b>, ikke «alltid»." },
+  { type: "velg", husk: "dor", h: "Hvor ble du roligst?", p: "Du får sitte ti minutter i ett av rommene. Hvilket velger du?", valg: [["p", "Det enkle, hvite"], ["k", "Det med statuer og lys"], ["o", "Det med ikoner og gull"]],
+    etter: { p: "Da liker du kanskje at det er lite som forstyrrer. Hva ville en som elsker ikoner, si at du går glipp av?", k: "Da liker du kanskje at det er noe å se på og tenke over. Hva ville en som liker hvite vegger, si?", o: "Da liker du kanskje at hele rommet er annerledes enn hverdagen. Hva ville en som liker hvite vegger, si?" } },
+  { type: "forklar", svar: [
+    { t: "En kirke har benker og et kors. Noen er finere enn andre.", hint: "Hva brukes tingene til? Og hva skiller de tre retningene?" },
+    { t: "I en kirke er det alter, døpefont til dåpen og prekestol til talen. Folk sitter i skipet.", hint: "Du beskriver rommet godt. Hva med forskjellene?" },
+    { t: "En kirke har ofte alter, døpefont og prekestol. Protestantiske kirker er ofte enkle, for ordet er viktigst. Katolske kirker har tabernakel og helgener. Ortodokse kirker har ikoner og ikonostas.", rett: true, ros: "Du <b>beskriver</b> rommet og <b>forklarer</b> forskjellene uten å si at én er best." }] },
+  { type: "snakk", h: "Vær guide", verktoy: [["Lukk øynene", "og ta den andre med inn i en av de tre kirkene."], ["Fortell", "hva dere ser, hører og lukter. Den andre gjetter hvilken det er."]], p: "Hva røpet svaret?" },
+  { type: "slutt", laert: [
+    ["Rommet", "Alter til nattverden, døpefont til dåpen, prekestol til talen. Folk sitter i skipet.", () => "Babyen som skulle døpes."],
+    ["Protestantisk", "Ofte enkelt, fordi ordet er viktigst.", () => "Den første døra."],
+    ["Katolsk", "Tabernakel, helgener, relikvier og korsvei.", () => "Den andre døra."],
+    ["Ortodoks", "Ikoner, røkelse og ikonostas.", () => "Den tredje døra."],
+    ["Hvorfor ulikt?", "Rommet viser hva retningen legger mest vekt på.", (s) => ({ p: "Du ville sitte i det enkle, hvite rommet.", k: "Du ville sitte i rommet med statuer og lys.", o: "Du ville sitte i rommet med ikoner og gull." }[s.dor] ?? "Ti minutter i et rom du valgte.")]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si ett kjennetegn på hver av de tre kirkene.", ja: "Test deg selv: Tegn et kirkerom og sett navn på fire ting." },
+    kilder: [["Læreboka", "Unibok 8, kapittel 2, s. 41–54"], ["Kirke", "Store norske leksikon", "https://snl.no/kirke"], ["Den katolske kirke", "Store norske leksikon", "https://snl.no/Den_katolske_kirke"], ["Ikonostas", "Store norske leksikon", "https://snl.no/ikonostas"], ["Dåpen og de tre dørene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

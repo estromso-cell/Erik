@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Hellige hus, steder og tekster
 del: 3
 tegning: moske
+nivaa: programmer/en-god-gjest/nivaa-3/index.html
 mal: "Jeg kan beskrive en moské og forklare hvorfor Mekka og Kaba er viktige for muslimer."
 ingress: "Hvorfor finnes det en tom nisje i veggen?"
 ---
@@ -53,6 +54,8 @@ Mekka er den helligste byen i islam. I sentrum av den store moskeen i Mekka stå
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar på læringsmålet beskriver moskeen som et samlingssted med mihrab og minaret, og forklarer at Mekka og Kaba er viktige fordi de fungerer som et felles retningspunkt for bønn og pilegrimsreise.
+
+<a class="apne" href="../programmer/en-god-gjest/nivaa-3/index.html">Spill nivå 3: Moskeen</a>
 
 ## Kilder
 

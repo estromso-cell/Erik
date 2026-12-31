@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Hellige hus, steder og tekster
 del: 5
 tegning: tempel
+nivaa: programmer/en-god-gjest/nivaa-5/index.html
 mal: "Jeg kan beskrive hindutempler og buddhisttempler og forklare symbolene i dem."
 ingress: "Hva gjør du når guden bor i huset?"
 ---
@@ -61,6 +62,8 @@ Templer finnes også i Norge. Noen er bygget som egne, store tempelbygg, mens an
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer hva puja er, skiller mellom hindutempelet som gudebolig og buddhisttempelet som lærested, og beskriver betydningen av hjulet, lotusen og svastikaen.
+
+<a class="apne" href="../programmer/en-god-gjest/nivaa-5/index.html">Spill nivå 5: Templene</a>
 
 ## Kilder
 

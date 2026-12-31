@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>En god gjest – nivå 9: Vis hva du kan</title>
+<meta name="description" content="Et spill om hellige hus, steder og tekster. Nivå 9: Vis hva du kan.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 9: Vis hva du kan</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Glassvinduet ditt"></svg></footer>
+<template data-tegning="kasse-hellige-hus-steder-og-tekster"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const INNSIKT = [["1", "Betyr noe for noen"], ["2", "Ulike hus"], ["3", "Går igjen"], ["4", "Flere måter å lese på"]];
+const VERKTOY = [["b", "Beskriv først"], ["h", "Hva brukes det til?"], ["s", "Uten å rangere"], ["n", "«Noen», ikke «alle»"]];
+const SAK = [["b", "Beskriver"], ["v", "Vurderer"]];
+const SIDE = [["f", "Få symboler"], ["m", "Mange symboler"]];
+
+lagSpill({ nokkel: "gjest9", bilde: "vindu", mal: "Jeg kan bruke det jeg har lært om hellige hus, steder og tekster til å undersøke et sted, sammenligne og vise respekt.", lop: [
+  { type: "velg", husk: "forst", h: "Et tomt rom", kort: { fra: "Fra sykehuset", t: "Vi skal lage et rom der alle pasienter kan finne ro eller be, uansett hva de tror på. Kan du hjelpe oss?" }, p: "Hva tenker du på først?", valg: [["k", "Et kors på veggen"], ["t", "Et helt tomt rom"], ["a", "Noe fra alle religionene"]] },
+  { type: "tekst", bilde: "kasse-hellige-hus-steder-og-tekster", h: "Nå er du verten", p: (s) => [{ k: "Et kors kan bety mye for noen. Hva med de andre pasientene?", t: "Et tomt rom er likt for alle. Men får alle det de trenger?", a: "Raust tenkt. Blir det plass til ro også?" }[s.forst] + " Du får ingen nye begreper her, bare en ordentlig oppgave.", "<b>Målet på dette nivået:</b> Du skal kunne bruke det du har lært til å undersøke et sted, sammenligne og vise respekt."], knapp: "Hent innsiktene" },
+  { type: "prove", h: "De fire innsiktene", p: "Hvilken innsikt passer til hva?", linjer: [
+    { t: "Boka er papir for meg, men hellig for henne.", rett: "1", valg: INNSIKT, hint: "Hva er det som gjør noe hellig?" },
+    { t: "Én kirke er full av ikoner, en annen er helt hvit.", rett: "2", valg: INNSIKT, hint: "Er det samme religion?" },
+    { t: "Både jøder og muslimer kan vende seg mot en bestemt by.", rett: "3", valg: INNSIKT, hint: "Finner du dette i mer enn én religion?" },
+    { t: "Én leser bokstavelig, en annen i lys av tiden.", rett: "4", valg: INNSIKT, hint: "Hva handler dette om å gjøre?" }], ros: "<b>Alle fire.</b> Retning, vann, lys og skrift går igjen mange steder." },
+  { type: "prove", h: "De fire verktøyene", p: "Hvilket verktøy hjelper deg her?", linjer: [
+    { t: "«Alle buddhister vil ha en statue.»", rett: "n", valg: VERKTOY, hint: "Hvilket ord er for stort?" },
+    { t: "«Teppet deres er finere enn benken deres.»", rett: "s", valg: VERKTOY, hint: "Hva er det personen gjør når hen sammenligner?" },
+    { t: "«Hvorfor er det en vask her?»", rett: "h", valg: VERKTOY, hint: "Hva vil personen vite?" },
+    { t: "«Dette rommet er rart.»", rett: "b", valg: VERKTOY, hint: "Har personen fortalt hva hen ser?" }], ros: "Verktøykassa er full. Nå undersøker du rommet." },
+  { type: "prove", h: "Beskriv først", p: "Beskriver eller vurderer personen?", linjer: [
+    { t: "«Det er hvite vegger og ett vindu.»", rett: "b", valg: SAK, hint: "Kan alle se at det stemmer?" },
+    { t: "«Rommet er kjedelig.»", rett: "v", valg: SAK, hint: "Ville alle vært enige?" },
+    { t: "«Det er fire stoler og ingen vask.»", rett: "b", valg: SAK, hint: "Kan du telle det?" }], ros: "Når du <b>beskriver</b> først, oppdager du mer: Det mangler en vask." },
+  { type: "sp", h: "Hva brukes det til?", t: "Flere pasienter spør etter en vask med rennende vann inne i rommet.", sp: "Hvem kan ha bruk for den før bønn?", rett: "m", valg: [["m", "Muslimer"], ["i", "Ingen"], ["l", "Bare legene"]],
+    hint: "Hva gjør man før man ber i moskeen?", ros: "Mange muslimer <b>vasker seg</b> før bønn. En vask er dessuten nyttig for alle." },
+  { type: "sp", h: "Sammenlign", t: "Noen vil vende seg mot Mekka, andre mot Jerusalem.", sp: "Hvordan kan du hjelpe begge uten å velge én?", rett: "k", valg: [["k", "Et kompass i gulvet"], ["p", "En pil mot Mekka"], ["i", "Be dem gjette"]],
+    hint: "Hva viser alle retninger på en gang?", ros: "En <b>kompassrose</b> viser alle himmelretningene. Den hjelper mange og velger ingen." },
+  { type: "sp", h: "«Noen», ikke «alle»", t: "Noen vil gjerne ha en figur av Buddha. Mange muslimer vil helst ikke ha bilder av levende vesener der de ber.", sp: "Hva kan løse det?", rett: "s", valg: [["s", "Et skap med dører"], ["f", "Flertallet bestemmer"], ["d", "Den største figuren vinner"]],
+    hint: "Hva om tingene kan tas fram når noen trenger dem?", ros: "I et <b>skap</b> kan både figurer, bøker og bønnetepper ligge klare. Den som trenger noe, kan ta det fram." },
+  { type: "flere", husk: "rom", antall: 4, h: "Innred rommet", p: "Pengene rekker til fire ting. Hva velger du?", valg: [["vask", "Vask"], ["kompass", "Kompassrose i gulvet"], ["skap", "Skap med hellige tekster"], ["stoler", "Gode stoler"], ["tepper", "Rene tepper"], ["kors", "Kors på veggen"], ["lampe", "Dempet lys"], ["skjerm", "Skjerm med musikk"]],
+    etter: (s) => { const r = s.rom ?? []; return r.includes("kors") ? "Korset vil glede noen. Hva sier du til en som ikke kjenner seg velkommen under det?" : r.includes("skjerm") ? "Musikk kan gi ro. Men hva med en som trenger det helt stille?" : !r.includes("stoler") ? "Mye er på plass. Men hvor setter en syk pasient seg?" : !r.includes("vask") ? "Et godt rom å sitte i. Hva gjør en som må vaske seg før bønn?" : "Rommet passer for mange. Hvem mangler fortsatt noe?"; } },
+  { type: "prove", h: "Se det fra flere sider", p: "To i utvalget er uenige. Hvem sier hva?", linjer: [
+    { t: "«Uten faste symboler føler ingen seg utenfor.»", rett: "f", valg: SIDE, hint: "Vil denne personen ha noe på veggene?" },
+    { t: "«Et helt tomt rom kan føles som om tro må skjules.»", rett: "m", valg: SIDE, hint: "Hva savner denne personen?" },
+    { t: "«Også de som ikke tror, skal kunne bruke rommet.»", rett: "f", valg: SIDE, hint: "Hvem tenker personen på?" }], ros: "Begge sider vil at folk skal føle seg <b>velkomne</b>. De er uenige om hvordan." },
+  { type: "velg", husk: "sist", h: "Ta stilling", kort: { t: "Sykehuset spør deg til slutt: Skal det være religiøse symboler i rommet?" }, p: "Hva svarer du?", valg: [["n", "Nei, ingen"], ["s", "Ja, i et skap"], ["j", "Ja, framme og fra mange religioner"]],
+    etter: { n: "Hva sier du til en som er redd og gjerne vil se noe kjent?", s: "Et kompromiss. Hvem blir fornøyd, og hvem blir det ikke?", j: "Hva sier du til en som ikke finner sitt symbol på veggen?" } },
+  { type: "forklar", svar: [
+    { t: "Vi må ha bibler og kors der, for det er vanlig i Norge.", hint: "Hvem er rommet til for? Hva har du lært som du kan bruke?" },
+    { t: "Det bør være et tomt rom med vask og tepper, så alle kan bruke det på sin måte.", hint: "Dette er greit. Men hvorfor trengs vasken? Og hva ville noen vært uenig i?" },
+    { t: "Mange trenger vann til vask, og noen trenger en retning for bønn. En vask og en kompassrose hjelper flere uten å velge én religion. Faste symboler kan få noen til å føle seg utenfor. Samtidig kan et tomt rom føles kaldt, så jeg ville hatt hellige tekster i et skap.", rett: true, ros: "Du <b>undersøker</b> hva folk trenger, <b>sammenligner</b> uten å rangere og viser <b>respekt</b> for begge sider. Du kan velge annerledes og ha et like godt svar." }] },
+  { type: "snakk", h: "Finn et sted der du bor", verktoy: [["Velg et sted", "som er hellig for noen: en kirke, en moské, et tempel, en gravplass. Ikke en person dere kjenner."], ["Bruk to verktøy", "og si hva dere finner ut."]], p: "Hva ville dere spurt om hvis dere kom på besøk?" },
+  { type: "slutt", laert: [
+    ["Betyr noe for noen", "Noe er hellig fordi det betyr noe spesielt for noen.", () => "Boka som er papir for én og hellig for en annen."],
+    ["Ulike hus", "Samme religion kan ha svært ulike hus.", () => "Kirken med ikoner og den hvite."],
+    ["Går igjen", "Retning, vann, lys og skrift finnes i mange religioner.", () => "Vasken og kompassrosen."],
+    ["Flere måter å lese på", "Samme tekst kan leses og forstås på flere måter.", () => "Bokstavelig, eller i lys av tiden."],
+    ["Verktøyene", "Beskriv først. Spør hva det brukes til. Ikke ranger. Si «noen», ikke «alle».", () => "Det rare rommet som bare manglet en vask."],
+    ["Å være en god vert", "Gi plass til det som er hellig for andre, også når det ikke er hellig for deg.", (s) => `${{ k: "Først tenkte du på et kors.", t: "Først tenkte du på et tomt rom.", a: "Først tenkte du på noe fra alle religionene." }[s.forst] ?? ""} ${{ n: "Til slutt ville du ikke ha symboler.", s: "Til slutt ville du ha symbolene i et skap.", j: "Til slutt ville du ha mange symboler framme." }[s.sist] ?? ""}`]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si de fire verktøyene, og bruk ett av dem på klasserommet.", ja: "Test deg selv: Gå til «Kan du dette, har du god kontroll» på siden til emnet. Hvor mange punkter kan du krysse av?" },
+    kilder: [["Læreboka", "Unibok 8, kapittel 2, s. 38–103"], ["Sykehuset, rommet og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

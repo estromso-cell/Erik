@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Hellige hus, steder og tekster
 del: 2
 tegning: kirke
+nivaa: programmer/en-god-gjest/nivaa-2/index.html
 mal: "Jeg kan beskrive en kirke og forklare forskjeller på protestantiske, katolske og ortodokse kirker."
 ingress: "Lys, ikoner eller et rom helt uten pynt? Alt kan være en kirke."
 ---
@@ -65,6 +66,8 @@ Ikonostasen har porter som presten går gjennom i løpet av gudstjenesten. I ort
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar må beskrive hva alter, døpefont og prekestol brukes til, og forklare at katolske kirker har tabernakel og helgener mens ortodokse kirker kjennetegnes av ikoner og ikonostas.
+
+<a class="apne" href="../programmer/en-god-gjest/nivaa-2/index.html">Spill nivå 2: Kirken: ett hus, mange måter</a>
 
 ## Kilder
 

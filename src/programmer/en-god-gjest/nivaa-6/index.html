@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>En god gjest – nivå 6: Tanakh, Bibelen og Koranen</title>
+<meta name="description" content="Et spill om hellige hus, steder og tekster. Nivå 6: Tanakh, Bibelen og Koranen.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 6: Tanakh, Bibelen og Koranen</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Glassvinduet ditt"></svg></footer>
+<template data-tegning="tre-boker"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const DEL = [["t", "Toraen"], ["p", "Profetene"], ["s", "Skriftene"]];
+const HVEM = [["j", "Jøde"], ["k", "Kristen"], ["m", "Muslim"]];
+const LESE = [["b", "Bokstavelig"], ["t", "I lys av tiden"]];
+
+lagSpill({ nokkel: "gjest6", bilde: "vindu", mal: "Jeg kan forklare hva Tanakh, Bibelen og Koranen er, og hvordan de blir brukt og lest.", lop: [
+  { type: "finn", h: "Hvor er Moses?", p: "Moses er med i minst én av disse bøkene. Trykk på alle du tror han er med i.", bilde: "tre-boker", ros: "Moses er med i <b>alle tre</b>. Det er Abraham og engelen Gabriel også.", steder: [
+    ["Den blå boka", 250, 170, 66, true, "Ja, i Tanakh, jødenes hellige skrifter."],
+    ["Den røde boka", 450, 170, 66, true, "Ja, i Bibelen."],
+    ["Den grønne boka", 650, 170, 66, true, "Ja, i Koranen."],
+    ["Ugla", 800, 320, 42, false, "Ugla leser. Hun er ikke med."]] },
+  { type: "tekst", h: "Tre bøker i slekt", p: ["Tre religioner deler personer og fortellinger. Men bøkene er ikke like.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva Tanakh, Bibelen og Koranen er, og hvordan de blir brukt og lest."], knapp: "Åpne den første" },
+  { type: "sp", t: "Jødedommen, kristendommen og islam kalles ofte søsterreligioner. De tror på én Gud og har samme stamfar.", sp: "Hvem er stamfaren?", rett: "a", valg: [["a", "Abraham"], ["m", "Muhammad"], ["p", "Paulus"]],
+    hinter: { m: "Muhammad er profeten i islam og levde mye senere.", p: "Paulus var en av de første kristne." }, hint: "Tenk en gang til.", ros: "Alle tre har røtter i det samme området i <b>Midtøsten</b>." },
+  { type: "prove", h: "Tanakh har tre deler", p: "T, N og K er forbokstavene til de tre delene på hebraisk. Hvilken del passer?", linjer: [
+    { t: "De fem Mosebøkene. Navnet betyr læren eller loven.", rett: "t", valg: DEL, hint: "Hva ligger i skapet i synagogen?" },
+    { t: "Dikt, visdomsord og fortellinger", rett: "s", valg: DEL, hint: "Hvilket navn kan romme litt av alt?" },
+    { t: "Budskap fra profeter og historien til folket", rett: "p", valg: DEL, hint: "Svaret står i spørsmålet." }], ros: "<b>Tanakh</b> er jødedommens hellige skriftsamling." },
+  { type: "sp", h: "En lang diskusjon", t: "Lærde jøder har diskutert hvordan reglene skal følges i det virkelige livet. Samtalene ble skrevet ned.", sp: "Hva heter samlingen?", rett: "t", valg: [["t", "Talmud"], ["h", "Hadith"], ["e", "Evangeliene"]],
+    hinter: { h: "Hadith hører til islam.", e: "Evangeliene er kristne tekster." }, hint: "Tenk en gang til.", ros: "<b>Talmud</b> viser at det også er en tradisjon å spørre og være uenig." },
+  { type: "sp", h: "Bibelen", t: "Den første delen av Bibelen er nesten de samme tekstene som jødenes Tanakh.", sp: "Hvorfor?", rett: "j", valg: [["j", "De første kristne var jøder"], ["t", "Det er tilfeldig"], ["b", "Boktrykkeren tok feil"]],
+    hint: "Hvilken religion hadde Jesus?", ros: "Kristne kaller denne delen <b>Det gamle testamentet</b>. Den andre delen, <b>Det nye testamentet</b>, er hellig skrift bare for kristne." },
+  { type: "sp", t: "De fire første bøkene i Det nye testamentet forteller om det Jesus sa og gjorde.", sp: "Hva heter de?", rett: "e", valg: [["e", "Evangeliene"], ["s", "Surene"], ["m", "Mosebøkene"]],
+    hinter: { s: "Surer er kapitlene i Koranen.", m: "Mosebøkene står i den første delen." }, hint: "Tenk en gang til.", ros: "Det nye testamentet handler om <b>Jesus og de første kristne</b>." },
+  { type: "sp", h: "Koranen", t: "Muslimer tror at Koranen er Guds egne ord. Muhammad fikk dem på arabisk.", sp: "Hvem brakte ordene til ham?", rett: "g", valg: [["g", "Engelen Gabriel"], ["m", "Moses"], ["k", "En konge"]],
+    hint: "Han er med i alle de tre bøkene.", ros: "Koranen har <b>114 kapitler</b>, som kalles <b>surer</b>." },
+  { type: "sp", t: "En muslim lurer på hvordan profeten Muhammad oppførte seg mot naboene sine.", sp: "Hvor kan hen lete?", rett: "h", valg: [["h", "I hadith"], ["t", "I Talmud"], ["e", "I evangeliene"]],
+    hint: "Hvilken samling forteller om livet til Muhammad?", ros: "<b>Hadith</b> er fortellinger om hva Muhammad sa og gjorde. Mange muslimer bruker dem som veiledning." },
+  { type: "prove", h: "Hvem kunne sagt det?", p: "Tre personer snakker om tro.", linjer: [
+    { t: "«Jesus er Guds sønn.»", rett: "k", valg: HVEM, hint: "Hvem har Det nye testamentet som hellig skrift?" },
+    { t: "«Jesus var en stor profet, men ikke Guds sønn.»", rett: "m", valg: HVEM, hint: "I hvilken bok regnes Jesus som profet?" },
+    { t: "«Vi leser fra Tora-rullen i synagogen.»", rett: "j", valg: HVEM, hint: "Hvem går i synagogen?" }], ros: "De deler personer, men <b>forstår dem ulikt</b>." },
+  { type: "sp", h: "Ikke rør!", t: "Den som leser fra Tora-rullen, følger linjene med noe annet enn fingeren.", sp: "Hva brukes?", rett: "p", valg: [["p", "En pekestav"], ["l", "En linjal"], ["b", "Et bokmerke"]],
+    hint: "Hva er formet for å peke?", ros: "Mange muslimer vasker seg også nøye før de leser i <b>Koranen</b>. Måten man tar i boka på, viser hva den betyr." },
+  { type: "prove", h: "To måter å lese på", p: "Hvordan leser disse?", linjer: [
+    { t: "«Det står der, og da gjelder det akkurat slik i dag.»", rett: "b", valg: LESE, hint: "Tenker personen på når teksten ble skrevet?" },
+    { t: "«Hva betydde dette for dem som levde da? Og hva kan det bety for oss?»", rett: "t", valg: LESE, hint: "Hvilket spørsmål stilles først?" }], ros: "<b>Begge måtene</b> finnes i både jødedommen, kristendommen og islam." },
+  { type: "velg", husk: "regel", h: "En eldgammel regel", kort: { fra: "Fra en gammel tekst", t: "Når du høster, skal du la litt av kornet stå igjen til de fattige." }, p: "Du har ingen åker. Hva gjør du med regelen?", valg: [["b", "Den gjelder bare bønder"], ["d", "Jeg deler på en annen måte"], ["g", "Den er for gammel"]],
+    etter: { b: "Da leser du den bokstavelig. Hva ville en annen si at regelen egentlig handler om?", d: "Da spør du hva regelen kan bety i din tid. Hva ville du delt?", g: "Noen tenker slik. Andre spør om det kan ligge noe viktig i den likevel. Hva kunne det være?" } },
+  { type: "forklar", svar: [
+    { t: "Det er tre hellige bøker som er ganske like. Alle skal leses ordrett.", hint: "Hva er forskjellen på dem? Og leser alle ordrett?" },
+    { t: "Tanakh har tre deler: Toraen, Profetene og Skriftene. Bibelen har Det gamle og Det nye testamentet. Koranen har 114 surer.", hint: "Du kan delene. Men hvordan blir bøkene brukt og lest?" },
+    { t: "Tanakh er jødenes skrifter i tre deler. Bibelen har Det gamle testamentet, som ligner Tanakh, og Det nye om Jesus. Muslimer tror at Koranen er Guds ord til Muhammad. Bøkene behandles med respekt. Noen leser bokstavelig, andre i lys av tiden teksten ble til.", rett: true, ros: "Du forklarer <b>hva bøkene er</b>, og <b>hvordan de brukes og leses</b>." }] },
+  { type: "snakk", h: "Samme setning, to måter", verktoy: [["Regel på et skilt", "«Ingen kjøretøy i parken.»"], ["Finn ut", "om regelen gjelder rullestol, sparkesykkel og ambulanse."]], p: "Hvorfor kan to som leser den samme teksten, bli uenige?" },
+  { type: "slutt", laert: [
+    ["Søsterreligioner", "Jødedom, kristendom og islam har Abraham som stamfar og tror på én Gud.", () => "Moses i alle tre bøkene."],
+    ["Tanakh", "Toraen, Profetene og Skriftene. Talmud er samtaler og tolkninger ved siden av.", () => "T, N og K."],
+    ["Bibelen", "Det gamle testamentet, som ligner Tanakh, og Det nye testamentet, om Jesus.", () => "De første kristne var jøder."],
+    ["Koranen og hadith", "Guds ord til Muhammad, slik muslimer tror, og fortellinger om livet hans.", () => "Engelen Gabriel, og naboene til Muhammad."],
+    ["Å lese", "Bokstavelig eller i lys av tiden. Begge deler finnes i alle tre religionene.", (s) => ({ b: "Du sa at regelen om korn bare gjelder bønder.", d: "Du ville dele på en annen måte enn med korn.", g: "Du syntes at regelen om korn var for gammel." }[s.regel] ?? "Regelen om kornet.")]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si hva de tre bøkene har felles, og én ting som er ulikt.", ja: "Test deg selv: Forklar forskjellen på Koranen og hadith." },
+    kilder: [["Læreboka", "Unibok 8, kapittel 2, s. 78–88"], ["Tanakh", "Store norske leksikon", "https://snl.no/Tanakh"], ["Talmud", "Store norske leksikon", "https://snl.no/Talmud"], ["Bibelen", "Store norske leksikon", "https://snl.no/Bibelen"], ["Koranen", "Store norske leksikon", "https://snl.no/Koranen"], ["Hadith", "Store norske leksikon", "https://snl.no/hadith"], ["Regelen om kornet", "fritt etter 3. Mosebok 19,9–10"], ["Utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

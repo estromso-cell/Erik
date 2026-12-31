@@ -1,4 +1,4 @@
-// Felles spillregler for KRLE-spillene («Ikke la deg lure», «På jakt etter svar» og «Spor overalt»).
+// Felles spillregler for KRLE-spillene («Ikke la deg lure», «På jakt etter svar», «Spor overalt» og «En god gjest»).
 // Et nivå kaller lagSpill({...}) med sitt eget innhold: enten med bygg (egne steg), eller med lop (en liste med steg, se nederst). Hvert nivå har sitt eget navn på lagringen,
 // og leser aldri noe fra et annet nivå. Svarene ligger bare i fanen og forsvinner når den lukkes.
 const lagSpill = ({ nokkel, ny, lop, mal, forste = lop && "n0", bygg = stegFra(lop, mal), bilde = "mur" }) => {
@@ -9,7 +9,7 @@ const s = NY();
 try { Object.assign(s, JSON.parse(sessionStorage.getItem(nokkel) || "{}")); } catch {}
 const lagre = () => { try { sessionStorage.setItem(nokkel, JSON.stringify(s)); } catch {} };
 
-/* Bildet nederst: muren, treet eller stavkirken, og ugla */
+/* Bildet nederst: muren, treet, stavkirken eller glassvinduet, og ugla */
 const FARGER = ["#c9a56f", "#b98f5b", "#d6b683", "#a98252"];
 const RADER = [5, 4, 5];
 const steiner = RADER.flatMap((n, r) => Array.from({ length: n }, (_, k) => ({ x: 450 - n * 48 + k * 96, y: 122 - r * 28, r })).sort((a, b) => Math.abs(a.x - 402) - Math.abs(b.x - 402))); // midten først, så ugla får stå
@@ -35,7 +35,27 @@ const KIRKE = [
   drage(364, 63, -1) + drage(536, 63, 1),
   `<path d="M450-32v-12M445-39h10" stroke="#efc14a" stroke-width="3.500" stroke-linecap="round"/>`,
 ];
+// Glassvinduet: først midten, så ringen rundt, så den ytterste ringen
+const GLASS = [
+  ["M416.0 141.0A34 34 0 0 1 484.0 141.0z", "#efc14a"],
+  ["M416.0 141.0L354.0 141.0A96 96 0 0 1 372.3 84.6L422.5 121.0A34 34 0 0 0 416.0 141.0z", "#2f8a86"],
+  ["M422.5 121.0L372.3 84.6A96 96 0 0 1 420.3 49.7L439.5 108.7A34 34 0 0 0 422.5 121.0z", "#e08a1e"],
+  ["M439.5 108.7L420.3 49.7A96 96 0 0 1 479.7 49.7L460.5 108.7A34 34 0 0 0 439.5 108.7z", "#6b2a86"],
+  ["M460.5 108.7L479.7 49.7A96 96 0 0 1 527.7 84.6L477.5 121.0A34 34 0 0 0 460.5 108.7z", "#c04400"],
+  ["M477.5 121.0L527.7 84.6A96 96 0 0 1 546.0 141.0L484.0 141.0A34 34 0 0 0 477.5 121.0z", "#5b8fb5"],
+  ["M354.0 141.0L290.0 141.0A160 160 0 0 1 302.2 79.8L361.3 104.3A96 96 0 0 0 354.0 141.0z", "#c04400"],
+  ["M361.3 104.3L302.2 79.8A160 160 0 0 1 336.9 27.9L382.1 73.1A96 96 0 0 0 361.3 104.3z", "#6b2a86"],
+  ["M382.1 73.1L336.9 27.9A160 160 0 0 1 388.8 -6.8L413.3 52.3A96 96 0 0 0 382.1 73.1z", "#5b8fb5"],
+  ["M413.3 52.3L388.8 -6.8A160 160 0 0 1 450.0 -19.0L450.0 45.0A96 96 0 0 0 413.3 52.3z", "#8a9e6c"],
+  ["M450.0 45.0L450.0 -19.0A160 160 0 0 1 511.2 -6.8L486.7 52.3A96 96 0 0 0 450.0 45.0z", "#efc14a"],
+  ["M486.7 52.3L511.2 -6.8A160 160 0 0 1 563.1 27.9L517.9 73.1A96 96 0 0 0 486.7 52.3z", "#2f8a86"],
+  ["M517.9 73.1L563.1 27.9A160 160 0 0 1 597.8 79.8L538.7 104.3A96 96 0 0 0 517.9 73.1z", "#e08a1e"],
+  ["M538.7 104.3L597.8 79.8A160 160 0 0 1 610.0 141.0L546.0 141.0A96 96 0 0 0 538.7 104.3z", "#6b2a86"],
+];
 const BILDE = {
+  // Ugla ser på fra den ene siden og bytter side halvveis
+  vindu: { navn: "Glassvinduet ditt", ord: "glassbiter", ugle: (n) => (n > 6 ? [204, -4] : [-204, -4]),
+    tegn: () => BAKKE + `<path d="M284 145V141a166 166 0 0 1 332 0v4z" fill="#3a2a1c" opacity=".18"/>` + GLASS.map(([d, f]) => `<g class="stein"><path d="${d}" fill="${f}" stroke="#3a2a1c" stroke-width="4" stroke-linejoin="round"/></g>`).join("") + `<path d="M280 141h340v9H280z" fill="#3a2a1c"/>` },
   // Ugla står ved kirken og flyr opp på taket når det er lagt
   kirke: { navn: "Stavkirken din", ord: "deler", ugle: (n) => (n > 7 ? [-108, -46] : [-178, -4]), tegn: () => BAKKE + KIRKE.map((d) => `<g class="stein">${d}</g>`).join("") },
   mur: { navn: "Muren din", ord: "steiner", ugle: (n) => [0, n > 9 ? -84 : n > 5 ? -58 : n > 0 ? -30 : -2],

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>En god gjest – nivå 7: Veda og Tripitaka</title>
+<meta name="description" content="Et spill om hellige hus, steder og tekster. Nivå 7: Veda og Tripitaka.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 7: Veda og Tripitaka</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Glassvinduet ditt"></svg></footer>
+<template data-tegning="palmeblad"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const KUNNSKAP = [["r", "Shruti"], ["s", "Smriti"]];
+const ORD = [["a", "Atman"], ["b", "Brahman"]];
+const KURV = [["r", "Regler"], ["t", "Taler"], ["f", "Forklaringer"]];
+
+lagSpill({ nokkel: "gjest7", bilde: "vindu", mal: "Jeg kan forklare hva slags hellige tekster som finnes i hinduismen og buddhismen.", lop: [
+  { type: "tekst", h: "Lær dette utenat", p: ["<b>Ild. Elv. Sang. Stein. Sol.</b>", "Si ordene høyt tre ganger. Når du trykker på knappen, blir de borte."], knapp: "Jeg kan dem" },
+  { type: "rekke", h: "Hva husker du?", p: "Trykk på ordene i samme rekkefølge.", hint: "Prøv å si dem høyt i samme rytme.", ledd: ["Ild", "Elv", "Sang", "Stein", "Sol"], ros: "Det var fem ord. Tenk deg en hel bok, ord for ord, i hundrevis av år." },
+  { type: "tekst", h: "Bøker uten papir", p: ["Slik ble mange av de eldste hellige tekstene i verden tatt vare på.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva slags hellige tekster som finnes i hinduismen og buddhismen."], knapp: "Hvordan klarte de det?" },
+  { type: "sp", t: "Ingen skulle endre et eneste ord. Læreren sa teksten, og eleven gjentok den.", sp: "Hva hjalp dem å huske?", rett: "r", valg: [["r", "Rytme og gjentakelse"], ["l", "Små jukselapper"], ["b", "Bilder på veggen"]],
+    hint: "Hvordan husker du teksten til en sang?", ros: "Det kalles <b>muntlig overlevering</b>. Både ordene, rytmen og uttalen skulle være riktige." },
+  { type: "sp", h: "Veda", t: "Dette er de eldste kjente hellige skriftene i India.", sp: "Hvilket språk er de på?", rett: "s", valg: [["s", "Sanskrit"], ["l", "Latin"], ["a", "Arabisk"]],
+    hinter: { l: "Latin ble brukt i kirken i Europa.", a: "Arabisk er språket i Koranen." }, hint: "Tenk en gang til.", ros: "<b>Veda</b> er på sanskrit, et gammelt indisk språk. Ifølge tradisjonen ble tekstene mottatt av vise menn som kalles <b>rishier</b>." },
+  { type: "prove", h: "Hørt eller husket?", p: "Hinduer skiller ofte mellom <b>shruti</b>, det som er hørt, og <b>smriti</b>, det som er husket.", linjer: [
+    { t: "Veda, som ifølge tradisjonen ble mottatt av vise menn", rett: "r", valg: KUNNSKAP, hint: "Fant de vise mennene på det, eller hørte de det?" },
+    { t: "Tekster som mennesker har husket og skrevet ned senere", rett: "s", valg: KUNNSKAP, hint: "Hvilket av ordene betyr «husket»?" }], ros: "<b>Shruti</b> regnes som det helligste." },
+  { type: "sp", h: "Upanishadene", t: "Den siste delen av Veda har et navn som viser til hvor elevene satt.", sp: "Hvor satt de?", rett: "f", valg: [["f", "Ved føttene til læreren"], ["b", "Bakerst i rommet"], ["t", "Oppe i et tre"]],
+    hint: "De ville være nær den som visste mest.", ros: "Der snakket de om de dypeste spørsmålene: <b>Hvem er jeg? Hva er bak alt?</b>" },
+  { type: "prove", h: "To store ord", p: "Hvilket ord passer?", linjer: [
+    { t: "Det innerste i deg, ditt egentlige selv", rett: "a", valg: ORD, hint: "Det andre ordet handler om hele universet." },
+    { t: "Det guddommelige bak alt i universet", rett: "b", valg: ORD, hint: "Det andre ordet handler om deg." }], ros: "Mange hinduer leter etter sammenhengen mellom <b>atman</b> og <b>brahman</b>: mellom meg og alt." },
+  { type: "velg", husk: "arjuna", h: "Krigeren som stoppet", kort: { t: "Du er Arjuna. Slaget skal begynne. På den andre siden ser du folk fra din egen familie." }, p: "Hva gjør du?", valg: [["k", "Gjør plikten min"], ["n", "Legger ned våpnene"], ["s", "Spør om råd"]],
+    etter: { k: "Plikten ropte på Arjuna også. Men først mistet han motet.", n: "Det var det Arjuna ville. Han orket ikke å kjempe mot sin egen familie.", s: "Det gjorde Arjuna. Han snakket med Krishna, og samtalen ble en av de mest kjente tekstene i hinduismen." } },
+  { type: "sp", h: "Bhagavadgita", t: "Krishna forklarer Arjuna hva dharma er.", sp: "Hva betyr dharma her?", rett: "p", valg: [["p", "Plikten han har"], ["h", "Hevnen han vil ha"], ["l", "Lønnen han får"]],
+    hint: "Hva forventes av en kriger, også når han ikke har lyst?", ros: "<b>Bhagavadgita</b> betyr Herrens sang. Den kan også leses som en kamp inni oss: mellom det vi har lyst til, og det vi vet er rett." },
+  { type: "finn", h: "Tre kurver", p: "Buddhistenes mest kjente tekstsamling har navn etter noe i bildet. Trykk på alle tre.", bilde: "palmeblad", ros: "<b>Tripitaka</b> betyr tre kurver. Navnet kommer av at tekstene ble oppbevart i kurver.", steder: [
+    ["Den oransje kurven", 592, 316, 42, true, "Ja, en kurv!"],
+    ["Den mørke kurven", 682, 316, 42, true, "Ja, en kurv!"],
+    ["Den lyse kurven", 772, 316, 40, true, "Ja, en kurv!"],
+    ["Bladene med skrift", 330, 210, 120, false, "Det er tekst skrevet på blader. Men hva ble de lagt i?"],
+    ["Ugla", 846, 305, 28, false, "Ugla passer ikke i en kurv. Hun har prøvd."]] },
+  { type: "prove", h: "Hvilken kurv?", p: "Legg tekstene i riktig kurv.", linjer: [
+    { t: "Hvordan munker og nonner skal leve", rett: "r", valg: KURV, hint: "Hva heter det når noe forteller hva du skal gjøre?" },
+    { t: "Det Buddha sa til dem som hørte på", rett: "t", valg: KURV, hint: "Hva heter det når noen snakker til mange?" },
+    { t: "Læren satt i system", rett: "f", valg: KURV, hint: "Hvilken kurv hjelper deg å forstå?" }], ros: "Regler, taler og forklaringer: <b>de tre kurvene</b>." },
+  { type: "sp", h: "Et vanlig spørsmål", t: "Hva heter bibelen til hinduene?", sp: "Hva svarer du?", rett: "i", valg: [["i", "De har ikke én felles bok"], ["v", "Veda, og bare den"], ["t", "Tripitaka"]],
+    hinter: { v: "Veda er viktig, men finnes det flere?", t: "Tripitaka hører til buddhismen." }, hint: "Tenk en gang til.", ros: "Hinduismen har vokst fram over <b>flere tusen år</b>, og ulike grupper legger vekt på ulike tekster. Buddhismen har heller ikke én bok som alle er enige om." },
+  { type: "forklar", svar: [
+    { t: "Hinduene har Veda, og buddhistene har Buddha.", hint: "Buddha er en person. Hvilke tekster finnes?" },
+    { t: "Veda er de eldste skriftene i hinduismen. De ble husket muntlig før de ble skrevet ned.", hint: "Godt om hinduismen. Hva med buddhismen?" },
+    { t: "I hinduismen er Veda eldst, og Bhagavadgita er samtalen mellom Arjuna og Krishna om plikt. I buddhismen er Tripitaka, tre kurver, mest kjent: regler, taler og forklaringer. Tekstene ble husket muntlig lenge, og ingen av religionene har én bok som alle følger.", rett: true, ros: "Du har tekster fra <b>begge religionene</b> og forklarer at det ikke finnes én felles bok." }] },
+  { type: "snakk", h: "Hviskeleken", verktoy: [["Lag en setning", "på ti ord. Lær den bort til neste person, som lærer den bort videre."], ["Sjekk", "hva som er igjen til slutt. Prøv så en gang til med rytme."]], p: "Hjalp rytmen?" },
+  { type: "slutt", laert: [
+    ["Muntlig overlevering", "Tekster ble husket ord for ord, med rytme og gjentakelse.", () => "Ild, elv, sang, stein og sol."],
+    ["Veda", "De eldste kjente hellige skriftene i India. Upanishadene er den siste delen.", () => "Elevene ved føttene til læreren."],
+    ["Bhagavadgita", "Samtalen mellom Arjuna og Krishna om dharma, plikten.", (s) => ({ k: "Du ville gjøre plikten din.", n: "Du ville legge ned våpnene.", s: "Du ville spørre om råd." }[s.arjuna] ?? "Krigeren som stoppet.")],
+    ["Tripitaka", "Tre kurver: regler, taler og forklaringer.", () => "De tre kurvene i bildet."],
+    ["Ikke én bok", "Hverken hinduismen eller buddhismen har én hellig bok som alle følger.", () => "Spørsmålet om «bibelen» til hinduene."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si hva som ligger i hver av de tre kurvene.", ja: "Test deg selv: Husker du fortsatt de fem ordene fra starten? Forklar så hva muntlig overlevering er." },
+    kilder: [["Læreboka", "Unibok 8, kapittel 2, s. 90–96"], ["Veda", "Store norske leksikon", "https://snl.no/Veda"], ["Upanishader", "Store norske leksikon", "https://snl.no/upanishader"], ["Bhagavadgita", "Store norske leksikon", "https://snl.no/Bhagavadgita"], ["Tripitaka", "Store norske leksikon", "https://snl.no/Tripitaka"], ["De fem ordene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>
