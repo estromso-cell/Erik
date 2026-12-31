@@ -1,7 +1,7 @@
 # Plan for hovedemnene i KRLE
 
 1. **Kritisk tenkning**: spill og artikler er ute. Presentasjonen gjenstår.
-2. **Nyreligiøsitet og livssyn**: ikke bygget. Forslag til rekkefølge står nederst.
+2. **Nyreligiøsitet og livssyn**: ikke bygget. Rekkefølgen er godkjent og står nederst.
 
 Begge er egne hovedemner under KRLE og følger samme grunnprinsipp og designlest.
 
@@ -51,7 +51,7 @@ En side på nettsiden til å vise på tavla, delt i de samme temaene, så lærer
 
 Eget hovedemne på linje med Kritisk tenkning. Alt vi lager (spill, artikler, presentasjon, podkast, begrepsøving og prøve) har samme rekkefølge, nummer og navn, også inni hvert steg.
 
-**Status:** Rekkefølgen under er et forslag og må godkjennes av Erik før noe bygges. Den følger de fire øktene, temaene i ressursbanken og kapittel 2 i læreboka. Steg 9 er nytt, etter mønster fra Kritisk tenkning.
+**Status:** Rekkefølgen under er godkjent av Erik 31. desember 2026 og gjelder i alt vi lager. Ingenting er bygget ennå. Den følger de fire øktene, temaene i ressursbanken og kapittel 2 i læreboka. Steg 9 er nytt, etter mønster fra Kritisk tenkning.
 
 Rød tråd: Hva gjør mennesker når de gamle svarene ikke lenger holder?
 
@@ -80,7 +80,7 @@ Skill mellom handling og tro → skill mellom opplevelse og forklaring → spør
 
 ## Kan du dette, har du god kontroll (utkast)
 
-Samme grep som i Kritisk tenkning. Punktene bygger på ressursbanken, presentasjonen og målene for prøven, og legges inn når rekkefølgen er godkjent. «Jeg kan forklare …»
+Samme grep som i Kritisk tenkning. Punktene bygger på ressursbanken, presentasjonen og målene for prøven, og legges inn når siden til hovedemnet bygges. «Jeg kan forklare …»
 
 - Steg 1: hva nyreligiøsitet er, og hvorfor den vokste fram på slutten av 1800-tallet
 - Steg 1: hva som skiller teosofi, antroposofi og New Age
