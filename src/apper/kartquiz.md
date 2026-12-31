@@ -4,9 +4,9 @@ fag: Samfunnsfag
 ikon: kart
 rekke: 9
 date: 2026-12-29T12:11:24Z
-ingress: "Finn land, hovedsteder, flagg og elver i alle verdensdeler."
+ingress: "Finn land, hovedsteder, flagg, elver og hellige steder i hele verden."
 lenke: ../programmer/kartquiz/index.html
-knapp: Velg verdensdel
+knapp: Velg kart
 tegning: kartquiz
 # Hver linje: ikon, overskrift, tekst
 slik:

@@ -1,4 +1,4 @@
-// Land og hovedsteder står i innhold.js. Her er quizene, kartet og spillereglene.
+// Land og hovedsteder står i innhold.js, og religiøs geografi i steder.js. Her er quizene, kartet og spillereglene.
 
 // ---- Quizene. Hver verdensdel har de samme fire, og Europa har Norden i tillegg. ----
 // flagg: "navn" viser flagget sammen med navnet, "alene" viser bare flagget
@@ -9,6 +9,17 @@ const IKON = {
   flagg: '<path d="M22 12v78"/><path class="f" d="M22 18c20-10 34 12 58 0v38c-24 12-38-10-58 0z"/><path d="M22 18c20-10 34 12 58 0v38c-24 12-38-10-58 0"/>',
   elver: '<path class="f" d="M36 12c30 18-22 32 4 48 16 10 10 20 0 28h32c12-12 10-28-6-38-20-12 22-22-4-38z"/><path d="M36 12c30 18-22 32 4 48 16 10 10 20 0 28M62 12c26 16-16 26 4 38 16 10 18 26 6 38"/>',
 };
+Object.assign(IKON, {
+  alle: IKON.land,
+  betydning: '<path class="f" d="M14 18h72v50H50L32 84V68H14z"/><path d="M14 18h72v50H50L32 84V68H14zM41 36c2-9 18-8 18 1 0 7-9 6-9 13M50 58v.100"/>',
+  flere: '<circle class="f" cx="50" cy="34" r="20"/><circle cx="50" cy="34" r="20"/><circle cx="34" cy="62" r="20"/><circle cx="66" cy="62" r="20"/>',
+  jodedom: '<path class="f" d="M50 10 84 68H16z"/><path d="M50 10 84 68H16zM50 90 16 32h68z"/>',
+  kristendom: '<path class="f" d="M42 12h16v22h20v16H58v38H42V50H22V34h20z"/><path d="M42 12h16v22h20v16H58v38H42V50H22V34h20z"/>',
+  islam: '<path class="f" d="M62 14a37 37 0 1 0 22 54A31 31 0 1 1 62 14z"/><path d="M62 14a37 37 0 1 0 22 54A31 31 0 1 1 62 14zM74 30l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/>',
+  hinduisme: '<path class="f" d="M50 24c14 14 14 38 0 54-14-16-14-40 0-54z"/><path d="M50 24c14 14 14 38 0 54-14-16-14-40 0-54zM50 78c-20 4-36-8-38-30 14 0 26 6 32 16M50 78c20 4 36-8 38-30-14 0-26 6-32 16"/>',
+  buddhisme: '<path class="f" d="M50 14a36 36 0 1 0 .1 0z"/><path d="M50 14a36 36 0 1 0 .1 0zM50 14v72M14 50h72M24.500 24.500l51 51M75.500 24.500l-51 51"/>',
+  andre: '<path class="f" d="M10 82 40 28l18 30 10-14 22 38z"/><path d="M10 82 40 28l18 30 10-14 22 38z"/><circle cx="74" cy="24" r="8"/>',
+});
 // Antall elver, så lista kan vises før kartet er hentet. Elvene selv ligger i kartet.
 const ELVER = { europa: 17, asia: 16, afrika: 10, "nord-amerika": 11, "sor-amerika": 10, oseania: 6 };
 const QUIZER = Object.entries(VERDEN).flatMap(([del, { navn, land }]) => {
@@ -26,6 +37,20 @@ const QUIZER = Object.entries(VERDEN).flatMap(([del, { navn, land }]) => {
   if (del === "europa") liste.unshift({ slag: "norden", navn: "Norden", tekst: "Fem land og tre områder med selvstyre", type: "land", flagg: "navn", svar: NORDEN, boks: "norden" });
   return liste.map((q) => ({ boks: "land", ...q, id: id(q.slag), del, antall: q.antall ?? Object.keys(q.svar).length }));
 });
+
+// Religiøs geografi: steder i stedet for land. «mening» viser betydningen, og eleven finner stedet.
+const TEMA = "religios-geografi";
+const OMRAADER = { ...VERDEN, [TEMA]: { navn: "Religiøs geografi", deler: {} } };
+const stednavn = (liste) => Object.fromEntries(liste.map((id) => [id, STEDER[id][0]]));
+const ALLE = Object.keys(STEDER);
+QUIZER.push(...[
+  ["alle", "Alle stedene", `${ALLE.length} steder i mange religioner`, "verden", ALLE],
+  ["betydning", "Betydning", "Les hva som gjør stedet hellig, og finn det", "verden", ALLE],
+  ...RELIGIONER.map(([id, navn, tekst, kart, steder]) => [id, navn, tekst, kart, steder.split(" ")]),
+].map(([slag, navn, tekst, kart, steder]) => ({
+  slag, navn, tekst: steder === ALLE ? tekst : `${steder.length} steder. ${tekst}`, id: `${TEMA}-${slag}`, del: TEMA, type: "sted", boks: "land",
+  kart: `religion-${kart}`, felt: slag !== "andre", mening: slag === "betydning", svar: stednavn(steder), antall: steder.length,
+})));
 
 // ---- Hjelpere ----
 const $ = (id) => document.getElementById(id);
@@ -60,13 +85,30 @@ const tegnIkon = (d) => `<span class="flis"><svg class="ikon" viewBox="0 0 100 1
 const FLAMME = "M50 10c4 20 26 26 26 48a26 26 0 0 1-52 0c0-12 6-20 12-26 1 8 4 12 8 14 2-12 0-24 6-36z";
 const full = (q) => rekorder[q.id]?.poeng >= makspoeng(q.antall);
 const visVerden = () => {
-  $("verdensdeler").innerHTML = Object.entries(VERDEN).map(([del, v]) => {
+  const kort = ([del, v]) => {
     const egne = QUIZER.filter((q) => q.del === del), klart = egne.filter(full).length;
     return `<li><a class="kort" href="#${del}"><span class="bilde"><img src="kart/${del}.svg" alt="" width="640" height="360"></span><b>${v.navn}</b><small>${klart ? `Full streak i ${klart} av ${egne.length}` : `${egne.length} quizer`}</small></a></li>`;
+  };
+  $("verdensdeler").innerHTML = Object.entries(VERDEN).map(kort).join("");
+  $("temaer").innerHTML = kort([TEMA, OMRAADER[TEMA]]);
+};
+// Alle stedene med land, religion og betydning. Hvert sted står bare ett sted: der det nevnes først.
+const visSteder = () => {
+  const sett = new Set();
+  $("stedliste").innerHTML = RELIGIONER.map(([, navn, , , steder]) => {
+    const nye = steder.split(" ").filter((id) => !sett.has(id) && sett.add(id));
+    return `<details><summary>${navn} <small>${nye.length} steder</small></summary><ul>${nye.map((id) => {
+      const [sted, land, religion, betydning] = STEDER[id];
+      return `<li><b>${sted}</b><small>${land}. ${religion}.</small><p>${betydning}.</p></li>`;
+    }).join("")}</ul></details>`;
   }).join("");
 };
 const visListe = (del) => {
-  $("delnavn").textContent = VERDEN[del].navn;
+  $("delnavn").textContent = OMRAADER[del].navn;
+  $("deltekst").textContent = del === TEMA ? `${ALLE.length} hellige steder. Vet du hvor de ligger?` : "Finn stedene på kartet. Klarer du alle uten feil?";
+  $("stedene").hidden = del !== TEMA;
+  $("velg").classList.toggle("tema", del === TEMA);
+  if (del === TEMA) visSteder();
   $("delbilde").src = `kart/${del}.svg`;
   $("liste").innerHTML = QUIZER.filter((q) => q.del === del).map((q) => {
     const maks = makspoeng(q.antall), r = rekorder[q.id];
@@ -89,6 +131,11 @@ const leggUtKart = (del) => {
   if (kartNaa === del) return;
   kartNaa = del;
   $("resten").setAttribute("d", KART.resten);
+  $("titler").replaceChildren();
+  // Utsnittene ligger som egne ruter oppå kartet, med en strek til stedet de viser
+  const sti = (d, slag) => (d ? `<path class="${slag}" d="${d}"/>` : "");
+  $("sted").innerHTML = !KART.felt ? "" : sti(KART.grenser, "grense") + sti(KART.vann, "vann") + sti(KART.elv, "elv")
+    + `<g id="felt">${KART.felt.map((f) => `<path class="strek" d="M${f.fra}L${f.til}"/><rect x="${f.plass[0]}" y="${f.plass[1]}" width="${f.plass[2]}" height="${f.plass[3]}"/>${sti(f.land ?? f.by, "flate")}${sti(f.plassen, "plassen")}${sti(f.vann, "vann")}${sti(f.elv, "elv")}<rect class="kant" x="${f.plass[0]}" y="${f.plass[1]}" width="${f.plass[2]}" height="${f.plass[3]}"/>`).join("")}</g>`;
   $("land").replaceChildren(...Object.entries(KART.land).map(([k, l]) => ny("path", { d: l.d, "data-k": k })));
   $("elver").replaceChildren(...Object.entries(KART.elver).map(([k, linjer]) => ny("path", { d: linjer.map((l) => "M" + l.join("L")).join(""), "data-elv": k })));
 };
@@ -108,6 +155,12 @@ const tegnKart = () => {
   const k = skala();
   lag.setAttribute("transform", `translate(${B / 2 - syn.x * k} ${H / 2 - syn.y * k}) scale(${k})`);
   for (const m of maal.values()) m.merke.setAttribute("transform", `translate(${paaSkjerm(m.p).join(" ")})`);
+  for (const t of $("titler").children) {
+    const px = Math.min(14, (t.p[2] * k) / 5.8); // navnet skal ikke bli bredere enn ruta
+    t.style.display = px < 8 ? "none" : "";
+    t.setAttribute("font-size", px);
+    t.setAttribute("transform", `translate(${paaSkjerm(t.p).join(" ")})`);
+  }
   $("inn").disabled = syn.z >= ZMAKS;
   $("ut").disabled = $("helt").disabled = syn.z <= 1;
 };
@@ -208,7 +261,7 @@ const naa = () => koe[nr];
 const erFerdig = () => nr >= koe.length;
 
 const start = (q, bare) => {
-  leggUtKart(q.del);
+  leggUtKart(q.kart ?? q.del);
   q.svar ??= Object.fromEntries(Object.keys(KART.elver).map((e) => [e, e]));
   quiz = q;
   oving = !!bare;
@@ -221,13 +274,14 @@ const start = (q, bare) => {
   document.body.classList.add("spiller");
   $("navn").hidden = false;
   $("navn").textContent = q.navn;
-  $("tittel").textContent = `${q.navn} i ${VERDEN[q.del].navn}`;
+  $("tittel").textContent = `${q.navn}${q.type === "sted" ? ", " : " i "}${OMRAADER[q.del].navn}`;
   $("sluttUt").href = "#" + q.del;
-  $("sluttUt").textContent = "Mer fra " + VERDEN[q.del].navn;
-  document.title = `${q.navn}, ${VERDEN[q.del].navn} – Kartquiz`;
+  $("sluttUt").textContent = "Mer fra " + OMRAADER[q.del].navn;
+  document.title = `${q.navn}, ${OMRAADER[q.del].navn} – Kartquiz`;
   scrollTo(0, 0);
 
-  svg.setAttribute("class", { land: "landkart", by: "bykart", elv: "elvekart" }[q.type]);
+  svg.setAttribute("class", { land: "landkart", by: "bykart", elv: "elvekart", sted: "stedskart" }[q.type]);
+  $("kart").classList.toggle("steder", q.type === "sted");
   $("elver").style.display = q.type === "elv" ? "" : "none";
   for (const p of $("land").children) {
     const k = p.dataset.k;
@@ -237,10 +291,21 @@ const start = (q, bare) => {
   for (const p of $("elver").children) p.setAttribute("class", "");
 
   $("merker").replaceChildren();
+  $("titler").replaceChildren();
+  if (q.type === "sted") {
+    $("felt").style.display = q.felt ? "" : "none";
+    if (q.felt) $("titler").append(...KART.felt.map((f) => {
+      const t = ny("text");
+      t.innerHTML = `<tspan x="2" dy="-1.6em">${f.navn[0]}</tspan><tspan x="2" dy="1.1em">${f.navn[1]}</tspan>`;
+      t.p = f.plass;
+      return t;
+    }));
+  }
   maal = new Map();
   const punkt = (k) => {
     if (q.type === "land") return KART.land[k].p;
     if (q.type === "by") return KART.byer[k];
+    if (q.type === "sted") return (q.felt && KART.felt.find((f) => f.steder[k])?.steder[k]) || KART.steder[k];
     const lengste = KART.elver[k].reduce((a, b) => (b.length > a.length ? b : a));
     return lengste[Math.floor(lengste.length / 2)];
   };
@@ -291,13 +356,14 @@ const spor = () => {
     $("sporsmal").classList.toggle("lang", navn && quiz.svar[naa()].length > 17);
     $("sporsmal").replaceChildren(b, ...(navn ? [quiz.svar[naa()] + "?"] : []));
   } else {
-    $("sporsmal").className = "";
-    $("sporsmal").textContent = quiz.svar[naa()] + "?";
+    const s = quiz.mening && STEDER[naa()];
+    $("sporsmal").className = s ? "setning" : quiz.svar[naa()].length > 17 ? "lang" : "";
+    $("sporsmal").textContent = s ? (s[5] ?? s[3]) + "." : quiz.svar[naa()] + "?";
   }
 };
 
 // Småområder som hører til et land når hele Europa spilles
-const delAv = (k) => VERDEN[quiz.del].deler[k];
+const delAv = (k) => OMRAADER[quiz.del].deler[k];
 const avstand = (m, x, y) => {
   const [px, py] = paaSkjerm(m.p);
   let best = Math.hypot(px - x, py - y);
@@ -332,7 +398,9 @@ const trykkPaa = (x, y, e) => {
   // For trangt til å vite hva som ble ment: zoom inn i stedet for å gi feil
   if (naer.length > 1 && naer[1][1] - naer[0][1] < (finger ? 12 : 5) && syn.z < ZMAKS) {
     auto = auto || syn.z === 1;
-    glid(zoomRundt(x, y, 3.2));
+    // Midt i bildet, så ingen knapp blir liggende over stedet
+    const [mx, my] = iKartet(x, y);
+    glid({ z: syn.z * 3.2, x: mx, y: my });
     return si("Her ligger det tett. Trykk en gang til.");
   }
   svarMed(naer[0][0]);
@@ -350,7 +418,7 @@ const merkFerdig = (k, slag) => {
 };
 const landnavn = (k) => VERDEN[quiz.del].land[k][0];
 // Det eleven lærer når svaret er riktig
-const fakta = (k) => (quiz.type === "by" ? `${quiz.svar[k]} er hovedstaden ${PAA.includes(k) ? "på" : "i"} ${landnavn(k)}.` : `${quiz.svar[k]}.`);
+const fakta = (k) => (quiz.type === "sted" && !quiz.mening ? `${STEDER[k][0]}: ${STEDER[k][3]}.` : quiz.type === "by" ? `${quiz.svar[k]} er hovedstaden ${PAA.includes(k) ? "på" : "i"} ${landnavn(k)}.` : `${quiz.svar[k]}.`);
 
 const svarMed = (k) => {
   if (erFerdig()) return;
@@ -409,17 +477,17 @@ const gaaTil = async () => {
   if (quiz && !erFerdig()) lagre();
   const maalet = location.hash.slice(1);
   const q = QUIZER.find((q) => q.id === maalet);
-  const del = q?.del ?? (maalet in VERDEN ? maalet : "");
+  const del = q?.del ?? (maalet in OMRAADER ? maalet : "");
   $("tilDel").hidden = !del;
   if (del) {
-    $("tilDel").textContent = VERDEN[del].navn;
+    $("tilDel").textContent = OMRAADER[del].navn;
     $("tilDel").href = "#" + del;
   }
   for (const [id, her] of [["tilStart", !del], ["tilDel", del && !q]]) her ? $(id).setAttribute("aria-current", "page") : $(id).removeAttribute("aria-current");
   $("melding").hidden = true;
   if (q) {
     try {
-      const kart = await hentKart(del);
+      const kart = await hentKart(q.kart ?? del);
       if (location.hash.slice(1) !== maalet) return; // gikk videre mens kartet ble hentet
       KART = kart;
       return start(q);
@@ -434,7 +502,7 @@ const gaaTil = async () => {
   $("velg").hidden = !del;
   $("verden").hidden = !!del;
   document.body.classList.remove("spiller");
-  document.title = del ? `${VERDEN[del].navn} – Kartquiz` : "Kartquiz";
+  document.title = del ? `${OMRAADER[del].navn} – Kartquiz` : "Kartquiz";
   del ? visListe(del) : visVerden();
   scrollTo(0, 0);
 };
