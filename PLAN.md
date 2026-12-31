@@ -51,7 +51,7 @@ En side på nettsiden til å vise på tavla, delt i de samme temaene, så lærer
 
 Eget hovedemne på linje med Kritisk tenkning. Alt vi lager (spill, artikler, presentasjon, podkast, begrepsøving og prøve) har samme rekkefølge, nummer og navn, også inni hvert steg.
 
-**Status:** Rekkefølgen under er godkjent av Erik 31. desember 2026 og gjelder i alt vi lager. Siden til hovedemnet, de ni artiklene og «Kan du dette, har du god kontroll» er bygget. Spillet står for tur, og presentasjonen kommer til slutt. Den følger de fire øktene, temaene i ressursbanken og kapittel 2 i læreboka. Steg 9 er nytt, etter mønster fra Kritisk tenkning.
+**Status:** Rekkefølgen under er godkjent av Erik 31. desember 2026 og gjelder i alt vi lager. Siden til hovedemnet, de ni artiklene og «Kan du dette, har du god kontroll» er bygget og lagt ut. Spillet står for tur, og presentasjonen kommer til slutt. Den følger de fire øktene, temaene i ressursbanken og kapittel 2 i læreboka. Steg 9 er nytt, etter mønster fra Kritisk tenkning.
 
 Rød tråd: Hva gjør mennesker når de gamle svarene ikke lenger holder?
 
@@ -66,6 +66,8 @@ Rød tråd: Hva gjør mennesker når de gamle svarene ikke lenger holder?
 | 4 Hva tror du? | 7 | Livssyn med og uten religion | s. 66–71 | hva et livssyn er → religiøst og ikke-religiøst → livssynshumanisme → Human-Etisk Forbund |
 | 4 | 8 | Darwin, evolusjon og ordet «teori» | s. 71–73 | naturalistisk livssyn → evolusjonsteorien → «bare en teori»? → tro og evolusjon |
 | Hele emnet | 9 | Vis hva du kan | s. 42–73 | de fire innsiktene → de fire verktøyene → undersøke et eksempel → ta stilling |
+
+**Øverland-diktet:** Skal være med i presentasjonen Erik viser i klassen (bestemt 31. desember 2026). Teksten skal ikke ligge på den åpne nettsiden.
 
 ## De fire innsiktene
 
