@@ -16,6 +16,9 @@ header b{font-weight:650}
 header div{display:flex;gap:4px}
 header a,header button{display:grid;place-items:center;min-height:44px;padding:0 14px;border:0;border-radius:99px;background:none;color:var(--dus);text-decoration:none}
 header a:hover,header button:hover{background:#fff9}
+/* Faget legges inn når nettsiden bygges */
+header .fagnavn{padding:0 6px 0 0;font-size:28px;font-weight:700;letter-spacing:-.025em;color:var(--blekk)}
+header .fagnavn+b{margin-right:auto}
 main{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:860px;margin-inline:auto;padding:20px}
 .scene{display:grid;gap:22px}
 .inn{animation:inn .28s ease-out}
@@ -100,7 +103,7 @@ footer svg{position:absolute;left:50%;bottom:0;width:900px;height:195px;margin-l
 .lurer .hode{transform:rotate(16deg)}
 .glad .kropp{animation:hopp .4s ease-out}
 @keyframes hopp{45%{transform:translateY(-13px)}}
-@media(max-width:600px){body{font-size:17px}header{padding-inline:16px 6px;font-size:15px}header b,header button{white-space:nowrap}header div{gap:0}header a,header button{padding:0 9px}main{justify-content:flex-start;padding:14px 16px 20px}.scene{gap:18px}footer,footer svg{height:138px}footer svg{width:637px;margin-left:-318px}.valg button{flex-basis:130px}.tre button{padding:0 14px}}
+@media(max-width:600px){body{font-size:17px}header{padding-inline:16px 6px;font-size:15px}header b,header button{white-space:nowrap}header{flex-wrap:wrap;row-gap:0}header .fagnavn{flex:0 0 100%;justify-content:start;min-height:28px;padding:0;font-size:20px}header div{gap:0}header a,header button{padding:0 9px}main{justify-content:flex-start;padding:14px 16px 20px}.scene{gap:18px}footer,footer svg{height:138px}footer svg{width:637px;margin-left:-318px}.valg button{flex-basis:130px}.tre button{padding:0 14px}}
 @media(max-height:700px) and (min-width:601px){footer,footer svg{height:120px}footer svg{width:554px;margin-left:-277px}.kort{padding-block:26px}.scene{gap:16px}.svar{min-height:112px}main{padding-block:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* Hullene i veggen (elefanten) */

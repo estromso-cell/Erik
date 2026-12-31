@@ -1,4 +1,33 @@
+import { readFile, readdir, writeFile } from "node:fs/promises";
+import side from "./src/_data/side.js";
+
+// Appene i src/programmer er ferdige HTML-sider. Etter byggingen får de samme fagmeny og fagnavn som appsiden sin,
+// så menyen bare lages ett sted (base.njk). Knapper som hører til appen, for eksempel fullskjerm, blir stående.
+async function fagIProgrammer(ut) {
+  for (const navn of await readdir(`${ut}/programmer`)) {
+    const appside = await readFile(`${ut}/apper/${navn}.html`, "utf8").catch(() => "");
+    const meny = appside.match(/<!--fagmeny-->(.*?)<!--\/fagmeny-->/s)?.[1];
+    const fagnavn = appside.match(/<a class="fagnavn".*?<\/a>/s)?.[0];
+    if (!fagnavn) continue;
+    const sider = (await readdir(`${ut}/programmer/${navn}`, { recursive: true })).filter((f) => /(^|[\\/])index\.html$/.test(f));
+    for (const f of sider) {
+      const fil = `${ut}/programmer/${navn}/${f}`;
+      const opp = "../".repeat(f.split(/[\\/]/).length + 1);
+      const flytt = (html) => html.replaceAll('href="../', `href="${opp}`);
+      const html = await readFile(fil, "utf8");
+      const ny = html.includes('class="dokk"')
+        ? html.replace(/(<nav class="dokk".*?<\/time>)/s, (m) => m + flytt(meny)).replace('<a class="nyest"', (m) => `${flytt(fagnavn)}\n${m}`)
+        : html.replace("<header>", (m) => m + flytt(fagnavn));
+      await writeFile(fil, ny);
+    }
+  }
+}
+
 export default function (cfg) {
+  cfg.on("eleventy.after", ({ directories }) => fagIProgrammer(directories.output));
+  cfg.addCollection("fagsider", () => side.fag.filter((f) => !f.ikkeFag));
+  cfg.addFilter("iFag", (liste, fag) => liste.filter((a) => a.data.fag === fag));
+
   // Skriften ligger på vår egen side, så ingen besøksdata sendes til Google.
   cfg.addPassthroughCopy({ "node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2": "skrift.woff2" });
   cfg.addPassthroughCopy({ "src/stil.css": "stil.css", "src/skjerm.js": "skjerm.js", "src/bilder": "bilder" });

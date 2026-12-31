@@ -60,8 +60,16 @@ main>.rader:first-of-type{margin-top:28px}
 .fagknapp .flis{width:50px;margin:auto}
 .fagknapp small{display:block;margin-top:5px;font-size:13px;font-weight:600;line-height:1.2;color:var(--blekk)}
 .fagknapp:hover{background:#5b544a12}
-.fagknapp[aria-current=true]{background:color-mix(in srgb,var(--fag) 22%,#fff)}
+.fagknapp[aria-current],.fagapper a[aria-current]{background:color-mix(in srgb,var(--fag) 22%,#fff)}
 .fagknapp~.hjem{flex:none}
+/* Inne i et fag: appene under faget. Ikonene krymper så alle får plass på lave skjermer. */
+.dokk .fagapper{flex:0 1 auto;display:flex;flex-direction:column;align-items:center;gap:4px;width:76px;padding:8px 0 12px;border-top:2px solid color-mix(in srgb,var(--fag) 45%,#fff);overflow:hidden auto;scrollbar-width:none}
+.dokk .fagapper a{flex:none;width:calc(clamp(30px,(100vh - 350px)/var(--antall) - 12px,48px) + 8px);padding:4px;border-radius:14px}
+.fagapper a:hover{background:#5b544a12}
+/* Fagnavnet rett på bakgrunnen, ved siden av fanene */
+.topp .fagnavn{flex:none;align-self:center;margin-right:auto;padding:4px 8px;border:0;border-radius:12px;background:none;box-shadow:none;font-size:clamp(24px,2.6vw,34px);font-weight:700;letter-spacing:-.025em;line-height:1.1;white-space:nowrap;transition:opacity .2s}
+.rullet .topp .fagnavn:not(:focus-visible){opacity:0;pointer-events:none}
+.fagtittel{font-size:clamp(38px,5.4vw,68px)}
 .dokk:has(.fagknapp){gap:6px}
 @media(max-height:620px) and (min-width:761px){.dokk .fagknapp{padding:3px 0}.fagknapp .flis{width:38px}.fagknapp small{margin-top:2px;font-size:12px}.dokk:has(.fagknapp){gap:2px}}
 
@@ -228,7 +236,10 @@ body{padding:0 16px 120px}
 .faner a{flex:1 1 auto;padding:0 8px;min-height:46px;font-size:16px}
 .dokk{top:auto;left:16px;right:16px;bottom:12px;width:auto;height:76px;flex-direction:row;justify-content:space-around;padding:0 12px;gap:8px}
 .dokk a{width:52px}.dokk .hjem{margin-top:0;order:-1}
-.dokk:has(.fagknapp){padding:0 6px;gap:0}.dokk .fagknapp{width:auto;flex:1 1 0}.dokk .fagknapp~.hjem{flex:0 1 44px}.fagknapp .flis{width:40px}.fagknapp small{margin-top:4px;font-size:12px}
+.dokk:has(.fagknapp){padding:0 6px;gap:0}.dokk .fagknapp{width:auto;flex:1 1 0}.dokk .fagknapp~.hjem{flex:0 0 44px}
+.dokk:has(.fagapper) .fagknapp{flex:0 0 58px}
+.dokk .fagapper{flex:1 1 0;flex-direction:row;width:auto;margin-left:6px;padding:4px 0 4px 6px;border-top:0;border-left:2px solid color-mix(in srgb,var(--fag) 45%,#fff);overflow:auto hidden}.dokk .fagapper a{width:52px}
+.topp:has(.fagnavn){flex-wrap:wrap;gap:4px;top:-34px}.topp .fagnavn{order:-1;flex:0 0 100%;padding:0 4px;font-size:22px;line-height:30px}.fagknapp .flis{width:40px}.fagknapp small{margin-top:4px;font-size:12px}
 .rader,.trinn{grid-template-columns:1fr}.rader{gap:10px}
 .stort{border-radius:20px}
 /* Linjen går nedover, og appene rykkes inn under hovedemnet */

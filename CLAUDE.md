@@ -28,7 +28,7 @@ Uten en slik beskjed skal ingenting inn i `main`.
 - Artikler i et tema har også `tegning` (bildet på kortet), `mal` (læringsmålet, skrives bare her) og `nivaa` (lenke til spillnivået). Kortene lages av `steg` i `biter.njk`, og brukes både på temasiden og på appsiden.
 - En appside skal være kort, bilder og ikoner, ikke en tekstvegg. Felter i `src/apper/navn.md`: `tegning` (stort bilde), `slik` og `timen` (tre faktakort hver: ikon, overskrift, tekst), `slikTittel` (overskrift i stedet for «Slik spiller du»), `nivaaer: true` (nivåkort fra hovedemnet i `tema`) og `knapp` (teksten på knappen).
 - KRLE-artiklene bruker egne felt fra `stil.css`: `.tegning`, `.viktig` (det viktigste), `details` («Tenk først»), `.mal` (læringsmålet) og `.apne` (knapp til nivået). Tegningene ligger i `src/_includes/tegning-*.svg`.
-- `fag` må finnes i `src/_data/side.js`. Fagene ligger i venstremenyen under klokken, i rekkefølgen der, og åpner alt i faget. Nytt fag får også `ikon`, og `kort` hvis navnet er for langt til menyen. `ikkeFag: true` holder et område (Klasserommet) utenfor menyen.
+- `fag` må finnes i `src/_data/side.js`. Fagene ligger i venstremenyen under klokken, i rekkefølgen der, og åpner fagsiden. Nytt fag får også `ikon`, og `kort` hvis navnet er for langt til menyen. `ikkeFag: true` holder et område (Klasserommet) utenfor menyen.
 - Alle lenker til apper, artikler og hovedemner har emneknagger i fagets farge nederst på knappen. De kommer fra `emneord` på faget i `side.js` (Engelsk har «Engelsk» og «Engelsk fordypning»), ellers fagets navn. En enkelt side kan få egne med feltet `emneord`. Lages av `knagger` i `biter.njk`.
 - Innholdet nå er eksempler. Når ekte innhold er på plass, slettes eksemplene og `eksempel` settes til `false`.
 
@@ -53,7 +53,11 @@ Uten en slik beskjed skal ingenting inn i `main`.
 
 Eieren har valgt et utseende etter bilskjermen i CarPlay/Spotify, med de fargerike appikonene fra retningen «Ikoner»:
 
-- Fast snarveislinje til venstre (nederst på mobil) med klokke, fagene (ikon med navn under) og hjem-knapp.
+- Fast snarveislinje til venstre (nederst på mobil) med klokke øverst og hjem-knapp nederst. Mellom dem:
+  - Forsiden og fellessidene (Apper, Artikler, Søk): alle fagene, ikon med navn under.
+  - Inne i et fag (fagsiden, artikler, appsider og selve appene): faget rett under klokken, og appene i faget nedover under det. Appen man er i, er markert.
+- Fagnavnet står alltid stort rett på bakgrunnen inne i et fag: som overskrift på fagsiden, ellers ved siden av fanene. «Ikke la deg lure» har ikke meny, bare fagnavnet øverst.
+- Fagsidene lages av `src/fag.njk`. Menyen og fagnavnet lages bare i `base.njk` og legges inn i appene i `src/programmer` når siden bygges (`eleventy.config.js`). Skriv dem aldri inn i appene for hånd.
 - Faner i en hvit, rund linje øverst: Hjem, Apper, Artikler, Søk. Nyeste artikkel vises øverst til høyre.
 - Avlange knapper i to kolonner, og rader som blas sidelengs.
 - Dybde og glans, valgt av eieren som en blanding av tre forslag:

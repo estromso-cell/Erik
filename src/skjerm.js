@@ -26,6 +26,11 @@ document.addEventListener("pointerover", pek, { passive: true });
 document.addEventListener("focusin", pek);
 document.documentElement.addEventListener("pointerleave", () => tenn(hvile));
 
+// Fagnavnet øverst tones bort når man ruller, så det ikke blandes med innholdet. Menyen viser fortsatt faget.
+const rull = () => document.body.classList.toggle("rullet", scrollY > 8);
+addEventListener("scroll", rull, { passive: true });
+rull();
+
 // Piler på radene som blas sidelengs, bare når det er mer å se
 for (const rad of document.querySelectorAll(".bla")) {
   const piler = [["Forrige", -1], ["Neste", 1]].map(([navn, vei]) => {
@@ -67,9 +72,6 @@ if (felt) {
     const tomt = document.getElementById("tomt");
     tomt.hidden = antall > 0;
     tomt.textContent = fag && !q ? `Her er det ikke noe ennå. ${fag} fylles på etter hvert.` : "Ingen treff. Prøv et annet ord eller velg «Alle fag».";
-    // Overskriften og venstremenyen viser hvilket fag som er valgt
-    document.querySelector("h1 label").textContent = fag || "Søk i apper og artikler";
-    for (const f of document.querySelectorAll(".fagknapp")) f.setAttribute("aria-current", f.dataset.fag === fag);
     for (const k of knapper) k.setAttribute("aria-pressed", k.dataset.fag === fag);
     if (hvile !== fag) tenn((hvile = fag));
   };
