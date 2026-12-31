@@ -4,37 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>Akkordjakten</title>
-<meta name="description" content="Finn samme akkord på tre steder på gitarhalsen.">
+<meta name="description" content="Samme akkord finnes mange steder på gitarhalsen. Finn så mange du klarer.">
 <link rel="stylesheet" href="../../stil.css">
 <link rel="stylesheet" href="../gitar.css">
-<link rel="stylesheet" href="../grep.css">
+<link rel="stylesheet" href="../akkordvinduet/akkordvinduet.css">
 <link rel="stylesheet" href="akkordjakten.css">
 <script src="../../skjerm.js" defer></script>
 <script src="../gitar.js" defer></script>
 <script src="../gitarhals.js" defer></script>
-<script src="../grep.js" defer></script>
+<script src="../akkordnavn.js" defer></script>
 <script src="akkordjakten.js" defer></script>
 </head>
 <body>
 <div class="lys" aria-hidden="true"><i data-lys="Musikk" class="paa"></i></div>
 <a class="hopp" href="#innhold">Hopp til innholdet</a>
 <header class="topp">
-<div class="faner"><h1 class="appnavn">Akkordjakten</h1></div>
+<nav class="faner" aria-label="Velg dur eller moll"><button data-m="0" aria-pressed="true">Dur</button><button data-m="1" aria-pressed="false">Moll</button></nav>
 <a class="nyest" href="../../apper/akkordjakten.html"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M46 44c8 8 6 14 12 20 8 8 4 24-10 26-18 3-38-14-36-34 2-14 17-19 26-10 4 4 4-6 8-2z"/><path d="m46 54 34-34M72 12l16 16"/><circle cx="36" cy="66" r="6"/></svg></span><span><small>Om appen</small><b>Akkordjakten</b></span></a>
 </header>
 <nav class="dokk" aria-label="Snarveier"><time class="klokke" hidden></time>
 <!-- Faget og appene legges inn her når nettsiden bygges -->
 <a class="hjem" href="../../index.html" aria-label="Hjem" title="Hjem"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="3"/></svg></a></nav>
 <main id="innhold">
+<h1 class="skjult">Akkordjakten</h1>
+<div class="akkorder" id="akkorder" role="group" aria-label="Velg akkord"></div>
 <section class="flate">
-<div class="velger" id="valg" role="group" aria-label="Velg akkord"></div>
 <div class="vindu">
 <p id="navn"></p>
-<div class="hva"><h2 id="oppdrag"></h2><ul id="toner"></ul><div id="funnet"></div></div>
-<div class="styr"><button class="btn hoved" id="hor">Hør grepet</button><button class="btn" id="tom">Tøm</button><button class="btn" id="hjelp" aria-pressed="false">Vis tonene</button><button class="lyd" aria-pressed="true">Lyd på</button></div>
+<div class="hva"><h2 id="lang"></h2><ul id="toner"></ul></div>
+<div class="styr"><button class="btn hoved" id="ny">Nytt sted</button><button class="btn" id="hint">Hint</button><button class="btn" id="skjul" aria-pressed="false">Skjul tonene</button><button class="lyd" aria-pressed="true">Lyd på</button></div>
 </div>
-<div class="skyv"><svg class="brett" id="hals" tabindex="0" role="application" aria-label="Gitarhalsen. Piltastene flytter, Enter setter fingeren. X muter strengen, O åpner den, B legger barre."></svg></div>
-<p class="svar" id="tips" aria-live="polite"></p>
+<div class="skyv"><svg class="brett" id="hals" tabindex="0" role="application" aria-label="Gitarhalsen. Piltastene flytter, Enter setter fingeren. X muter strengen, B legger barre."></svg></div>
+<p class="svar" id="svar" role="status"></p>
+<ul id="funnet" aria-label="Steder du har funnet"></ul>
 </section>
 </main>
 </body>

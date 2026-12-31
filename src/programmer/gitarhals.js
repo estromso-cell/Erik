@@ -1,4 +1,4 @@
-/* Gitarhalsen som gitarappene deler. Streng 1 ligger øverst, som i tabulatur. */
+/* Gitarhalsen som Gripebrettet og Akkordvinduet deler. Streng 1 ligger øverst, som i tabulatur. */
 const KRYSS = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
 const BE = ["C", "D♭", "D", "E♭", "E", "F", "G♭", "G", "A♭", "A", "B♭", "B"];
 let bruk = KRYSS;

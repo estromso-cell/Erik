@@ -1,16 +1,18 @@
-/* Akkordjakten: velg akkord øverst, finn den på halsen */
-.velger{display:flex;gap:6px;margin-bottom:8px}
-.velger button{flex:1;min-height:42px;padding:0 6px;border:0;border-radius:999px;background:#5b544a17;color:inherit;font:600 17px/1 inherit;font-family:inherit;cursor:pointer}
-.velger button[aria-pressed=true]{background:var(--fag);color:var(--paa)}
-.velger small{margin-left:5px;font-size:14px;font-weight:600}
-.vindu{min-height:104px;margin-bottom:6px}#navn{min-width:100px}
-#toner li.har::after{content:" ✓";font-weight:700}
-#funnet{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
-#funnet button,#funnet span{min-height:32px;padding:0 13px;border-radius:999px;font:600 15px/30px inherit;font-family:inherit}
-#funnet button{border:0;background:var(--ok);color:#fff;cursor:pointer}
-#funnet span{border:2px dashed #5b544a55;line-height:28px;min-width:74px}
-.brett .treff{fill:var(--ok)}.treff+text{fill:#fff!important}
-.brett .feiler{fill:var(--feil-myk);stroke:var(--feil);stroke-width:2}
-.spor{fill:var(--ok);opacity:.55}
-#tips.riktig{background:var(--ok);color:#fff}
-@media(max-width:760px){#navn{display:none}.velger{flex-wrap:wrap}.velger button{flex:1 0 17%;min-height:44px}.vindu{margin:0}.hva{min-height:112px}#funnet button{min-height:40px}}
+/* Akkordjakten: samme oppsett som Akkordvinduet, med akkordvalg øverst og funnene nederst */
+.akkorder{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.akkorder .chip{position:relative;padding:0}
+.akkorder i{position:absolute;top:-6px;right:-2px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--ok);color:#fff;font:700 14px/22px Onest,sans-serif}
+main .vindu{min-height:96px}
+#toner .har{background:var(--ok-myk);color:var(--ok)}
+.brett .galt{fill:var(--feil)}.galt+text{fill:#fff!important}
+.brett .stille{fill:var(--strek);font-size:22px;font-weight:600}
+.sone{fill:var(--fag);opacity:.2}
+#svar{margin:12px 0 0;padding:9px 16px;min-height:44px;line-height:1.5}
+#funnet{list-style:none;padding:0;margin:12px 0 0;display:flex;gap:10px;overflow-x:auto;min-height:104px;align-items:stretch}
+#funnet button{display:flex;align-items:center;gap:10px;height:100%;padding:8px 14px 8px 8px;border-radius:16px;border:1px solid #1c1b1a2b;background:#fff;text-align:left;white-space:nowrap}
+#funnet button:hover{background:var(--myk);border-color:var(--fag)}
+#funnet svg{width:68px;height:84px}#funnet b{display:block;font-size:18px}#funnet small{font-size:15px}
+#funnet .tom{display:grid;place-items:center;flex:1;border:2px dashed #1c1b1a2b;border-radius:16px;padding:0 16px;color:var(--dus);text-align:center}
+.mini path{stroke:var(--strek);stroke-width:1.5}.mini .topp0{stroke:var(--blekk);stroke-width:4}.mini circle{fill:var(--blekk)}.mini text{font:600 11px Onest,sans-serif;text-anchor:middle;fill:var(--blekk)}
+@media(max-width:760px){.akkorder{grid-template-columns:repeat(6,minmax(0,1fr))}#svar{min-height:92px}main .hva{min-height:0}.vindu .styr{order:4}#funnet{order:5}}
+#funnet li{flex:none}#funnet .tom{flex:1 0 auto}
