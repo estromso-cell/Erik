@@ -1,5 +1,5 @@
-/* Felles utseende for alle nivåene i «Ikke la deg lure». */
-@font-face{font-family:Onest;src:url(../../skrift.woff2);font-weight:100 900;font-display:swap}
+/* Felles utseende for alle nivåene i KRLE-spillene. */
+@font-face{font-family:Onest;src:url(../skrift.woff2);font-weight:100 900;font-display:swap}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{background:#e9dfcf}
@@ -29,6 +29,7 @@ main{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%
 .kort p{font-size:clamp(26px,4.8vw,44px);line-height:1.14;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
 .valg{display:flex;flex-wrap:wrap;gap:12px}
 .valg button{flex:1 1 170px;min-height:62px;padding:10px 20px;border:1px solid #fff;border-bottom-color:#0002;border-radius:20px;background:linear-gradient(#fff,#fbf7f1);box-shadow:0 2px 3px #2a1f101f,0 10px 20px -12px #2a1f1080;font-weight:600;font-size:19px;line-height:1.25;transition:transform .12s}
+.valg button{hyphens:auto;hyphenate-limit-chars:14 5 4;overflow-wrap:break-word}
 .valg button small{display:block;font-weight:450;font-size:15px;color:var(--dus)}
 @media(hover:hover){.valg button:hover:not(:disabled){transform:translateY(-2px)}}
 .valg button:active{transform:scale(.97)}
@@ -64,7 +65,7 @@ details{font-size:16px}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:.2em}
 details ul{margin:0;padding-left:1.2em}
 details a{color:inherit}
-@media(min-width:760px){.innlegg>div{grid-template-columns:1fr auto;align-items:center;gap:20px}.innlegg p{font-size:21px}}
+@media(min-width:760px){.innlegg>div{grid-template-columns:1fr auto;align-items:center;gap:20px}.innlegg p{font-size:21px}.innlegg>.under{grid-template-columns:1fr;gap:10px}}
 .svarvalg{display:grid;gap:12px}
 .svarvalg button{padding:16px 20px;text-align:left;border:1px solid #fff;border-bottom-color:#0002;border-radius:20px;background:var(--hvit);box-shadow:0 2px 3px #2a1f101f,0 10px 20px -12px #2a1f1080;line-height:1.45}
 .svarvalg button:disabled{cursor:default;opacity:.55;box-shadow:none}
@@ -114,3 +115,13 @@ footer svg{position:absolute;left:50%;bottom:0;width:900px;height:195px;margin-l
 .hullrad .hull{width:min(130px,100%);margin:0;box-shadow:0 0 0 7px #b98f5b,0 0 0 10px #8a6236}
 @media(max-width:600px){.hullrad{grid-template-columns:repeat(2,1fr);gap:22px}.hullrad .hull{width:104px}}
 .valg .testet:disabled{opacity:1;background:#e7d3ee}
+/* Flere valg på en gang, og treet som vokser */
+.valg button[aria-pressed=true]{background:var(--fag);color:#fff}
+.valg button[aria-pressed=true] small{color:#fff}
+.lopp{transform-box:fill-box;transform-origin:50% 60%;transform:scale(.2)}
+.lopp.paa{transform:none}
+/* Billene på bladet (evolusjon) */
+.biller{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(4px,1.2vw,12px);padding:clamp(12px,2.4vw,24px);border-radius:28px;background:#7d9a4f}
+.biller button{display:grid;place-items:center;min-height:56px;padding:4px;border:0;border-radius:16px;background:none}
+.biller svg{width:min(100%,62px);height:auto}
+.biller button:disabled{opacity:0}

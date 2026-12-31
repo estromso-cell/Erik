@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Nyreligiøsitet og livssyn
 del: 3
 tegning: veier
+nivaa: programmer/pa-jakt-etter-svar/nivaa-3/index.html
 mal: "Jeg kan beskrive gudsbilder og åndelige vesener i nyreligiøsiteten, og forklare hvordan sjelevandring og karma forstås på ulike måter."
 ingress: "Ett liv eller mange? Svaret forandrer hva du håper på."
 ---
@@ -65,6 +66,8 @@ Ikke alle nyreligiøse tror på sjelevandring. Derfor skriver du «mange nyrelig
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar sammenligner minst to måter å forstå sjelevandring på, og sier hva som er målet i hver av dem.
+
+<a class="apne" href="../programmer/pa-jakt-etter-svar/nivaa-3/index.html">Spill nivå 3: Guder, vesener og sjelen</a>
 
 ## Kilder
 

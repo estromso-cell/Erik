@@ -1,0 +1,13 @@
+---
+title: Sjakk
+fag: Spill
+ikon: sjakk
+rekke: 22
+ingress: Lær sjakk og spill mot Stockfish på nynorsk eller bokmål.
+lenke: ../programmer/sjakk/index.html
+knapp: Åpne sjakk
+slik:
+  - [bok, Lær sjakk, "Prøv sju korte øvelser fra første bondetrekk til sjakkmatt."]
+  - [sjakk, Flytt en brikke, "Trykk på en hvit brikke og deretter på et markert felt."]
+  - [tanke, Be om et hint, "Se hvilket trekk Stockfish foreslår. Hvorfor tror du det er lurt?"]
+---

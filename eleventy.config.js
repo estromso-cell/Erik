@@ -7,6 +7,7 @@ import side from "./src/_data/side.js";
 // så menyen bare lages ett sted (base.njk). Knapper som hører til appen, for eksempel fullskjerm, blir stående.
 async function fagIProgrammer(ut) {
   for (const navn of await readdir(`${ut}/programmer`)) {
+    if (navn === "sjakk") continue; // Bruker allerede base.njk med fagmenyen.
     const appside = await readFile(`${ut}/apper/${navn}.html`, "utf8").catch(() => "");
     const meny = appside.match(/<!--fagmeny-->(.*?)<!--\/fagmeny-->/s)?.[1];
     const fagnavn = appside.match(/<a class="fagnavn".*?<\/a>/s)?.[0];
@@ -46,6 +47,17 @@ async function merkFiler(ut) {
 }
 
 export default function (cfg) {
+  for (const variant of ["19-single", "19-lite-single"]) {
+    for (const ext of ["js", "wasm"]) {
+      const file = `stockfish-${variant}.${ext}`;
+      cfg.addPassthroughCopy({ [`node_modules/stockfish/bin/${file}`]: `programmer/sjakk/${file}` });
+    }
+  }
+  cfg.addPassthroughCopy({
+    "node_modules/chess.js/dist/esm/chess.js": "programmer/sjakk/chess.js",
+    "node_modules/chess.js/LICENSE": "programmer/sjakk/chess.txt",
+    "node_modules/stockfish/Copying.txt": "programmer/sjakk/gpl.txt"
+  });
   cfg.on("eleventy.after", async ({ directories }) => {
     await fagIProgrammer(directories.output);
     await merkFiler(directories.output);
@@ -64,6 +76,11 @@ export default function (cfg) {
     c.getFilteredByGlob("src/apper/*.md").sort((a, b) => (a.data.rekke ?? 99) - (b.data.rekke ?? 99) || a.data.title.localeCompare(b.data.title, "nb")));
   cfg.addCollection("artikler", (c) => c.getFilteredByGlob("src/artikler/*.md").sort((a, b) => b.date - a.date));
   // Hovedemner, og appene som ikke hører til et av dem
+  // «emnerMedApp» brukes der det handler om apper: forsiden og siden Apper
+  cfg.addCollection("emnerMedApp", (c) => {
+    const tema = c.getFilteredByGlob("src/apper/*.md").map((a) => a.data.tema);
+    return c.getFilteredByGlob("src/tema/*.md").filter((t) => tema.includes(t.data.title)).sort((a, b) => (a.data.rekke ?? 99) - (b.data.rekke ?? 99));
+  });
   cfg.addCollection("emner", (c) => c.getFilteredByGlob("src/tema/*.md").sort((a, b) => (a.data.rekke ?? 99) - (b.data.rekke ?? 99)));
   cfg.addCollection("andreApper", (c) => {
     const emner = c.getFilteredByGlob("src/tema/*.md").map((t) => t.data.title);

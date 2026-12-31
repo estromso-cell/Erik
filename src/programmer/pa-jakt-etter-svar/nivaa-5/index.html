@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>På jakt etter svar – nivå 5: Naturen som hellig</title>
+<meta name="description" content="Et spill om nyreligiøsitet og livssyn. Nivå 5: Naturen som hellig.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 5: Naturen som hellig</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Treet ditt"></svg></footer>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const VERDI = [["n", "Nytteverdi"], ["e", "Egenverdi"]];
+const RETN = [["d", "Dypøkologi"], ["s", "Nysjamanisme"], ["w", "Wicca"]];
+
+lagSpill({ nokkel: "nyrel5", bilde: "tre", mal: "Jeg kan forklare hva dypøkologi, nysjamanisme og wicca er, og hvorfor naturen er viktig for dem.", lop: [
+  { type: "velg", husk: "eik", kort: { t: "Du er det siste mennesket på jorda. Foran deg står verdens siste eiketre. Du har en øks." }, p: "Er det galt å hogge det ned?", valg: [["ja", "Ja"], ["nei", "Nei"], ["usikker", "Jeg er usikker"]] },
+  { type: "tekst", h: "Ingen kommer til å savne treet", p: (s) => [{ ja: "Likevel sier du at det er galt. Da mener du at treet har verdi i seg selv.", nei: "Da mener du kanskje at et tre har verdi når noen har bruk for det.", usikker: "Det er et vanskelig spørsmål. Har et tre verdi når ingen har bruk for det?" }[s.eik], "Dette spørsmålet er viktig for mange som ser naturen som hellig.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva dypøkologi, nysjamanisme og wicca er, og hvorfor naturen er viktig for dem."], knapp: "Gå inn i skogen" },
+  { type: "prove", h: "To måter å se naturen på", p: "Har den verdi fordi vi trenger den, eller i seg selv?", linjer: [
+    { t: "«Vi må redde biene, ellers får vi ikke mat.»", rett: "n", valg: VERDI, hint: "Hvem er det som får noe ut av det?" },
+    { t: "«Biene har rett til å leve.»", rett: "e", valg: VERDI, hint: "Nevner hen noe vi får igjen?" },
+    { t: "«La skogen stå. Turistene liker den.»", rett: "n", valg: VERDI, hint: "Hvem er skogen til for her?" },
+    { t: "«Ulven trenger ikke å være nyttig for oss.»", rett: "e", valg: VERDI, hint: "Hvorfor skal den få leve, da?" }], ros: "Den siste tanken er kjernen i <b>dypøkologien</b>." },
+  { type: "sp", fra: "Den norske filosofen Arne Næss, 1973", t: "Alt liv har verdi i seg selv.", sp: "Hva er dypøkologi?", rett: "f", valg: [["f", "En filosofi"], ["r", "En religion"], ["n", "En naturlov"]], hinter: { r: "Den har ingen guder eller ritualer.", n: "Kan verdi måles med et instrument?" }, hint: "Hva er yrket til Arne Næss?",
+    ros: "Den er ikke en religion, men har betydd mye for folk som ser noe hellig i naturen." },
+  { type: "sp", t: "Gud er i fjellet, i elva og i deg.", sp: "Hva kalles troen på at Gud er i alt?", rett: "p", valg: [["p", "Panteisme"], ["a", "Ateisme"], ["h", "Humanisme"]], hint: "«Pan» er gresk og betyr alt.", ros: "Noen som er opptatt av dypøkologi, tror dette. Andre tror ikke på noen gud." },
+  { type: "sp", h: "Reisen med tromma", t: "En person er bindeledd mellom menneskene og åndenes verden.", sp: "Hva kalles en slik person?", rett: "s", valg: [["s", "Sjaman"], ["a", "Astronom"], ["f", "Filosof"]], hint: "Hos samene hadde noaiden en slik rolle.",
+    ros: "Da samene skulle bli kristne, ble trommene tatt fra dem, og noaider ble straffet." },
+  { type: "sp", fra: "Fra et kurs i dag", t: "Lukk øynene. Lytt til tromma, og la bildene komme.", sp: "Hva er det de møter på en trommereise?", rett: "u", valg: [["u", "Det er deltakerne uenige om"], ["a", "Bevis for at ånder finnes"], ["i", "Ingenting"]], hint: "Den ene sier ånder. Den andre sier fantasi.",
+    ros: "<b>Nysjamanisme</b> er en moderne tolkning av gamle tradisjoner. Noen mener at de møter ånder. Andre kaller det en reise i egen fantasi." },
+  { type: "velg", husk: "kurs", kort: { fra: "Plakat", t: "Lær samisk sjamanisme på en helg! 2000 kroner." }, p: "Han som holder kurset, er ikke same. Hva synes du?", valg: [["greit", "Det er greit"], ["galt", "Det er ikke greit"], ["kommer", "Det kommer an på"]],
+    etter: { greit: "Noen er enige: Tradisjoner må få leve videre og forandre seg. Men samene ble straffet for det han nå tjener penger på.", galt: "Mange reagerer som deg. Samene ble straffet for det som nå selges. Andre mener at tradisjoner må få leve videre og forandre seg.", kommer: "Spør da: <b>Hvem eier fortellingen, og hvem tjener på den?</b>" } },
+  { type: "sp", h: "Wicca", t: "Jeg er heks. I kveld feirer vi fullmånen.", sp: "Hva mener hun?", rett: "r", valg: [["r", "Hun hører til en religion"], ["e", "Hun er som heksa i eventyret"], ["k", "Hun skal på karneval"]], hint: "Hun feirer månen sammen med andre.",
+    ros: "<b>Wicca</b> er en moderne hekse-religion som ble kjent i England på 1950-tallet gjennom Gerald Gardner. Mange dyrker en gudinne og en gud, og feirer årstidene og månen." },
+  { type: "sp", t: "Magi i wicca", sp: "Hva ligner det mest på for mange?", rett: "b", valg: [["b", "En bønn eller et løfte"], ["t", "Et tryllenummer"], ["v", "Et forsøk i naturfag"]], hint: "Målet er å påvirke seg selv og det rundt seg.", ros: "<b>Magi</b> er her ritualer som skal påvirke en selv og det rundt en." },
+  { type: "velg", husk: "regel", h: "Gjør det du vil, så lenge du ikke skader noen", kort: { t: "Du ser at noen blir holdt utenfor. Du gjør ingenting." }, p: "Dette er regelen i wicca. Har du brutt den?", valg: [["ja", "Ja"], ["nei", "Nei"], ["usikker", "Usikker"]],
+    etter: { ja: "Da mener du at det også kan skade å la være. Det står ikke i regelen, så det må du finne ut selv.", nei: "Du gjorde jo ingenting. Men ville den som sto utenfor, vært enig med deg?", usikker: "Det er nettopp det som er vanskelig: Regelen sier ikke hva det betyr å skade." } },
+  { type: "prove", h: "Nå må du klare deg selv", p: "Hvilken retning passer best?", linjer: [
+    { t: "«Tromma tok meg med på en reise.»", rett: "s", valg: RETN, hint: "Hvem bruker tromme?" },
+    { t: "«Vi hilser gudinnen når våren kommer.»", rett: "w", valg: RETN, hint: "Hvem dyrker gudinnen og feirer årstidene?" },
+    { t: "«En maur er like mye verdt, enten vi har bruk for den eller ikke.»", rett: "d", valg: RETN, hint: "Hvem snakker om egenverdi?" }], ros: "<b>Tre ulike retninger.</b> Alle ser naturen som mer enn noe vi kan bruke." },
+  { type: "forklar", svar: [
+    { t: "Dypøkologi, nysjamanisme og wicca er religioner der folk er glade i naturen og bruker magi.", hint: "Er alle tre religioner? Og bruker alle tre magi?" },
+    { t: "Dypøkologi er en filosofi fra Arne Næss. Nysjamanisme er en moderne tolkning av gamle tradisjoner med tromme. Wicca er en moderne hekse-religion.", hint: "Begrepene er på plass. Men hvorfor er naturen viktig for dem?" },
+    { t: "Dypøkologi er en filosofi som sier at alt liv har verdi i seg selv. I nysjamanismen reiser noen med tromme for å møte åndene i naturen. Wicca er en religion der mange dyrker en gudinne og en gud, og feirer årstidene. Felles er at naturen er mer enn noe mennesker har nytte av.", rett: true, ros: "Du forklarer <b>hver for seg</b>, og så <b>hva de har felles</b>." }] },
+  { type: "snakk", h: "Tilbake til eiketreet", verktoy: [["Den ene", "sier at det er galt å hogge det, og forklarer hvorfor."], ["Den andre", "sier at det er greit, og forklarer hvorfor."]], p: "Bytt side. Hvilken begrunnelse var sterkest?" },
+  { type: "slutt", laert: [
+    ["Nytteverdi og egenverdi", "Naturen kan ha verdi fordi vi trenger den, eller i seg selv.", (s) => ({ ja: "Du sa at det var galt å hogge eika.", nei: "Du sa at det var greit å hogge eika.", usikker: "Du var usikker på om eika kunne hogges." }[s.eik])],
+    ["Dypøkologi", "En filosofi fra Arne Næss: Alt liv har egenverdi.", () => "Ulven og mauren."],
+    ["Nysjamanisme", "En moderne tolkning av gamle tradisjoner, med trommereiser.", (s) => ({ greit: "Du syntes at kurset var greit.", galt: "Du syntes ikke at kurset var greit.", kommer: "Du svarte at det kommer an på." }[s.kurs] ?? "Kurset til 2000 kroner.")],
+    ["Wicca", "En moderne hekse-religion som feirer årstidene og månen.", () => "Hun som feiret fullmånen."],
+    ["Regelen om ikke å skade", "Gir mye frihet, men du må selv finne ut hva det er å skade.", () => "Den som ble holdt utenfor."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar de tre retningene med én setning hver. Si så hva de har felles.", ja: "Test deg selv: Hva ville Arne Næss sagt om vindmøller på fjellet? Finn et argument for og et mot." },
+    kilder: [["Læreboka", "Unibok 10, kapittel 2, s. 58–61"], ["Dypøkologi", "Store norske leksikon", "https://snl.no/dyp%C3%B8kologi"], ["Nysjamanisme", "Store norske leksikon", "https://snl.no/nysjamanisme"], ["Sjamanisme", "Store norske leksikon", "https://snl.no/sjamanisme"], ["Wicca", "Store norske leksikon", "https://snl.no/wicca"], ["Plakaten og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Nyreligiøsitet og livssyn
 del: 4
 tegning: matter
+nivaa: programmer/pa-jakt-etter-svar/nivaa-4/index.html
 mal: "Jeg kan gjøre rede for seks vanlige praksiser, og skille mellom handling og tro og mellom det som kan testes og det som er tro."
 ingress: "To personer på hver sin matte gjør akkurat det samme. Likevel gjør de ikke det samme."
 ---
@@ -76,6 +77,8 @@ Den første setningen er en **opplevelse**, og den kan være helt sann. Den andr
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer hva praksisene går ut på, viser at handling og tro er to ulike ting, og gir ett eksempel på en påstand som kan testes.
+
+<a class="apne" href="../programmer/pa-jakt-etter-svar/nivaa-4/index.html">Spill nivå 4: Praksis: det folk faktisk gjør</a>
 
 ## Kilder
 

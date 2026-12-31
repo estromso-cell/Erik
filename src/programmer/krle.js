@@ -1,7 +1,7 @@
-// Felles spillregler for alle nivåene i «Ikke la deg lure».
-// Et nivå kaller lagSpill({...}) med sitt eget innhold. Hvert nivå har sitt eget navn på lagringen,
+// Felles spillregler for KRLE-spillene («Ikke la deg lure» og «På jakt etter svar»).
+// Et nivå kaller lagSpill({...}) med sitt eget innhold: enten med bygg (egne steg), eller med lop (en liste med steg, se nederst). Hvert nivå har sitt eget navn på lagringen,
 // og leser aldri noe fra et annet nivå. Svarene ligger bare i fanen og forsvinner når den lukkes.
-const lagSpill = ({ nokkel, ny, forste, bygg }) => {
+const lagSpill = ({ nokkel, ny, lop, mal, forste = lop && "n0", bygg = stegFra(lop, mal), bilde = "mur" }) => {
 const $ = (e) => document.querySelector(e);
 const scene = $("#scene"), mur = $("#mur");
 const NY = () => ({ steg: forste, i: 0, stein: 0, ...ny });
@@ -9,20 +9,30 @@ const s = NY();
 try { Object.assign(s, JSON.parse(sessionStorage.getItem(nokkel) || "{}")); } catch {}
 const lagre = () => { try { sessionStorage.setItem(nokkel, JSON.stringify(s)); } catch {} };
 
-/* Muren og ugla */
+/* Bildet nederst: muren eller treet, og ugla */
 const FARGER = ["#c9a56f", "#b98f5b", "#d6b683", "#a98252"];
 const RADER = [5, 4, 5];
 const steiner = RADER.flatMap((n, r) => Array.from({ length: n }, (_, k) => ({ x: 450 - n * 48 + k * 96, y: 122 - r * 28, r })).sort((a, b) => Math.abs(a.x - 402) - Math.abs(b.x - 402))); // midten først, så ugla får stå
-mur.innerHTML = `<path d="M0 150v-9q225-14 450-6t450-4v19z" fill="#8a7391" opacity=".35"/>` +
-  steiner.map((b, n) => `<g class="stein"><rect x="${b.x + 1.500}" y="${b.y}" width="93" height="26" rx="6" fill="${FARGER[(n * 3 + b.r) % 4]}"/><path d="M${b.x + 7} ${b.y + 3}h80" stroke="#fff" stroke-opacity=".5" stroke-width="2.500" stroke-linecap="round"/><path d="M${b.x + 7} ${b.y + 23.500}h80" stroke="#5a3d1c" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/></g>`).join("") +
+const BAKKE = `<path d="M0 150v-9q225-14 450-6t450-4v19z" fill="#8a7391" opacity=".35"/>`;
+const LOV = [[452, 6, 30], [404, 26, 27], [500, 24, 28], [370, 50, 24], [540, 48, 25], [428, -16, 24], [480, -18, 25], [576, 66, 21], [384, 2, 22], [524, 2, 23], [456, 34, 24], [336, 34, 20], [566, 30, 22], [452, -24, 20]];
+const GRONT = ["#5f8f58", "#4f7a4a", "#76a368", "#c98a2b"];
+const BILDE = {
+  mur: { navn: "Muren din", ord: "steiner", ugle: (n) => [0, n > 9 ? -84 : n > 5 ? -58 : n > 0 ? -30 : -2],
+    tegn: () => BAKKE + steiner.map((b, n) => `<g class="stein"><rect x="${b.x + 1.500}" y="${b.y}" width="93" height="26" rx="6" fill="${FARGER[(n * 3 + b.r) % 4]}"/><path d="M${b.x + 7} ${b.y + 3}h80" stroke="#fff" stroke-opacity=".5" stroke-width="2.500" stroke-linecap="round"/><path d="M${b.x + 7} ${b.y + 23.500}h80" stroke="#5a3d1c" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/></g>`).join("") },
+  // Ugla står ved treet og flyr opp på greina når treet er halvferdig
+  tre: { navn: "Treet ditt", ord: "blader", ugle: (n) => (n > 6 ? [-172, -62] : [-172, -6]),
+    tegn: () => BAKKE + `<g fill="none" stroke="#8a6236" stroke-linecap="round"><path d="M452 146V20" stroke-width="20"/><path d="M450 96Q360 92 238 88" stroke-width="10"/><path d="M452 80Q520 66 566 60M452 56Q410 40 384 26M452 50Q490 30 514 14" stroke-width="9"/></g>` +
+      LOV.map(([x, y, r], n) => `<g class="stein lopp"><circle cx="${x}" cy="${y}" r="${r}" fill="${GRONT[n % 4]}"/><path d="M${x - r * .5} ${y - r * .35}q${r * .4}-${r * .4} ${r * .9}-${r * .2}" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/></g>`).join("") },
+}[bilde];
+mur.innerHTML = BILDE.tegn() +
   `<g class="ugle"><g transform="translate(-157.500 -53) scale(1.350)"><g class="kropp"><path d="M430 148v-24q0-26 20-26t20 26v24q-20 7-40 0z" fill="#6b2a86"/><path d="M439 146v-14q0-14 11-14t11 14v14q-11 4-22 0z" fill="#e7d3ee"/><path d="M442 150v3M450 151v3M458 150v3" stroke="#e08a1e" stroke-width="4" stroke-linecap="round"/>
   <g class="hode"><path d="M428 86l5 9q17-10 34 0l5-9q4 34-22 34t-22-34z" fill="#7d3a99"/><circle cx="441" cy="101" r="8.500" fill="#fff"/><circle cx="459" cy="101" r="8.500" fill="#fff"/><circle cx="442.500" cy="101" r="4" fill="#1c1b1a"/><circle cx="457.500" cy="101" r="4" fill="#1c1b1a"/><path d="M446.500 107h7l-3.500 6z" fill="#e08a1e"/></g></g></g></g>`;
 const ugle = mur.querySelector(".ugle");
 const tegnMur = () => {
   mur.querySelectorAll(".stein").forEach((e, n) => e.classList.toggle("paa", n < s.stein));
-  const rad = s.stein > 9 ? 3 : s.stein > 5 ? 2 : s.stein > 0 ? 1 : 0;
-  ugle.setAttribute("style", `transform:translateY(${[-2, -30, -58, -84][rad]}px)`); // ugla står på øverste rad
-  mur.setAttribute("aria-label", `Muren din: ${s.stein} av ${steiner.length} steiner`);
+  const [x, y] = BILDE.ugle(s.stein);
+  ugle.setAttribute("style", `transform:translate(${x}px,${y}px)`);
+  mur.setAttribute("aria-label", `${BILDE.navn}: ${s.stein} av ${steiner.length} ${BILDE.ord}`);
 };
 const humor = (h) => { ugle.classList.remove("glad", "lurer"); void ugle.getBoundingClientRect(); if (h) ugle.classList.add(h); };
 const stein = () => { s.stein = Math.min(s.stein + 1, steiner.length); humor("glad"); tegnMur(); lagre(); };
@@ -73,7 +83,7 @@ const sporsmal = (p, sporsmalet, valg, videre, foran = kort(p)) => {
 const prove = ({ tittel, tekst, foran = "", linjer, ros, videre }) => {
   const valgt = linjer.map(() => null);
   let forsok = 0;
-  vis(`<h1>${tittel}</h1><p class="stor">${tekst}</p>${foran}<div class="kort innlegg">${linjer.map((p, n) => `<div data-n="${n}"><p>${p.t}</p><span class="tre" role="group" aria-label="${p.t.replace(/"/g, "")}">${p.valg.map(([v, t]) => `<button data-v="${v}" aria-pressed="false">${t}</button>`).join("")}</span></div>`).join("")}</div><div class="svar" aria-live="polite"><p></p></div>`);
+  vis(`<h1>${tittel}</h1><p class="stor">${tekst}</p>${foran}<div class="kort innlegg">${linjer.map((p, n) => `<div data-n="${n}"${p.valg.map((v) => v[1]).join("").length > 44 ? ' class="under"' : ""}><p>${p.t}</p><span class="tre" role="group" aria-label="${p.t.replace(/"/g, "")}">${p.valg.map(([v, t]) => `<button data-v="${v}" aria-pressed="false">${t}</button>`).join("")}</span></div>`).join("")}</div><div class="svar" aria-live="polite"><p></p></div>`);
   const svar = scene.querySelector(".svar"), rader = [...scene.querySelectorAll(".innlegg>div")];
   const sjekk = knapp("Sjekk", () => {
     const feil = linjer.map((p, n) => (p.rett === valgt[n] ? -1 : n)).filter((n) => n >= 0);
@@ -126,4 +136,60 @@ const STEG = bygg({ s, scene, lagre, vis, til, humor, stein, knapp, nederst, ett
 $("#nytt").onclick = () => { for (const k in s) delete s[k]; Object.assign(s, NY()); lagre(); tegnMur(); humor(); STEG[forste](); };
 tegnMur();
 (STEG[s.steg] || STEG[forste])();
+};
+
+/* Et nivå kan skrives som en liste med steg (lop). Teksten kan være en funksjon av s, så den kan bruke tidligere valg.
+   Hvert steg gir ett blad, unntatt tekst og slutt:
+   tekst   { h, p, verktoy, knapp }
+   velg    { h, p, kort, valg, husk, etter }   valg uten fasit. husk = navnet svaret lagres under, etter = kommentar til hvert svar
+   flere   { h, p, valg, antall, husk, etter } velg nøyaktig så mange
+   sp      { h, fra, t, sp, valg, rett, hint, hinter, ros }
+   prove   { h, p, linjer, ros }
+   egen    { vis(api, videre) }                egne små eksperimenter
+   forklar { svar }, snakk { h, p, verktoy }, slutt { laert, kan, kilder } */
+const stegFra = (lop, mal) => (api) => {
+  const { s, vis, til, stein, lagre, nederst, etter, kort, knapper, velg, SVAR, scene } = api;
+  const f = (x) => (typeof x === "function" ? x(s) : x ?? "");
+  const stokk = (a) => a.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+  const navn = (n) => (lop[n].type === "slutt" ? "slutt" : "n" + n);
+  const avsnitt = (p) => (p ? [f(p)].flat().map((x) => `<p class="stor">${x}</p>`).join("") : "");
+  const topp = (q) => `${q.h ? `<h1>${f(q.h)}</h1>` : ""}${q.kort ? kort(q.kort) : ""}${avsnitt(q.p)}`;
+  const boks = (v) => (v ? `<div class="verktoy"><div class="to">${v.map(([b, t]) => `<div><b>${b}</b>${t}</div>`).join("")}</div></div>` : "");
+  const TYPE = {
+    tekst(q, videre) { vis(topp(q) + boks(q.verktoy)); nederst(q.knapp || "Videre", videre); },
+    velg(q, videre) {
+      vis(topp(q) + knapper(q.valg) + (q.etter ? SVAR : ""));
+      velg((v) => {
+        s[q.husk] = v; stein();
+        if (!q.etter) return videre();
+        scene.querySelectorAll(".valg button").forEach((b) => { b.disabled = true; b.classList.toggle("rett", b.dataset.v === v); });
+        etter(scene.querySelector(".svar"), q.etter[v], videre);
+      });
+    },
+    flere(q, videre) {
+      const valgt = new Set();
+      vis(topp(q) + knapper(q.valg) + SVAR);
+      const alle = [...scene.querySelectorAll(".valg button")], svar = scene.querySelector(".svar");
+      const si = () => { svar.innerHTML = `<p>${valgt.size} av ${q.antall} valgt</p>`; };
+      alle.forEach((b) => { b.setAttribute("aria-pressed", false); b.onclick = () => {
+        valgt.delete(b.dataset.v) || valgt.add(b.dataset.v);
+        b.setAttribute("aria-pressed", valgt.has(b.dataset.v)); si();
+        if (valgt.size < q.antall) return;
+        s[q.husk] = [...valgt]; alle.forEach((x) => (x.disabled = true));
+        alle.forEach((x) => x.classList.toggle("rett", valgt.has(x.dataset.v)));
+        stein(); etter(svar, q.etter(s), videre);
+      }; });
+      si();
+    },
+    sp: (q, videre) => api.sporsmal(q, q.sp, stokk(q.valg), videre, `${q.h ? `<h1>${q.h}</h1>` : ""}${kort(q)}`),
+    prove: (q, videre) => api.prove({ tittel: q.h, tekst: q.p, linjer: q.linjer, ros: q.ros, videre }),
+    egen: (q, videre) => q.vis(api, videre),
+    forklar: (q, videre) => api.forklar(mal, stokk(q.svar), videre),
+    snakk(q, videre) {
+      vis(`<h1>${q.h}</h1><p class="stor">Legg fra deg skjermen litt, og snu deg til en i klassen.</p>${boks(q.verktoy)}${avsnitt(q.p)}`);
+      nederst("Vi har gjort det", () => { stein(); videre(); });
+    },
+    slutt(q) { while (s.stein < 14) stein(); api.slutt({ mal, ...q }); }, // treet er fullt når nivået er ferdig
+  };
+  return Object.fromEntries(lop.map((q, n) => [navn(n), () => TYPE[q.type](q, () => til(navn(n + 1)))]));
 };

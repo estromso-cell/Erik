@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Nyreligiøsitet og livssyn
 del: 1
 tegning: bolle
+nivaa: programmer/pa-jakt-etter-svar/nivaa-1/index.html
 mal: "Jeg kan forklare hva nyreligiøsitet er, hvorfor den vokste fram, og hva som skiller teosofi, antroposofi og New Age."
 ingress: "Litt fra India, litt fra kirken og litt fra stjernene. Slik ble noe nytt til."
 ---
@@ -65,6 +66,8 @@ I dag finner du deler av dette overalt: yoga på treningssenteret, krystaller i 
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar nevner minst to grunner til at det skjedde på 1800-tallet, og sier én ting som er spesielt for hver av de tre retningene.
+
+<a class="apne" href="../programmer/pa-jakt-etter-svar/nivaa-1/index.html">Spill nivå 1: Hva er nyreligiøsitet?</a>
 
 ## Kilder
 

@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Nyreligiøsitet og livssyn
 del: 6
 tegning: autoritet
+nivaa: programmer/pa-jakt-etter-svar/nivaa-6/index.html
 mal: "Jeg kan forklare hvem de religiøse spesialistene er, hvordan nyreligiøsitet vises i medier og populærkultur, og hva skeptikere og tilhengere mener."
 ingress: "Før sto den du hørte på, i prekestolen. Nå kan det være en i mobilen din."
 ---
@@ -68,6 +69,8 @@ Derfor kan du være uenig med noen uten å gjøre narr av det de har opplevd.
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar gir eksempler på nye og gamle spesialister, viser minst ett argument fra hver side, og skiller mellom opplevelse og forklaring.
+
+<a class="apne" href="../programmer/pa-jakt-etter-svar/nivaa-6/index.html">Spill nivå 6: Nyreligiøsitet i samfunnet</a>
 
 ## Kilder
 
