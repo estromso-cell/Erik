@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Filosofi og etikk
 del: 2
 tegning: speil
+nivaa: programmer/hva-ville-du-gjort/nivaa-2/index.html
 mal: "Jeg kan forklare hva Kierkegaard og Sartre mente om å velge selv."
 ingress: "Hva hvis du valgte klær, meninger og venner helt uten å se på de andre?"
 ---
@@ -55,6 +56,8 @@ Du bestemmer ikke alt som skjer med deg. Men i mange situasjoner kan du velge hv
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer at Kierkegaard mente vi må velge å bli oss selv framfor en kopi, og at Sartre mente friheten vår gjør oss ansvarlige for alle valg vi tar.
+
+<a class="apne" href="../programmer/hva-ville-du-gjort/nivaa-2/index.html">Spill nivå 2: Hvem vil du være?</a>
 
 ## Kilder
 

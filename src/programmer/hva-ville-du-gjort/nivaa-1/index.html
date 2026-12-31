@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Hva ville du gjort? Nivå 1: De store spørsmålene</title>
+<meta name="description" content="Et spill om filosofi og etikk. Nivå 1: De store spørsmålene.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 1: De store spørsmålene</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Broen din"></svg></footer>
+<template data-tegning="tenkeren"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const HVOR = [["s", "Kan slås opp"], ["t", "Må tenkes over"]];
+const HVEM = [["f", "Filosof"], ["n", "Naturviter"]];
+const EM = [["e", "Etikk"], ["m", "Moral"]];
+
+lagSpill({ nokkel: "gjort1", bilde: "bro", mal: "Jeg kan forklare hva filosofi er, og forskjellen på etikk og moral.", lop: [
+  { type: "velg", husk: "venn", h: "Et enkelt spørsmål?", kort: { t: "Hva er det viktigste ved en god venn?" }, p: "Du får bare velge én ting.", valg: [["l", "Er til å stole på"], ["m", "Får meg til å le"], ["a", "Sier sannheten"]],
+    etter: { l: "Ville en venn som aldri sier deg imot, også vært god?", m: "Hva om hen er kjempemorsom, men lar deg stå alene?", a: "Også når sannheten sårer?" } },
+  { type: "tekst", h: "Du har allerede begynt", p: ["Nå tenkte du over noe som ingen kan slå opp. Slik er hele spillet: Du velger først og får forklaringen etterpå. For hvert steg får broen en ny planke, og ugla kommer lenger ut.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva filosofi er, og forskjellen på etikk og moral."], knapp: "Ut på broen" },
+  { type: "prove", h: "Finnes det en fasit?", p: "Kan svaret slås opp, eller må det tenkes over?", linjer: [
+    { t: "Hvor høyt er Galdhøpiggen?", rett: "s", valg: HVOR, hint: "Kan noen måle det?" },
+    { t: "Er det rettferdig at noen eier mer enn andre?", rett: "t", valg: HVOR, hint: "Ville alle svart det samme?" },
+    { t: "Hvor mange gram er det i en kilo?", rett: "s", valg: HVOR, hint: "Er noen uenige om dette?" },
+    { t: "Hva skjer etter at vi dør?", rett: "t", valg: HVOR, hint: "Finnes det et svar alle er enige om?" }], ros: "Galdhøpiggen er 2469 meter. De to andre spørsmålene har mennesker tenkt på til alle tider." },
+  { type: "sp", t: "Hvem er jeg? Hvorfor er jeg her? Hva er meningen med livet?", sp: "Hva kalles slike spørsmål?", rett: "e", valg: [["e", "Eksistensielle"], ["m", "Matematiske"], ["p", "Praktiske"]],
+    hint: "Eksistens betyr det å være til.", ros: "<b>Eksistensielle spørsmål</b> handler om selve livet: hvem vi er, og hvorfor vi er her." },
+  { type: "sp", h: "Et dårlig svar", t: "Meningen med livet er å samle på binders, for i går var det tirsdag.", sp: "Ingen har fasiten. Er dette da like bra som andre svar?", rett: "b", valg: [["b", "Nei, begrunnelsen henger ikke sammen"], ["a", "Ja, alle svar er like gode"], ["n", "Nei, det handler ikke om Gud"]],
+    hint: "Har tirsdag noe med binders å gjøre?", ros: "At det ikke finnes én fasit, betyr ikke at alle svar er like gode. Vi kan bruke <b>fornuften</b> til å vurdere <b>begrunnelsene</b>." },
+  { type: "finn", h: "Slik begynner filosofi", p: "Hva i bildet er det første en filosof trenger? Trykk.", bilde: "tenkeren", ros: "Alle kan filosofere. Det begynner med: <b>Hvorfor det?</b>", steder: [
+    ["Boblen", 522, 110, 96, true, "Ja, et spørsmål!"],
+    ["Personen", 332, 260, 72, false, "Uten en som tenker, går det ikke. Men hva er det personen har?"],
+    ["Stjernene til høyre", 830, 52, 34, false, "Fint å se på når man tenker. Men hva er det personen har?"],
+    ["Ugla", 712, 310, 44, false, "Ugla er klok, men hun svarer bare «uhu»."]] },
+  { type: "sp", h: "Et gammelt ord", t: "Ordet filosofi er gresk og satt sammen av to ord.", sp: "Hva betyr det?", rett: "v", valg: [["v", "Kjærlighet til visdom"], ["f", "Frykt for svar"], ["l", "Lange bøker"]],
+    hint: "Hva liker en filosof?", ros: "<b>Filosofi</b> er å undersøke livet og virkeligheten med fornuften, ved hjelp av spørsmål og argumenter." },
+  { type: "prove", h: "Hvem spør?", p: "Før var naturvitenskap en del av filosofien. I dag jobber de ulikt.", linjer: [
+    { t: "«Hvor lang tid tar reaksjonen i dette glasset?»", rett: "n", valg: HVEM, hint: "Kan det måles?" },
+    { t: "«Hva er egentlig tid?»", rett: "f", valg: HVEM, hint: "Kan du finne svaret med en klokke?" },
+    { t: "«Lever det bakterier på denne mobilen?»", rett: "n", valg: HVEM, hint: "Hva kan et mikroskop vise?" }], ros: "<b>Naturvitenskapen</b> måler, tester og etterprøver. <b>Filosofien</b> undersøker begreper og argumenter." },
+  { type: "velg", husk: "mobil", h: "På bussen", kort: { t: "På setet ved siden av deg ligger en mobil. Ingen andre har sett den." }, p: "Hva gjør du?", valg: [["l", "Gir den til sjåføren"], ["b", "Tar den med hjem"], ["i", "Lar den ligge"]],
+    etter: { l: "Hva var det som gjorde at du valgte det?", b: "Hva var det som gjorde at du valgte det? Og hva ville eieren sagt?", i: "Hva var det som gjorde at du valgte det? Hva skjer med mobilen nå?" } },
+  { type: "sp", h: "To ord som ligner", t: "Først grublet du på hva som var rett. Så gjorde du noe.", sp: "Hva heter det å tenke over hva som er rett og galt?", rett: "e", valg: [["e", "Etikk"], ["m", "Moral"], ["r", "Regler"]],
+    hint: "Det andre ordet handler om det du faktisk gjør.", ros: "<b>Etikk</b> er tenkningen. <b>Moral</b> er normene og verdiene vi faktisk lever etter, altså det vi gjør." },
+  { type: "prove", h: "Etikk eller moral?", p: "Tenker personen over det, eller handler hen?", linjer: [
+    { t: "Klassen diskuterer om det noen gang er greit å lyve.", rett: "e", valg: EM, hint: "Gjør de noe, eller tenker de?" },
+    { t: "Hun går tilbake til butikken fordi hun fikk for mye penger igjen.", rett: "m", valg: EM, hint: "Ser du en handling?" },
+    { t: "Han lurer på hvorfor det er galt å stjele.", rett: "e", valg: EM, hint: "Hva gjør han med spørsmålet?" }], ros: "<b>Etikk er å tenke. Moral er det vi gjør.</b>" },
+  { type: "forklar", svar: [
+    { t: "Filosofi er vanskelige spørsmål. Etikk og moral betyr det samme.", hint: "Hva gjør en filosof med spørsmålene? Og er det ingen forskjell på å tenke og å gjøre?" },
+    { t: "Filosofi betyr kjærlighet til visdom. Det er å bruke fornuften på spørsmål som ikke har én fasit.", hint: "Godt forklart. Hva med etikk og moral?" },
+    { t: "Filosofi er å bruke fornuften på store spørsmål uten én fasit, som hva et godt liv er. Etikk er å tenke over hva som er rett og galt. Moral er det vi faktisk gjør, for eksempel om vi leverer inn en mobil vi finner.", rett: true, ros: "Du forklarer <b>alle tre ordene</b> og har eksempler." }] },
+  { type: "snakk", h: "Bare spørsmål", verktoy: [["En sier", "«En god venn er en som alltid stiller opp.»"], ["Den andre", "får bare svare med spørsmål. Hold på i ett minutt."]], p: "Skiftet noen mening underveis?" },
+  { type: "slutt", laert: [
+    ["Filosofi", "Å undersøke livet og virkeligheten med fornuften. Ordet betyr kjærlighet til visdom.", (s) => ({ l: "Du mente at en god venn er til å stole på.", m: "Du mente at en god venn får deg til å le.", a: "Du mente at en god venn sier sannheten." }[s.venn] ?? "Spørsmålet om en god venn.")],
+    ["Eksistensielle spørsmål", "Spørsmål om selve livet, som hvem vi er og hvorfor vi er her.", () => "Hva skjer etter at vi dør?"],
+    ["Begrunnelse", "Uten fasit er det begrunnelsen som avgjør hvor godt svaret er.", () => "Bindersene og tirsdagen."],
+    ["Etikk", "Å tenke over hva som er rett og galt.", () => "Det du grublet på da du så mobilen."],
+    ["Moral", "Det vi faktisk gjør og lever etter.", (s) => ({ l: "Du ga mobilen til sjåføren.", b: "Du tok med mobilen hjem.", i: "Du lot mobilen ligge." }[s.mobil] ?? "Det du gjorde med mobilen.")]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar etikk og moral med mobilen på bussen som eksempel.", ja: "Test deg selv: Lag et nytt eksempel som viser forskjellen på etikk og moral." },
+    kilder: [["Læreboka", "Unibok 8, kapittel 3, s. 105–110"], ["Filosofi", "Store norske leksikon", "https://snl.no/filosofi"], ["Etikk", "Store norske leksikon", "https://snl.no/etikk"], ["Moral", "Store norske leksikon", "https://snl.no/moral"], ["Mobilen, bindersene og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

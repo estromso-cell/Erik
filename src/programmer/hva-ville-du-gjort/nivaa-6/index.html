@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Hva ville du gjort? Nivå 6: Konsekvensetikk: hvordan går det?</title>
+<meta name="description" content="Et spill om filosofi og etikk. Nivå 6: Konsekvensetikk: hvordan går det?">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 6: Konsekvensetikk: hvordan går det?</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Broen din"></svg></footer>
+<template data-tegning="vekt"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const VET = [["v", "Kan vite nå"], ["g", "Må gjette"]];
+const SS = [["s", "Styrke"], ["v", "Svakhet"]];
+
+lagSpill({ nokkel: "gjort6", bilde: "bro", mal: "Jeg kan forklare hva konsekvensetikk er, og bruke den på en situasjon.", lop: [
+  { type: "velg", husk: "lofte", h: "Et løfte", kort: { fra: "En venn", t: "Jeg har det ikke bra. Du må love å ikke si det til noen." }, p: "Du lovet. Nå er du redd for vennen din. Hva gjør du?", valg: [["s", "Sier det til en voksen jeg stoler på"], ["h", "Holder løftet"], ["f", "Spør vennen min om vi kan gå sammen til noen"]],
+    etter: { s: "Du brøt løftet for å hjelpe. Det er å være en god venn.", h: "Løfter er viktige. Men er du redd for en venn, er dette for stort til å bære alene. Da skal du si det til en trygg voksen.", f: "Fint tenkt. Vil ikke vennen din, må du likevel si det til en trygg voksen." } },
+  { type: "tekst", h: "Når et løfte bør brytes", p: ["Er du redd for en venn, eller har du det vanskelig selv? Snakk med en voksen du stoler på, eller ring Alarmtelefonen for barn og unge på <b>116 111</b>. Den er åpen hele døgnet.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva konsekvensetikk er, og bruke den på en situasjon."], knapp: "Hvordan går det?" },
+  { type: "sp", t: "Vennen din fikk hjelp fordi du sa fra.", sp: "Hva ville en konsekvensetiker sagt?", rett: "r", valg: [["r", "Det var rett, for det førte til noe godt"], ["g", "Det var galt, for et løfte er et løfte"], ["m", "Det var rett, for du er modig"]],
+    hint: "Hør på navnet: konsekvens.", ros: "I <b>konsekvensetikken</b> er det <b>resultatet</b> som avgjør om handlingen er god." },
+  { type: "sp", h: "John Stuart Mill", fra: "Engelsk filosof, 1806–1873", t: "Vi må tenke på flertallet, men også forsvare mindretallet.", sp: "Hva kjempet han for?", rett: "k", valg: [["k", "At kvinner skulle få stemme"], ["s", "At bare de rike skulle stemme"], ["f", "At flertallet alltid har rett"]],
+    hint: "Hvem hadde lite makt på hans tid?", ros: "<b>Mill</b> mente at mennesker skal være frie til å forme sine egne liv, også når flertallet mener noe annet." },
+  { type: "sp", h: "Klassefesten", t: "20 vil ha pizza. 5 vil ha suppe. Ingen er allergiske.", sp: "Hva gir størst mulig lykke for flest mulig?", rett: "p", valg: [["p", "Pizza"], ["s", "Suppe"], ["i", "Ingen mat, så er alt likt"]],
+    hint: "Tell hvor mange som blir glade.", ros: "Det heter <b>utilitarisme</b>: Velg det som gir <b>størst mulig lykke for flest mulig</b>. Alle teller likt." },
+  { type: "finn", h: "Hvis du bare teller hoder", p: "Hvilken vektskål veier tyngst?", bilde: "vekt", ros: "Tre mot én. Men se på den som sitter alene i den andre skåla. Hva om det er noe viktig for hen?", steder: [
+    ["Skåla til høyre", 588, 200, 66, true, "Ja, den med flest."],
+    ["Skåla til venstre", 302, 165, 66, false, "Der sitter det bare én. Skåla er oppe."],
+    ["Ugla", 230, 310, 44, false, "Ugla følger med, men sitter ikke på vekta."]] },
+  { type: "flere", husk: "teller", antall: 3, h: "Hvem teller med?", p: "Kommunen vil lage en stor badeplass. Du må tenke på alle som blir berørt, men får bare spørre tre.", valg: [["barn", "Barna i bygda"], ["naboer", "Naboene"], ["dyr", "De som kjenner dyrene i vannet"], ["turister", "Turistene"], ["framtid", "De som tenker på framtida"], ["betaler", "De som betaler"]],
+    etter: (s) => { const t = s.teller ?? []; return (!t.includes("dyr") && !t.includes("framtid") ? "Du spurte mennesker som lever nå. Teller dyrene og de som ikke er født ennå?" : "Du tenkte lenger enn til dem som roper høyest.") + " Svaret i konsekvensetikken avhenger av <b>hvem du tar med</b>."; } },
+  { type: "sp", h: "En vellykket tur?", t: "24 elever hadde det kjempegøy på tur. Én ble mobbet hele dagen.", sp: "Flertallet var glade. Hva får ikke regnestykket med?", rett: "h", valg: [["h", "Hvor vondt det var for den ene"], ["a", "Hvor mye bussen kostet"], ["v", "At været var bra"]],
+    hint: "Tenk på skåla der det bare satt én.", ros: "Når vi bare teller, kan <b>ett menneske bli ofret</b> for de mange. Det er noe av det folk kritiserer mest." },
+  { type: "prove", h: "Kan du spå?", p: "Du vil arrangere en konsert på skolen. Hva kan du vite på forhånd?", linjer: [
+    { t: "Hvor mange stoler det er i salen", rett: "v", valg: VET, hint: "Kan du telle dem i dag?" },
+    { t: "Om folk kommer til å kose seg", rett: "g", valg: VET, hint: "Har det skjedd ennå?" },
+    { t: "Om noen får et minne for livet", rett: "g", valg: VET, hint: "Når får du vite det?" }], ros: "Vi må velge <b>før</b> vi vet hvordan det går. Det gjør konsekvensetikken vanskelig." },
+  { type: "velg", husk: "is", h: "Is til alle", kort: { t: "Noen har knust en rute. Læreren sier: «Får jeg ett navn, får alle andre is.» Klassen vil gi navnet til en som ikke har gjort det." }, p: "24 blir glade. Én får skylda. Hva gjør du?", valg: [["n", "Sier nei"], ["j", "Blir med på det"], ["u", "Sier fra om hva klassen planlegger"]],
+    etter: { n: "Selv om 24 får is? Da teller noe mer enn antallet for deg.", j: "Regnestykket går opp. Hva ville du sagt hvis navnet var ditt?", u: "Da tenkte du på den ene. Da teller noe mer enn antallet for deg." } },
+  { type: "prove", h: "Styrke eller svakhet?", p: "Hva er dette ved konsekvensetikken?", linjer: [
+    { t: "Den får oss til å tenke på hva valgene våre fører til.", rett: "s", valg: SS, hint: "Er det nyttig?" },
+    { t: "Vi kan ikke vite sikkert hvordan det går.", rett: "v", valg: SS, hint: "Husk konserten." },
+    { t: "Noen få kan bli ofret for de mange.", rett: "v", valg: SS, hint: "Husk den ene på turen." }], ros: "Konsekvensetikken spør: <b>Hvem går det ut over, og hvem får det bedre?</b>" },
+  { type: "forklar", svar: [
+    { t: "Konsekvensetikk er at man får en konsekvens når man gjør noe galt.", hint: "Det er straff. Hva ser konsekvensetikken etter?" },
+    { t: "Konsekvensetikk sier at det er resultatet som teller. Utilitarisme er størst mulig lykke for flest mulig.", hint: "Riktig forklart. Nå må du bruke den på noe." },
+    { t: "Konsekvensetikk ser på resultatet av handlingen. Hvis jeg bryter et løfte for å skaffe hjelp til en venn, kan det være rett, fordi vennen får det bedre. Men jeg kan ikke vite sikkert hvordan det går, og noen få kan bli ofret hvis vi bare teller hoder.", rett: true, ros: "Du <b>forklarer</b>, <b>bruker</b> den på et løfte og ser også <b>svakhetene</b>." }] },
+  { type: "snakk", h: "Regnestykket", verktoy: [["Skolen vurderer", "å begynne en time senere om morgenen."], ["Finn", "tre som får det bedre, og tre som får det verre."]], p: "Kan dere regne dere fram til svaret, eller mangler det noe?" },
+  { type: "slutt", laert: [
+    ["Konsekvensetikk", "Resultatet avgjør om en handling er god.", (s) => ({ s: "Du sa det til en voksen du stoler på.", h: "Du ville holde løftet, men fant ut at noen løfter må brytes.", f: "Du ville gå sammen med vennen din til noen." }[s.lofte] ?? "Løftet til vennen din.")],
+    ["Utilitarisme", "Størst mulig lykke for flest mulig. Alle teller likt.", () => "20 pizza og 5 suppe."],
+    ["Mill", "Tenkte på flertallet, men forsvarte også mindretallet.", () => "Kampen for at kvinner skulle få stemme."],
+    ["Styrke", "Tar alvorlig hva valgene våre fører til.", () => "Hvem som blir berørt av badeplassen."],
+    ["Svakhet", "Vi kan ikke spå, og noen få kan bli ofret.", (s) => ({ n: "Du sa nei til isen.", j: "Du ble med på å gi navnet for å få is.", u: "Du sa fra om planen til klassen." }[s.is] ?? "Den ene på turen.")]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si én styrke og én svakhet ved konsekvensetikken.", ja: "Test deg selv: Bruk konsekvensetikken på om skolen skal ha mobilforbud." },
+    kilder: [["Læreboka", "Unibok 8, kapittel 3, s. 132–134"], ["Konsekvensetikk", "Store norske leksikon", "https://snl.no/konsekvensetikk"], ["Utilitarisme", "Store norske leksikon", "https://snl.no/utilitarisme"], ["John Stuart Mill", "Store norske leksikon", "https://snl.no/John_Stuart_Mill"], ["Trenger du noen å snakke med?", "Alarmtelefonen for barn og unge, 116 111", "https://www.116111.no/"], ["Løftet, turen og isen", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

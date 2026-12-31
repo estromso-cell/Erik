@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Hva ville du gjort? Nivå 2: Hvem vil du være?</title>
+<meta name="description" content="Et spill om filosofi og etikk. Nivå 2: Hvem vil du være?">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 2: Hvem vil du være?</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Broen din"></svg></footer>
+<template data-tegning="speil"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const KOPI = [["s", "Velger selv"], ["k", "Følger strømmen"]];
+const STYRE = [["j", "Kan velge"], ["n", "Kan ikke velge"]];
+
+lagSpill({ nokkel: "gjort2", bilde: "bro", mal: "Jeg kan forklare hva Kierkegaard og Sartre mente om å velge selv.", lop: [
+  { type: "skala", husk: "klaer", h: "Foran speilet", p: "Hvor mye tenker du på hva andre synes når du velger klær?", fra: "Ingenting", til: "Hele tiden", trinn: ["Aldri? Heller ikke på første skoledag?", "Litt, altså. Når merker du det mest?", "Midt på. Når er det du som bestemmer, og når er det de andre?", "Ganske mye. Det er du ikke alene om.", "Hele tiden kan være slitsomt. Det er du ikke alene om."] },
+  { type: "tekst", h: "Hvem bestemmer over deg?", p: ["To filosofer brukte livet sitt på det spørsmålet.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva Kierkegaard og Sartre mente om å velge selv."], knapp: "Reis tilbake i tid" },
+  { type: "sp", h: "Norge, år 1900", fra: "En helt vanlig nabo", t: "Kvinner bør ikke stemme ved valg. Det er jo opplagt!", sp: "Hvorfor virket det opplagt for mange da?", rett: "v", valg: [["v", "Nesten alle rundt dem sa det samme"], ["b", "Det var bevist"], ["f", "Kvinner hadde aldri spurt"]],
+    hint: "Hvor får vi mange av meningene våre fra?", ros: "I <b>1913</b> fikk kvinner allmenn stemmerett. Ideer om rett og galt <b>endrer seg</b>. Hvilke av dine meninger vil folk riste på hodet av om 100 år?" },
+  { type: "flere", husk: "former", antall: 3, h: "Det som former deg", p: "Hva har formet deg mest? Velg tre.", valg: [["familie", "Familien"], ["venner", "Venner"], ["interesser", "Interesser"], ["tro", "Tro eller livssyn"], ["stedet", "Stedet jeg bor"], ["nett", "Det jeg ser på nett"]],
+    etter: (s) => (s.former.includes("interesser") ? "Interessene har du kanskje valgt selv. Hva med de to andre?" : "Hvor mange av de tre har du valgt selv?") + " Du er formet av alt dette, men også av <b>valgene du tar</b>." },
+  { type: "velg", husk: "latter", h: "I gangen", kort: { t: "Noen erter en i klassen. Alle rundt deg ler, og de ser på deg." }, p: "Hva er mest ærlig: Hva ville du gjort?", valg: [["l", "Ledd litt, for å slippe unna"], ["t", "Sett ned i gulvet"], ["s", "Sagt at de skal slutte"]],
+    etter: { l: "Ærlig svart. Presset er sterkt. Men ingen kan tvinge deg til å le.", t: "Ærlig svart. Presset er sterkt. Hva tror du den som blir ertet, tenker om stillheten?", s: "Modig. Presset er sterkt, og mange klarer det ikke." } },
+  { type: "finn", h: "Noe stemmer ikke", p: "Se nøye på speilet. Trykk på det som er feil.", bilde: "speil", ros: "Personen er blå, men speilet viser en annen. Slik kan det kjennes når du <b>prøver å være som noen andre</b>.", steder: [
+    ["Speilbildet", 602, 250, 70, true, "Ja, speilbildet har feil genser!"],
+    ["Personen", 330, 270, 78, false, "Personen er som hen skal. Se på det hen ser."],
+    ["Ugla", 190, 310, 44, false, "Ugla er alltid seg selv."],
+    ["Glansen i glasset", 600, 135, 44, false, "Det er bare gjenskinn. Se lenger ned."]] },
+  { type: "sp", h: "Søren Kierkegaard", fra: "Dansk filosof, 1813–1855", t: "Det viktigste i livet er å …", sp: "Hvordan ville han avsluttet setningen?", rett: "s", valg: [["s", "bli seg selv"], ["r", "bli rik"], ["l", "bli likt av alle"]],
+    hint: "Han var kritisk til å være en kopi av alle andre.", ros: "Å leve <b>ekte</b> er å velge selv og ta ansvar for valget, også når det er skummelt eller gjør deg annerledes." },
+  { type: "prove", h: "Ekte eller kopi?", p: "Hva ville Kierkegaard sagt?", linjer: [
+    { t: "«Jeg begynte på kor fordi jeg elsker å synge. De andre synes det er rart.»", rett: "s", valg: KOPI, hint: "Hvem er grunnen til valget?" },
+    { t: "«Jeg sluttet å spille fløyte fordi ingen andre gjør det.»", rett: "k", valg: KOPI, hint: "Hvem er grunnen til valget?" },
+    { t: "«Jeg har de samme skoene som vennene mine, for jeg liker dem faktisk best.»", rett: "s", valg: KOPI, hint: "Må du være annerledes for å velge selv?" }], ros: "Du må ikke være annerledes. Det viktige er at valget er <b>ditt</b>." },
+  { type: "sp", h: "Jean-Paul Sartre", fra: "Fransk filosof, 1905–1980", t: "Vi er dømt til frihet.", sp: "Hva mente han?", rett: "a", valg: [["a", "Vi kan ikke slippe unna å velge"], ["f", "Vi burde sitte i fengsel"], ["g", "Vi kan gjøre alt vi vil uten følger"]],
+    hint: "Kan du la være å velge?", ros: "Fordi vi er <b>frie</b>, er vi også <b>ansvarlige</b>. Vi kan ikke skylde på de andre." },
+  { type: "sp", fra: "Etterpå", t: "Jeg gjorde ingenting galt. Jeg gjorde jo ingenting!", sp: "Hva ville Sartre svart?", rett: "v", valg: [["v", "Å la være å velge er også et valg"], ["r", "Da har du ikke noe ansvar"], ["h", "Bare den som ertet, har valgt"]],
+    hint: "Hva skjedde fordi ingen sa noe?", ros: "Den som tier, har <b>valgt å være taus</b>. Det er en streng tanke, men den gir deg også makt: Du kan velge annerledes neste gang." },
+  { type: "prove", h: "Frihet og ansvar", p: "Hva kan du velge?", linjer: [
+    { t: "Hvor du ble født", rett: "n", valg: STYRE, hint: "Spurte noen deg?" },
+    { t: "Om du sier unnskyld", rett: "j", valg: STYRE, hint: "Hvem bestemmer hva du sier?" },
+    { t: "Hva andre sier til deg", rett: "n", valg: STYRE, hint: "Styrer du munnen deres?" },
+    { t: "Hva du gjør etterpå", rett: "j", valg: STYRE, hint: "Dette var kjernen hos Sartre." }], ros: "Du bestemmer ikke alt som skjer, men ofte hva du gjør videre. Tanken om at vi skaper oss selv gjennom valg, heter <b>eksistensialisme</b>." },
+  { type: "forklar", svar: [
+    { t: "Kierkegaard og Sartre mente at alle bør gjøre som de vil.", hint: "Hva med ansvaret?" },
+    { t: "Kierkegaard mente at det viktigste er å bli seg selv og ikke være en kopi av andre.", hint: "Riktig om Kierkegaard. Hva med Sartre?" },
+    { t: "Kierkegaard mente at vi må velge å bli oss selv og ikke bare følge strømmen. Sartre mente at vi er dømt til frihet. Vi må alltid velge, og har ansvar for det. Hvis jeg ikke sier fra når noen blir ertet, har jeg valgt å tie.", rett: true, ros: "Du har med <b>begge</b> og viser hva det betyr i hverdagen." }] },
+  { type: "snakk", h: "Et valg som var ditt", verktoy: [["Fortell", "om en gang du valgte noe selv, selv om andre gjorde noe annet. Det kan være noe lite."], ["Den andre spør", "«Hva var det verste som kunne skjedd?»"]], p: "Hvorfor er det lettere å velge selv når du er alene?" },
+  { type: "slutt", laert: [
+    ["Ideer endrer seg", "Det som virker opplagt i dag, kan virke rart senere.", () => "Naboen i år 1900."],
+    ["Kierkegaard", "Bli deg selv, og ikke en kopi av andre.", () => "Personen med feil speilbilde."],
+    ["Sartre", "Vi er dømt til frihet og har ansvar for valgene våre.", (s) => ({ l: "Du ville ledd litt i gangen.", t: "Du ville sett ned i gulvet.", s: "Du ville sagt at de skulle slutte." }[s.latter] ?? "Valget i gangen.")],
+    ["Å tie er også et valg", "Den som ikke velger, har likevel valgt.", () => "«Jeg gjorde jo ingenting!»"],
+    ["Eksistensialisme", "Vi skaper oss selv gjennom valgene våre.", (s) => ["Du sa at du aldri tenker på hva andre synes om klærne dine.", "Du sa at du tenker litt på hva andre synes om klærne dine.", "Du satte deg midt på skalaen foran speilet.", "Du sa at du tenker ganske mye på hva andre synes om klærne dine.", "Du sa at du hele tiden tenker på hva andre synes om klærne dine."][s.klaer] ?? "Valget foran speilet."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si med én setning hva Kierkegaard mente, og med én hva Sartre mente.", ja: "Test deg selv: Forklar «dømt til frihet» til en på ti år." },
+    kilder: [["Læreboka", "Unibok 8, kapittel 3, s. 112–117"], ["Søren Kierkegaard", "Store norske leksikon", "https://snl.no/S%C3%B8ren_Kierkegaard"], ["Jean-Paul Sartre", "Store norske leksikon", "https://snl.no/Jean-Paul_Sartre"], ["Eksistensialisme", "Store norske leksikon", "https://snl.no/eksistensialisme"], ["Naboen, gangen og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

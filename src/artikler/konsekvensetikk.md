@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Filosofi og etikk
 del: 6
 tegning: vekt
+nivaa: programmer/hva-ville-du-gjort/nivaa-6/index.html
 mal: "Jeg kan forklare hva konsekvensetikk er, og bruke den på en situasjon."
 ingress: "Er det greit å bryte et løfte hvis alle får det bedre?"
 ---
@@ -55,6 +56,8 @@ En styrke ved konsekvensetikken er at den tar menneskers liv og skjebner på alv
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer at konsekvensetikk vurderer handlinger ut fra deres resultater, at utilitarismen søker mest mulig lykke for flest mulig, og at metoden både hjelper oss å ta ansvar, men kan være vanskelig fordi vi ikke kan forutse alle konsekvenser.
+
+<a class="apne" href="../programmer/hva-ville-du-gjort/nivaa-6/index.html">Spill nivå 6: Konsekvensetikk: hvordan går det?</a>
 
 ## Trenger du å snakke med noen?
 

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Hva ville du gjort? Nivå 7: Etiske dilemmaer</title>
+<meta name="description" content="Et spill om filosofi og etikk. Nivå 7: Etiske dilemmaer.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 7: Etiske dilemmaer</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Broen din"></svg></footer>
+<template data-tegning="dilemma"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const ER = [["j", "Dilemma"], ["n", "Ikke dilemma"]];
+const BRILLE = [["d", "Dyd"], ["p", "Plikt"], ["k", "Konsekvens"]];
+
+lagSpill({ nokkel: "gjort7", bilde: "bro", mal: "Jeg kan forklare hva et etisk dilemma er, og se det med tre etiske briller.", lop: [
+  { type: "velg", husk: "forst", h: "Kvelden før finalen", kort: { fra: "Du er kaptein", t: "Den beste spilleren har sendt stygge meldinger til en på laget. Bare du vet det." }, p: "Sier du det til treneren, mister laget stjernen i finalen. Hva gjør du?", valg: [["s", "Sier det til treneren nå"], ["v", "Venter til etter finalen"], ["p", "Snakker med spilleren først"]],
+    etter: { s: "Raskt valgt. Klarer du å forklare det for laget i morgen?", v: "En dag til. Hvordan blir den dagen for den som får meldingene?", p: "Kanskje det hjelper. Hva gjør du hvis spilleren ler det bort?" } },
+  { type: "tekst", bilde: "dilemma", h: "Her finnes ingen lett vei", p: ["Du skal se på saken en gang til, med tre ulike par briller.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva et etisk dilemma er, og se det med tre etiske briller."], knapp: "Hva er et dilemma?" },
+  { type: "prove", h: "Dilemma eller ikke?", p: "I et <b>dilemma</b> må du velge, og begge valgene koster noe viktig.", linjer: [
+    { t: "Pizza eller taco til middag?", rett: "n", valg: ER, hint: "Hva er det verste som kan skje?" },
+    { t: "To venner trenger deg samtidig, og du rekker bare én.", rett: "j", valg: ER, hint: "Koster begge valgene noe?" },
+    { t: "Skal du si fra om en venn som jukser?", rett: "j", valg: ER, hint: "Hva taper du på hver side?" }], ros: "Et <b>etisk dilemma</b> handler i tillegg om hva som er rett og galt." },
+  { type: "prove", h: "Tre par briller", p: "Hvilke briller stiller hvilket spørsmål?", linjer: [
+    { t: "«Hvordan går det, og for hvem?»", rett: "k", valg: BRILLE, hint: "Hvilke briller ser på resultatet?" },
+    { t: "«Hva er jeg nødt til å gjøre, uansett?»", rett: "p", valg: BRILLE, hint: "Hvilke briller ser på regler?" },
+    { t: "«Hva ville et godt menneske gjort?»", rett: "d", valg: BRILLE, hint: "Hvilke briller ser på personen?" }], ros: "<b>Resultatet, regelen og personen.</b> Nå tar du på ett par om gangen." },
+  { type: "sp", h: "Konsekvens", fra: "Tilbake til laget", t: "Tier du, har laget best sjanse til å vinne. Men meldingene fortsetter.", sp: "Hva ser du etter med disse brillene?", rett: "m", valg: [["m", "Hva som gir minst skade"], ["r", "Hva regelen er"], ["h", "Hvem som er kaptein"]],
+    hint: "Se på hva som skjer etterpå.", ros: "Mange vil si at <b>skaden</b> for den som får meldingene, veier tyngre enn en pokal." },
+  { type: "sp", h: "Plikt", fra: "Tilbake til laget", t: "Tenk om alle kapteiner tidde om mobbing når det var finale.", sp: "Hva sier disse brillene?", rett: "s", valg: [["s", "Du har plikt til å si fra"], ["v", "Si fra bare hvis dere taper"], ["f", "Flertallet på laget bestemmer"]],
+    hint: "Kan du ønske at alle gjorde det?", ros: "For <b>pliktetikken</b> har ikke finalen noe å si. Det er rett å si fra uansett." },
+  { type: "sp", h: "Dyd", fra: "Tilbake til laget", t: "Hva slags kaptein vil du være?", sp: "Hvilken dyd trenger du mest nå?", rett: "m", valg: [["m", "Mot"], ["t", "Tålmodighet"], ["s", "Sparsommelighet"]],
+    hint: "Hva er det skumle her?", ros: "Det krever <b>mot</b> å si fra når det koster noe. Kapteinen er et forbilde for de andre." },
+  { type: "rekke", h: "Slik går du fram", p: "Fem steg gjennom et dilemma. Trykk i riktig rekkefølge.", hint: "Du må forstå saken før du tar på brillene, og velge til slutt.", ledd: ["Hva står på spill?", "Hvem blir berørt?", "Hvilke valg har du?", "Hva sier de tre brillene?", "Hva velger du, og hvorfor?"], ros: "Steg 3 er viktig: Ofte finnes det <b>mer enn to valg</b>." },
+  { type: "prove", h: "En ny sak", p: "Du har fått tak i svarene til prøven. Tre venner gir deg råd. Hvilke briller har de på?", linjer: [
+    { t: "«Vil du være en som jukser?»", rett: "d", valg: BRILLE, hint: "Handler det om hvem du er?" },
+    { t: "«Å jukse er galt, punktum.»", rett: "p", valg: BRILLE, hint: "Bryr personen seg om hvordan det går?" },
+    { t: "«Blir du tatt, får du trøbbel. Og de andre får det urettferdig.»", rett: "k", valg: BRILLE, hint: "Hva tenker personen på?" }], ros: "Her peker alle brillene <b>samme vei</b>. Det gjør de ikke alltid." },
+  { type: "sp", t: "Brillene er uenige i en annen sak. Du venter på at de skal bestemme for deg.", sp: "Hva skjer?", rett: "i", valg: [["i", "Ingenting, du må velge selv"], ["k", "Konsekvens vinner alltid"], ["t", "Du trekker lodd"]],
+    hint: "Briller hjelper deg å se. Kan de gå for deg?", ros: "<b>Teoriene gir deg briller, ikke en ferdig fasit.</b>" },
+  { type: "velg", husk: "sist", h: "Du må velge", kort: { fra: "Kvelden før finalen", t: "Nå har du sett saken med tre par briller. Hva gjør du?" }, p: "Du kan velge det samme som før, eller noe nytt.", valg: [["s", "Sier det til treneren nå"], ["v", "Venter til etter finalen"], ["p", "Går til en annen voksen jeg stoler på"]],
+    etter: { s: "Hva sier du til laget når de spør hvorfor?", v: "Kan du forklare det for den som får meldingene? Mobbing bør stoppes med en gang, og du trenger ikke å stå alene.", p: "Lurt. Når det gjelder mobbing, trenger du ikke å stå alene." } },
+  { type: "skala", husk: "sikker", h: "Hvor sikker er du?", p: "Hvor sikker er du på at du valgte rett?", fra: "Usikker", til: "Helt sikker", trinn: ["Det er helt greit. I et dilemma er det vanlig å kjenne på tvil.", "Litt tvil er et tegn på at du har tenkt.", "Midt på. Hva skulle til for at du ble sikrere?", "Ganske sikker. Hva er det beste argumentet mot deg?", "Helt sikker. Hva er det beste argumentet mot deg?"] },
+  { type: "forklar", svar: [
+    { t: "Et dilemma er et vanskelig valg, for eksempel mellom pizza og taco.", hint: "Koster det noe viktig? Og hvor er brillene?" },
+    { t: "I et etisk dilemma må du velge, og begge valgene koster noe. Det finnes ingen lett løsning.", hint: "Godt forklart. Nå mangler de tre brillene." },
+    { t: "Et etisk dilemma er et valg der begge deler koster noe viktig. Kapteinen kan spørre: Hva gir minst skade? Hva er min plikt? Hva ville et modig menneske gjort? Brillene viser ulike sider, men jeg må velge selv og kunne forklare det.", rett: true, ros: "Du <b>forklarer</b> hva et dilemma er, og bruker <b>alle tre brillene</b>." }] },
+  { type: "snakk", h: "Tre stemmer", verktoy: [["Et dilemma", "Du finner ut at en venn har løyet for å slippe å være med en annen venn."], ["Tre roller", "Én er dyd, én er plikt og én er konsekvens. Gi hvert sitt råd."]], p: "Hvilket råd ville du fulgt?" },
+  { type: "slutt", laert: [
+    ["Etisk dilemma", "Et valg om rett og galt der begge deler koster noe.", () => "Finalen eller den som får meldingene."],
+    ["Konsekvens", "Hva gir minst skade?", () => "Skaden mot pokalen."],
+    ["Plikt", "Hva må jeg gjøre uansett?", () => "Hvis alle kapteiner tidde."],
+    ["Dyd", "Hva ville et godt menneske gjort?", () => "Det krever mot å si fra."],
+    ["Du må velge selv", "Brillene viser mer, men de velger ikke for deg.", (s) => { const F = { s: "si det til treneren", v: "vente til etter finalen", p: "snakke med spilleren først" }, L = { s: "si det til treneren", v: "vente til etter finalen", p: "gå til en annen voksen" }; return F[s.forst] && L[s.sist] ? (s.forst === s.sist && s.sist !== "p" ? `Du ville ${F[s.forst]}, både før og etter brillene.` : `Først ville du ${F[s.forst]}. Til slutt ville du ${L[s.sist]}.`) : "Valget kvelden før finalen."; }]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si de tre spørsmålene brillene stiller.", ja: "Test deg selv: Finn et dilemma i en film eller bok, og se det med alle tre brillene." },
+    kilder: [["Læreboka", "Unibok 8, kapittel 3, s. 135–137"], ["Dilemma", "Store norske leksikon", "https://snl.no/dilemma"], ["Etikk", "Store norske leksikon", "https://snl.no/etikk"], ["Finalen, prøven og rådene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

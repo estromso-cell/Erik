@@ -4,7 +4,7 @@
 2. **Nyreligiøsitet og livssyn**: hovedemnet, artiklene og spillet «På jakt etter svar» er bygget. Presentasjonen gjenstår. Rekkefølgen står lenger ned.
 3. **Kristendom og kulturarv**: hovedemnet, artiklene og spillet «Spor overalt» er bygget. Presentasjonen gjenstår.
 4. **Hellige hus, steder og tekster**: hovedemnet, artiklene og spillet «En god gjest» er bygget. Presentasjonen gjenstår.
-5. **Filosofi og etikk**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+5. **Filosofi og etikk**: hovedemnet, artiklene og spillet «Hva ville du gjort?» er bygget. Presentasjonen gjenstår.
 6. **Mangfold og bærekraft**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
 7. **Høytider og tradisjoner**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
 8. **Identitet og samfunn**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
@@ -157,7 +157,7 @@ Kontrollpunktene står i `src/tema/hellige-hus-steder-og-tekster.md`.
 
 # Hovedemne 5: Filosofi og etikk
 
-Bygger på Unibok 8, kapittel 3. Hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+Bygger på Unibok 8, kapittel 3. Hovedemnet, artiklene og spillet «Hva ville du gjort?» er bygget med de samme ni stegene. Presentasjonen gjenstår.
 
 **Den røde tråden:** Hvordan finner jeg ut hva som er rett når ingen har fasiten?
 

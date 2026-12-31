@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Filosofi og etikk
 del: 9
 tegning: kasse-filosofi-og-etikk
+nivaa: programmer/hva-ville-du-gjort/nivaa-9/index.html
 mal: "Jeg kan bruke det jeg har lært om filosofi og etikk til å drøfte et dilemma fra flere sider og begrunne hva jeg selv mener."
 ingress: "En robot som ser hvem som er ensom. Er det en god idé?"
 ---
@@ -80,6 +81,8 @@ Hva har det sterke svaret som det greie mangler?
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar viser at du kan bruke det du har lært om filosofi og etikk til å drøfte et dilemma fra flere sider og begrunne hva du selv mener. Gå gjerne gjennom [«Kan du dette, har du god kontroll»](tema/filosofi-og-etikk.html#kontroll) til slutt.
+
+<a class="apne" href="../programmer/hva-ville-du-gjort/nivaa-9/index.html">Spill nivå 9: Vis hva du kan</a>
 
 ## Kilder
 
