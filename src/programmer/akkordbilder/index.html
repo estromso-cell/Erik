@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Akkordbilder</title>
+<meta name="description" content="Lær å lese akkordbilder for gitar: hva symbolene betyr, og hvordan du bygger grepet selv.">
+<link rel="stylesheet" href="../../stil.css">
+<link rel="stylesheet" href="../gitar.css">
+<script src="../../skjerm.js" defer></script>
+<script src="../gitar.js" defer></script>
+<script src="akkorder.js" defer></script>
+<script src="akkordbilder.js" defer></script>
+</head>
+<body>
+<div class="lys" aria-hidden="true"><i data-lys="Musikk" class="paa"></i></div>
+<a class="hopp" href="#innhold">Hopp til innholdet</a>
+<header class="topp">
+<nav class="faner" aria-label="Velg steg"><button data-f="sym" aria-pressed="true">Symbolene</button><button data-f="les" aria-pressed="false">Les bildet</button><button data-f="bygg" aria-pressed="false">Bygg grepet</button></nav>
+<a class="nyest" href="../../apper/akkordbilder.html"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 18h56" stroke-width="10"/><path d="M22 18v66M50 18v66M78 18v66M22 50h56M22 82h56"/><circle cx="22" cy="66" r="10" fill="currentColor" stroke="none"/><circle cx="50" cy="66" r="10" fill="currentColor" stroke="none"/><circle cx="78" cy="35" r="10" fill="currentColor" stroke="none"/></svg></span><span><small>Om appen</small><b>Akkordbilder</b></span></a>
+</header>
+<nav class="dokk" aria-label="Snarveier"><time class="klokke" hidden></time>
+<!-- Faget og appene legges inn her når nettsiden bygges -->
+<a class="hjem" href="../../index.html" aria-label="Hjem" title="Hjem"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="3"/></svg></a></nav>
+<main id="innhold">
+<h1 class="skjult">Akkordbilder</h1>
+
+<section id="sym" class="to">
+<div class="flate"><div class="hode"><h2>C-dur</h2><button class="btn" id="symHor">Hør bildet</button></div>
+<svg class="bilde" id="symBilde" role="img" aria-label="Akkordbilde av C-dur. Forklaringene står i listen ved siden av."></svg></div>
+<div class="flate"><div class="hode"><div><h2>Hva betyr tegnene?</h2><p class="tips mus-tips">Hold markøren over bildet eller listen.</p><p class="tips fing-tips">Trykk på bildet eller listen.</p></div><svg id="hand" viewBox="0 0 274 150" width="112" role="img" aria-label="Fingrene: 1 pekefinger, 2 langfinger, 3 ringfinger, 4 lillefinger"><g class="fing" data-finger="1"><rect x="10" y="34" width="56" height="116" rx="28"/><text x="38" y="76">1</text></g><g class="fing" data-finger="2"><rect x="76" y="8" width="56" height="142" rx="28"/><text x="104" y="50">2</text></g><g class="fing" data-finger="3"><rect x="142" y="24" width="56" height="126" rx="28"/><text x="170" y="66">3</text></g><g class="fing" data-finger="4"><rect x="208" y="58" width="56" height="92" rx="28"/><text x="236" y="100">4</text></g></svg></div>
+<ul id="symListe">
+<li data-del="streng"><svg viewBox="0 0 52 44" aria-hidden="true" fill="none" stroke="#857d72" stroke-width="2"><path d="M10 4v36M21 4v36M42 4v36"/><path d="M31.500 4v36" stroke="#a84300" stroke-width="4"/></svg><span><b>Loddrett strek: en streng</b><small>Streng 6 er tykkest og ligger til venstre. Streng 1 er tynnest.</small></span></li>
+<li data-del="sadel"><svg viewBox="0 0 52 44" aria-hidden="true" fill="none" stroke="#857d72" stroke-width="2"><path d="M10 12v28M21 12v28M31.500 12v28M42 12v28"/><path d="M8 11h36" stroke="#1c1b1a" stroke-width="6" stroke-linecap="round"/></svg><span><b>Tykk strek: sadelen</b><small>Her begynner halsen. Du teller båndene nedover herfra.</small></span></li>
+<li data-del="band"><svg viewBox="0 0 52 44" aria-hidden="true" fill="none" stroke="#857d72" stroke-width="2"><path d="M10 4v36M42 4v36"/><path fill="#ffe9d3" d="M10 11h32v22H10z"/></svg><span><b>Rute: et bånd</b><small>Tallet til venstre sier hvilket bånd det er. Fingeren settes inne i ruten.</small></span></li>
+<li data-del="finger"><svg viewBox="0 0 52 44" aria-hidden="true" fill="none" stroke="#857d72" stroke-width="2"><circle cx="26" cy="22" r="16" fill="#1c1b1a" stroke="none"/><text x="26" y="28.500" text-anchor="middle" font-family="Onest" font-size="18" font-weight="650" fill="#fff" stroke="none">2</text></svg><span><b>Prikk med tall: en finger</b><small>Prikken viser hvor du trykker ned strengen. Tallet viser hvilken finger.</small></span></li>
+<li data-del="O"><svg viewBox="0 0 52 44" aria-hidden="true" fill="none" stroke="#857d72" stroke-width="2"><circle cx="26" cy="22" r="11" stroke="#1c1b1a" stroke-width="4"/></svg><span><b>O: åpen streng</b><small>Strengen skal klinge, men du trykker den ikke ned.</small></span></li>
+<li data-del="X"><svg viewBox="0 0 52 44" aria-hidden="true" fill="none" stroke="#857d72" stroke-width="2"><path d="m17 13 18 18M35 13 17 31" stroke="#1c1b1a" stroke-width="4" stroke-linecap="round"/></svg><span><b>✕: mutet streng</b><small>Strengen skal ikke klinge. Ikke slå på den, eller demp den med en finger.</small></span></li>
+</ul></div>
+</section>
+
+<section id="les" class="to" hidden>
+<div class="flate"><div class="hode"><h2 id="lesNavn"></h2><button class="lyd" aria-pressed="true">Lyd på</button></div>
+<svg class="bilde" id="lesBilde" role="img" aria-label="Akkordbildet du skal lese"></svg></div>
+<div class="flate"><p class="dus" id="lesTeller"></p><p id="lesTekst" aria-live="polite"></p>
+<div id="lesValg"></div><p class="svar" id="lesSvar" role="status"></p></div>
+</section>
+
+<section id="bygg" hidden>
+<div class="valgrad"><select id="sett" aria-label="Velg type grep"></select><div id="chips"></div></div>
+<div class="to">
+<div class="flate"><div class="hode"><h2 id="byggNavn"></h2><button class="lyd" aria-pressed="true">Lyd på</button></div>
+<svg class="bilde" id="byggBilde" tabindex="0" role="application" aria-label="Tomt akkordbilde. Piltastene flytter. Tast 1 til 4 for finger, O for åpen streng, X for mutet streng."></svg></div>
+<div class="flate">
+<div class="rad2"><h2>Oppskrift</h2><button class="btn" id="visOppskrift" aria-expanded="true">Skjul</button></div>
+<p class="tips" id="formtips" hidden></p><ul id="oppskrift"></ul><p class="tips" id="utenat" hidden>Bygg grepet slik du husker det.</p>
+<p class="svar" id="byggSvar" role="status"></p>
+<div class="knapper"><button class="btn" id="neste">Neste akkord</button><button class="btn" id="byggHor">Hør grepet</button><button class="btn" id="tom">Tøm</button></div>
+<p class="tips mus-tips">Hold over et punkt og velg, eller tast <kbd>1</kbd>–<kbd>4</kbd>, <kbd>O</kbd>, <kbd>X</kbd>.</p>
+<p class="tips fing-tips">Trykk på et punkt, og velg tegn. Velg det samme en gang til for å fjerne det.</p>
+</div></div>
+</section>
+</main>
+</body>
+</html>

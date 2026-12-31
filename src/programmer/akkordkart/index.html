@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Akkordkart</title>
+<meta name="description" content="Kart over akkordene i alle tonearter i dur og moll, med Nashville-tall. Lag din egen akkordrekke.">
+<link rel="stylesheet" href="../../stil.css">
+<link rel="stylesheet" href="../gitar.css">
+<link rel="stylesheet" href="akkordkart.css">
+<script src="../../skjerm.js" defer></script>
+<script src="../gitar.js" defer></script>
+<script src="akkordkart.js" defer></script>
+</head>
+<body>
+<div class="lys" aria-hidden="true"><i data-lys="Musikk" class="paa"></i></div>
+<a class="hopp" href="#innhold">Hopp til innholdet</a>
+<header class="topp">
+<nav class="faner" aria-label="Velg dur eller moll"><button data-m="dur" aria-pressed="true">Dur</button><button data-m="moll" aria-pressed="false">Moll</button></nav>
+<a class="nyest" href="../../apper/akkordkart.html"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="16" width="80" height="68" rx="12"/><path d="M10 39h80M36 16v68M63 39v45M36 62h54"/><rect class="f" x="36" y="39" width="27" height="23" fill="currentColor" stroke="none"/></svg></span><span><small>Om appen</small><b>Akkordkart</b></span></a>
+</header>
+<nav class="dokk" aria-label="Snarveier"><time class="klokke" hidden></time>
+<!-- Faget og appene legges inn her når nettsiden bygges -->
+<a class="hjem" href="../../index.html" aria-label="Hjem" title="Hjem"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="3"/></svg></a></nav>
+<main id="innhold">
+<h1 class="skjult">Akkordkart</h1>
+
+<section class="flate rekkekort" aria-label="Akkordrekka di">
+<div id="rekke"></div>
+<div class="knapper"><button class="btn hoved" id="spill" disabled>Spill</button><button class="btn" id="tom" disabled>Tøm</button><button class="lyd" aria-pressed="true">Lyd på</button></div>
+</section>
+
+<section class="flate" aria-label="Akkordkart">
+<p id="info" role="status"></p>
+<div class="skyv"><table id="kart"></table></div>
+</section>
+</main>
+</body>
+</html>

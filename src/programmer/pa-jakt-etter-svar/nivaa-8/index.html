@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>På jakt etter svar – nivå 8: Darwin, evolusjon og ordet «teori»</title>
+<meta name="description" content="Et spill om nyreligiøsitet og livssyn. Nivå 8: Darwin, evolusjon og ordet «teori».">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 8: Darwin, evolusjon og ordet «teori»</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Treet ditt"></svg></footer>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const TEORI = [["g", "Gjetning"], ["v", "Vitenskapelig teori"]];
+const SYN = [["k", "Kreasjonist"], ["n", "Naturalist"], ["t", "Troende som sier ja til begge"]];
+
+// Billene: spilleren er fuglen. De som blir igjen, får unger med samme farge.
+const bille = (lys) => `<svg viewBox="0 0 60 44" aria-hidden="true"><path d="M12 14l-7-6M9 24H1M13 33l-6 7M46 14l7-6M49 24h9M45 33l6 7" stroke="#33401f" stroke-width="3" stroke-linecap="round"/><ellipse cx="29" cy="23" rx="20" ry="16" fill="${lys ? "#f6e3b0" : "#6d8a43"}"/><path d="M29 8v30" stroke="#33401f" stroke-opacity=".55" stroke-width="2"/></svg>`;
+const biller = (api, videre) => {
+  const { s, vis, scene, stein, etter, SVAR } = api;
+  const FANGST = 5, RUNDER = 3;
+  let flokk = Array.from({ length: 12 }, (_, n) => n % 2 === 0), runde = 1, spist = 0;
+  const stokk = (a) => a.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+  vis(`<h1>Du er en sulten fugl</h1><p class="stor">Trykk på billene du ser <b>best</b>. Ta fem i hver runde.</p><div class="biller"></div>${SVAR}`);
+  const felt = scene.querySelector(".biller"), svar = scene.querySelector(".svar");
+  const si = () => { svar.innerHTML = `<p>Runde ${runde} av ${RUNDER}: ${spist} av ${FANGST} spist</p>`; };
+  const tegn = () => {
+    flokk = stokk(flokk);
+    felt.innerHTML = flokk.map((lys) => `<button aria-label="${lys ? "Lys" : "Grønn"} bille">${bille(lys)}</button>`).join("");
+    [...felt.children].forEach((b, n) => (b.onclick = () => {
+      b.disabled = true; flokk[n] = null; spist++;
+      if (spist < FANGST) return si();
+      [...felt.children].forEach((x) => (x.onclick = null));
+      const igjen = flokk.filter((x) => x !== null), lyse = igjen.filter(Boolean).length;
+      const unger = Math.round((lyse / igjen.length) * FANGST);
+      flokk = [...igjen, ...Array.from({ length: FANGST }, (_, k) => k < unger)];
+      spist = 0;
+      if (runde < RUNDER) { runde++; tegn(); si(); return; }
+      s.lyse = flokk.filter(Boolean).length; tegn();
+      [...felt.children].forEach((x) => { x.onclick = null; x.tabIndex = -1; });
+      stein();
+      etter(svar, `Du begynte med 6 lyse og 6 grønne. Nå er det <b>${s.lyse} lyse og ${12 - s.lyse} grønne</b>. ${s.lyse < 6 ? "De grønne var vanskeligst å se. De overlevde og fikk unger som lignet dem." : s.lyse > 6 ? "Du tok flest grønne, så de lyse overlevde og fikk unger som lignet dem." : "Du tok omtrent like mange av hver, så det ble ingen forandring."}`, videre);
+    }));
+  };
+  tegn(); si();
+};
+
+lagSpill({ nokkel: "nyrel8", bilde: "tre", mal: "Jeg kan forklare hva et naturalistisk livssyn og evolusjonsteorien er, hva «teori» betyr i vitenskapen, og ulike syn på tro og evolusjon.", lop: [
+  { type: "velg", husk: "bare", kort: { fra: "I friminuttet", t: "Evolusjon er jo bare en teori." }, p: "Hva svarer du?", valg: [["enig", "Enig"], ["uenig", "Uenig"], ["hva", "Hva mener du med «teori»?"]] },
+  { type: "tekst", h: "Ett ord har skapt mye krangel", p: (s) => [(s.bare === "hva" ? "Det er et svært godt spørsmål. " : "Først må vi vite hva ordet betyr. ") + "«Teori» betyr noe helt annet i et laboratorium enn i friminuttet.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva et naturalistisk livssyn og evolusjonsteorien er, hva «teori» betyr i vitenskapen, og ulike syn på tro og evolusjon."], knapp: "Begynn med livssynet" },
+  { type: "sp", h: "Naturalistisk livssyn", t: "Bare naturen finnes.", sp: "Hva tror en naturalist da skjer når vi dør?", rett: "n", valg: [["n", "Kroppen blir en del av naturen"], ["h", "Vi kommer til himmelen"], ["f", "Vi blir født på nytt"]], hint: "Finnes det en sjel som kan leve videre, hvis bare naturen finnes?",
+    ros: "Et <b>naturalistisk livssyn</b> er ikke-religiøst: ingen guder, ånder eller sjel som lever videre. Naturalismen handler om hva som finnes. Humanismen handler mest om hvordan vi bør leve." },
+  { type: "egen", vis: biller },
+  { type: "sp", h: "Darwins store idé", t: "Forskjeller, overlevelse og arv. Over svært lang tid forandrer arten seg.", sp: "Hva kalte Darwin det du nettopp så?", rett: "u", valg: [["u", "Naturlig utvalg"], ["k", "Karma"], ["p", "Planlagt forandring"]], hinter: { k: "Karma handler om at handlinger får følger.", p: "Bestemte billene selv at de skulle bli grønne?" }, hint: "Hvem ble igjen, og hvorfor?",
+    ros: "Ingen bille forandret farge. Det var <b>flokken</b> som forandret seg. Darwin skrev om dette i 1859. I virkeligheten tar det mange flere generasjoner." },
+  { type: "sp", t: "Mennesket kommer fra sjimpansene i dyreparken.", sp: "Stemmer det?", rett: "f", valg: [["f", "Nei, vi har felles forfedre"], ["j", "Ja"], ["i", "Nei, vi er ikke i slekt"]], hint: "Du kommer ikke fra søskenbarnet ditt. Men dere er i slekt.", ros: "Alt liv er i slekt, som <b>greiner på det samme treet</b>. Sjimpansene er mer som søskenbarn." },
+  { type: "prove", h: "Bare en teori?", p: "Hva betyr ordet her?", linjer: [
+    { t: "«Jeg har en teori om hvem som tok sykkelen min.»", rett: "g", valg: TEORI, hint: "Er dette testet av mange?" },
+    { t: "Evolusjonsteorien", rett: "v", valg: TEORI, hint: "Hvor mange har prøvd å vise at den er feil?" },
+    { t: "Teorien om at bakterier og virus kan gjøre oss syke", rett: "v", valg: TEORI, hint: "Hvorfor vasker vi hendene?" },
+    { t: "«Min teori er at det blir pizza i dag.»", rett: "g", valg: TEORI, hint: "Hva bygger hen det på?" }], ros: "I vitenskapen er en <b>teori</b> en grundig testet forklaring på mange observasjoner. En gjetning som skal testes, heter en <b>hypotese</b>." },
+  { type: "sp", t: "Teorier kan endres når noen finner noe nytt.", sp: "Er det en svakhet?", rett: "n", valg: [["n", "Nei, slik retter vitenskapen på seg selv"], ["j", "Ja, da er alt usikkert"]], hint: "Hva er best: å holde fast ved en feil, eller å rette den?", ros: "En teori er noe av det <b>sikreste</b> vitenskapen har." },
+  { type: "prove", h: "Kan man tro på Gud og på evolusjonen?", p: "Tre personer svarer. Hvem er hvem?", linjer: [
+    { t: "«Nei. Gud skapte artene slik de er.»", rett: "k", valg: SYN, hint: "Ordet kommer av det latinske ordet for å skape." },
+    { t: "«Nei. Evolusjonen forklarer livet, så vi trenger ingen gud.»", rett: "n", valg: SYN, hint: "Hvem mener at bare naturen finnes?" },
+    { t: "«Ja. Vitenskapen sier hvordan. Troen handler om hvorfor.»", rett: "t", valg: SYN, hint: "Hvem sier ja?" }], ros: "Ikke alle passer i en av disse tre. Men de viser at det finnes <b>flere svar enn to</b>." },
+  { type: "sp", t: "Kreasjonisten og naturalisten er uenige om nesten alt.", sp: "Men én ting er disse to enige om. Hva?", rett: "v", valg: [["v", "At du må velge"], ["g", "At Gud finnes"], ["d", "At Darwin tok feil"]], hint: "Begge to svarte nei på spørsmålet.", ros: "Den tredje er uenig i selve spørsmålet. <b>Legg merke til det neste gang noen sier at det bare finnes to svar.</b>" },
+  { type: "sp", fra: "Tennessee i USA, 1925", t: "Læreren John Scopes blir dømt.", sp: "Hva hadde han gjort?", rett: "e", valg: [["e", "Undervist i evolusjon"], ["b", "Lest fra Bibelen"], ["s", "Stjålet en bok av Darwin"]], hint: "Hva handler dette nivået om?", ros: "Det var forbudt der den gangen. Spørsmålet om tro og evolusjon har altså havnet i retten." },
+  { type: "forklar", svar: [
+    { t: "Evolusjon er en teori om at vi kommer fra apene. Det er ikke bevist, så man kan velge om man vil tro på det.", hint: "Kommer vi fra apene? Og hva betyr «teori» i vitenskapen?" },
+    { t: "Evolusjonsteorien sier at arter forandrer seg over lang tid ved naturlig utvalg. En teori i vitenskapen er en grundig testet forklaring, ikke en gjetning.", hint: "Godt forklart. Men hva er et naturalistisk livssyn, og hvilke syn finnes på tro og evolusjon?" },
+    { t: "Et naturalistisk livssyn sier at bare naturen finnes. Evolusjonsteorien sier at de som passer best til omgivelsene, oftere overlever og får unger, så arten forandrer seg. En vitenskapelig teori er grundig testet. Kreasjonister mener at Gud skapte artene. Mange troende sier ja til begge deler.", rett: true, ros: "Du har <b>livssynet</b>, <b>teorien</b>, <b>ordet</b> og <b>to syn</b>." }] },
+  { type: "snakk", h: "Svar på setningen", verktoy: [["Den ene", "sier: «Evolusjon er jo bare en teori.»"], ["Den andre", "forklarer forskjellen, uten å gjøre det til en krangel."]], p: "Bytt roller. Hva gjorde det lettere å høre på den andre?" },
+  { type: "slutt", laert: [
+    ["Naturalistisk livssyn", "Bare naturen finnes. Ingen guder, ånder eller sjel som lever videre.", () => "Kroppen blir en del av naturen."],
+    ["Naturlig utvalg", "Små forskjeller, noen overlever lettere, og ungene arver.", (s) => (s.lyse === undefined ? "Billene på bladet." : `Du begynte med 6 lyse biller og endte med ${s.lyse}.`)],
+    ["Felles forfedre", "Alt liv er i slekt. Vi kommer ikke fra apene i dyreparken.", () => "Greiner på det samme treet."],
+    ["Teori", "Til hverdags en gjetning. I vitenskapen en grundig testet forklaring.", (s) => ({ enig: "Du var først enig i at det bare er en teori.", uenig: "Du var først uenig i at det bare er en teori.", hva: "Du spurte med en gang hva «teori» betyr." }[s.bare])],
+    ["Tro og evolusjon", "Noen sier at du må velge. Mange troende sier ja til begge.", () => "«Hvordan» og «hvorfor»."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar billene for deg selv med ordene forskjell, overleve og arve.", ja: "Test deg selv: Hvorfor virker noen medisiner dårligere mot bakterier nå enn før? Bruk naturlig utvalg." },
+    kilder: [["Læreboka", "Unibok 10, kapittel 2, s. 71–73"], ["Charles Darwin", "Store norske leksikon", "https://snl.no/Charles_Darwin"], ["Evolusjon", "Store norske leksikon", "https://snl.no/evolusjon"], ["Kreasjonisme", "Store norske leksikon", "https://snl.no/kreasjonisme"], ["Billene og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

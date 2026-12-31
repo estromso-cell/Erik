@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Akkordvinduet</title>
+<meta name="description" content="Sett fingre på gitarhalsen, og se hva akkorden heter med én gang.">
+<link rel="stylesheet" href="../../stil.css">
+<link rel="stylesheet" href="../gitar.css">
+<link rel="stylesheet" href="akkordvinduet.css">
+<script src="../../skjerm.js" defer></script>
+<script src="../gitar.js" defer></script>
+<script src="../gitarhals.js" defer></script>
+<script src="../akkordnavn.js" defer></script>
+<script src="akkordvinduet.js" defer></script>
+</head>
+<body>
+<div class="lys" aria-hidden="true"><i data-lys="Musikk" class="paa"></i></div>
+<a class="hopp" href="#innhold">Hopp til innholdet</a>
+<header class="topp">
+<div class="faner"><h1 class="appnavn">Akkordvinduet</h1></div>
+<a class="nyest" href="../../apper/akkordvinduet.html"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 34h48M16 50h56M24 66h42" stroke-width="4"/><circle cx="44" cy="46" r="33"/><circle cx="52" cy="50" r="8" fill="currentColor" stroke="none"/><path d="m68 70 22 22" stroke-width="10"/></svg></span><span><small>Om appen</small><b>Akkordvinduet</b></span></a>
+</header>
+<nav class="dokk" aria-label="Snarveier"><time class="klokke" hidden></time>
+<!-- Faget og appene legges inn her når nettsiden bygges -->
+<a class="hjem" href="../../index.html" aria-label="Hjem" title="Hjem"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="3"/></svg></a></nav>
+<main id="innhold">
+<section class="flate">
+<div class="vindu">
+<p id="navn" aria-live="polite"></p>
+<div class="hva"><h2 id="lang"></h2><ul id="toner"></ul><p id="bass"></p></div>
+<div class="styr"><button class="btn hoved" id="hor">Hør grepet</button><button class="btn" id="tom">Tøm</button><button class="btn" id="alle" aria-pressed="false">Vis tonene overalt</button><button class="lyd" aria-pressed="true">Lyd på</button></div>
+</div>
+<div class="skyv"><svg class="brett" id="hals" tabindex="0" role="application" aria-label="Gitarhalsen. Piltastene flytter, Enter setter fingeren. X muter strengen, O åpner den, B legger barre."></svg></div>
+<p class="svar" id="tips"></p>
+</section>
+</main>
+</body>
+</html>

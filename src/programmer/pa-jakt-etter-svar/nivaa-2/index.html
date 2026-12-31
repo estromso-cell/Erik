@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>På jakt etter svar – nivå 2: Verdensbilde og energi</title>
+<meta name="description" content="Et spill om nyreligiøsitet og livssyn. Nivå 2: Verdensbilde og energi.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 2: Verdensbilde og energi</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Treet ditt"></svg></footer>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const KAN = [["u", "Kan undersøkes"], ["t", "Er tro"]];
+const ENERGI = [["n", "Naturfag"], ["r", "Nyreligiøs"]];
+const FORKLARING = [["r", "Nyreligiøs"], ["p", "Psykologisk"]];
+
+lagSpill({ nokkel: "nyrel2", bilde: "tre", mal: "Jeg kan forklare hva et holistisk verdensbilde er, og hva «energi» betyr i nyreligiøsitet og i naturfag.", lop: [
+  { type: "velg", husk: "bier", kort: { t: "Alle biene i Norge forsvinner i natt. Hva merker du?" }, valg: [["ingen", "Ingenting"], ["honning", "Tomt for honning"], ["mye", "Mye mer enn det"]] },
+  { type: "tekst", h: "Du merker det i matpakka", p: (s) => [(s.bier === "mye" ? "Du er på sporet. " : "Det er mer enn du tror. ") + "Biene bestøver blomstene. Uten dem blir det færre epler, bær og andre vekster. Færre bær gir mindre mat til fuglene. <b>Rører du én tråd, dirrer hele nettet.</b>", "Mange nyreligiøse mener at også tanker, stjerner og ånder er med i nettet.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva et holistisk verdensbilde er, og hva «energi» betyr i nyreligiøsitet og i naturfag."], knapp: "Følg tråden" },
+  { type: "sp", t: "Alt er én stor helhet: mennesker, dyr, stjerner og ånder.", sp: "Hva kalles en slik tanke?", rett: "h", valg: [["h", "Holisme"], ["a", "Ateisme"], ["s", "Astronomi"]],
+    hinter: { a: "En ateist tror ikke at det finnes noen gud.", s: "Det er vitenskapen om verdensrommet." }, hint: "Ordet kommer av det greske ordet for «hel».", ros: "<b>Holisme</b> kommer av det greske <i>holos</i>, som betyr hel. Et <b>holistisk verdensbilde</b> ser alt som én helhet." },
+  { type: "sp", fra: "Du sier", t: "Jeg har vondt i magen.", sp: "Hva spør en som tenker holistisk, også om?", rett: "l", valg: [["l", "Hvordan har du det ellers?"], ["b", "Bare hvor det gjør vondt"], ["p", "Hva koster timen?"]],
+    hint: "Holisme handler om hele deg, ikke bare én del.", ros: "En lege kan også spørre om hvordan du har det. Forskjellen er at holismen i nyreligiøsiteten ofte tar med noe <b>åndelig</b>." },
+  { type: "prove", h: "To slags tråder", p: "Noen sammenhenger kan undersøkes. Andre er tro.", linjer: [
+    { t: "Månen og flo og fjære", rett: "u", valg: KAN, hint: "Kan du måle hvor høyt vannet står?" },
+    { t: "Stjernene da du ble født, og hvem du blir venn med", rett: "t", valg: KAN, hint: "Er dette noe forskerne har funnet, eller noe folk tror?" },
+    { t: "Søvnen din og humøret ditt", rett: "u", valg: KAN, hint: "Kan du sammenligne mange dager?" },
+    { t: "Et usynlig åndelig bånd mellom alle som lever", rett: "t", valg: KAN, hint: "Hvordan kunne du målt det?" }],
+    ros: "<b>Se her, dette er viktig:</b> At noe henger sammen i naturen, kan undersøkes. Når det blir usynlig og åndelig, er det tro." },
+  { type: "prove", h: "Ett ord, to betydninger", p: "Hvilken energi er det snakk om?", linjer: [
+    { t: "«Batteriet har 12 prosent igjen.»", rett: "n", valg: ENERGI, hint: "Kan den måles?" },
+    { t: "«Krystallen fyller rommet med god energi.»", rett: "r", valg: ENERGI, hint: "Hva ville måleren vist?" },
+    { t: "«Sjokoladen har 2200 kilojoule.»", rett: "n", valg: ENERGI, hint: "Joule er en måleenhet." },
+    { t: "«Healeren sendte energi gjennom hendene.»", rett: "r", valg: ENERGI, hint: "Er dette noe som er målt?" }],
+    ros: "Ordet er det samme, men betydningen er en annen." },
+  { type: "sp", t: "Energi i naturfag og energi i nyreligiøsitet", sp: "Hva er den viktigste forskjellen?", rett: "m", valg: [["m", "Bare den ene kan måles"], ["g", "Bare den ene er ny"], ["f", "Bare den ene er farlig"]],
+    hint: "Tenk på batteriet og krystallen.", ros: "I naturfag måles energi i <b>joule</b>. I nyreligiøsiteten er energi <b>usynlige krefter</b> som kan være gode eller dårlige, og som ikke kan måles." },
+  { type: "sp", fra: "En venn sier", t: "Hun har så god energi!", sp: "Er vennen din nyreligiøs?", rett: "s", valg: [["s", "Det må jeg spørre om"], ["j", "Ja, hen sa «energi»"], ["n", "Nei, det er naturfag"]],
+    hint: "Folk bruker ord på mange måter.", ros: "De fleste mener bare at hun er fin å være sammen med. <b>Spør hva folk mener, før du bestemmer hva de tror.</b>" },
+  { type: "velg", husk: "rom", h: "Rommet", kort: { t: "Du åpner døra til klasserommet. Alle er stille. Du kjenner i magen at noe er galt." }, p: "Hva er det du kjenner?",
+    valg: [["energi", "Dårlig energi i rommet"], ["fjes", "Ansiktene til folk"], ["vet", "Jeg vet ikke"]],
+    etter: { energi: "Slik ville mange nyreligiøse ha forklart det. To har nettopp kranglet.", fjes: "Slik ville en psykolog ha forklart det. To har nettopp kranglet.", vet: "Det er et ærlig svar. Det viser seg at to har kranglet." } },
+  { type: "prove", h: "To forklaringer på det samme", p: "Hvem ville ha sagt hva?", linjer: [
+    { t: "«Krangelen henger igjen i lufta.»", rett: "r", valg: FORKLARING, hint: "Er det noe usynlig som blir igjen?" },
+    { t: "«Du leste kroppsspråket uten å tenke over det.»", rett: "p", valg: FORKLARING, hint: "Hva er det hjernen gjør her?" },
+    { t: "«Rommet må renses.»", rett: "r", valg: FORKLARING, hint: "Hva er det som skal bort?" }],
+    ros: "Begge prøver å forklare det du kjente. Kan vi finne ut hvem som har best grunnlag?" },
+  { type: "sp", h: "Lag et eksperiment", t: "Er det rommet, eller er det menneskene i det?", sp: "Hvordan kan du prøve det ut?", rett: "e",
+    valg: [["e", "Alle går ut. En som ikke vet noe, går inn"], ["s", "Spør den som kranglet"], ["v", "Stem over det i klassen"]],
+    hinter: { s: "Hen vet jo om krangelen. Du trenger en som ikke vet.", v: "Flertallet kan ta feil." }, hint: "Du trenger en som ikke vet hva som har skjedd.",
+    ros: "<b>Smart.</b> Kjenner hen ingenting i det tomme rommet, tyder det på at det var menneskene du leste. Gjør det med mange, så blir svaret sikrere." },
+  { type: "sp", t: "Det var ingen dårlig energi i rommet.", sp: "Var følelsen din da falsk?", rett: "n", valg: [["n", "Nei, følelsen var ekte"], ["j", "Ja, jeg tok feil"], ["i", "Følelser finnes ikke"]],
+    hint: "Du kjente det jo i magen.", ros: "<b>Det du kjente, var ekte.</b> Spørsmålet er hva som er den beste forklaringen." },
+  { type: "velg", husk: "univers", kort: { t: "Universet gir deg tilbake det du sender ut." }, p: "Hva synes du om den tanken?", valg: [["fin", "Den gir håp"], ["urett", "Den er urettferdig"], ["begge", "Litt av begge"]],
+    etter: { fin: "Det synes mange. Men tenk på en som blir syk. Er det da hens egen skyld?", urett: "Du tenker kanskje på dem som blir syke. Samtidig gir tanken mange mot til å prøve.", begge: "Den kan gi mot til én og skyld til en annen. Det er derfor den er verdt å snakke om." } },
+  { type: "forklar", svar: [
+    { t: "Holisme er at alt har energi. Energi er noe man kjenner, og alle har god eller dårlig energi.", hint: "Her er de to begrepene blandet. Hva betyr holisme? Og hva er energi i naturfag?" },
+    { t: "Et holistisk verdensbilde betyr at alt henger sammen i en helhet: mennesker, dyr, natur og det åndelige.", hint: "Dette er riktig om holisme. Men hva med de to betydningene av energi?" },
+    { t: "Et holistisk verdensbilde ser alt som én helhet, der også det åndelige er med. I nyreligiøsitet er energi usynlige krefter som kan være gode eller dårlige. De kan ikke måles. I naturfag kan energi måles i joule, som i et batteri.", rett: true, ros: "Du har med <b>begge begrepene</b>, og du viser <b>forskjellen</b> med et eksempel." }] },
+  { type: "snakk", h: "Kjenn etter", verktoy: [["Den ene", "forteller om en gang hen kjente stemningen i et rom."], ["Den andre", "gjetter hva hen la merke til: ansikter, stemmer, stillhet?"]], p: "Bytt roller. Hvor mange tegn fant dere?" },
+  { type: "slutt", laert: [
+    ["Holisme", "Tanken om at alt er én helhet. Ingen del kan forstås alene.", () => "Biene og matpakka."],
+    ["Natur eller tro", "Noen sammenhenger kan undersøkes. Andre er usynlige og må tros på.", () => "Månen og flo og fjære mot stjernene og vennskap."],
+    ["Energi i naturfag", "Kan måles, i joule.", () => "Batteriet og sjokoladen."],
+    ["Energi i nyreligiøsitet", "Usynlige krefter, gode eller dårlige. Kan ikke måles.", () => "Krystallen og healeren."],
+    ["Opplevelse og forklaring", "Det du kjenner, kan være ekte, selv om forklaringen er feil.", (s) => ({ energi: "Du forklarte rommet med energi, og prøvde det ut.", fjes: "Du forklarte rommet med ansikter, og prøvde det ut.", vet: "Du visste ikke, og laget et eksperiment." }[s.rom] ?? "Rommet etter krangelen.")]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Lag to setninger med ordet «energi», én fra naturfag og én fra nyreligiøsitet. Forklar forskjellen.", ja: "Test deg selv: Finn en reklame som bruker ordet «energi». Hvilken betydning er det?" },
+    kilder: [["Nyreligiøsitet", "Store norske leksikon", "https://snl.no/nyreligi%C3%B8sitet"],["Energi", "Store norske leksikon", "https://snl.no/energi"], ["Rommet, krangelen og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

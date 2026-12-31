@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Ikke la deg lure – nivå 1: Tro eller vite</title>
+<meta name="description" content="Et spill om kritisk tenkning. Nivå 1: Tro eller vite.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 1: Tro eller vite</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Muren din"></svg></footer>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst og påstander her. Reglene for spillet ligger i ../../krle.js */
+
+const MAL = "Jeg kan forklare forskjellen på å tro og å vite, og hvorfor kritisk tenkning er viktig i møte med slike spørsmål.";
+
+const FORKLAR = [
+  { t: "Å vite er å ha gode grunner som andre kan sjekke. Å tro er å holde noe for sant uten det. Jeg vet at ramadan varer omtrent en måned, for det kan jeg slå opp.",
+    hint: "Dette er et godt svar med et eksempel. Men læringsmålet har to deler. Hva med «hvorfor»?" },
+  { t: "Å vite er når noe er sant. Å tro er når du ikke er helt sikker.",
+    hint: "Dette er tynt. Det mangler eksempel, og mange som tror på Gud, er helt sikre." },
+  { t: "Å vite er å ha gode grunner som andre kan sjekke. Å tro er å holde noe for sant uten det, som at Gud hører bønner. Det er viktig å se forskjellen, for et innlegg kan blande fakta, tro og meninger. Da må jeg finne ut hva som kan sjekkes, før jeg stoler på det.",
+    rett: true, ros: "Dette svarer på hele læringsmålet: Det <b>forklarer</b> forskjellen, gir et <b>eksempel</b> og sier <b>hvorfor</b> det er viktig." },
+];
+
+const LAERT = [
+  ["Å tro", "Du holder noe for sant uten at det er sjekket, eller uten at det kan sjekkes.", (s) => s.forst === "ja" ? `Du trodde på påstanden om hjernen, og du var ${s.sikker} prosent sikker.` : "«Gud hører bønnene våre» kan verken bevises eller motbevises."],
+  ["Å vite", "Du har gode grunner, og andre kan sjekke dem.", () => "At ramadan varer i omtrent en måned, kan alle slå opp."],
+  ["Å mene", "Du synes noe er bra, dårlig, rett eller galt. Du kan gi grunner, men ikke måle det.", () => "«Skolen burde begynne klokka ti.»"],
+  ["Derfor er kritisk tenkning viktig", "Når du ser hva slags påstand det er, vet du hva du skal spørre om. Fakta må sjekkes, meninger må begrunnes, og tro kan du prøve å forstå.", () => "Innlegget om kirken blandet alle tre, så det var lett å svelge alt på en gang."],
+];
+
+const KAN = {
+  nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.",
+  vei: "Se bort fra skjermen og forklar forskjellen på å tro og å vite. Der du stopper opp, er det du må øve på.",
+  ja: "Test deg selv: Finn et eget eksempel på noe du vet, noe du tror og noe du mener. Si også hvorfor forskjellen er viktig.",
+};
+
+// Runde 1: Kan det sjekkes?
+const SJEKK = [
+  { t: "En gullfisk husker bare i tre sekunder.", rett: "ja",
+    hint: "Kunne noen testet en gullfisk?",
+    ros: "Ja, og det er gjort. Gullfisker kan huske i flere måneder. Påstanden er altså <b>feil</b>, men den <b>kan sjekkes</b>. Det er to forskjellige ting." },
+  { t: "Fransk er verdens vakreste språk.", rett: "nei",
+    hint: "Hvordan skulle du målt det? Hvem bestemmer hva som er vakkert?",
+    ros: "Nei. Du kan være enig eller uenig, og du kan gi grunner. Men ingen måling kan avgjøre det." },
+  { t: "Det finnes et liv etter døden.", rett: "nei",
+    hint: "Finnes det en undersøkelse som kunne overbevist alle?",
+    ros: "Nei. Noen er helt overbevist om det, og andre er overbevist om det motsatte. Ingen undersøkelse kan avgjøre hvem som har rett." },
+];
+
+const KASSER = { kan: "Kan sjekkes", tro: "Tro", mening: "Mening" };
+
+// Runde 2: Kan sjekkes, tro eller mening?
+const SORTER = [
+  { t: "Skolen burde begynne klokka ti.", rett: "mening",
+    hint: "Se på ordet «burde». Hva forteller det?",
+    ros: "«Burde» røper det: Noen vil noe. Du kan være uenig, men da må du gi grunner." },
+  { t: "Gud hører bønnene våre.", rett: "tro",
+    hint: "Handler dette om hva noen liker, eller om hvordan de tror verden er?",
+    ros: "Dette er tro. Det sier noe om hvordan verden er, men det kan verken bevises eller motbevises." },
+  { t: "Lynet slår aldri ned to ganger på samme sted.", rett: "kan",
+    hint: "Ikke tenk på om det er sant. Kunne noen undersøkt det?",
+    ros: "Det kan sjekkes, og det er feil. Høye bygninger blir truffet mange ganger i året." },
+  { t: "Ramadan varer i omtrent en måned.", rett: "kan",
+    hint: "Påstanden handler om religion. Men kan du slå den opp?",
+    ros: "Ja, og den stemmer. En påstand <b>om</b> religion er ikke alltid tro. Mye kan slås opp." },
+  { t: "Det er feil å spise dyr.", rett: "mening",
+    hint: "Hva slags ord er «feil» her? Kan det måles?",
+    ros: "Dette er en mening om hva som er rett og galt. Den kan være viktig og godt begrunnet, men den kan ikke måles." },
+];
+
+// Prøven: ett innlegg, tre slags påstander
+const INNLEGG = [
+  { t: "Forskere har bevist at folk som går i kirken, lever lenger.", rett: "kan",
+    hint: "Kunne du funnet ut om forskerne har sagt dette?" },
+  { t: "Derfor burde alle gå i kirken.", rett: "mening", hint: "Hvilket ord viser hva noen ønsker?" },
+  { t: "Gud vil jo at vi skal ha det godt.", rett: "tro", hint: "Kan noen undersøke hva Gud vil?" },
+];
+
+const KILDER = [
+  ["Hjernen", "Universitetet i Basel (engelsk)", "https://www.unibas.ch/en/News-Events/Uni-Nova/Uni-Nova-148/Uni-Nova-148-Fact-check-do-we-only-use-10-percent-of-our-brain-neuroscience.html"],
+  ["Gullfisken", "Live Science (engelsk)", "https://www.livescience.com/goldfish-memory.html"],
+  ["Lynet", "Fox Weather (engelsk)", "https://www.foxweather.com/learn/lightning-strike-same-place-twice-weather-sayings-lore"],
+];
+
+/* Spillet, steg for steg */
+lagSpill({ nokkel: "steg1", forste: "pastand", ny: { forst: null, sikker: 50, grunn: null, sikker2: 50 },
+bygg: ({ s, scene, vis, til, humor, stein, nederst, sporsmal, prove, forklar, slutt }) => {
+const skala = (lagret) => {
+  const inn = scene.querySelector("#hvor"), ut = scene.querySelector("output"), las = scene.querySelector("#las");
+  inn.oninput = () => { ut.textContent = inn.value + " %"; las.disabled = false; };
+  las.onclick = () => lagret(+inn.value);
+};
+const SKALA = `<div class="skala"><output for="hvor">50 %</output><input id="hvor" type="range" min="0" max="100" step="5" value="50" aria-label="Hvor sikker er du, i prosent"><div><span>Bare gjetter</span><span>Helt sikker</span></div></div><button class="videre" id="las" disabled>Lås svaret</button>`;
+
+return {
+  pastand() {
+    vis(`<div class="kort"><p>Vi bruker bare 10 prosent av hjernen.</p></div><div class="valg"><button data-v="ja">Det stemmer</button><button data-v="nei">Det er feil</button></div>`);
+    scene.querySelectorAll(".valg button").forEach((b) => (b.onclick = () => { s.forst = b.dataset.v; til("sikker"); }));
+  },
+  sikker() {
+    vis(`<h1>Hvor sikker er du?</h1><p class="stor">Du svarte «${s.forst === "ja" ? "Det stemmer" : "Det er feil"}». Dra i knappen.</p>${SKALA}`);
+    skala((v) => { s.sikker = v; stein(); til("avslort"); });
+  },
+  avslort() {
+    const trodde = s.forst === "ja";
+    vis(`<h1>${trodde ? "Den lurte deg" : "Du hadde rett"}</h1><p class="stor">${trodde ? `Vi bruker hele hjernen, bare ikke alt på en gang. Du var ${s.sikker} prosent sikker. Mange andre har også trodd på denne.` : `Vi bruker hele hjernen, bare ikke alt på en gang. Du var ${s.sikker} prosent sikker. Men hvordan visste du det?`}</p><p class="stor"><b>Hva bygde du svaret på?</b> Vær ærlig.</p><div class="valg"><button data-v="hort">Noe jeg har hørt</button><button data-v="mage">Magefølelsen</button><button data-v="lest">Noe jeg har lest eller lært</button></div>`);
+    humor(trodde ? "lurer" : "glad");
+    scene.querySelectorAll(".valg button").forEach((b) => (b.onclick = () => { s.grunn = b.dataset.v; stein(); til("verktoy"); }));
+  },
+  verktoy() {
+    const t = {
+      hort: "Å ha hørt noe er ikke det samme som å vite det.",
+      mage: "Magefølelsen kan ha rett. Men den kan ikke vise deg hvorfor.",
+      lest: s.forst === "ja" ? "Da tok kilden din feil. Det skjer." : "Bra. Kan du vise andre hvor du har det fra, er du på god vei til å vite det.",
+    }[s.grunn];
+    vis(`<h1>Du fikk ditt første verktøy</h1><p class="stor">${t}</p><div class="verktoy"><div class="to"><div><b>Tro</b>Du mener at noe er sant, men du har ikke sjekket.</div><div><b>Vite</b>Du har gode grunner, og andre kan sjekke dem.</div></div></div><p class="stor"><b>Målet på dette nivået:</b> Du skal kunne forklare forskjellen på å tro og å vite, og hvorfor det er viktig å tenke kritisk.</p>`);
+    nederst("Prøv verktøyet", () => til("sjekk"));
+  },
+  sjekk() {
+    const siste = s.i === SJEKK.length - 1;
+    sporsmal(SJEKK[s.i], "Kan det sjekkes?", [["ja", "Ja", "Noen kan finne det ut"], ["nei", "Nei", "Ingen kan avgjøre det"]], () => (siste ? til("bedre") : til("sjekk", s.i + 1)));
+  },
+  bedre() {
+    vis(`<h1>Verktøyet ditt ble bedre</h1><p class="stor">Du fant to slags påstander som ikke kan sjekkes. De er ikke dårligere, bare annerledes.</p><div class="verktoy"><div class="to"><div><b>Tro</b>Hvordan noen er overbevist om at verden er.</div><div><b>Mening</b>Hva noen liker, eller synes er rett.</div></div></div><p class="stor">Pass på ordet «tro»: «Jeg <b>tror</b> bussen går åtte» kan du sjekke. «Jeg <b>tror på</b> Gud» er noe annet.</p>`);
+    nederst("Bruk det", () => til("sorter"));
+  },
+  sorter() {
+    const siste = s.i === SORTER.length - 1;
+    sporsmal(SORTER[s.i], "Hva slags påstand er dette?", Object.entries(KASSER), () => (siste ? til("prove") : til("sorter", s.i + 1)));
+  },
+  prove: () => prove({
+    tittel: "Nå må du klare deg selv",
+    tekst: "Du ser dette innlegget på mobilen. Hva slags påstand er hver setning?",
+    linjer: INNLEGG.map((p) => ({ ...p, valg: Object.entries(KASSER) })),
+    ros: "<b>Alle tre.</b> Ett innlegg, tre slags påstander. Når de står tett sammen, er det lett å svelge alt på en gang.",
+    videre: () => til("sikker2"),
+  }),
+  sikker2() {
+    vis(`<h1>Hvor sikker er du på at denne er sann?</h1><p class="stor">«${INNLEGG[0].t}»</p>${SKALA}`);
+    skala((v) => { s.sikker2 = v; stein(); til("speil"); });
+  },
+  speil() {
+    const a = s.sikker, b = s.sikker2;
+    const [h, t] = b >= 60 ? ["Hva bygger du det på?", "Innlegget sier at forskere har bevist det. Men hvilke forskere? Du har ikke sett grunnene ennå."]
+      : b < a ? ["Du lar deg ikke lure så lett", "Du ble mindre sikker enn i starten. Det er ikke fordi du kan mindre. Du merker når grunnene mangler."]
+      : ["Du holder hodet kaldt", "Du har ikke sett grunnene ennå. Da er «jeg vet ikke» et sterkt svar."];
+    vis(`<h1>${h}</h1><div class="soyler"><div><span>Så sikker var du på påstanden om hjernen: ${a} %</span><i style="width:${a}%"></i></div><div><span>Så sikker er du på det forskerne skal ha bevist: ${b} %</span><i style="width:${b}%"></i></div></div><p class="stor">${t}</p><p class="stor">At noe <b>kan</b> sjekkes, betyr ikke at noen <b>har</b> sjekket det.</p>`);
+    nederst("Videre", () => til("forklar"));
+  },
+  forklar: () => forklar(MAL, FORKLAR, () => til("snakk")),
+  snakk() {
+    vis(`<h1>Nå er det din tur til å forklare</h1><p class="stor">Legg fra deg skjermen litt, og snu deg til en i klassen. Si tre setninger, i den rekkefølgen du vil:</p><div class="verktoy"><div class="to"><div><b>Noe du vet</b></div><div><b>Noe du tror</b></div><div><b>Noe du mener</b></div></div></div><p class="stor">Den andre gjetter hvilken som er hvilken, og du forklarer <b>hvorfor</b>. Så bytter dere.</p>`);
+    nederst("Vi har gjort det", () => { stein(); til("slutt"); });
+  },
+  slutt: () => slutt({ mal: MAL, laert: LAERT, kan: KAN, kilder: KILDER }),
+};
+} });
+</script>
+</body>
+</html>

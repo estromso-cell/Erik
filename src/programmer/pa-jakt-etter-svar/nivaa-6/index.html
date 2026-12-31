@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>På jakt etter svar – nivå 6: Nyreligiøsitet i samfunnet</title>
+<meta name="description" content="Et spill om nyreligiøsitet og livssyn. Nivå 6: Nyreligiøsitet i samfunnet.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 6: Nyreligiøsitet i samfunnet</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Treet ditt"></svg></footer>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const SIDE = [["s", "Skeptiker"], ["t", "Tilhenger"]];
+const OPP = [["o", "Opplevelse"], ["f", "Forklaring"]];
+
+lagSpill({ nokkel: "nyrel6", bilde: "tre", mal: "Jeg kan forklare hvem de religiøse spesialistene er, hvordan nyreligiøsitet vises i medier og populærkultur, og hva skeptikere og tilhengere mener.", lop: [
+  { type: "velg", husk: "hvem", kort: { t: "Du har det tungt og trenger et råd. Hvem hører du på?" }, valg: [["voksen", "En voksen jeg kjenner"], ["venn", "En venn"], ["prest", "En prest eller imam"], ["mobil", "En jeg følger på mobilen"]] },
+  { type: "tekst", h: "Hvorfor akkurat den?", p: (s) => [{ voksen: "Du valgte en som kjenner deg.", venn: "Du valgte en som kjenner deg.", prest: "Du valgte en som har utdanning og et fellesskap i ryggen.", mobil: "Du valgte en som mange hører på." }[s.hvem] + " Før var det ofte presten folk spurte. I dag er det mange flere å velge mellom.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hvem de religiøse spesialistene er, hvordan nyreligiøsitet vises i medier og populærkultur, og hva skeptikere og tilhengere mener."], knapp: "Se hvem folk lytter til" },
+  { type: "prove", h: "Hvordan fikk de rollen?", p: "En <b>religiøs spesialist</b> har en særlig rolle i en religion.", linjer: [
+    { t: "En prest", rett: "u", valg: [["u", "Utdanning og fellesskap"], ["f", "Folk følger dem"]], hint: "Hva må til for å bli prest?" },
+    { t: "En healer med egen videokanal", rett: "f", valg: [["u", "Utdanning og fellesskap"], ["f", "Folk følger dem"]], hint: "Hvem har valgt healeren?" },
+    { t: "En imam", rett: "u", valg: [["u", "Utdanning og fellesskap"], ["f", "Folk følger dem"]], hint: "Hvem er det som velger en imam?" },
+    { t: "En influenser som leser stjernene", rett: "f", valg: [["u", "Utdanning og fellesskap"], ["f", "Folk følger dem"]], hint: "Hva er det influenseren lever av?" }], ros: "Slik er det ofte, men ikke alltid." },
+  { type: "sp", fra: "Norge, rundt år 1800", t: "En bondesønn reiser rundt og taler om Gud. Han er ikke prest. Folk strømmer til.", sp: "Hva skjedde med ham?", rett: "f", valg: [["f", "Han havnet i fengsel"], ["b", "Han ble biskop"], ["i", "Ingen brydde seg"]], hint: "Det var forbudt å holde slike møter uten kontroll fra kirken.",
+    ros: "Han het <b>Hans Nielsen Hauge</b> og satt mange år i fengsel. Folk utenfor kirken har altså fått andre til å lytte før også." },
+  { type: "sp", t: "Hun har 400 000 følgere, så hun må ha rett.", sp: "Hva viser følgerne?", rett: "p", valg: [["p", "At hun er populær"], ["r", "At hun har rett"], ["l", "At hun lyver"]], hint: "Kan mange ta feil samtidig?", ros: "<b>Følgere viser at noen er populær. De viser ikke at noen har rett, og heller ikke at noen tar feil.</b>" },
+  { type: "prove", h: "Du møter det uten å lete", p: "Hvilken idé kjenner du igjen?", linjer: [
+    { t: "Alt liv på planeten i Avatar henger sammen.", rett: "h", valg: [["h", "Holisme"], ["n", "Norrøn gud"], ["k", "Karma"]], hint: "Ordet kommer av det greske ordet for «hel»." },
+    { t: "Tor er superhelt hos Marvel.", rett: "n", valg: [["h", "Holisme"], ["n", "Norrøn gud"], ["k", "Karma"]], hint: "Hvem hadde en hammer i den gamle troen i Norden?" },
+    { t: "«Han fikk som fortjent», med en latterfjes-emoji.", rett: "k", valg: [["h", "Holisme"], ["n", "Norrøn gud"], ["k", "Karma"]], hint: "Tanken er at det du gjør, får følger." }], ros: "Slik sprer religiøse ideer seg, også til folk som ikke er religiøse." },
+  { type: "sp", fra: "Nyhetene, 2007 og senere", t: "En prinsesse holder kurs om engler.", sp: "Mye av striden handlet ikke om engler, men om noe annet. Hva?", rett: "t", valg: [["t", "At hun tjente penger som prinsesse"], ["f", "At kursene var for korte"], ["e", "At engler er forbudt"]], hint: "Hva hadde hun som andre kursholdere ikke har?",
+    ros: "I 2022 sluttet prinsesse Märtha Louise å ha offisielle oppdrag for kongehuset, for å skille tydeligere mellom de to rollene." },
+  { type: "prove", h: "Hvem sier hva?", p: "En <b>skeptiker</b> tviler. En <b>tilhenger</b> tror på det.", linjer: [
+    { t: "«Det tåler ikke å bli testet.»", rett: "s", valg: SIDE, hint: "Hvem er det som tviler her?" },
+    { t: "«Ikke alt som er viktig, kan måles.»", rett: "t", valg: SIDE, hint: "Hvem forsvarer noe som ikke kan måles?" },
+    { t: "«Leger og prester får også lønn.»", rett: "t", valg: SIDE, hint: "Dette er svar på kritikk om penger." },
+    { t: "«Syke kan velge bort behandling som virker.»", rett: "s", valg: SIDE, hint: "Hvem er bekymret?" }], ros: "Klarer du å si begge sider slik at de selv ville kjent seg igjen, kjenner du saken godt." },
+  { type: "velg", husk: "side", h: "Hvilket argument er sterkest?", p: "Her finnes det ingen fasit. Etterpå får du høre et svar fra den andre siden.", valg: [["test", "Det tåler ikke å bli testet"], ["maal", "Ikke alt viktig kan måles"], ["penger", "De som selger, tjener på troen"], ["voksne", "Voksne må få bestemme selv"]],
+    etter: { test: "En tilhenger svarer: «Kan du teste om noen er glad i deg?»", maal: "En skeptiker svarer: «Nei, men om noen blir friske, det kan vi måle.»", penger: "En tilhenger svarer: «Leger tar også betalt. Det gjør dem ikke til løgnere.»", voksne: "En skeptiker svarer: «Ja, men da må de få vite sannheten før de velger.»" } },
+  { type: "prove", h: "Hun som gikk til healeren", p: "En dame har mistet mannen sin. Hun går til en healer, gråter og blir hørt.", linjer: [
+    { t: "«Jeg sov godt for første gang på lenge.»", rett: "o", valg: OPP, hint: "Er det noe hun merket, eller en grunn hun gir?" },
+    { t: "«Healeren fikk energien min til å strømme.»", rett: "f", valg: OPP, hint: "Sier hun hva hun kjente, eller hvorfor?" },
+    { t: "«Jeg følte meg lettere.»", rett: "o", valg: OPP, hint: "Er dette noe hun kjente?" }], ros: "<b>En opplevelse kan være ekte selv om forklaringen er feil.</b> Kanskje hjalp det å bli hørt." },
+  { type: "sp", fra: "Damen forteller deg", t: "Healeren hjalp meg da jeg hadde det som verst.", sp: "Du tror ikke på healing. Hvilket svar er både ærlig og vennlig?", rett: "b", valg: [["b", "Så fint at du fikk det bedre. Hva tror du hjalp?"], ["l", "Du har blitt lurt"], ["j", "Da må healing virke på alle"]], hinter: { l: "Da tar du fra henne opplevelsen. Den var jo ekte.", j: "Mener du det? Én opplevelse viser ikke hva som virker på alle." }, hint: "Skill mellom opplevelsen og forklaringen.",
+    ros: "Du tar <b>opplevelsen</b> på alvor og undersøker <b>forklaringen</b>. Slik kan du være uenig uten å gjøre narr." },
+  { type: "forklar", svar: [
+    { t: "Influensere lurer folk til å tro på healing. Skeptikerne har rett, og tilhengerne lar seg lure.", hint: "Her får vi bare høre den ene siden. Ville tilhengerne kjent seg igjen?" },
+    { t: "Religiøse spesialister kan være prester, imamer, healere og influensere. Vi ser nyreligiøsitet i filmer som Avatar og i sosiale medier.", hint: "Godt begynt. Men hva mener skeptikerne og tilhengerne?" },
+    { t: "Prester og imamer får ofte rollen gjennom utdanning og et fellesskap. Healere og influensere får den fordi folk følger dem. Vi møter ideene i filmer som Avatar og i nyheter. Skeptikere sier at det ikke tåler å bli testet. Tilhengere svarer at ikke alt viktig kan måles. En opplevelse kan være ekte selv om forklaringen er feil.", rett: true, ros: "Du har <b>spesialistene</b>, <b>mediene</b> og <b>begge sider</b>." }] },
+  { type: "snakk", h: "Kurset til 1500 kroner", verktoy: [["Den ene", "vil bruke 1500 kroner på et kurs om å snakke med engler."], ["Den andre", "er venn og tviler. Still spørsmål uten å gjøre narr."]], p: "Bytt roller. Hvilket spørsmål fikk deg til å tenke?" },
+  { type: "slutt", laert: [
+    ["Religiøse spesialister", "Noen får rollen gjennom utdanning og fellesskap, andre fordi folk følger dem.", (s) => ({ voksen: "Du ville ha spurt en voksen du kjenner.", venn: "Du ville ha spurt en venn.", prest: "Du ville ha spurt en prest eller imam.", mobil: "Du ville ha hørt på en du følger på mobilen." }[s.hvem])],
+    ["Medier og populærkultur", "Religiøse ideer dukker opp i filmer, nyheter og meldinger.", () => "Avatar, Tor og karma."],
+    ["Skeptikerne", "Det bør kunne testes. Noen tjener på troen, og syke kan bli skadet.", () => "«Det tåler ikke å bli testet.»"],
+    ["Tilhengerne", "Ikke alt viktig kan måles. Voksne må få velge selv.", () => "«Leger og prester får også lønn.»"],
+    ["Opplevelse og forklaring", "Opplevelsen kan være ekte selv om forklaringen er feil.", () => "Damen hos healeren."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si ett argument fra en skeptiker og ett svar fra en tilhenger. Gjør det to ganger.", ja: "Test deg selv: Ta den siden du er mest uenig med. Klarer du å forsvare den i ett minutt?" },
+    kilder: [["Læreboka", "Unibok 10, kapittel 2, s. 62–65"], ["Hans Nielsen Hauge", "Store norske leksikon", "https://snl.no/Hans_Nielsen_Hauge"], ["Joralf Gjerstad", "Store norske leksikon", "https://snl.no/Joralf_Gjerstad"], ["Kunngjøring om prinsesse Märtha Louise", "Kongehuset (på engelsk)", "https://www.royalcourt.no/artikkel.html?tid=216587"], ["Damen hos healeren og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

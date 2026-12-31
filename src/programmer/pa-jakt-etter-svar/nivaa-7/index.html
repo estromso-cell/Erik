@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>På jakt etter svar – nivå 7: Livssyn med og uten religion</title>
+<meta name="description" content="Et spill om nyreligiøsitet og livssyn. Nivå 7: Livssyn med og uten religion.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 7: Livssyn med og uten religion</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Treet ditt"></svg></footer>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const LS = [["r", "Religiøst"], ["i", "Ikke-religiøst"]];
+const HVEM = [["k", "Kristen"], ["h", "Humanist"], ["n", "Nyreligiøs"]];
+const SANT = [["ja", "Stemmer"], ["nei", "Stemmer ikke"]];
+
+lagSpill({ nokkel: "nyrel7", bilde: "tre", mal: "Jeg kan forklare hva et livssyn er, skille mellom religiøse og ikke-religiøse livssyn, og gjøre rede for livssynshumanismen og Human-Etisk Forbund.", lop: [
+  { type: "velg", husk: "bok", kort: { fra: "På bussen", t: "Du finner en lommebok med 2000 kroner. Ingen ser deg." }, p: "Hva gjør du?", valg: [["lever", "Leverer alt"], ["penger", "Tar pengene og leverer resten"], ["ligge", "Lar den ligge"]] },
+  { type: "velg", husk: "grunn", h: "Hvorfor det?", p: "Hva er den viktigste grunnen din?", valg: [["andre", "Jeg tenkte på den som mistet den"], ["tro", "Det er slik jeg tror at Gud vil ha det"], ["tilbake", "Det jeg gjør, kommer tilbake til meg"], ["annet", "Noe annet"]] },
+  { type: "tekst", h: "Nå viste du litt av livssynet ditt", p: ["Et <b>livssyn</b> er tankene dine om de store spørsmålene: Hva er et menneske? Hva er rett og galt? Hva gjør livet verdt å leve?", "Det er som et kompass. Du trenger det når veien deler seg.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva et livssyn er, skille mellom religiøse og ikke-religiøse livssyn, og gjøre rede for livssynshumanismen og Human-Etisk Forbund."], knapp: "Bruk kompasset" },
+  { type: "prove", h: "Tre leverte lommeboka", p: "De gjorde det samme. Hvem kan ha sagt hva?", linjer: [
+    { t: "«Jeg gjør mot andre det jeg vil at de skal gjøre mot meg, slik Jesus sa.»", rett: "k", valg: HVEM, hint: "Hvem er det hen viser til?" },
+    { t: "«Den som mistet den, trenger den. Jeg har ansvar for det jeg gjør.»", rett: "h", valg: HVEM, hint: "Her er mennesker nok som grunn." },
+    { t: "«Universet gir tilbake det jeg sender ut.»", rett: "n", valg: HVEM, hint: "Hvem snakker ofte om universet?" }], ros: "<b>Handlingen er den samme. Det er begrunnelsen som viser livssynet.</b>" },
+  { type: "prove", h: "Med eller uten religion?", p: "Et religiøst livssyn bygger på noe guddommelig eller overnaturlig.", linjer: [
+    { t: "«Gud har en mening med livet mitt.»", rett: "r", valg: LS, hint: "Hvem er det som gir mening her?" },
+    { t: "«Vi har bare hverandre, så vi må ta vare på hverandre.»", rett: "i", valg: LS, hint: "Nevnes det noe overnaturlig?" },
+    { t: "«Jeg følger det som står i Koranen.»", rett: "r", valg: LS, hint: "Hva slags bok er det?" },
+    { t: "«Jeg bruker fornuften når jeg skal finne ut hva som er rett.»", rett: "i", valg: LS, hint: "Hva støtter hen seg på?" }], ros: "Religiøse bruker også fornuften. Forskjellen er om livssynet <b>bygger på</b> noe guddommelig." },
+  { type: "sp", t: "Alle livssyn er religioner.", sp: "Stemmer det?", rett: "n", valg: [["n", "Nei, bare noen av dem"], ["j", "Ja"]], hint: "Tenk på hun som sa: «Vi har bare hverandre.»", ros: "Alle religioner gir et livssyn, men <b>ikke alle livssyn er religioner</b>." },
+  { type: "sp", fra: "En venn sier", t: "Jeg er åndelig, men ikke religiøs.", sp: "Hvor hører hen hjemme?", rett: "m", valg: [["m", "Et sted imellom"], ["r", "Hen er helt sikkert kristen"], ["i", "Hen har ikke noe livssyn"]], hint: "Må alle passe i en av to bokser?", ros: "Det sier mange nyreligiøse. Ikke alle passer i én boks. Spør heller hva hen mener." },
+  { type: "sp", h: "Lyset på graven", t: "To personer tenner hvert sitt lys på en grav.", sp: "Hvordan finner du ut om det er religiøst for dem?", rett: "s", valg: [["s", "Jeg spør hva det betyr for dem"], ["l", "Jeg ser på lyset"], ["g", "Alle som tenner lys, er religiøse"]], hint: "Det ser jo helt likt ut.", ros: "For én er det en bønn. For en annen er det et minne. <b>Forskjellen ligger i hva det betyr.</b>" },
+  { type: "sp", h: "Livssynshumanisme", t: "Det finnes ingen gud. Derfor har livet ingen mening.", sp: "Hva ville en livssynshumanist svart?", rett: "s", valg: [["s", "Meningen skaper vi selv, sammen"], ["e", "Ja, det stemmer"], ["u", "Universet gir oss mening"]], hinter: { e: "Tvert imot. Hvem har ansvaret når ingen gud har det?", u: "Hen tror ikke på noe overnaturlig." }, hint: "Hva setter humanismen i sentrum?",
+    ros: "<b>Livssynshumanister</b> tror ikke på noen gud. De setter mennesket i sentrum: Vi er frie, kan tenke selv og har ansvar." },
+  { type: "sp", t: "«Alle mennesker er født frie og like mye verdt.»", sp: "Hvem kan være enig i det?", rett: "b", valg: [["b", "Både humanister og religiøse"], ["h", "Bare humanister"], ["r", "Bare religiøse"]], hint: "Er det bare én gruppe som bryr seg om andre?", ros: "Menneskerettighetene står sterkt hos humanister. Men det er <b>troen på en gud</b> som skiller dem fra religiøse, ikke omsorgen for andre." },
+  { type: "prove", h: "Human-Etisk Forbund", p: "Forbundet ble stiftet i Norge i 1956. Hva stemmer?", linjer: [
+    { t: "De holder navnefest når et barn er født.", rett: "ja", valg: SANT, hint: "Trenger man en gud for å feire et barn?" },
+    { t: "De holder gudstjeneste hver søndag.", rett: "nei", valg: SANT, hint: "Hva tror de om Gud?" },
+    { t: "De tilbyr konfirmasjon uten religion.", rett: "ja", valg: SANT, hint: "Kanskje kjenner du noen som har valgt det." },
+    { t: "De vil at staten skal behandle alle livssyn likt.", rett: "ja", valg: SANT, hint: "Hva tror du et lite livssynssamfunn ønsker seg?" }], ros: "De tilbyr også vigsel og gravferd. <b>Et livssyn trenger ikke en gud.</b>" },
+  { type: "flere", husk: "viktig", antall: 3, h: "Ditt eget kompass", p: "Hva støtter du deg på når noe er vanskelig? Velg <b>tre</b>. Ingen andre får se det.", valg: [["Familien", "Familien"], ["Venner", "Venner"], ["Fornuften", "Fornuften"], ["Troen min", "Troen min"], ["Magefølelsen", "Magefølelsen"], ["Reglene", "Reglene"], ["Rettferdighet", "Rettferdighet"], ["Naturen", "Naturen"]],
+    etter: (s) => `${s.viktig[0]}, ${s.viktig[1].toLowerCase()} og ${s.viktig[2].toLowerCase()}. Slik ser litt av kompasset ditt ut akkurat nå. Det kan forandre seg.` },
+  { type: "forklar", svar: [
+    { t: "Et livssyn er det samme som en religion. De som ikke tror på Gud, har ikke noe livssyn.", hint: "Tenk på humanisten og lommeboka. Hadde hen ikke noe livssyn?" },
+    { t: "Et livssyn er tanker om de store spørsmålene i livet. Noen er religiøse og bygger på noe guddommelig. Andre er det ikke.", hint: "Dette er riktig. Men hva med livssynshumanismen og Human-Etisk Forbund?" },
+    { t: "Et livssyn er tankene våre om hva et menneske er, og hva som er rett og galt. Et religiøst livssyn bygger på noe guddommelig, og et ikke-religiøst støtter seg på fornuft og ansvar. Livssynshumanister setter mennesket i sentrum. Human-Etisk Forbund samler dem og har blant annet navnefest og konfirmasjon uten religion.", rett: true, ros: "Du forklarer <b>begrepet</b>, viser <b>forskjellen</b> og gir et <b>eksempel</b>." }] },
+  { type: "snakk", h: "Samme handling, ulik grunn", verktoy: [["Sammen", "velger dere en god handling, for eksempel å gi penger til noen som trenger det."], ["Så", "finner dere tre ulike grunner til å gjøre den."]], p: "Hvilket livssyn passer til hver grunn?" },
+  { type: "slutt", laert: [
+    ["Livssyn", "Tankene dine om de store spørsmålene. Det viser seg når du må velge.", (s) => ({ andre: "Grunnen din var den som hadde mistet lommeboka.", tro: "Grunnen din var troen på Gud.", tilbake: "Grunnen din var at det kommer tilbake til deg.", annet: "Du hadde en egen grunn." }[s.grunn] ?? "Lommeboka på bussen.")],
+    ["Religiøst livssyn", "Bygger på noe guddommelig eller overnaturlig.", () => "«Gud har en mening med livet mitt.»"],
+    ["Ikke-religiøst livssyn", "Støtter seg på fornuft, erfaring og ansvar for hverandre.", () => "«Vi har bare hverandre.»"],
+    ["Livssynshumanisme", "Mennesket i sentrum, uten gud. Menneskerettighetene står sterkt.", () => "Meningen skaper vi selv, sammen."],
+    ["Human-Etisk Forbund", "Stiftet i 1956. Seremonier uten religion, og lik behandling av alle livssyn.", () => "Navnefest, konfirmasjon, vigsel og gravferd."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar for deg selv hvorfor en humanist har et livssyn, men ikke en religion.", ja: "Test deg selv: Hvorfor vil folk ha seremonier når de ikke er religiøse? Finn to grunner." },
+    kilder: [["Læreboka", "Unibok 10, kapittel 2, s. 66–71"], ["Livssynshumanisme", "Store norske leksikon", "https://snl.no/livssynshumanisme"], ["Human-Etisk Forbund", "Store norske leksikon", "https://snl.no/Human-Etisk_Forbund"], ["Lommeboka og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

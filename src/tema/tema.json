@@ -1,0 +1,1 @@
+{ "layout": "tema.njk", "permalink": "artikler/tema/{{ page.fileSlug }}.html" }

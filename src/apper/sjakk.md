@@ -1,10 +1,13 @@
 ---
 title: Sjakk
-fag: Matematikk
+fag: Spill
 ikon: sjakk
-rekke: 7
-ingress: Lær å flytte brikkene og spel mot Stockfish.
+rekke: 22
+ingress: Lær sjakk og spill mot Stockfish på nynorsk eller bokmål.
 lenke: ../programmer/sjakk/index.html
+knapp: Åpne sjakk
+slik:
+  - [bok, Lær sjakk, "Prøv sju korte øvelser fra første bondetrekk til sjakkmatt."]
+  - [sjakk, Flytt en brikke, "Trykk på en hvit brikke og deretter på et markert felt."]
+  - [tanke, Be om et hint, "Se hvilket trekk Stockfish foreslår. Hvorfor tror du det er lurt?"]
 ---
-
-Vel «Lær sjakk» for å øve på brettet. I eit parti kan du be om eit hint eller angre eit trekk. Prøv å forklare kvifor du vel eit trekk før du spelar det.
