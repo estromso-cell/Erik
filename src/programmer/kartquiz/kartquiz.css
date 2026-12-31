@@ -8,11 +8,20 @@ body.app{--fag:#ffc917;--paa:#14161a;--morkt:#3a3a3f;--riktig:#1fd35f;display:fl
 .dokk button:hover{background:#5b544a1c}
 .dokk button svg{width:40px}
 
+/* Velg verdensdel */
+.deler{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,20px);margin-top:20px;padding:0;list-style:none}
+.deler .bilde{background:var(--morkt)}
+.deler img{display:block;width:100%;height:auto}
+.deler .kort b{font-size:21px}
+#melding{margin-bottom:14px;padding:14px 22px;border-radius:18px;background:#ffd9d1;font-weight:600}
+
 /* Velg quiz */
 .helt{display:flex;justify-content:space-between;gap:16px;min-height:clamp(200px,30vw,330px);padding:clamp(22px,3.4vw,44px);border-radius:28px 28px 0 0;background:var(--morkt);color:#fff;clip-path:polygon(0 0,100% 0,100% 100%,0 80%);overflow:hidden}
 .helt h1{font-size:clamp(38px,6vw,76px)}
 .helt p{max-width:16em;margin-top:8px;font-size:clamp(17px,1.9vw,22px);line-height:1.4}
-.helt img{flex:none;width:clamp(150px,30vw,330px);height:auto;align-self:start;margin:clamp(-26px,-2vw,-10px) calc(-1*clamp(22px,3.4vw,44px)) 0 0}
+.helt>div{position:relative;z-index:1}
+.helt{position:relative}
+.helt img{position:absolute;right:0;top:0;width:auto;height:94%}
 #liste{margin-top:clamp(4px,1vw,14px)}
 #liste a.rad{padding-left:22px}
 #liste a.rad::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--rekord,#0000)}
@@ -65,6 +74,7 @@ body.app{--fag:#ffc917;--paa:#14161a;--morkt:#3a3a3f;--riktig:#1fd35f;display:fl
 /* Land og hovedsteder: flagget står sammen med navnet */
 #sporsmal.begge{display:grid;gap:4px}
 #sporsmal.begge img{height:clamp(44px,8vh,76px)}
+#sporsmal.lang{font-size:clamp(20px,2.2vw,28px);overflow-wrap:break-word}
 #svar{margin-top:8px;padding:6px 18px;border-radius:18px;background:#fdfcfa;color:var(--blekk);font-weight:600;line-height:1.35;box-shadow:0 6px 16px -6px #000a}
 #svar:empty{visibility:hidden}
 #svar.ja{background:#c9f7d8}#svar.nei{background:#ffd9d1}
@@ -99,6 +109,7 @@ dialog .valg .go{border-color:#0000;background:linear-gradient(#ffffff4d,#0000 6
 #sporsmal img{height:66px;margin:0}
 #sporsmal.begge{grid-auto-flow:column;align-items:center;gap:12px}
 #sporsmal.begge img{height:36px;border-radius:4px}
+#sporsmal.lang{font-size:19px;line-height:1.1;text-align:left}
 }
 @media(max-width:760px){
 #inn,#ut,#helt:disabled{display:none!important}
@@ -114,7 +125,10 @@ body.app{padding-bottom:104px}
 .kart{border-radius:20px}
 .spor{gap:1px;height:8px}
 .helt{margin-inline:-16px;border-radius:0;margin-top:-4px}
+.helt h1{font-size:34px}.helt p{max-width:11em}.helt img{height:78%;top:4%;right:-60px}
+.deler{grid-template-columns:1fr 1fr}.deler .kort b{font-size:17px}
+.spiller #tilStart{display:none}
 }
 /* Lav skjerm: samle tavla på én linje */
 @media(max-height:560px) and (min-width:761px){.app .topp{padding-bottom:8px}.tavle{flex-wrap:nowrap;padding-block:6px}.tavle p{white-space:nowrap}.spor{flex:1;order:1}.antall{order:2}}
-@media(max-width:374px){#sporsmal.begge{font-size:21px;gap:8px}.skilt{height:98px}}
+@media(max-width:374px){#svar{font-size:13.5px;line-height:1.2}#sporsmal.lang{font-size:17px}#sporsmal.begge{font-size:21px;gap:8px}.skilt{height:98px}}

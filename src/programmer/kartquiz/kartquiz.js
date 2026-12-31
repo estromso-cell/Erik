@@ -1,22 +1,31 @@
-// ---- Innholdet. Navnene kan endres her. ----
-const LAND = { AL: "Albania", AD: "Andorra", BY: "Belarus", BE: "Belgia", BA: "Bosnia-Hercegovina", BG: "Bulgaria", DK: "Danmark", EE: "Estland", FI: "Finland", FR: "Frankrike", GR: "Hellas", IE: "Irland", IS: "Island", IT: "Italia", XK: "Kosovo", HR: "Kroatia", CY: "Kypros", LV: "Latvia", LI: "Liechtenstein", LT: "Litauen", LU: "Luxembourg", MT: "Malta", MD: "Moldova", MC: "Monaco", ME: "Montenegro", NL: "Nederland", MK: "Nord-Makedonia", NO: "Norge", PL: "Polen", PT: "Portugal", RO: "Romania", RU: "Russland", SM: "San Marino", RS: "Serbia", SK: "Slovakia", SI: "Slovenia", ES: "Spania", GB: "Storbritannia", CH: "Sveits", SE: "Sverige", CZ: "Tsjekkia", TR: "Tyrkia", DE: "Tyskland", UA: "Ukraina", HU: "Ungarn", VA: "Vatikanstaten", AT: "Østerrike" };
-const NORDEN = { DK: "Danmark", FI: "Finland", FO: "Færøyene", GL: "Grønland", IS: "Island", NO: "Norge", SE: "Sverige", AX: "Åland" };
-const BYER = { AL: "Tirana", AD: "Andorra la Vella", BY: "Minsk", BE: "Brussel", BA: "Sarajevo", BG: "Sofia", DK: "København", EE: "Tallinn", FI: "Helsingfors", FR: "Paris", GR: "Aten", IE: "Dublin", IS: "Reykjavik", IT: "Roma", XK: "Pristina", HR: "Zagreb", CY: "Nikosia", LV: "Riga", LI: "Vaduz", LT: "Vilnius", LU: "Byen Luxembourg", MT: "Valletta", MD: "Chișinău", MC: "Byen Monaco", ME: "Podgorica", NL: "Amsterdam", MK: "Skopje", NO: "Oslo", PL: "Warszawa", PT: "Lisboa", RO: "București", RU: "Moskva", SM: "Byen San Marino", RS: "Beograd", SK: "Bratislava", SI: "Ljubljana", ES: "Madrid", GB: "London", CH: "Bern", SE: "Stockholm", CZ: "Praha", TR: "Ankara", DE: "Berlin", UA: "Kyiv", HU: "Budapest", AT: "Wien" };
-const ELVER = Object.fromEntries(Object.keys(KART.elver).map((e) => [e, e]));
+// Land og hovedsteder står i innhold.js. Her er quizene, kartet og spillereglene.
 
+// ---- Quizene. Hver verdensdel har de samme fire, og Europa har Norden i tillegg. ----
 // flagg: "navn" viser flagget sammen med navnet, "alene" viser bare flagget
-const QUIZER = [
-  { id: "norden", navn: "Norden", tekst: "Fem land og tre områder med selvstyre", type: "land", flagg: "navn", svar: NORDEN, boks: KART.boks.norden,
-    ikon: '<path d="M14 26h72v48H14z"/><path class="f" d="M14 26h20v18H14zM50 26h36v18H50zM14 58h20v16H14zM50 58h36v16H50z"/><path d="M34 26v48M50 26v48M14 44h72M14 58h72"/>' },
-  { id: "land", navn: "Land", tekst: "Alle landene i Europa", type: "land", flagg: "navn", svar: LAND,
-    ikon: '<path class="f" d="M50 12a38 38 0 1 0 0 76 38 38 0 0 0 0-76z"/><path d="M50 12a38 38 0 1 0 0 76 38 38 0 0 0 0-76zM12 50h76M50 12c-24 22-24 54 0 76M50 12c24 22 24 54 0 76"/>' },
-  { id: "hovedsteder", navn: "Hovedsteder", tekst: "Finn byen på kartet", type: "by", flagg: "navn", svar: BYER,
-    ikon: '<path class="f" d="M34 86V34l16-18 16 18v52z"/><path d="M34 86V34l16-18 16 18v52M34 54H14v32h72V54H66M50 44v2M50 60v2M44 86V74h12v12"/>' },
-  { id: "flagg", navn: "Flagg", tekst: "Se flagget, finn landet", type: "land", flagg: "alene", svar: LAND,
-    ikon: '<path d="M22 12v78"/><path class="f" d="M22 18c20-10 34 12 58 0v38c-24 12-38-10-58 0z"/><path d="M22 18c20-10 34 12 58 0v38c-24 12-38-10-58 0"/>' },
-  { id: "elver", navn: "Elver", tekst: "Kjente elver, fra Glomma til Donau", type: "elv", svar: ELVER, boks: [0, 200, 1110, 780],
-    ikon: '<path class="f" d="M36 12c30 18-22 32 4 48 16 10 10 20 0 28h32c12-12 10-28-6-38-20-12 22-22-4-38z"/><path d="M36 12c30 18-22 32 4 48 16 10 10 20 0 28M62 12c26 16-16 26 4 38 16 10 18 26 6 38"/>' },
-];
+const IKON = {
+  norden: '<path d="M14 26h72v48H14z"/><path class="f" d="M14 26h20v18H14zM50 26h36v18H50zM14 58h20v16H14zM50 58h36v16H50z"/><path d="M34 26v48M50 26v48M14 44h72M14 58h72"/>',
+  land: '<path class="f" d="M50 12a38 38 0 1 0 0 76 38 38 0 0 0 0-76z"/><path d="M50 12a38 38 0 1 0 0 76 38 38 0 0 0 0-76zM12 50h76M50 12c-24 22-24 54 0 76M50 12c24 22 24 54 0 76"/>',
+  hovedsteder: '<path class="f" d="M34 86V34l16-18 16 18v52z"/><path d="M34 86V34l16-18 16 18v52M34 54H14v32h72V54H66M50 44v2M50 60v2M44 86V74h12v12"/>',
+  flagg: '<path d="M22 12v78"/><path class="f" d="M22 18c20-10 34 12 58 0v38c-24 12-38-10-58 0z"/><path d="M22 18c20-10 34 12 58 0v38c-24 12-38-10-58 0"/>',
+  elver: '<path class="f" d="M36 12c30 18-22 32 4 48 16 10 10 20 0 28h32c12-12 10-28-6-38-20-12 22-22-4-38z"/><path d="M36 12c30 18-22 32 4 48 16 10 10 20 0 28M62 12c26 16-16 26 4 38 16 10 18 26 6 38"/>',
+};
+// Antall elver, så lista kan vises før kartet er hentet. Elvene selv ligger i kartet.
+const ELVER = { europa: 17, asia: 16, afrika: 10, "nord-amerika": 11, "sor-amerika": 10, oseania: 6 };
+const QUIZER = Object.entries(VERDEN).flatMap(([del, { navn, land }]) => {
+  const landene = Object.fromEntries(Object.entries(land).map(([k, l]) => [k, l[0]]));
+  const byene = Object.fromEntries(Object.entries(land).filter(([, l]) => l[1]).map(([k, l]) => [k, l[1]]));
+  const n = Object.keys(landene).length;
+  // Quizene i Europa har korte adresser fra før, for eksempel #land
+  const id = (q) => (del === "europa" ? q : `${del}-${q}`);
+  const liste = [
+    { slag: "land", navn: "Land", tekst: `${n} land i ${navn}`, type: "land", flagg: "navn", svar: landene },
+    { slag: "hovedsteder", navn: "Hovedsteder", tekst: "Finn byen på kartet", type: "by", flagg: "navn", svar: byene },
+    { slag: "flagg", navn: "Flagg", tekst: "Se flagget, finn landet", type: "land", flagg: "alene", svar: landene },
+    { slag: "elver", navn: "Elver", tekst: "Finn elva på kartet", type: "elv", boks: "elver", antall: ELVER[del] },
+  ];
+  if (del === "europa") liste.unshift({ slag: "norden", navn: "Norden", tekst: "Fem land og tre områder med selvstyre", type: "land", flagg: "navn", svar: NORDEN, boks: "norden" });
+  return liste.map((q) => ({ boks: "land", ...q, id: id(q.slag), del, antall: q.antall ?? Object.keys(q.svar).length }));
+});
 
 // ---- Hjelpere ----
 const $ = (id) => document.getElementById(id);
@@ -46,25 +55,46 @@ const lagre = () => {
   try { localStorage.setItem("kartquiz", JSON.stringify(rekorder)); } catch {}
 };
 
-// ---- Velg quiz ----
-const visListe = () => {
-  $("liste").innerHTML = QUIZER.map((q) => {
-    const maks = makspoeng(Object.keys(q.svar).length);
-    const r = rekorder[q.id];
-    const farge = !r ? "" : `--rekord:${r.poeng >= maks ? "#12a84a" : "#ffc917"}`;
-    const linje = !r ? "" : `<small class="rekord">${r.poeng >= maks ? `Full streak! ${maks} poeng` : `Rekord: ${r.poeng} av ${maks} poeng`}</small>`;
-    return `<li><a class="rad" href="#${q.id}" style="${farge}"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${q.ikon}</svg></span><span><b>${q.navn}</b><small>${q.tekst}</small>${linje}</span></a></li>`;
-  }).join("") + `<li><div class="rad fast"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M50 10c4 20 26 26 26 48a26 26 0 0 1-52 0c0-12 6-20 12-26 1 8 4 12 8 14 2-12 0-24 6-36z"/><path d="M50 10c4 20 26 26 26 48a26 26 0 0 1-52 0c0-12 6-20 12-26 1 8 4 12 8 14 2-12 0-24 6-36z"/></svg></span><span><b>Hold streaken</b><small>Første riktige gir 1 poeng, neste 2, så 3. Bommer du, begynner streaken på nytt. Alt riktig gir makspoeng.</small></span></div></li>`;
+// ---- Velg verdensdel og quiz ----
+const tegnIkon = (d) => `<span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>`;
+const FLAMME = "M50 10c4 20 26 26 26 48a26 26 0 0 1-52 0c0-12 6-20 12-26 1 8 4 12 8 14 2-12 0-24 6-36z";
+const full = (q) => rekorder[q.id]?.poeng >= makspoeng(q.antall);
+const visVerden = () => {
+  $("verdensdeler").innerHTML = Object.entries(VERDEN).map(([del, v]) => {
+    const egne = QUIZER.filter((q) => q.del === del), klart = egne.filter(full).length;
+    return `<li><a class="kort" href="#${del}"><span class="bilde"><img src="kart/${del}.svg" alt="" width="640" height="360"></span><b>${v.navn}</b><small>${klart ? `Full streak i ${klart} av ${egne.length}` : `${egne.length} quizer`}</small></a></li>`;
+  }).join("");
+};
+const visListe = (del) => {
+  $("delnavn").textContent = VERDEN[del].navn;
+  $("delbilde").src = `kart/${del}.svg`;
+  $("liste").innerHTML = QUIZER.filter((q) => q.del === del).map((q) => {
+    const maks = makspoeng(q.antall), r = rekorder[q.id];
+    const farge = !r ? "" : `--rekord:${full(q) ? "#12a84a" : "#ffc917"}`;
+    const linje = !r ? "" : `<small class="rekord">${full(q) ? `Full streak! ${maks} poeng` : `Rekord: ${r.poeng} av ${maks} poeng`}</small>`;
+    return `<li><a class="rad" href="#${q.id}" style="${farge}">${tegnIkon(IKON[q.slag])}<span><b>${q.navn}</b><small>${q.tekst}</small>${linje}</span></a></li>`;
+  }).join("") + `<li><div class="rad fast">${tegnIkon(`<path class="f" d="${FLAMME}"/><path d="${FLAMME}"/>`)}<span><b>Hold streaken</b><small>Første riktige gir 1 poeng, neste 2, så 3. Bommer du, begynner streaken på nytt. Alt riktig gir makspoeng.</small></span></div></li>`;
 };
 
 // ---- Kartet ----
 const svg = $("svg"), lag = $("lag");
-$("resten").setAttribute("d", KART.resten);
-for (const [k, l] of Object.entries(KART.land)) $("land").append(ny("path", { d: l.d, "data-k": k }));
-for (const [k, linjer] of Object.entries(KART.elver)) $("elver").append(ny("path", { d: linjer.map((l) => "M" + l.join("L")).join(""), "data-elv": k }));
+let KART = null, kartNaa = "";
+const hentet = {};
+// Hver verdensdel har sitt eget kart, som hentes første gang det trengs
+const hentKart = (del) => (hentet[del] ??= fetch(`kart/${del}.json`).then((r) => {
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}).catch((feil) => { delete hentet[del]; throw feil; }));
+const leggUtKart = (del) => {
+  if (kartNaa === del) return;
+  kartNaa = del;
+  $("resten").setAttribute("d", KART.resten);
+  $("land").replaceChildren(...Object.entries(KART.land).map(([k, l]) => ny("path", { d: l.d, "data-k": k })));
+  $("elver").replaceChildren(...Object.entries(KART.elver).map(([k, linjer]) => ny("path", { d: linjer.map((l) => "M" + l.join("L")).join(""), "data-elv": k })));
+};
 
 let B = 0, H = 0;           // størrelsen på kartflaten
-let boks = KART.boks.europa; // utsnittet som skal vises
+let boks = [0, 0, 1000, 1000]; // utsnittet som skal vises
 let syn = { z: 1, x: 0, y: 0 }; // zoom og midtpunkt i kartet
 let auto = false;           // sann når appen har zoomet selv
 const ZMAKS = 20;
@@ -178,25 +208,30 @@ const naa = () => koe[nr];
 const erFerdig = () => nr >= koe.length;
 
 const start = (q, bare) => {
+  leggUtKart(q.del);
+  q.svar ??= Object.fromEntries(Object.keys(KART.elver).map((e) => [e, e]));
   quiz = q;
   oving = !!bare;
   koe = stokk(bare ?? Object.keys(q.svar));
   nr = streak = lengst = poeng = 0;
   bommet = [];
   $("slutt").close();
-  $("velg").hidden = true;
+  $("verden").hidden = $("velg").hidden = true;
   $("spill").hidden = false;
   document.body.classList.add("spiller");
   $("navn").hidden = false;
-  $("navn").textContent = $("tittel").textContent = q.navn;
-  document.title = `${q.navn} – Kartquiz`;
+  $("navn").textContent = q.navn;
+  $("tittel").textContent = `${q.navn} i ${VERDEN[q.del].navn}`;
+  $("sluttUt").href = "#" + q.del;
+  $("sluttUt").textContent = "Mer fra " + VERDEN[q.del].navn;
+  document.title = `${q.navn}, ${VERDEN[q.del].navn} – Kartquiz`;
   scrollTo(0, 0);
 
   svg.setAttribute("class", { land: "landkart", by: "bykart", elv: "elvekart" }[q.type]);
   $("elver").style.display = q.type === "elv" ? "" : "none";
   for (const p of $("land").children) {
     const k = p.dataset.k;
-    const med = q.type !== "land" || k in q.svar || (q.svar === LAND && DELER[k]);
+    const med = q.type !== "land" || k in q.svar || delAv(k) in q.svar && q.slag !== "norden";
     p.setAttribute("class", `f${KART.land[k].f} ${med ? "med" : "ute"}`);
   }
   for (const p of $("elver").children) p.setAttribute("class", "");
@@ -225,7 +260,7 @@ const start = (q, bare) => {
   $("maks").textContent = makspoeng(koe.length);
   $("alle").textContent = koe.length;
   $("spor").innerHTML = "<i></i>".repeat(koe.length);
-  boks = q.boks ?? KART.boks.europa;
+  boks = KART.boks[q.boks];
   auto = false;
   sett(midt());
   si("");
@@ -253,6 +288,7 @@ const spor = () => {
     const navn = quiz.flagg === "navn";
     b.alt = navn ? "" : "Hvilket land har dette flagget?";
     $("sporsmal").className = navn ? "begge" : "";
+    $("sporsmal").classList.toggle("lang", navn && quiz.svar[naa()].length > 17);
     $("sporsmal").replaceChildren(b, ...(navn ? [quiz.svar[naa()] + "?"] : []));
   } else {
     $("sporsmal").className = "";
@@ -261,7 +297,7 @@ const spor = () => {
 };
 
 // Småområder som hører til et land når hele Europa spilles
-const DELER = { FO: "DK", GL: "DK", AX: "FI" };
+const delAv = (k) => VERDEN[quiz.del].deler[k];
 const avstand = (m, x, y) => {
   const [px, py] = paaSkjerm(m.p);
   let best = Math.hypot(px - x, py - y);
@@ -280,7 +316,7 @@ const trykkPaa = (x, y, e) => {
   const rekkevidde = finger ? 26 : 16;
   let truffet = document.elementFromPoint(e.clientX, e.clientY)?.dataset?.k;
   if (quiz.type !== "land") truffet = null;
-  else if (!(truffet in quiz.svar)) truffet = DELER[truffet];
+  else if (!(truffet in quiz.svar)) truffet = delAv(truffet);
   const naer = [];
   for (const [k, m] of maal) {
     if (m.ferdig) continue;
@@ -312,8 +348,9 @@ const merkFerdig = (k, slag) => {
   document.querySelector(`[data-elv="${k}"]`)?.setAttribute("class", slag);
   $("spor").children[nr].className = forsok ? "nei" : "ja";
 };
+const landnavn = (k) => VERDEN[quiz.del].land[k][0];
 // Det eleven lærer når svaret er riktig
-const fakta = (k) => (quiz.type === "by" ? `${quiz.svar[k]} er hovedstaden i ${LAND[k]}.` : `${quiz.svar[k]}.`);
+const fakta = (k) => (quiz.type === "by" ? `${quiz.svar[k]} er hovedstaden ${PAA.includes(k) ? "på" : "i"} ${landnavn(k)}.` : `${quiz.svar[k]}.`);
 
 const svarMed = (k) => {
   if (erFerdig()) return;
@@ -358,27 +395,47 @@ const slutt = () => {
   $("sluttTekst").textContent = (alt ? `Alle ${koe.length} uten en eneste feil.` : `Lengste streak: ${lengst} av ${koe.length}.`) + (oving ? " Øving teller ikke på rekorden." : "");
   $("bom").hidden = $("ov").hidden = !bommet.length;
   $("igjen").textContent = oving ? "Spill hele quizen" : "Spill igjen";
-  $("bomliste").replaceChildren(...bommet.map((k) => Object.assign(document.createElement("li"), { textContent: quiz.type === "by" ? `${quiz.svar[k]} (${LAND[k]})` : quiz.svar[k] })));
+  $("bomliste").replaceChildren(...bommet.map((k) => Object.assign(document.createElement("li"), { textContent: quiz.type === "by" ? `${quiz.svar[k]} (${landnavn(k)})` : quiz.svar[k] })));
   // Vent litt, ellers treffer det siste trykket en knapp i resultatet på berøringsskjerm
   const runde = koe;
   setTimeout(() => { if (quiz && runde === koe && !$("slutt").open) $("slutt").showModal(); }, 600);
 };
 $("igjen").onclick = () => start(quiz);
 $("ov").onclick = () => start(quiz, bommet);
-$("slutt").addEventListener("cancel", () => { location.hash = "start"; });
+$("slutt").addEventListener("cancel", () => { location.hash = quiz.del; });
 
 // ---- Hver quiz har egen adresse, så læreren kan lenke rett til den ----
-const gaaTil = () => {
+const gaaTil = async () => {
   if (quiz && !erFerdig()) lagre();
-  const q = QUIZER.find((q) => "#" + q.id === location.hash);
-  if (q) return start(q);
+  const maalet = location.hash.slice(1);
+  const q = QUIZER.find((q) => q.id === maalet);
+  const del = q?.del ?? (maalet in VERDEN ? maalet : "");
+  $("tilDel").hidden = !del;
+  if (del) {
+    $("tilDel").textContent = VERDEN[del].navn;
+    $("tilDel").href = "#" + del;
+  }
+  for (const [id, her] of [["tilStart", !del], ["tilDel", del && !q]]) her ? $(id).setAttribute("aria-current", "page") : $(id).removeAttribute("aria-current");
+  $("melding").hidden = true;
+  if (q) {
+    try {
+      const kart = await hentKart(del);
+      if (location.hash.slice(1) !== maalet) return; // gikk videre mens kartet ble hentet
+      KART = kart;
+      return start(q);
+    } catch {
+      if (location.hash.slice(1) !== maalet) return;
+      $("melding").hidden = false;
+    }
+  }
   quiz = null;
   $("slutt").close();
   $("spill").hidden = $("navn").hidden = true;
-  $("velg").hidden = false;
+  $("velg").hidden = !del;
+  $("verden").hidden = !!del;
   document.body.classList.remove("spiller");
-  document.title = "Kartquiz";
-  visListe();
+  document.title = del ? `${VERDEN[del].navn} – Kartquiz` : "Kartquiz";
+  del ? visListe(del) : visVerden();
   scrollTo(0, 0);
 };
 addEventListener("hashchange", gaaTil);
@@ -386,8 +443,8 @@ addEventListener("pagehide", () => { if (quiz && !erFerdig()) lagre(); });
 gaaTil();
 
 // Fullskjerm, der nettleseren klarer det
-const full = document.querySelector(".full");
+const fullskjerm = document.querySelector(".full");
 if (document.fullscreenEnabled) {
-  full.hidden = false;
-  full.onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => { full.hidden = true; });
+  fullskjerm.hidden = false;
+  fullskjerm.onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => { fullskjerm.hidden = true; });
 }
