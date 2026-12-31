@@ -12,7 +12,7 @@ slikTittel: Tre måter å lage trommer på
 slik:
   - [tromme, "Trommeboks", "Velg taktart, tempo og instrumenter, og bygg en sang med vers og refreng."]
   - [tabell, "Loop", "Trykk inn slagene steg for steg, og form hver lyd."]
-  - [lyd, "808", "Seksten steg der alle lydene lages av maskinen selv."]
+  - [lyd, "808", "Velg 4/4, 3/4 eller 6/8. Maskinen lager alle lydene selv."]
 timen:
   - [hore, "Hodetelefoner", "Greit når flere jobber samtidig."]
   - [gitar, "Spill til", "La beaten gå mens klassen spiller eller synger."]

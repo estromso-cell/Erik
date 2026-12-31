@@ -805,15 +805,25 @@ const APRE={ // own starter patterns, 16 steps
   hiphop:{bd:'x......x..x.....',sd:'....x.......x...',ch:'x.xxx.x.x.xxx.x.',rs:'.......x......x.',ac:'....x.......x...'},
   disco:{bd:'x...x...x...x...',sd:'....x.......x...',oh:'..x...x...x...x.',ch:'x...x...x...x...',cb:'x..x..x...x..x..',ac:'..x...x...x...x.'},
   latin:{bd:'x..x..x...x..x..',cg:'..x..x...x.x..x.',rs:'x..x...x..x.x...',cb:'x.x.xx.x.x.xx.x.',ch:'xxxxxxxxxxxxxxxx'}};
-const an={bpm:112,meter:16,mode:'A',swing:0,acc:.6,vol:.85,sel:0,rec:false,pat:{A:{},B:{}},v:{}};
+const APRE6={ // startmønstre i 6/8: 12 steg, to slag med seks steg i hvert
+  tom:{},
+  ballade:{bd:'x.........x.',sd:'......x.....',ch:'x.x.x.x.x.x.',ac:'x.....x.....'},
+  rock:{bd:'x...x.....x.',sd:'......x.....',ch:'x.x.x.x.x...',oh:'..........x.',ac:'x.....x.....'},
+  hiphop:{bd:'x....x..x...',sd:'......x.....',ch:'x.xxx.x.xxxx',rs:'..........x.',ac:'......x.....'},
+  afro:{bd:'x.....x.....',cb:'x.x.xx.x.x.x',cg:'..x..x..x.xx',rs:'x..x..x..x..'}};
+const ANAVN={tom:'Tomt',elektro:'Elektro',hiphop:'Hiphop',disco:'Disco',latin:'Latin',ballade:'Ballade',rock:'Rock',afro:'Afro'};
+// 6/8 har egne mønstre og eget tempo, så beaten i 4/4 og 3/4 er urørt når man bytter.
+const an={six:false,bpmAlt:60,pat6:null,bpm:112,meter:16,mode:'A',swing:0,acc:.6,vol:.85,sel:0,rec:false,pat:{A:{},B:{}},v:{}};
 AV.forEach(([id,,,d])=>an.v[id]={...d});
 let anSaved=false;try{const o=JSON.parse(localStorage.getItem('trommevenn-analog')||'null');if(o&&o.pat&&o.v){Object.assign(an,o);AV.forEach(([id,,,d])=>an.v[id]={...d,...(o.v[id]||{})});anSaved=true;if(!o.v2){an.rec=false;an.v2=1}}}catch(e){}
 an.v2=1;
 const saveAn=()=>{try{localStorage.setItem('trommevenn-analog',JSON.stringify(an))}catch(e){}};
 const anIds=[...AV.map(a=>a[0]),'ac'];
-function anFit(){for(const P of ['A','B']){an.pat[P]=an.pat[P]||{};for(const id of anIds){const s=(an.pat[P][id]||[]).slice(0,16);while(s.length<16)s.push(0);an.pat[P][id]=s}}}
-function anPreset(name,P){const pr=APRE[name]||{};an.pat[P]={};for(const id of anIds)an.pat[P][id]=[...(pr[id]||'.'.repeat(16))].map(c=>c==='x'?1:0)}
-if(!anSaved){anPreset('elektro','A');anPreset('elektro','B');an.pat.B.oh=[...'..x...x...x...x.'].map(c=>c==='x'?1:0);an.pat.B.cp=[...'....x.......x.xx'].map(c=>c==='x'?1:0)}
+const anP=()=>an.six?an.pat6:an.pat,anPre=()=>an.six?APRE6:APRE;
+function anFit(){for(const P of ['A','B']){anP()[P]=anP()[P]||{};for(const id of anIds){const s=(anP()[P][id]||[]).slice(0,16);while(s.length<16)s.push(0);anP()[P][id]=s}}}
+function anPreset(name,P){const pr=anPre()[name]||{};anP()[P]={};for(const id of anIds)anP()[P][id]=[...(pr[id]||'').padEnd(16,'.')].map(c=>c==='x'?1:0)}
+if(!anSaved){anPreset('elektro','A');anPreset('elektro','B');anP().B.oh=[...'..x...x...x...x.'].map(c=>c==='x'?1:0);anP().B.cp=[...'....x.......x.xx'].map(c=>c==='x'?1:0)}
+if(!an.pat6){const f=an.six;an.six=true;an.pat6={A:{},B:{}};anPreset('ballade','A');anPreset('rock','B');an.six=f}
 anFit();
 
 // synthesis
@@ -852,15 +862,15 @@ function anVoice(id,t,vel){
 
 // sequencer
 let ap=null,apSched=null,apShown=-1;
-const anSd=()=>60/an.bpm/4;
-function anTime(n){const sd=anSd();return ap.t0+n*sd+(n%2?an.swing*sd*.66:0)}
+const anSd=()=>60/an.bpm/(an.six?6:4);
+function anTime(n){const sd=anSd();return ap.t0+n*sd+(n%2&&!an.six?an.swing*sd*.66:0)}
 function anPatFor(n){const bar=Math.floor(n/an.meter);return an.mode==='AB'?(bar%2?'B':'A'):an.mode}
 async function anPlay(){await initAudio();anAudio();ap={t0:ctx.currentTime+.08,step:0,q:[],skip:new Set()};body.classList.add('apon');apSched=every(anTick);requestAnimationFrame(anDraw)}
 function anStop(){never(apSched);apSched=null;ap=null;body.classList.remove('apon');apShown=-1;document.querySelectorAll('.ak.ph').forEach(e=>e.classList.remove('ph'));$('apat').dataset.now=''}
 function anTick(){
   if(!ap)return;const now=ctx.currentTime;
   for(let g=0;g<64;g++){const t=anTime(ap.step);if(t>=now+.1)break;
-    if(t>=now-.01){const st=ap.step%an.meter,P=an.pat[anPatFor(ap.step)],acc=P.ac[st]?1+an.acc*.8:1;
+    if(t>=now-.01){const st=ap.step%an.meter,P=anP()[anPatFor(ap.step)],acc=P.ac[st]?1+an.acc*.8:1;
       for(const [id] of AV)if(P[id][st]&&!ap.skip.delete(id+':'+ap.step))anVoice(id,t,acc*.8);
       ap.q.push({t,st,P:anPatFor(ap.step)});if(ap.q.length>64)ap.q.shift()}
     ap.step++}
@@ -875,13 +885,15 @@ function setAnBpm(v){const old=ap?anSd():0;an.bpm=Math.max(40,Math.min(240,Math.
 let anKnobs=[],tempoKnob=null,anGlobal=[];
 const editPat=()=>an.mode==='AB'?(an.edit||'A'):an.mode;
 function renderAn(){
-  const P=an.pat[editPat()],sel=anIds[an.sel],row=P[sel];
+  const P=anP()[editPat()],sel=anIds[an.sel],row=P[sel];
   $('abpm').textContent=an.bpm;
   $('apat').innerHTML=[['A','A'],['B','B'],['AB','A+B']].map(([k,n])=>`<label><input type="radio" name="am" value="${k}"${k===an.mode?' checked':''}>${n}</label>`).join('');
   $('aedit').hidden=an.mode!=='AB';$('aedit').innerHTML=['A','B'].map(k=>`<label><input type="radio" name="ae" value="${k}"${k===editPat()?' checked':''}>Rediger ${k}</label>`).join('');
-  $('ameter').innerHTML=[[16,'4/4'],[12,'3/4']].map(([k,n])=>`<label><input type="radio" name="amt" value="${k}"${k===an.meter?' checked':''}>${n}</label>`).join('');
+  $('apreset').innerHTML='<option value="">Velg startmønster</option>'+Object.keys(anPre()).map(k=>`<option value="${k}">${ANAVN[k]}</option>`).join('');
+  $('akeys').classList.toggle('seks',an.six);$('asteg').textContent=an.meter;$('ataktnote').hidden=!an.six;
+  $('ameter').innerHTML=[[16,'4/4'],[12,'3/4'],['6/8','6/8']].map(([k,n])=>`<label><input type="radio" name="amt" value="${k}"${k===(an.six?'6/8':an.meter)?' checked':''}>${n}</label>`).join('');
   $('avoices').innerHTML=[...AV.map(([id,n,s],i)=>`<button class="av${i===an.sel?' sel':''}" data-i="${i}"><b>${s}</b><span>${n.replace('tromme','')}</span></button>`),`<button class="av acc${an.sel===AV.length?' sel':''}" data-i="${AV.length}"><b>AC</b><span>Aksent</span></button>`].join('');
-  $('akeys').innerHTML=Array.from({length:16},(_,i)=>`<button class="ak${row[i]?' on':''}${i>=an.meter?' off':''}" data-k="${i}" style="--k:${ACOL[i]}" aria-label="Steg ${i+1}" aria-pressed="${!!row[i]}"${i>=an.meter?' disabled':''}><i></i><span>${i+1}</span></button>`).join('');
+  $('akeys').innerHTML=Array.from({length:an.six?12:16},(_,i)=>`<button class="ak${row[i]?' on':''}${i>=an.meter?' off':''}" data-k="${i}" style="--k:${ACOL[an.six?(i<6?0:8):i]}" aria-label="Steg ${i+1}" aria-pressed="${!!row[i]}"${i>=an.meter?' disabled':''}><i></i><span>${an.six?(i%2?'og':i/2+1):i+1}</span></button>`).join('');
   $('aname').textContent=sel==='ac'?'Aksent':AV[an.sel][1];
   const vk=$('avk');vk.hidden=sel==='ac';$('aacchint').hidden=sel!=='ac';
   if(!anKnobs.length){vk.innerHTML='<div class="kw"></div>'.repeat(4);
@@ -894,8 +906,9 @@ function renderAn(){
       knob(g.children[2],{label:'Aksent',min:0,max:1,def:.6,fmt:pct,get:()=>an.acc,set:v=>{an.acc=v;saveAn()}}),
       knob(g.children[3],{label:'Volum',min:0,max:1,def:.85,fmt:pct,get:()=>an.vol,set:v=>{an.vol=v;if(anBus)anBus.gain.value=v;saveAn()}})]}
   else anGlobal.forEach(k=>k.refresh());
+  $('aglob').children[1].hidden=an.six;
 }
-$('akeys').onclick=e=>{const k=e.target.closest('.ak');if(!k||k.disabled)return;const i=+k.dataset.k,row=an.pat[editPat()][anIds[an.sel]];row[i]=row[i]?0:1;
+$('akeys').onclick=e=>{const k=e.target.closest('.ak');if(!k||k.disabled)return;const i=+k.dataset.k,row=anP()[editPat()][anIds[an.sel]];row[i]=row[i]?0:1;
   k.classList.toggle('on',!!row[i]);k.setAttribute('aria-pressed',!!row[i]);saveAn()};
 // the sound selector only selects: it never adds hits. A preview plays only while stopped.
 $('avoices').onclick=async e=>{const b=e.target.closest('.av');if(!b)return;const i=+b.dataset.i,id=anIds[i];
@@ -903,11 +916,11 @@ $('avoices').onclick=async e=>{const b=e.target.closest('.av');if(!b)return;cons
   if(!ap&&id!=='ac'){await initAudio();anAudio();anVoice(id,ctx.currentTime+.005,.85)}};
 $('apat').onchange=e=>{an.mode=e.target.value;saveAn();renderAn()};
 $('aedit').onchange=e=>{an.edit=e.target.value;saveAn();renderAn()};
-$('ameter').onchange=e=>{an.meter=+e.target.value;saveAn();renderAn();if(ap){ap.t0=ctx.currentTime+.05;ap.step=0}};
+$('ameter').onchange=e=>{const six=e.target.value==='6/8';if(six!==an.six)[an.bpm,an.bpmAlt]=[an.bpmAlt,an.bpm];an.six=six;an.meter=six?12:+e.target.value;saveAn();renderAn();if(ap){ap.t0=ctx.currentTime+.05;ap.step=0;ap.q=[];ap.skip.clear()}};
 $('apreset').onchange=e=>{const v=e.target.value;if(!v)return;anPreset(v,editPat());anFit();saveAn();renderAn();e.target.value=''};
 const heardPats=()=>an.mode==='AB'?['A','B']:[editPat()];
-$('aclear').onclick=()=>{for(const P of heardPats())for(const id of anIds)an.pat[P][id].fill(0);if(ap)ap.skip.clear();saveAn();renderAn()};
-$('aclr1').onclick=()=>{const id=anIds[an.sel];for(const P of heardPats())an.pat[P][id].fill(0);if(ap)ap.skip.clear();saveAn();renderAn()};
+$('aclear').onclick=()=>{for(const P of heardPats())for(const id of anIds)anP()[P][id].fill(0);if(ap)ap.skip.clear();saveAn();renderAn()};
+$('aclr1').onclick=()=>{const id=anIds[an.sel];for(const P of heardPats())anP()[P][id].fill(0);if(ap)ap.skip.clear();saveAn();renderAn()};
 $('atap').onclick=(()=>{let taps=[];return()=>{const t=performance.now();if(taps.length&&t-taps[taps.length-1]>2000)taps=[];taps.push(t);if(taps.length>5)taps.shift();if(taps.length>=2)setAnBpm(60000/((taps[taps.length-1]-taps[0])/(taps.length-1)))}})();
 $('ago').onclick=()=>{ap?anStop():anPlay()};
 for(const [id,d] of [['aslow',-1],['afast',1]]){const el=$(id);let tm=null,iv=null;const end=()=>{clearTimeout(tm);clearInterval(iv);tm=iv=null};

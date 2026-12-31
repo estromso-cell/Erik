@@ -117,7 +117,7 @@ input[type=checkbox]{accent-color:#1c1b1a}
 .av.sel{background:var(--glans),var(--fag);color:var(--paa);box-shadow:var(--knapp)}.av.sel span{color:inherit}
 .avbox{padding:16px 8px;border-radius:20px;background:#5b544a12}.avbox h3{margin:0 10px;font-size:22px}
 #avk{grid-template-columns:repeat(4,1fr);gap:4px}#aacchint{margin:10px;font-size:15px}
-#akeys{display:grid;grid-template-columns:repeat(8,1fr);gap:14px 7px}
+#akeys{display:grid;grid-template-columns:repeat(8,1fr);gap:14px 7px}#akeys.seks{grid-template-columns:repeat(6,1fr)}
 .ak{position:relative;aspect-ratio:.78;padding:0;border:0;border-radius:12px;display:grid;place-items:end center;color:#14161a;background:var(--glans),linear-gradient(#0000 55%,#0000001f),color-mix(in srgb,var(--k) 38%,#f4f0e9);box-shadow:var(--knapp)}
 .ak span{font-size:14px;font-weight:600;margin-bottom:7px}
 .ak i{position:absolute;top:9px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#1c1b1a30;box-shadow:inset 0 1px 2px #0006}
@@ -129,7 +129,7 @@ input[type=checkbox]{accent-color:#1c1b1a}
 body.vbox #box{grid-template-columns:1fr 1.1fr;align-items:start}
 .lgrid{grid-template-columns:1.1fr 1fr;align-items:start}
 .amid{grid-template-columns:1.4fr 1fr;align-items:start}#avoices{grid-template-columns:repeat(7,1fr)}
-#akeys{grid-template-columns:repeat(16,1fr)}
+#akeys{grid-template-columns:repeat(16,1fr)}#akeys.seks{grid-template-columns:repeat(12,1fr)}
 }
 @media(max-width:760px){
 .faner button{flex:1 1 auto;min-height:46px;padding:0 8px;font-size:16px}
