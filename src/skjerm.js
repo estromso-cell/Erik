@@ -64,7 +64,12 @@ if (felt) {
       r.hidden = !ja;
       antall += ja;
     }
-    document.getElementById("tomt").hidden = antall > 0;
+    const tomt = document.getElementById("tomt");
+    tomt.hidden = antall > 0;
+    tomt.textContent = fag && !q ? `Her er det ikke noe ennå. ${fag} fylles på etter hvert.` : "Ingen treff. Prøv et annet ord eller velg «Alle fag».";
+    // Overskriften og venstremenyen viser hvilket fag som er valgt
+    document.querySelector("h1 label").textContent = fag || "Søk i apper og artikler";
+    for (const f of document.querySelectorAll(".fagknapp")) f.setAttribute("aria-current", f.dataset.fag === fag);
     for (const k of knapper) k.setAttribute("aria-pressed", k.dataset.fag === fag);
     if (hvile !== fag) tenn((hvile = fag));
   };

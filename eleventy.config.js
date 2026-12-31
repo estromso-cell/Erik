@@ -22,6 +22,8 @@ export default function (cfg) {
 
   // Relativ vei til roten, så siden virker uansett hvilken adresse den ligger på.
   cfg.addFilter("rot", (url) => "../".repeat(url.split("/").length - 2));
+  // Emneknaggene: egne på siden (emneord), ellers fagets
+  cfg.addFilter("emneord", (d, fag) => d.emneord ?? fag.find((f) => f.navn === d.fag)?.emneord ?? [d.fag]);
   cfg.addFilter("forste", (liste, n) => liste.slice(0, n));
   cfg.addFilter("dato", (d) => new Intl.DateTimeFormat("nb-NO", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(d));
 

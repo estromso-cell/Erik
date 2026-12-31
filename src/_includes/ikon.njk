@@ -27,4 +27,7 @@
 {%- elif navn == "hals" %}<path d="M8 24h84M8 42h84M8 60h84M8 78h84M14 18v66M46 24v54M78 24v54"/><circle cx="30" cy="42" r="10" fill="currentColor" stroke="none"/><circle cx="62" cy="60" r="10" fill="currentColor" stroke="none"/>
 {%- elif navn == "tabell" %}<rect x="10" y="16" width="80" height="68" rx="12"/><path d="M10 39h80M36 16v68M63 39v45M36 62h54"/><rect class="f" x="36" y="39" width="27" height="23" fill="currentColor" stroke="none"/>
 {%- elif navn == "gitar" %}<path class="f" d="M46 44c8 8 6 14 12 20 8 8 4 24-10 26-18 3-38-14-36-34 2-14 17-19 26-10 4 4 4-6 8-2z"/><path d="m46 54 34-34M72 12l16 16"/><circle cx="36" cy="66" r="6"/>
+{%- elif navn == "globus" %}<path class="f" d="M50 12a38 38 0 1 0 .1 0z"/><path d="M50 12a38 38 0 1 0 .1 0zM50 12c-22 22-22 54 0 76 22-22 22-54 0-76zM12 50h76"/>
+{%- elif navn == "scene" %}<path class="f" d="M14 18h32c0 26-10 40-32 48zM86 18H54c0 26 10 40 32 48z"/><path d="M10 18h80M14 18v48c22-8 32-22 32-48M86 18v48C64 58 54 44 54 18M10 84h80"/>
+{%- elif navn == "stearinlys" %}<path class="f" d="M36 50h28v36H36z"/><path d="M36 50h28v36H36zM22 86h56M50 50v-8M50 10c8 9 11 14 11 20a11 11 0 0 1-22 0c0-6 3-11 11-20z"/>
 {%- else %}<text x="50" y="70" text-anchor="middle" font-size="60" font-weight="700" fill="currentColor" stroke="none">{{ tittel | first }}</text>{% endif %}</svg>{% endmacro %}

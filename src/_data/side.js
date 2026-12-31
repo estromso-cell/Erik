@@ -6,15 +6,15 @@ export default {
   // Viser «dette er eksempler» på siden. Sett til false når innholdet er ekte.
   eksempel: true,
 
-  // Fagene og fargene deres. «paa» er tekstfargen oppå fagfargen.
+  // Fagene og fargene deres, i den rekkefølgen de vises i venstremenyen.
+  // «paa» er tekstfargen oppå fagfargen. «emneord» er knaggene på alle lenker i faget (ellers brukes navnet).
+  // «kort» er navnet under ikonet når fagnavnet er for langt. «ikkeFag» holder området utenfor menyen.
   fag: [
-    { navn: "Matematikk", farge: "#0c7480", paa: "#ffffff" },
-    { navn: "Norsk", farge: "#d3263a", paa: "#ffffff" },
-    { navn: "Engelsk", farge: "#2455e6", paa: "#ffffff" },
-    { navn: "Samfunnsfag", farge: "#ffc917", paa: "#14161a" },
-    { navn: "KRLE", farge: "#6b2a86", paa: "#ffffff" },
-    { navn: "Musikk", farge: "#ff8a1f", paa: "#14161a" },
-    { navn: "Programmering", farge: "#0b7a4e", paa: "#ffffff" },
-    { navn: "Klasserommet", farge: "#ffb0cd", paa: "#14161a" },
+    { navn: "Engelsk", ikon: "ord", farge: "#2455e6", paa: "#ffffff", emneord: ["Engelsk", "Engelsk fordypning"] },
+    { navn: "KRLE", ikon: "stearinlys", farge: "#6b2a86", paa: "#ffffff" },
+    { navn: "Musikk", ikon: "note", farge: "#ff8a1f", paa: "#14161a" },
+    { navn: "Produksjon for scene", kort: "Scene", ikon: "scene", farge: "#c4213a", paa: "#ffffff" },
+    { navn: "Samfunnsfag", kort: "Samfunn", ikon: "globus", farge: "#ffc917", paa: "#14161a" },
+    { navn: "Klasserommet", farge: "#ffb0cd", paa: "#14161a", ikkeFag: true },
   ],
 };

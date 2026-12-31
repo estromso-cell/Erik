@@ -8,6 +8,7 @@ padding:0 clamp(16px,3.5vw,52px) 64px calc(var(--kant) + var(--dokk) + clamp(20p
 h1,h2,p,ul,ol{margin:0}
 h1,h2,h3{line-height:1.12;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
 h1{font-size:clamp(28px,3.4vw,42px)}
+h1.liten{font-size:18px;font-weight:600;letter-spacing:-.01em;color:var(--dus)}
 h2{font-size:clamp(22px,2.2vw,28px)}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit;color:inherit}
@@ -47,6 +48,23 @@ main>.rader:first-of-type{margin-top:28px}
 .dokk .hjem{margin-top:auto;border-radius:16px}
 .dokk .hjem:hover{background:#5b544a1c}
 
+/* Emneknagger nederst på alle lenker */
+.knagger{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.knagger span{padding:3px 11px;border-radius:999px;background:var(--fag);color:var(--paa);font-size:13px;font-weight:600;line-height:1.4}
+.hoved .knagger span{background:var(--paa);color:var(--fag)}
+.kort>.knagger{padding-inline:8px}
+.steg>.knagger{margin-top:auto;padding:12px 0 0}
+
+/* Fagene i venstremenyen */
+.dokk .fagknapp{width:76px;padding:6px 0 5px;border-radius:16px;text-align:center}
+.fagknapp .flis{width:50px;margin:auto}
+.fagknapp small{display:block;margin-top:5px;font-size:13px;font-weight:600;line-height:1.2;color:var(--blekk)}
+.fagknapp:hover{background:#5b544a12}
+.fagknapp[aria-current=true]{background:color-mix(in srgb,var(--fag) 22%,#fff)}
+.fagknapp~.hjem{flex:none}
+.dokk:has(.fagknapp){gap:6px}
+@media(max-height:620px) and (min-width:761px){.dokk .fagknapp{padding:3px 0}.fagknapp .flis{width:38px}.fagknapp small{margin-top:2px;font-size:12px}.dokk:has(.fagknapp){gap:2px}}
+
 /* Avlange knapper */
 ul.rader,ol.trinn,ul.bla{list-style:none;padding:0}
 .rader{display:grid;grid-template-columns:1fr 1fr;gap:14px clamp(14px,1.8vw,24px);margin-top:28px}
@@ -74,8 +92,8 @@ ul.rader,ol.trinn,ul.bla{list-style:none;padding:0}
 
 /* Rader som blas sidelengs */
 .hylle{margin-top:44px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
-.hylle h2 a{display:inline-flex;align-items:center;gap:12px;min-height:44px}
-.hylle h2 .pil{opacity:.6}
+.hylle h2 a,.videre{display:inline-flex;align-items:center;gap:12px;min-height:44px}
+h2 .pil{opacity:.6}
 .piler{display:flex;gap:6px}
 .piler button{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--hvit);cursor:pointer}
 .piler button:first-child .pil{transform:scaleX(-1)}
@@ -88,8 +106,6 @@ ul.rader,ol.trinn,ul.bla{list-style:none;padding:0}
 .kort b,.kort small{display:block;padding-inline:8px}
 .kort b{font-size:19px;line-height:1.25;margin-top:14px}
 .kort small{margin-top:4px}
-.fag{grid-auto-columns:minmax(160px,1fr)}
-.fag a{display:flex;align-items:end;min-height:104px;padding:14px 16px;border-radius:20px;background:var(--fag);color:var(--paa);font-weight:650;font-size:18px}
 
 /* Søk */
 #sokefelt{display:block;width:100%;height:64px;margin-top:20px;padding:0 26px;border:0;border-radius:999px;background:var(--hvit);font-size:20px}
@@ -133,6 +149,8 @@ ul.rader,ol.trinn,ul.bla{list-style:none;padding:0}
 .sidehode h1{font-size:clamp(30px,4.6vw,56px);overflow-wrap:anywhere}
 .til{text-decoration:underline;text-underline-offset:.2em}
 .neste{margin-top:40px}
+.tett{margin-top:10px}
+main>.tett+.rader:first-of-type{margin-top:10px}
 .neste+.rader{margin-top:16px}
 .ingress{font-size:clamp(18px,1.9vw,21px);line-height:1.45;margin-top:12px;max-width:34em}
 .apne{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;margin-top:20px;border-radius:999px;background:var(--fag);color:var(--paa);font-weight:650;font-size:18px}
@@ -175,9 +193,9 @@ body::before{background:radial-gradient(60% 80% at 98% 96%,#7f8ca3,#0000 72%),li
 radial-gradient(62% 76% at 86% 12%,color-mix(in srgb,var(--lys) 62%,#0000),#0000 76%),
 radial-gradient(56% 70% at 8% 94%,color-mix(in srgb,var(--lys) 56%,#0000),#0000 76%)}
 .lys .paa{opacity:1}
-.rad,.kort,.fag a{position:relative;overflow:hidden;transition:transform .16s ease-out}
+.rad,.kort{position:relative;overflow:hidden;transition:transform .16s ease-out}
 .rad,.kort{border:1px solid #ffffffd9;border-bottom-color:#0000001f;background:var(--gjenskinn),linear-gradient(#ffffff94,#ffffff52);box-shadow:var(--loft)}
-.flis,.fag a{background:radial-gradient(135% 100% at 30% -44%,#ffffff94 0,#ffffff40 99%,#fff0 100%),linear-gradient(#0000 55%,#00000030),var(--fag);
+.flis{background:radial-gradient(135% 100% at 30% -44%,#ffffff94 0,#ffffff40 99%,#fff0 100%),linear-gradient(#0000 55%,#00000030),var(--fag);
 box-shadow:inset 0 1.5px 1px #ffffffd9,inset 0 -2px 3px #0003,0 1px 2px #0003,0 8px 16px -6px color-mix(in srgb,var(--fag) 65%,#000a)}
 .topp>*,.dokk,.tekst,#sokefelt,.piler button{border:1px solid #fffc;box-shadow:var(--svev)}
 .faner a[aria-current]{background:linear-gradient(#0002,#0000000d);box-shadow:inset 0 1px 3px #0003,0 1px 0 #fff9}
@@ -187,10 +205,10 @@ box-shadow:inset 0 1.5px 1px #ffffffd9,inset 0 -2px 3px #0003,0 1px 2px #0003,0 
 .hoved b{font-size:clamp(23px,2.5vw,32px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
 .hoved .flis{width:clamp(76px,8.4vw,112px)}
 /* Løft og lysglimt når man peker, gir etter når man trykker */
-.rad::after,.kort::after,.fag a::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,#fff0 40%,#fff9 50%,#fff0 60%);transform:translateX(-110%)}
-@media(hover:hover){.rad:hover,.kort:hover,.fag a:hover{transform:translateY(-4px) scale(1.012)}
-.rad:hover::after,.kort:hover::after,.fag a:hover::after{transform:translateX(110%);transition:transform .5s ease-out}}
-.rad:active,.kort:active,.fag a:active{transform:scale(.975)}
+.rad::after,.kort::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,#fff0 40%,#fff9 50%,#fff0 60%);transform:translateX(-110%)}
+@media(hover:hover){.rad:hover,.kort:hover{transform:translateY(-4px) scale(1.012)}
+.rad:hover::after,.kort:hover::after{transform:translateX(110%);transition:transform .5s ease-out}}
+.rad:active,.kort:active{transform:scale(.975)}
 /* Bilder får samme klarlakk som ikonene. Kort uten egen lenke og faktakort ligger stille. */
 .bilde::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 100% at 30% -62%,#ffffff4d 0,#ffffff1c 99.3%,#fff0 100%);box-shadow:inset 0 1.5px 1px #ffffffd9,inset 0 -2px 3px #0002}
 .stort{box-shadow:var(--svev)}
@@ -210,6 +228,7 @@ body{padding:0 16px 120px}
 .faner a{flex:1 1 auto;padding:0 8px;min-height:46px;font-size:16px}
 .dokk{top:auto;left:16px;right:16px;bottom:12px;width:auto;height:76px;flex-direction:row;justify-content:space-around;padding:0 12px;gap:8px}
 .dokk a{width:52px}.dokk .hjem{margin-top:0;order:-1}
+.dokk:has(.fagknapp){padding:0 6px;gap:0}.dokk .fagknapp{width:auto;flex:1 1 0}.dokk .fagknapp~.hjem{flex:0 1 44px}.fagknapp .flis{width:40px}.fagknapp small{margin-top:4px;font-size:12px}
 .rader,.trinn{grid-template-columns:1fr}.rader{gap:10px}
 .stort{border-radius:20px}
 /* Linjen går nedover, og appene rykkes inn under hovedemnet */
@@ -221,7 +240,7 @@ body{padding:0 16px 120px}
 .grener li:not(:last-child)::after{bottom:0}
 .rad{border-radius:18px}.rad b{font-size:18px}.rad.hoved b{font-size:23px}
 .hylle{margin-top:34px}
-.bla{grid-auto-columns:minmax(220px,1fr)}.fag{grid-auto-columns:minmax(150px,1fr)}
+.bla{grid-auto-columns:minmax(220px,1fr)}
 }
 @media(max-width:480px){.sidehode{flex-direction:column;align-items:flex-start}}
 @media(max-height:480px) and (min-width:761px){.dokk{gap:8px}.dokk a{width:44px}.klokke{margin:0}}

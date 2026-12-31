@@ -1,10 +1,10 @@
 ---
 layout: base.njk
 ---
-{% from "biter.njk" import farge, flis, steg, knapp %}
+{% from "biter.njk" import farge, flis, steg, knapp, knagger %}
 <article style="{{ farge(fag, side.fag) }}">
-<header class="sidehode">{{ flis({ikon: ikon, title: title}) }}<div><h1>{{ title }}</h1><p class="ingress">{{ ingress }}</p><p class="dus">Hovedemne i {{ fag }}</p></div></header>
+<header class="sidehode">{{ flis({ikon: ikon, title: title}) }}<div><h1>{{ title }}</h1><p class="ingress">{{ ingress }}</p><p class="dus">Hovedemne</p>{{ knagger({ fag: fag, emneord: emneord }, side.fag) }}</div></header>
 {{ content | safe }}
-<ol class="trinn">{% for a in collections.artikler | iTema(title) %}{{ steg(a, page.url | rot, false) }}{% endfor %}</ol>
+<ol class="trinn">{% for a in collections.artikler | iTema(title) %}{{ steg(a, page.url | rot, false, side.fag) }}{% endfor %}</ol>
 {% set egne = collections.apper | iTema(title) %}{% if egne.length %}<h2 class="neste">Apper til hovedemnet</h2><ul class="rader">{% for a in egne %}{{ knapp(a, page.url | rot, side.fag) }}{% endfor %}</ul>{% endif %}
 </article>

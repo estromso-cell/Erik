@@ -15,8 +15,8 @@
 <nav class="faner" aria-label="Hovedmeny">{% for f in [["Hjem", "index.html", "/index.html"], ["Apper", "apper.html", "/apper"], ["Artikler", "artikler.html", "/artikler"], ["Søk", "sok.html", "/sok"]] %}<a href="{{ r }}{{ f[1] }}"{% if f[2] in page.url or (loop.first and page.url == '/') %} aria-current="{{ 'page' if loop.first or page.url == '/' + f[1] else 'true' }}"{% endif %}>{{ f[0] }}</a>{% endfor %}</nav>
 {% for a in collections.hylla | forste(1) %}<a class="nyest" data-fag="{{ a.data.fag }}" href="{{ r }}{{ a.url | replace('/', '', 1) }}" style="{{ farge(a.data.fag, side.fag) }}">{{ flis(a.data) }}<span><small>{{ "Nytt tema" if a.data.erTema else "Nyeste artikkel" }}</small><b>{{ a.data.title }}</b></span>{{ pil() }}</a>{% endfor %}
 </header>
-<nav class="dokk" aria-label="Snarveier"><time class="klokke" hidden></time>
-{% for a in collections.apper | forste(3) %}<a href="{{ r }}{{ a.url | replace('/', '', 1) }}" data-fag="{{ a.data.fag }}" aria-label="{{ a.data.title }}" title="{{ a.data.title }}" style="{{ farge(a.data.fag, side.fag) }}">{{ flis(a.data) }}</a>{% endfor %}
+<nav class="dokk" aria-label="Fag"><time class="klokke" hidden></time>
+{% for f in side.fag %}{% if not f.ikkeFag %}<a class="fagknapp" href="{{ r }}sok.html#{{ f.navn | urlencode }}" data-fag="{{ f.navn }}" aria-label="{{ f.navn }}" title="{{ f.navn }}"{% if f.navn == fag %} aria-current="true"{% endif %} style="--fag:{{ f.farge }};--paa:{{ f.paa }}">{{ flis({ ikon: f.ikon, title: f.navn }) }}<small>{{ f.kort or f.navn }}</small></a>{% endif %}{% endfor %}
 <a class="hjem" href="{{ r }}index.html" aria-label="Hjem" title="Hjem"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="3"/></svg></a></nav>
 <main id="innhold">
 {{ content | safe }}
