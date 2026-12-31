@@ -3,7 +3,7 @@ title: Word Duel
 fag: Engelsk
 ord: [Språklæring, ordforråd]
 ikon: ord
-rekke: 7
+rekke: 8
 lenke:
 ingress: To elever, ett ord og femten sekunder til å forklare det på engelsk.
 eksempel: true

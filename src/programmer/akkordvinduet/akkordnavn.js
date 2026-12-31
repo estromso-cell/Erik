@@ -1,4 +1,4 @@
-/* Finner navnet på en akkord ut fra tonene. Deles av Akkordvinduet og Akkordverkstedet.
+/* Finner navnet på en akkord ut fra tonene.
    s = det som står etter grunntonen, iv = halvtoner fra grunntonen, no = forklaring */
 const AKKORDFORMLER = [
   { s:'',        iv:[0,4,7],        no:'dur' },
