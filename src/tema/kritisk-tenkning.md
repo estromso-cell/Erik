@@ -4,6 +4,7 @@ fag: KRLE
 ikon: tanke
 date: 2026-12-30
 erTema: true
+rekke: 1
 kontroll:
   - del: 1
     kan:

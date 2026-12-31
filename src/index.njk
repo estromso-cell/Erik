@@ -2,9 +2,11 @@
 layout: base.njk
 permalink: index.html
 ---
-{% from "biter.njk" import emne, knapp, kort, pil %}
-<h1 class="liten">{{ side.tittel }}</h1>
-<h2 class="tett"><a class="videre" href="apper.html">Apper {{ pil() }}</a></h2>
+{% from "biter.njk" import emne, knapp, kort, pil, flis %}
+<h1 class="skjult">{{ side.navn }}</h1>
+<h2>Fag</h2>
+<ul class="fagrad">{% for f in collections.fagsider %}<li><a aria-label="{{ f.navn }}" href="fag/{{ f.navn | slugify }}.html" data-fag="{{ f.navn }}" style="--fag:{{ f.farge }};--paa:{{ f.paa }}">{{ flis({ ikon: f.ikon, title: f.navn }) }}<b><span class="langt">{{ f.navn }}</span>{% if f.kort %}<span class="kortnavn" aria-hidden="true">{{ f.kort }}</span>{% endif %}</b></a></li>{% endfor %}</ul>
+<h2 class="neste"><a class="videre" href="apper.html">Apper {{ pil() }}</a></h2>
 <ul class="rader">{% for t in collections.emner %}{{ emne(t, collections.apper, "", side.fag) }}{% endfor %}{% for a in collections.andreApper | forste(10) %}{{ knapp(a, "", side.fag) }}{% endfor %}</ul>
 <section class="hylle"><h2><a href="artikler.html">Artikler {{ pil() }}</a></h2>
 <ul class="bla">{% for a in collections.hylla | forste(10) %}{% if not a.data.erTema %}{{ kort(a, "", side.fag) }}{% endif %}{% endfor %}</ul></section>
