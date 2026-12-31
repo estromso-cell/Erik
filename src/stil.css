@@ -275,6 +275,7 @@ body{padding:0 16px 120px}
 .dokk a{width:52px}.dokk .hjem{margin-top:0;order:-1}
 .dokk:has(.fagknapp){padding:0 6px;gap:0}.dokk .fagknapp{width:auto;flex:1 1 0}.dokk .fagknapp~.hjem{flex:0 0 44px}
 .dokk:has(.fagapper) .fagknapp{flex:0 0 58px}.dokk .fagknapp{height:58px;gap:3px;border-radius:16px}.dokk:has(.fagknapp){gap:5px}
+.dokk:not(:has(.fagapper)) .fagknapp small{font-size:11.5px;letter-spacing:-.02em}
 .dokk .fagapper{flex:1 1 0;flex-direction:row;width:auto;padding:4px 0 4px 4px;overflow:auto hidden}.dokk .fagapper a{width:50px}
 .topp:has(.fagnavn){flex-wrap:wrap;gap:4px;top:-34px}.topp .fagnavn{order:-1;flex:0 0 100%;padding:0 4px;font-size:22px;line-height:30px}.fagknapp .flis{width:28px}.fagknapp small{font-size:12px;letter-spacing:-.02em}
 .rader,.trinn{grid-template-columns:1fr}.rader{gap:10px}

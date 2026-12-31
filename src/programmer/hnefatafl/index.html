@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Hnefatafl</title>
+<meta name="description" content="Vikingenes brettspill på 7×7 ruter. Lær reglene steg for steg, løs oppgaver og spill mot datamaskinen.">
+<link rel="stylesheet" href="../../stil.css">
+<link rel="stylesheet" href="hnefatafl.css">
+<script src="../../skjerm.js" defer></script>
+<script src="motor.js" defer></script>
+<script src="hnefatafl.js" defer></script>
+</head>
+<body class="app">
+<div class="lys" aria-hidden="true"><i data-lys="Spill" class="paa" style="--lys:#0f7f54"></i></div>
+<a class="hopp" href="#innhold">Hopp til innholdet</a>
+<header class="topp">
+<nav class="faner" aria-label="Deler av spillet"><a href="#reglene">Reglene</a><a href="#spill">Spill</a><a href="#oppgaver">Oppgaver</a><a href="#historien">Historien</a></nav>
+<a class="nyest" href="../../apper/hnefatafl.html"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M50 26a24 24 0 1 0 .1 0z"/><path d="M50 26a24 24 0 1 0 .1 0zM38 58V44l7 6 5-9 5 9 7-6v14zM12 30V12h18M70 12h18v18M88 70v18H70M30 88H12V70"/></svg></span><span><small>Om appen</small><b>Hnefatafl</b></span></a>
+</header>
+<nav class="dokk" aria-label="Snarveier"><time class="klokke" hidden></time>
+<!-- Faget og appene legges inn her når nettsiden bygges -->
+<button class="full" type="button" aria-label="Fullskjerm" title="Fullskjerm" hidden><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 16V9h7M24 9h7v7M31 24v7h-7M16 31H9v-7"/></svg></button>
+<a class="hjem" href="../../index.html" aria-label="Hjem" title="Hjem"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="3"/></svg></a></nav>
+<div id="innhold">
+<h1 class="skjult">Hnefatafl</h1>
+<svg id="fyll" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+<main id="bord">
+<div class="brettside"><div id="brett">
+<svg id="ramme" viewBox="0 0 700 700" aria-hidden="true"></svg>
+<div id="ruter" role="group" aria-label="Spillebrett, 7 ganger 7 ruter. Bruk piltastene for å flytte deg."></div><div id="lag" aria-hidden="true"></div></div>
+</div>
+<div id="panel">
+<div id="status" role="status" aria-live="polite"></div>
+
+<div id="p-spill" style="display:grid;gap:14px">
+<div id="tatt"></div>
+<div class="knapper"><button class="kn" id="angre">Angre</button><button class="kn" id="spillav">Se partiet på nytt</button><a class="kn mobil" href="#nytt" id="tilnytt">Nytt parti</a><button class="kn full" id="igjen" hidden>Bytt side og spill igjen</button></div>
+<div class="rep"><button class="kn" id="bak" aria-label="Ett trekk tilbake">◀</button><input type="range" id="tid" min="0" max="0" value="0" aria-label="Se partiet på nytt"><button class="kn" id="fram" aria-label="Ett trekk fram">▶</button></div>
+<div><button class="kn" id="herfra" hidden>Fortsett herfra</button></div>
+</div>
+
+<div id="p-opp" hidden style="display:grid;gap:14px">
+<div id="velgere"></div>
+<div class="knapper"><button class="kn" id="omigjen">Start oppgaven på nytt</button><button class="kn full" id="neste" hidden>Neste oppgave</button></div>
+</div>
+
+<div id="p-laer" hidden style="display:grid;gap:14px">
+<div class="framdrift" id="steg" aria-hidden="true"></div>
+<p id="forklar2" style="font-size:18px"></p>
+<div class="knapper"><button class="kn" id="forrige">Forrige</button><button class="kn full" id="videre">Videre</button></div>
+</div>
+
+<div><label class="bryter"><input type="checkbox" id="trusler">Vis trusler</label>
+<p id="forklar">Fylt prikk er en trygg rute. Åpen ring betyr at brikken kan bli tatt der. Stiplet sirkel: en av dine brikker er truet. Firkant på spissen: kongen har åpen vei til hjørnet.</p></div>
+
+<form class="boks" id="nytt">
+<h2 style="font-size:24px">Nytt parti</h2>
+<fieldset><legend>Du spiller</legend><div class="seg"><label><input type="radio" name="side" id="s2" value="2" checked>Kongen</label><label><input type="radio" name="side" id="s1" value="1">Angriperne</label></div></fieldset>
+<fieldset><legend>Motstander</legend><div class="seg"><label><input type="radio" name="niva" id="n1" value="1" checked>Lett</label><label><input type="radio" name="niva" id="n2" value="2">Middels</label><label><input type="radio" name="niva" id="n3" value="3">Sterk</label></div></fieldset>
+<button class="kn full">Start nytt parti</button></form>
+</div></main>
+<section id="historie" hidden>
+<h2>Hva vet vi egentlig om spillet?</h2>
+<p class="inn">Hnefatafl er en hel familie av brettspill der en konge med få folk skal slippe unna en overmakt. Arkeologer har funnet brett og brikker, men ingen har funnet reglene. Spillet du prøver her, er et kvalifisert forslag.</p>
+<div class="vet"><div><h3>Dokumentert</h3><ul><li>Brett med 7×7 ruter fantes i Irland</li><li>Fem brikker mot åtte, med en høvding blant de fem</li><li>Linné skrev ned reglene for samisk tablut i 1732</li></ul></div>
+<div><h3>Rekonstruert</h3><ul><li>Oppstillingen i kors</li><li>At kongen må nå et hjørne</li><li>Hva tronen og hjørnene gjør når brikker fanges</li><li>At man taper ved å gjenta en stilling tre ganger</li></ul></div></div>
+<div id="funn"></div>
+</section>
+</div>
+</body>
+</html>

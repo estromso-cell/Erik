@@ -15,6 +15,7 @@ export default {
     { navn: "Musikk", ikon: "note", farge: "#ff8a1f", paa: "#14161a" },
     { navn: "Produksjon for scene", kort: "Scene", ikon: "scene", farge: "#c4213a", paa: "#ffffff" },
     { navn: "Samfunnsfag", kort: "Samfunn", ikon: "globus", farge: "#ffc917", paa: "#14161a" },
+    { navn: "Spill", ikon: "spill", farge: "#0f7f54", paa: "#ffffff", ingress: "Brettspill og hjernetrim" },
     { navn: "Klasserommet", ikon: "tid", farge: "#ffb0cd", paa: "#14161a", ikkeFag: true },
   ],
 };
