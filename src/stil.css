@@ -129,10 +129,10 @@ h2 .pil{opacity:.6}
 .kort small{margin-top:4px}
 
 /* Fagene som kort på forsiden og under Fag */
-.fagkort{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(12px,1.6vw,20px);margin-top:16px;padding:0;list-style:none}
-@media(max-width:1000px){.fagkort{grid-template-columns:repeat(3,1fr)}}
+.fagkort{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(12px,1.6vw,20px);margin-top:16px;padding:0;list-style:none}
+@media(max-width:1000px){.fagkort{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:760px){.fagkort{grid-template-columns:1fr 1fr;gap:10px}.fagkort li:last-child:nth-child(odd){grid-column:1/-1}.fagkort li:last-child:nth-child(odd) .flis{aspect-ratio:3}.fagkort .kort b{font-size:17px}}
-@media(max-width:1000px){.fagkort.linje{grid-template-columns:repeat(6,1fr);gap:6px}
+@media(max-width:1000px){.fagkort.linje{grid-template-columns:repeat(7,1fr);gap:6px}
 .fagkort.linje .kort{padding:0;border:0;background:none;box-shadow:none;text-align:center;overflow:visible}.fagkort.linje .kort::after{content:none}
 .fagkort.linje li .flis{aspect-ratio:1!important;width:min(100%,clamp(52px,10vw,88px));margin:0 auto}.fagkort.linje li:last-child{grid-column:auto!important}
 .fagkort.linje .kort b{font-size:clamp(12.5px,2vw + 6px,18px);margin:8px 0 0;padding:0;letter-spacing:-.02em;white-space:nowrap}.fagkort.linje small,.linje .langt:has(+.kortnavn){display:none}.linje .kortnavn{display:inline}}
@@ -276,6 +276,7 @@ body{padding:0 16px 120px}
 .dokk:has(.fagknapp){padding:0 6px;gap:0}.dokk .fagknapp{width:auto;flex:1 1 0}.dokk .fagknapp~.hjem{flex:0 0 44px}
 .dokk:has(.fagapper) .fagknapp{flex:0 0 58px}.dokk .fagknapp{height:58px;gap:3px;border-radius:16px}.dokk:has(.fagknapp){gap:5px}
 .dokk:not(:has(.fagapper)) .fagknapp small{font-size:clamp(9.5px,2.8vw,11.5px);letter-spacing:-.03em}
+@media(max-width:420px){.dokk:has(.fagknapp):not(:has(.fagapper)){gap:3px;padding:0 4px}.dokk:not(:has(.fagapper)) .fagknapp~.hjem{flex:0 0 32px}.dokk:not(:has(.fagapper)) .fagknapp{border-radius:12px}.dokk:not(:has(.fagapper)) .fagknapp small{letter-spacing:-.05em}}
 .dokk .fagapper{flex:1 1 0;flex-direction:row;width:auto;padding:4px 0 4px 4px;overflow:auto hidden}.dokk .fagapper a{width:50px}
 .topp:has(.fagnavn){flex-wrap:wrap;gap:4px;top:-34px}.topp .fagnavn{order:-1;flex:0 0 100%;padding:0 4px;font-size:22px;line-height:30px}.fagknapp .flis{width:28px}.fagknapp small{font-size:12px;letter-spacing:-.02em}
 .rader,.trinn{grid-template-columns:1fr}.rader{gap:10px}
