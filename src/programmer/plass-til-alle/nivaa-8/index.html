@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Plass til alle. Nivå 8: Fosen: når to gode ting krasjer</title>
+<meta name="description" content="Et spill om mangfold og bærekraft. Nivå 8: Fosen: når to gode ting krasjer.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 8: Fosen: når to gode ting krasjer</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Bygda din"></svg></footer>
+<template data-tegning="vindmoller"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const SANT = [["j", "Stemmer"], ["n", "Stemmer ikke"]];
+const LOV = [["d", "Dommen"], ["m", "En mening"]];
+
+lagSpill({ nokkel: "plass8", bilde: "bygd", mal: "Jeg kan gjøre rede for Fosen-saken og drøfte verdiene som krasjer.", lop: [
+  { type: "finn", h: "På vinterfjellet", p: "To ting i bildet trenger den samme plassen. Trykk på én rein og én vindmølle.", bilde: "vindmoller", ros: "Begge trenger åpne fjell. Det er her saken begynner.", steder: [
+    ["Den største reinen", 240, 285, 86, true, "Ja, reinen leter etter mat."],
+    ["Den midterste vindmølla", 640, 170, 84, true, "Ja, vindmølla lager strøm."],
+    ["Ugla", 560, 312, 40, false, "Ugla fryser litt, men klarer seg."],
+    ["Fjellet", 365, 175, 42, false, "Fjellet er plassen de deler. Hvem trenger det?"]] },
+  { type: "tekst", h: "Dette har skjedd på ordentlig", p: ["Saken heter Fosen-saken, etter et område i Trøndelag. Den gikk helt til landets høyeste domstol.", "<b>Målet på dette nivået:</b> Du skal kunne gjøre rede for Fosen-saken og drøfte verdiene som krasjer."], knapp: "Hva spiser reinen?" },
+  { type: "sp", t: "Om vinteren graver reinen etter lav under snøen. Så regner det, og regnet fryser til is.", sp: "Hva skjer med maten?", rett: "l", valg: [["l", "Den blir låst under isen"], ["v", "Den vokser fortere"], ["s", "Den smaker bedre"]],
+    hint: "Kan du grave gjennom is med en klauv?", ros: "Klimaendringer gjør slike <b>låste beiter</b> til et problem. Da trenger reinen enda mer plass å lete på." },
+  { type: "sp", h: "Hvem bor her?", t: "Samene brukte disse områdene før staten ble til, og har beholdt sin egen kultur.", sp: "Hva kalles et slikt folk?", rett: "u", valg: [["u", "Et urfolk"], ["f", "Et flertall"], ["t", "Turister"]],
+    hint: "Ur- betyr opprinnelig.", ros: "Norge har skrevet under på avtaler om å beskytte rettighetene til <b>urfolk</b>." },
+  { type: "prove", h: "Reindrift i dag", p: "Stemmer det?", linjer: [
+    { t: "Reindrift er bare en hobby.", rett: "n", valg: SANT, hint: "Hva lever reineierne av?" },
+    { t: "Reineiere bruker snøskuter og firehjuling.", rett: "j", valg: SANT, hint: "Må en gammel kultur bruke gammelt utstyr?" },
+    { t: "Samene har tradisjonelt regnet med åtte årstider.", rett: "j", valg: SANT, hint: "De følger reinens år." }], ros: "Reindrift er både <b>levebrød</b> og en måte å føre <b>kulturen</b> videre på." },
+  { type: "bytt", h: "Det samme fjellet", p: "Se vindmøllene med ulike briller.", bilde: "vindmoller", par: [
+    ["Klimaforskeren", "#2f8a86", "«Vi trenger mye mer strøm uten utslipp, og det haster.»"],
+    ["Reineieren", "#c04400", "«Her har familien min hatt vinterbeite i generasjoner. Uten det kan vi ikke fortsette.»"],
+    ["En som bor i byen", "#2f5f8a", "«Jeg vil ha billig strøm. Jeg visste ikke at noen måtte betale på denne måten.»"]], ros: "Ingen av dem er skurken i historien. <b>To gode ting krasjer.</b>" },
+  { type: "rekke", h: "Fosen-saken", p: "Hva skjedde først? Trykk i riktig rekkefølge.", hint: "Tillatelsen kom først. Avtalene kom til slutt.", ledd: ["Myndighetene gir tillatelse", "Vindmøllene blir bygget", "Høyesterett sier at tillatelsen er ugyldig", "Store demonstrasjoner i Oslo", "Partene blir enige om avtaler"], ros: "Tillatelsen kom i <b>2010</b>, dommen <b>11. oktober 2021</b> og demonstrasjonene i <b>2023</b>. Avtalene kom i desember 2023 og mars 2024." },
+  { type: "sp", h: "Dommen", fra: "Høyesterett, 2021", t: "Tillatelsene til vindkraftverkene er ugyldige.", sp: "Hvorfor?", rett: "k", valg: [["k", "De krenket samenes rett til å utøve kulturen sin"], ["s", "Vindmøllene laget for lite strøm"], ["f", "Fjellet var for høyt"]],
+    hint: "Hva er reindrift en del av?", ros: "Det brøt med <b>FNs konvensjon om sivile og politiske rettigheter</b>, som Norge har lovet å følge." },
+  { type: "sp", t: "Dommen var klar. Men vindmøllene snurret videre.", sp: "Hvorfor førte det til demonstrasjoner?", rett: "i", valg: [["i", "Mange mente at staten ikke fulgte opp dommen"], ["v", "Folk ville ha flere vindmøller"], ["d", "Dommen var hemmelig"]],
+    hint: "Hva forventer du når du har vunnet en sak?", ros: "Høyesterett hadde ikke sagt hva som skulle skje med møllene. Unge samer og miljøvernere protesterte <b>sammen</b>." },
+  { type: "prove", h: "Dommen eller en mening?", p: "Skill mellom det retten slo fast, og det noen mener.", linjer: [
+    { t: "«Tillatelsene er ugyldige.»", rett: "d", valg: LOV, hint: "Hvem slo fast dette i 2021?" },
+    { t: "«Vindkraft er stygt.»", rett: "m", valg: LOV, hint: "Kan en domstol avgjøre det?" },
+    { t: "«Alle møllene burde vært revet.»", rett: "m", valg: LOV, hint: "Sa retten hva som skulle skje med dem?" }], ros: "Du kan være uenig i en dom, men du må vite <b>hva den sier</b>." },
+  { type: "sp", h: "Flertall og mindretall", t: "De fleste i landet vil ha mer strøm. Reineierne på Fosen er få.", sp: "Kan flertallet bare bestemme?", rett: "n", valg: [["n", "Nei, mindretallet har rettigheter"], ["j", "Ja, flest stemmer vinner alltid"], ["l", "De kan trekke lodd"]],
+    hint: "Hva skal et demokrati også gjøre?", ros: "Et <b>demokrati</b> skal også beskytte mindretall, så flertallet ikke kan ta livsgrunnlaget fra dem." },
+  { type: "skala", husk: "ny", h: "En ny sak", kort: { t: "Et nytt område skal vurderes. Det er mye vind der, og det er også vinterbeite." }, p: "Loven setter grenser. Men hva synes du bør veie tyngst?", fra: "Reindrifta", til: "Vindkraften", trinn: ["Reindrifta. Hvor skal strømmen komme fra i stedet?", "Mest reindrifta. Kan noe bygges uten å skade beitet?", "Midt på. Hvem bør være med når det blir bestemt?", "Mest vindkraften. Hvordan kan reineierne få være med og bestemme?", "Vindkraften. Hva sier du til dem som mister beitet, og til dommen fra 2021?"] },
+  { type: "forklar", svar: [
+    { t: "Fosen-saken handlet om noen vindmøller som samene ikke likte.", hint: "Hva sa Høyesterett? Og handler det om å like?" },
+    { t: "Høyesterett sa i 2021 at tillatelsene var ugyldige, fordi vindmøllene krenket samenes rett til å utøve kulturen sin.", hint: "Riktig om dommen. Men hvilke verdier er det som krasjer?" },
+    { t: "Vindmøllene på Fosen ble bygget på vinterbeite. I 2021 sa Høyesterett at tillatelsene var ugyldige, fordi de krenket samenes rett til å utøve kulturen sin. Grønn strøm for klimaet krasjet med kulturen og levebrødet til et urfolk. Et demokrati må også beskytte mindretallet.", rett: true, ros: "Du <b>gjør rede for</b> saken og forklarer <b>verdiene</b> som krasjer." }] },
+  { type: "snakk", h: "Før det bygges", verktoy: [["Dere er med fra starten", "Ingen vindmøller er bygget ennå."], ["Lag tre regler", "for hvordan slike saker bør avgjøres."]], p: "Hvem må være i rommet?" },
+  { type: "slutt", laert: [
+    ["Urfolk", "Et folk som brukte området før staten ble til, og har beholdt sin egen kultur.", () => "Samene på Fosen."],
+    ["Reindrift", "Både levebrød og kultur. Reinen trenger vinterbeite.", () => "Laven som ble låst under isen."],
+    ["Fosen-dommen", "I 2021 sa Høyesterett at tillatelsene var ugyldige, fordi de krenket retten til å utøve kulturen.", () => "Rekkefølgen fra 2010 til 2024."],
+    ["Verdier som krasjer", "Grønn strøm mot kulturen og levebrødet til et urfolk.", (s) => ["Du mente at reindrifta bør veie tyngst.", "Du la mest vekt på reindrifta.", "Du satte deg midt på skalaen.", "Du la mest vekt på vindkraften.", "Du mente at vindkraften bør veie tyngst."][s.ny] ?? "Den nye saken."],
+    ["Flertall og mindretall", "Et demokrati skal også beskytte mindretallet.", () => "De mange som vil ha strøm, og de få med rein."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar med to setninger hva Høyesterett sa, og hvorfor.", ja: "Test deg selv: Forklar saken først slik en reineier ville gjort det, og så slik en klimaforsker ville gjort det." },
+    kilder: [["Læreboka", "Unibok 9, kapittel 1, s. 34–37"], ["Fosen-saken", "Store norske leksikon", "https://snl.no/Fosen-saken"], ["Urfolk", "Store norske leksikon", "https://snl.no/urfolk"], ["Reindrift", "Store norske leksikon", "https://snl.no/reindrift"], ["Utsagnene og den nye saken", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

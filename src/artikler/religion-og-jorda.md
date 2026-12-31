@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Mangfold og bærekraft
 del: 7
 tegning: skaperverk
+nivaa: programmer/plass-til-alle/nivaa-7/index.html
 mal: "Jeg kan forklare hvordan ulike religioner begrunner at vi skal ta vare på naturen."
 ingress: "Kan tro redde en regnskog?"
 ---
@@ -69,6 +70,8 @@ Man trenger heller ikke å ha en religion for å bry seg om naturen. Både relig
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer begrepet forvalteransvar, gir eksempler på hvordan to religioner begrunner vern av naturen, og viser at det finnes ulike meninger innad i samme religion.
+
+<a class="apne" href="../programmer/plass-til-alle/nivaa-7/index.html">Spill nivå 7: Religion og ansvar for jorda</a>
 
 ## Kilder
 

@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Mangfold og bærekraft
 del: 4
 tegning: verd
+nivaa: programmer/plass-til-alle/nivaa-4/index.html
 mal: "Jeg kan forklare hva menneskeverd er, og hvordan religioner og livssyn begrunner det."
 ingress: "Hvor mye er et menneske verdt?"
 ---
@@ -66,6 +67,8 @@ For å leve sammen i et samfunn med store ulikheter trenger vi tre ting. **Toler
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar må forklare hva menneskeverd er, gi to eksempler på hvordan ulike religioner eller livssyn begrunner det, og fortelle hvorfor FNs verdenserklæring ble laget etter andre verdenskrig.
+
+<a class="apne" href="../programmer/plass-til-alle/nivaa-4/index.html">Spill nivå 4: Menneskeverd og menneskerettigheter</a>
 
 ## Kilder
 

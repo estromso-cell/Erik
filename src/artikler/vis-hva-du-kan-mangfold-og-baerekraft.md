@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Mangfold og bærekraft
 del: 9
 tegning: kasse-mangfold-og-baerekraft
+nivaa: programmer/plass-til-alle/nivaa-9/index.html
 mal: "Jeg kan bruke det jeg har lært om mangfold og bærekraft til å analysere en verdikonflikt, se den fra flere sider og begrunne hva jeg selv mener."
 ingress: "Bygda skal si ja eller nei. Du leder møtet."
 ---
@@ -80,6 +81,8 @@ Hva har det sterke svaret som det greie mangler?
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar viser at du kan bruke det du har lært om mangfold og bærekraft til å analysere en verdikonflikt, se den fra flere sider og begrunne hva du selv mener. Gå gjerne gjennom [«Kan du dette, har du god kontroll»](tema/mangfold-og-baerekraft.html#kontroll) til slutt.
+
+<a class="apne" href="../programmer/plass-til-alle/nivaa-9/index.html">Spill nivå 9: Vis hva du kan</a>
 
 ## Kilder
 

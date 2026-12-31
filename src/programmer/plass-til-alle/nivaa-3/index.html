@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Plass til alle. Nivå 3: Den gylne regel</title>
+<meta name="description" content="Et spill om mangfold og bærekraft. Nivå 3: Den gylne regel.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 3: Den gylne regel</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Bygda din"></svg></footer>
+<template data-tegning="gyllen"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const FORM = [["g", "Gjør"], ["l", "La være"]];
+const PASS = [["j", "Regelen holder"], ["s", "Spør først"]];
+
+lagSpill({ nokkel: "plass3", bilde: "bygd", mal: "Jeg kan forklare den gylne regel og sammenligne hvordan den finnes i ulike religioner og livssyn.", lop: [
+  { type: "velg", husk: "regel", h: "Én regel for hele verden", p: "Du får bestemme bare én regel. Alle på jorda må følge den. Hvilken velger du?", valg: [["s", "Vær snill"], ["i", "Ikke skad noen"], ["b", "Behandle andre som deg selv"]],
+    etter: { s: "Fint. Men hva er snilt? Er alle enige om det?", i: "Klart. Men er det nok å la være? Må ingen hjelpe?", b: "Den er det mange som har tenkt på før deg." } },
+  { type: "tekst", bilde: "gyllen", h: "Noen har prøvd før deg", p: ["Den mest kjente regelen dukker opp i mange religioner og livssyn.", "<b>Målet på dette nivået:</b> Du skal kunne forklare den gylne regel og sammenligne hvordan den finnes i ulike religioner og livssyn."], knapp: "Finn regelen" },
+  { type: "sp", t: "Behandle andre slik du selv vil bli behandlet.", sp: "Hva kalles denne regelen?", rett: "g", valg: [["g", "Den gylne regel"], ["s", "Den strenge regel"], ["f", "Fartsregelen"]],
+    hint: "Se på målestokken i bildet. Hvilken farge hadde den?", ros: "<b>Den gylne regel</b> bygger på <b>gjensidighet</b>: Vi gir og får i møte med hverandre." },
+  { type: "flere", husk: "tradisjoner", antall: 3, h: "Hvor finnes den?", p: "Gjett tre steder der du tror at regelen finnes.", valg: [["k", "Kristendommen"], ["j", "Jødedommen"], ["i", "Islam"], ["h", "Hinduismen"], ["b", "Buddhismen"], ["u", "Humanismen"]],
+    etter: () => "Tre av tre! Det var umulig å bomme, for den finnes i <b>alle seks</b>." },
+  { type: "prove", h: "Fire versjoner", p: "Sier regelen at du skal <b>gjøre</b> noe, eller <b>la være</b>?", linjer: [
+    { t: "Jesus: «Alt du vil at andre skal gjøre mot deg, skal også du gjøre mot dem.»", rett: "g", valg: FORM, hint: "Står det «ikke» i setningen?" },
+    { t: "Rabbineren Hillel: «Det du ikke vil at andre skal gjøre mot deg, skal du heller ikke gjøre mot andre.»", rett: "l", valg: FORM, hint: "Står det «ikke» i setningen?" },
+    { t: "Konfutse i Kina: «Gjør aldri noe mot andre som du ikke ønsker for deg selv.»", rett: "l", valg: FORM, hint: "Hva betyr «aldri» her?" },
+    { t: "Zarathustras religion i Persia: «Du skal ikke gjøre mot andre det du ikke vil at andre skal gjøre mot deg selv.»", rett: "l", valg: FORM, hint: "Står det «ikke» i setningen?" }], ros: "<b>Tanken er den samme</b>, men formen er ulik. Den ene sier «gjør», og de tre andre sier «la være»." },
+  { type: "sp", h: "Gjør eller la være", t: "En i klassen har mistet alle bøkene i gangen. Du går forbi uten å le.", sp: "Hvilken form av regelen har du fulgt?", rett: "l", valg: [["l", "Bare «la være»"], ["g", "Bare «gjør»"], ["b", "Begge"]],
+    hint: "Du skadet ingen. Hjalp du?", ros: "Du gjorde ikke noe vondt. Men den som følger «gjør»-formen, <b>stopper og plukker opp</b>." },
+  { type: "skala", husk: "krav", h: "Hva krever mest av deg?", p: "Å la være å gjøre noe dumt, eller å gjøre noe godt?", fra: "La være", til: "Gjøre", trinn: ["Du synes at det er vanskeligst å la være. Når er det verst?", "Mest å la være. Det krever at du stopper deg selv i tide.", "Like vanskelig. Da må du både stoppe deg selv og ta steget.", "Mest å gjøre. Da må du først legge merke til at noen trenger deg.", "Du synes at det er vanskeligst å gjøre. Det mener mange."] },
+  { type: "velg", husk: "fest", h: "Overraskelsesfest!", kort: { t: "Du elsker overraskelser. Nå har vennen din bursdag, og hen liker ikke å stå i sentrum." }, p: "Regelen sier: Gjør det du selv ville likt. Hva gjør du?", valg: [["f", "Lager kjempefest"], ["l", "Baker en kake og ser film sammen"], ["s", "Spør hva hen har lyst til"]],
+    etter: { f: "Du mente det godt. Men vennen din har låst seg inne på badet.", l: "Du tenkte på hvem vennen din er. Traff du?", s: "Ikke like hemmelig, men nå vet du det." } },
+  { type: "prove", h: "Når regelen halter", p: "Holder det å tenke på hva du selv ville likt, eller må du spørre først?", linjer: [
+    { t: "Du vil gi noen en stor klem.", rett: "s", valg: PASS, hint: "Liker alle klemmer?" },
+    { t: "Du vurderer å lyve om noen.", rett: "j", valg: PASS, hint: "Ville noen likt å bli løyet om?" },
+    { t: "Du vil ta med mat til en ny venn.", rett: "s", valg: PASS, hint: "Hva med allergi, eller mat som ikke passer med troen?" }], ros: "Vi er forskjellige. Noen ganger må du <b>spørre hva den andre faktisk trenger</b>." },
+  { type: "sp", h: "Regelen og framtida", t: "De som blir født om hundre år, kan ikke spørre deg om noe.", sp: "Hvordan kan du bruke regelen på dem?", rett: "o", valg: [["o", "Spørre hva du selv ville ønsket av dem før deg"], ["g", "Glemme dem, for de finnes ikke"], ["v", "Vente til de blir født"]],
+    hint: "Tenk deg at du er den som kommer etterpå.", ros: "Hva skulle du ønske at de før deg hadde gjort for planeten? Da vet du hva de neste kommer til å <b>ønske av deg</b>." },
+  { type: "forklar", svar: [
+    { t: "Den gylne regel er at man skal være snill, og den står i Bibelen.", hint: "Står den bare der? Og hva sier den egentlig?" },
+    { t: "Den gylne regel sier at jeg skal behandle andre slik jeg vil bli behandlet. Den finnes i mange religioner.", hint: "Godt begynt. Målet sier også «sammenligne»." },
+    { t: "Den gylne regel sier at jeg skal behandle andre slik jeg selv vil bli behandlet. Jesus sier det med «gjør», mens Hillel i jødedommen sier det med «la være». Den finnes også i islam, hinduismen, buddhismen og humanismen. Men noen ganger må jeg spørre hva den andre trenger.", rett: true, ros: "Du <b>forklarer</b> regelen, <b>sammenligner</b> to versjoner og ser når den halter." }] },
+  { type: "snakk", h: "Ti ord", verktoy: [["Lag en regel", "for klasserommet på høyst ti ord."], ["Test den", "Finn en situasjon der den ikke virker, og gjør den bedre."]], p: "Ble det en «gjør»-regel eller en «la være»-regel?" },
+  { type: "slutt", laert: [
+    ["Den gylne regel", "Behandle andre slik du selv vil bli behandlet.", (s) => ({ s: "Du valgte regelen «Vær snill».", i: "Du valgte regelen «Ikke skad noen».", b: "Du valgte den med en gang." }[s.regel] ?? "Regelen for hele verden.")],
+    ["Gjensidighet", "Å gi og få i møte med hverandre.", () => "Målestokken av gull."],
+    ["Likhet", "Tanken finnes i mange religioner og livssyn.", () => "Du kunne ikke bomme."],
+    ["Forskjell", "Noen sier «gjør», og andre sier «la være».", () => "Jesus sa «gjør», og Hillel sa «la være»."],
+    ["Når den halter", "Vi er ulike. Spør hva den andre trenger.", (s) => ({ f: "Du laget kjempefest for en som ikke liker å stå i sentrum.", l: "Du bakte kake og så film.", s: "Du spurte hva vennen din hadde lyst til." }[s.fest] ?? "Overraskelsesfesten.")]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si regelen på to måter: én med «gjør» og én med «la være».", ja: "Test deg selv: Finn en situasjon på nett der regelen hjelper, og en der den halter." },
+    kilder: [["Læreboka", "Unibok 9, kapittel 1, s. 18–19"], ["Den gylne regel", "Store norske leksikon", "https://snl.no/den_gylne_regel"], ["Bergprekenen", "Store norske leksikon", "https://snl.no/Bergprekenen"], ["Hillel", "Store norske leksikon", "https://snl.no/Hillel"], ["Festen og situasjonene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>
