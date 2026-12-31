@@ -1,5 +1,17 @@
 {% macro ikon(navn, tittel) %}<svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
 {%- if navn == "brok" %}<path class="f" d="M50 50V14a36 36 0 0 1 36 36z"/><path d="M50 50V14a36 36 0 1 0 36 36z"/><path d="M50 50 24.500 75.500M50 50v36M50 50H14"/>
+{%- elif navn == "kors" %}<path class="f" d="M42 12h16v22h20v16H58v38H42V50H22V34h20z"/><path d="M42 12h16v22h20v16H58v38H42V50H22V34h20z"/>
+{%- elif navn == "kirke" %}<path class="f" d="M20 52h60v34H20z"/><path d="M20 52h60v34H20zM14 54 50 28l36 26M50 28V8M42 16h16M42 86V70q8-10 16 0v16"/>
+{%- elif navn == "krone" %}<path class="f" d="M18 78 12 34l20 16 18-28 18 28 20-16-6 44z"/><path d="M18 78 12 34l20 16 18-28 18 28 20-16-6 44zM18 90h64"/>
+{%- elif navn == "maane" %}<path class="f" d="M62 14a38 38 0 1 0 24 56A32 32 0 0 1 62 14z"/><path d="M62 14a38 38 0 1 0 24 56A32 32 0 0 1 62 14z"/>
+{%- elif navn == "davidsstjerne" %}<path class="f" d="M50 10 84 68H16z"/><path d="M50 10 84 68H16zM50 90 16 32h68z"/>
+{%- elif navn == "skriftrull" %}<path class="f" d="M26 22h48v56H26z"/><path d="M26 22h48v56H26zM20 14v72M80 14v72M38 38h24M38 50h24M38 62h16"/>
+{%- elif navn == "hender" %}<path class="f" d="M48 84Q18 78 16 46L36 16q8-4 8 6l-8 26 12 16z"/><path d="M48 84Q18 78 16 46L36 16q8-4 8 6l-8 26 12 16zM52 84q30-6 32-38L64 16q-8-4-8 6l8 26-12 16z"/>
+{%- elif navn == "speil" %}<path class="f" d="M50 10c20 0 28 16 28 32S70 74 50 74 22 58 22 42s8-32 28-32z"/><path d="M50 10c20 0 28 16 28 32S70 74 50 74 22 58 22 42s8-32 28-32zM50 74v12M34 90h32M38 42l16-16M44 54l18-18"/>
+{%- elif navn == "veier" %}<path class="f" d="M20 16h44l14 12-14 12H20z"/><path d="M20 16h44l14 12-14 12H20zM80 50H40L26 60l14 12h40zM50 40v10M50 72v18M50 16V8"/>
+{%- elif navn == "rein" %}<path class="f" d="M36 48h28q0 26-14 40-14-14-14-40z"/><path d="M36 48h28q0 26-14 40-14-14-14-40zM36 48Q14 44 16 14M22 34l-12-4M64 48q22-4 20-34M78 34l12-4M36 48q-10 0-16 8M64 48q10 0 16 8M44 60v1M56 60v1"/>
+{%- elif navn == "hjerte" %}<path class="f" d="M50 86Q12 58 12 36q0-20 20-20 12 0 18 12 6-12 18-12 20 0 20 20 0 22-38 50z"/><path d="M50 86Q12 58 12 36q0-20 20-20 12 0 18 12 6-12 18-12 20 0 20 20 0 22-38 50z"/>
+{%- elif navn == "spire" %}<path class="f" d="M50 52Q46 20 14 24q2 28 36 28z"/><path d="M50 52Q46 20 14 24q2 28 36 28zM50 88V46M50 60q2-26 36-24-2 26-36 24M28 88h44"/>
 {%- elif navn == "sjakk" %}<path class="f" d="M21 72h58l5 14H16z"/><path d="M29 72Q30 58 46 43L25 52 15 42 35 16 34 7 48 15Q81 19 74 72M37 30h1"/>
 {%- elif navn == "ord" %}<path class="f" d="M14 18h72v48H48L30 84V66H14z"/><path d="m38 56 12-28 12 28M42.500 47h15"/>
 {%- elif navn == "kart" %}<path d="M36 66 14 74v14l72-1V72l-22-7"/><path class="f" d="M50 78S26 54 26 36a24 24 0 0 1 48 0c0 18-24 42-24 42z"/><circle cx="50" cy="36" r="8"/>

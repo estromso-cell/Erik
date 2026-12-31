@@ -76,6 +76,11 @@ export default function (cfg) {
     c.getFilteredByGlob("src/apper/*.md").sort((a, b) => (a.data.rekke ?? 99) - (b.data.rekke ?? 99) || a.data.title.localeCompare(b.data.title, "nb")));
   cfg.addCollection("artikler", (c) => c.getFilteredByGlob("src/artikler/*.md").sort((a, b) => b.date - a.date));
   // Hovedemner, og appene som ikke hører til et av dem
+  // «emnerMedApp» brukes der det handler om apper: forsiden og siden Apper
+  cfg.addCollection("emnerMedApp", (c) => {
+    const tema = c.getFilteredByGlob("src/apper/*.md").map((a) => a.data.tema);
+    return c.getFilteredByGlob("src/tema/*.md").filter((t) => tema.includes(t.data.title)).sort((a, b) => (a.data.rekke ?? 99) - (b.data.rekke ?? 99));
+  });
   cfg.addCollection("emner", (c) => c.getFilteredByGlob("src/tema/*.md").sort((a, b) => (a.data.rekke ?? 99) - (b.data.rekke ?? 99)));
   cfg.addCollection("andreApper", (c) => {
     const emner = c.getFilteredByGlob("src/tema/*.md").map((t) => t.data.title);

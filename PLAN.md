@@ -1,9 +1,16 @@
 # Plan for hovedemnene i KRLE
 
 1. **Kritisk tenkning**: spill og artikler er ute. Presentasjonen gjenstår.
-2. **Nyreligiøsitet og livssyn**: hovedemnet, artiklene og spillet «På jakt etter svar» er bygget. Presentasjonen gjenstår. Rekkefølgen står nederst.
+2. **Nyreligiøsitet og livssyn**: hovedemnet, artiklene og spillet «På jakt etter svar» er bygget. Presentasjonen gjenstår. Rekkefølgen står lenger ned.
+3. **Kristendom og kulturarv**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+4. **Hellige hus, steder og tekster**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+5. **Filosofi og etikk**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+6. **Mangfold og bærekraft**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+7. **Høytider og tradisjoner**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+8. **Identitet og samfunn**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+9. **Liv og død**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
 
-Begge er egne hovedemner under KRLE og følger samme grunnprinsipp og designlest.
+Alle er egne hovedemner under KRLE og følger samme grunnprinsipp og designlest.
 
 # Hovedemne 1: Kritisk tenkning
 
@@ -99,3 +106,171 @@ Samme grep som i Kritisk tenkning. Punktene bygger på ressursbanken, presentasj
 - Steg 7: hva livssynshumanisme er, og hva Human-Etisk Forbund gjør
 - Steg 8: hva et naturalistisk livssyn og evolusjonsteorien går ut på, og hva «teori» betyr i vitenskapen
 - Steg 8: ulike syn på om man kan tro på Gud og på evolusjonen
+
+# Hovedemne 3: Kristendom og kulturarv
+
+Bygger på Unibok 8, kapittel 1. Hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+
+**Den røde tråden:** Hvorfor finner vi spor av kristendommen overalt i Norge, også der ingen tenker på dem?
+
+| Steg | Navn (likt i alle ressursene) | Læreboka | Rekkefølgen inni steget |
+|---|---|---|---|
+| 1 | Et tegn du kjenner igjen | s. 6–11 | tegnet i hverdagen → hva et symbol er → hva korset betyr → inkarnasjon → smykke eller tro? |
+| 2 | Fra norrønt til kristent | s. 12–14 | norrøn tro → hvordan Norge ble kristnet → nytt syn på mennesket → hva som levde videre |
+| 3 | Hva er kulturarv? | s. 16–18 | tankeeksperiment → materiell og immateriell kulturarv → Smarts sju punkter → prøv dem på jula |
+| 4 | Olav den hellige og Nidarosdomen | s. 20–22 | Olav som konge → Stiklestad 1030 → helgen → Nidarosdomen → pilegrimer før og nå |
+| 5 | Luther og reformasjonen | s. 24–26 | avlat → Luthers protest → nåde og Bibelen → reformasjonen i Norge → konfirmasjon, skole og salmer |
+| 6 | Kirker som forteller | s. 28–31 | stavkirken → dyrene på Urnes → Nordlyskatedralen → kristne bilder i fortellinger → les bygningen selv |
+| 7 | Løven, loven og kongen | s. 32–33 | riksvåpenet → Grunnloven § 2, § 4 og § 16 → fra statskirke til folkekirke → bør det være sånn? |
+| 8 | Musikken som arv | s. 34–36 | salmer → Bach og Händel → spirituals og frihet → gospel → dagens musikk |
+| 9 | Vis hva du kan | s. 5–37 | innsiktene → verktøyene → undersøke et spor → ta stilling |
+
+**De fire innsiktene:** Et symbol kan bety ulike ting for ulike mennesker. Ny tro visker ikke ut alt det gamle. En religion er mer enn hva folk tror. Kulturarv kan tilhøre deg også når du ikke deler troen.
+
+**De fire verktøyene:** Spør hva symbolet betyr for den som bruker det. Bruk Smarts sju punkter. Skill mellom arv og tro. Spør hvem fortellingen tar med, og hvem den glemmer.
+
+Kontrollpunktene står i `src/tema/kristendom-og-kulturarv.md`.
+
+# Hovedemne 4: Hellige hus, steder og tekster
+
+Bygger på Unibok 8, kapittel 2. Hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+
+**Den røde tråden:** Hva er det som gjør at noe er hellig for noen, og hvordan møter vi det med respekt?
+
+| Steg | Navn (likt i alle ressursene) | Læreboka | Rekkefølgen inni steget |
+|---|---|---|---|
+| 1 | Hva er hellig? | s. 38–40 | det du selv ikke vil ha tullet med → hellig i religion → hellig uten religion → innenfra og utenfra |
+| 2 | Kirken: ett hus, mange måter | s. 41–54 | rommene i kirken → protestantisk → bedehus og megakirke → katolsk → ortodoks |
+| 3 | Moskeen | s. 56–59 | nisjen → hva moskeen brukes til → kjennetegn og dekor → moskeer i Norge → Mekka og Kaba |
+| 4 | Synagogen | s. 60–66 | skapet og lyset → hva synagogen brukes til → symbolene → tempelet i Jerusalem → Vestmuren → synagogene i Norge |
+| 5 | Templene | s. 68–73 | hindutempelet → puja → buddhisttempelet → stupa og pagode → symbolene, også svastikaen → templer i Norge |
+| 6 | Tanakh, Bibelen og Koranen | s. 78–88 | tre religioner i slekt → Tanakh og Talmud → Bibelen → Koranen og hadith → hvordan man behandler og leser en hellig tekst |
+| 7 | Veda og Tripitaka | s. 90–96 | å huske uten papir → Veda → Upanishadene → Bhagavadgita → Tripitaka, tre kurver → ingen felles «bibel» |
+| 8 | Bønn | s. 98–102 | hva bønn er → fri og fast bønn → takk og lovprisning → meditasjon → ting man ber med |
+| 9 | Vis hva du kan | s. 38–103 | innsiktene → verktøyene → undersøke et hellig sted → ta stilling |
+
+**De fire innsiktene:** Noe er hellig fordi det betyr noe spesielt for noen. Samme religion kan ha svært ulike hus. Retning, vann, lys og skrift går igjen i mange religioner. Samme tekst kan leses og forstås på flere måter.
+
+**De fire verktøyene:** Beskriv først og vurder etterpå. Spør hva tingen brukes til. Sammenlign uten å rangere. Si «mange» eller «noen», ikke «alle».
+
+Kontrollpunktene står i `src/tema/hellige-hus-steder-og-tekster.md`.
+
+# Hovedemne 5: Filosofi og etikk
+
+Bygger på Unibok 8, kapittel 3. Hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+
+**Den røde tråden:** Hvordan finner jeg ut hva som er rett når ingen har fasiten?
+
+| Steg | Navn (likt i alle ressursene) | Læreboka | Rekkefølgen inni steget |
+|---|---|---|---|
+| 1 | De store spørsmålene | s. 105–110 | spørsmål uten fasit → hva filosofi er → filosofi og naturvitenskap → etikk og moral |
+| 2 | Hvem vil du være? | s. 112–117 | ideer endrer seg → det som former deg → Kierkegaard → Sartre → frihet og ansvar |
+| 3 | Tenk selv, lytt til andre | s. 118–123 | Sokrates → ytringsfrihet → fakta, mening og fordom → stereotypier → å lytte |
+| 4 | Dydsetikk: hvem vil jeg bli? | s. 124–128 | Platon og Aristoteles → hva en dyd er → øvelse → den gylne middelvei → styrke og svakhet |
+| 5 | Pliktetikk: hva hvis alle gjorde det? | s. 130–131 | løgnen → Kant → regel 1: hva hvis alle → regel 2: aldri bare et middel → styrke og svakhet |
+| 6 | Konsekvensetikk: hvordan går det? | s. 132–134 | løftet → Mill → størst mulig lykke for flest mulig → hvem teller med → styrke og svakhet |
+| 7 | Etiske dilemmaer | s. 135–137 | hva et dilemma er → ett dilemma, tre briller → slik går du fram → du må velge |
+| 8 | Toleranse og ansvar | s. 138–144 | nettet på godt og vondt → toleranse, respekt og aksept → når ord sårer → klima og rettferdighet → Hans Jonas |
+| 9 | Vis hva du kan | s. 105–145 | innsiktene → verktøyene → undersøke et dilemma → ta stilling |
+
+**De fire innsiktene:** Etikk er å tenke, mens moral er det vi gjør. Å la være å velge er også et valg. Teoriene gir deg briller, ikke en ferdig fasit. Å tåle en mening er ikke det samme som å være enig.
+
+**De fire verktøyene:** Hva ville et godt menneske gjort? Hva hvis alle gjorde det? Hvem går det ut over, og hvem får det bedre? Er dette fakta, en mening eller en fordom?
+
+Kontrollpunktene står i `src/tema/filosofi-og-etikk.md`.
+
+# Hovedemne 6: Mangfold og bærekraft
+
+Bygger på Unibok 9, kapittel 1. Hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+
+**Den røde tråden:** Hvordan kan mennesker som er uenige, ta vare på det samme hjemmet?
+
+| Steg | Navn (likt i alle ressursene) | Læreboka | Rekkefølgen inni steget |
+|---|---|---|---|
+| 1 | Samme verden, ulike briller | s. 5–11 | skogen → perspektiv → mangfold → fellesskap og utenforskap → å bytte briller |
+| 2 | Mangfoldet i Norge | s. 12–16 | norsk mat? → hva kultur er → urfolk og nasjonale minoriteter → religioner og livssyn → når verdier møtes |
+| 3 | Den gylne regel | s. 18–19 | én regel → fire versjoner → gjør eller la være → når regelen halter → regelen og framtida |
+| 4 | Menneskeverd og menneskerettigheter | s. 20–21 | hva er du verdt? → ulike begrunnelser → erklæringen fra 1948 → når rettigheter brytes → toleranse, respekt, anerkjennelse |
+| 5 | Verden, vårt felles hjem | s. 22–24 | skapelsesfortellinger → naturvitenskapens forklaring → to slags spørsmål → bærekraftig utvikling → de 17 målene |
+| 6 | Naturvern eller naturbruk? | s. 26–29 | avstemningen → nytteverdi og egenverdi → verdikonflikt → lokalt, nasjonalt og globalt → slik drøfter du |
+| 7 | Religion og ansvar for jorda | s. 30–32 | makt til å samle → forvalteransvar i kristendom og jødedom → islam → hinduisme og buddhisme → uenighet innenfra |
+| 8 | Fosen: når to gode ting krasjer | s. 34–37 | vinterfjellet → hva urfolk er → reindrift og klima → Fosen-saken → flertall og mindretall |
+| 9 | Vis hva du kan | s. 4–37 | innsiktene → verktøyene → undersøke en konflikt → ta stilling |
+
+**De fire innsiktene:** Folk kan se det samme og likevel se noe ulikt. Mange tradisjoner deler tanken om å behandle andre som seg selv. To gode ting kan krasje. Flertallet kan ta feil av hva mindretallet har rett til.
+
+**De fire verktøyene:** Bytt briller. Finn verdiene bak meningene. Spør hvem som ikke er i rommet, også de som ikke er født. Skill mellom hva loven sier og hva du selv synes er rett.
+
+Kontrollpunktene står i `src/tema/mangfold-og-baerekraft.md`.
+
+# Hovedemne 7: Høytider og tradisjoner
+
+Bygger på Unibok 9, kapittel 2. Hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+
+**Den røde tråden:** Hva er det mennesker egentlig feirer, og hvorfor gjør de det sammen, år etter år?
+
+| Steg | Navn (likt i alle ressursene) | Læreboka | Rekkefølgen inni steget |
+|---|---|---|---|
+| 1 | Hvorfor feirer vi? | s. 38–40 | et år uten fest → høytid → tradisjon → ritual og livets overganger → fem spørsmål til enhver høytid |
+| 2 | Kristne høytider | s. 41–52 | påsken dag for dag → tre kirker, tre måter → pinse og søndag → jul og advent → tro og tradisjon om hverandre |
+| 3 | Høytider i islam | s. 54–58 | de fem søylene → ramadan → id al-fitr → id al-adha og hajj → fredagsbønn → ulike måter |
+| 4 | Høytider i jødedommen | s. 60–66 | pesach: frihet på bordet → hanukka: lyset → sabbat: hviledagen → å huske sammen |
+| 5 | Høytider i hinduismen | s. 68–76 | mange guder, mange måter → hjemme og i tempelet → holi → divali og Rama og Sita → Ganges |
+| 6 | Høytider i buddhismen | s. 78–82 | prinsen som våknet → de fire sannhetene → to retninger → vesak → Bodh Gaya |
+| 7 | Samiske tradisjoner | s. 84–86 | tromma → tradisjonell samisk religion → misjon og fornorsking → Læstadius → feiring i dag |
+| 8 | Humanistiske tradisjoner | s. 88–90 | en konfirmasjon uten kirke → hva livssynshumanisme er → seremoniene → jul uten Jesus? → FN-dagen |
+| 9 | Vis hva du kan | s. 38–91 | innsiktene → verktøyene → sammenligne to høytider → ta stilling |
+
+**De fire innsiktene:** Høytider får mennesker til å huske sammen. Det samme symbolet kan bety ulike ting. Folk feirer ulikt innenfor samme religion. Man kan ha ritualer uten å være religiøs.
+
+**De fire verktøyene:** Bruk de fem spørsmålene fra steg 1. Se saken både innenfra og utenfra. Finn både likhet og forskjell. Skill mellom hva feiringen handler om, og hva hver enkelt tror.
+
+Kontrollpunktene står i `src/tema/hoytider-og-tradisjoner.md`.
+
+# Hovedemne 8: Identitet og samfunn
+
+Bygger på Unibok 9, kapittel 3. Hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+
+**Den røde tråden:** Hvordan lager vi et samfunn der alle kan være seg selv, også når vi er uenige?
+
+| Steg | Navn (likt i alle ressursene) | Læreboka | Rekkefølgen inni steget |
+|---|---|---|---|
+| 1 | Ulike og like på en gang | s. 93–98 | leken → hva identitet er → det vi har felles → et band med bare trommer → mindretall og flertall |
+| 2 | Felles verdier | s. 100–102 | ting på bordet → hva en verdi er → gjensidighet på tvers → samme verdi, ulik begrunnelse → verdier i praksis |
+| 3 | Kjønn og forventninger | s. 104–106 | lekebutikken → kjønnsroller → Simone de Beauvoir → forventninger til alle → kjønn og religion |
+| 4 | Familie og kjærlighet | s. 108–112 | tegn familien → mange slags familier → hvem man blir glad i → loven før og nå → ulike syn i religionene |
+| 5 | Religion før og nå | s. 114–115 | timeplanen i 1750 → konfirmasjon som eksamen → friheten kommer → nye religioner → mangfoldet i dag |
+| 6 | Sekularisering | s. 116 | søndag og julaften → hva sekularisering er → staten og kirken → tegn på ja og nei → verden rundt |
+| 7 | Samme tekst, ulike lesemåter | s. 118–120 | meldingen → likheter mellom religionene → bokstavelig → symbolsk → historisk-kritisk → hvem får tolke? |
+| 8 | Toleranse, respekt og frihet | s. 122–124 | vennskapet → fordommer og stereotypier → toleranse → respekt → frihet og grenser |
+| 9 | Vis hva du kan | s. 92–125 | innsiktene → verktøyene → undersøke en sak → ta stilling |
+
+**De fire innsiktene:** Identitet er satt sammen av mye, og den kan endre seg. Samme verdi kan ha ulike begrunnelser. Religiøs frihet i Norge kom steg for steg. Du kan respektere et menneske og være uenig i meningen.
+
+**De fire verktøyene:** Spør hvem som får definere hvem. Se etter forventninger i ordene som brukes. Skill mellom bokstavelig, symbolsk og historisk lesing. Si «noen», ikke «alle».
+
+Kontrollpunktene står i `src/tema/identitet-og-samfunn.md`.
+
+# Hovedemne 9: Liv og død
+
+Bygger på Unibok 10, kapittel 3. Hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+
+**Den røde tråden:** Hva gjør et liv verdifullt, og hvem kan bestemme over det?
+
+| Steg | Navn (likt i alle ressursene) | Læreboka | Rekkefølgen inni steget |
+|---|---|---|---|
+| 1 | Når livet snur | s. 75–79 | telefonen → hva organdonasjon er → tre blikk på det samme → hva er et menneske? → ja eller nei |
+| 2 | Hva skjer etter døden? | s. 80–82 | vi vet ikke → det er slutt → gjenfødelse → evig liv og dom → hva synet gjør med livet nå |
+| 3 | Filosofene og døden | s. 84–88 | fengselet i Athen → Sokrates → Epikur og carpe diem → Kierkegaard → hvem overbeviser deg? |
+| 4 | Ved livets begynnelse | s. 90–96 | når begynner et liv? → menneskeverd → loven før og nå → hvem skal bestemme? → sortering → ulike syn |
+| 5 | Meningen med livet | s. 98–100 | stjernehimmelen → finne eller lage mening → når livet trues → Lévinas og ansiktet → Wiesel og likegyldigheten |
+| 6 | Ritualer ved liv og død | s. 102–108 | hvorfor ritualer → hinduisme og buddhisme → jødedom → islam → kristendom → humanistisk → hva går igjen? |
+| 7 | Aktiv dødshjelp | s. 110–114 | hva ordene betyr → loven → argumenter for → argumenter mot → tre etiske briller → drøft med omtanke |
+| 8 | Ulike tanker om liv og død | s. 116–118 | bordet → begynnelsen og slutten → ulike syn på menneskeverdet → hva de er enige om → å bære noe sammen |
+| 9 | Vis hva du kan | s. 74–118 | innsiktene → verktøyene → undersøke en sak → ta stilling |
+
+**De fire innsiktene:** Ingen vet sikkert hva som skjer etter døden, men synet på døden påvirker hvordan vi lever. Uenighet om liv og død handler ofte om menneskeverd og hvem som har rett til å bestemme. Ritualer hjelper oss mennesker gjennom store overganger i livet. Mening kan finnes i selve møtet med andre mennesker.
+
+**De fire verktøyene:** Finn menneskesynet bak meningen. Prøv pliktetikk, konsekvensetikk og dydsetikk. Skill mellom det vi vet, det vi tror og det vi håper. Snakk om vanskelige ting med omtanke.
+
+Kontrollpunktene står i `src/tema/liv-og-dod.md`.
