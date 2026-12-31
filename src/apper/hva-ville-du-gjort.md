@@ -3,6 +3,7 @@ title: "Hva ville du gjort?"
 fag: KRLE
 ikon: kompass
 rekke: 0.8
+date: 2026-12-31T14:01:30Z
 ingress: Ta vanskelige valg, se dem med tre par briller, og finn ut hvorfor du mener det du mener.
 lenke: ../programmer/hva-ville-du-gjort/index.html
 knapp: Start spillet
