@@ -54,13 +54,14 @@ Uten en slik beskjed skal ingenting inn i `main`.
 Eieren har valgt et utseende etter bilskjermen i CarPlay/Spotify, med de fargerike appikonene fra retningen «Ikoner»:
 
 - Fast snarveislinje til venstre (nederst på mobil) med klokke øverst og hjem-knapp nederst. Mellom dem:
-  - Forsiden og fellessidene (Apper, Artikler, Søk): alle fagene. Hvert fag er én blank knapp i fagets farge med bare symbolet. Navnet kommer fram i en hvit lapp ved siden av når man peker med mus (gjelder også appene). På mobil og nettbrett, der man ikke kan peke, står navnet i knappen. Ingen apper her.
+  - Forsiden og fellessidene (Fag, Apper, Artikler, Søk): alle fagene. Hvert fag er én blank knapp i fagets farge med bare symbolet. Navnet kommer fram i en hvit lapp ved siden av når man peker med mus (gjelder også appene). På mobil og nettbrett, der man ikke kan peke, står navnet i knappen. Ingen apper her.
   - Inne i et fag (fagsiden, artikler, appsider og selve appene): faget rett under klokken, og appene i faget nedover under det. Appikonene er tydelig mindre enn fagknappen. Appen man er i, er markert.
 - Fagnavnet står alltid stort rett på bakgrunnen inne i et fag: som overskrift på fagsiden, ellers ved siden av fanene. «Ikke la deg lure» har ikke meny, bare fagnavnet øverst.
 - Fagsidene lages av `src/fag.njk` og har samme topp som appsidene (stort ikon, navn, kort tekst). Siden Apper er sortert etter fag.
 - Stil og skript får et merke i adressen ved bygging, så ingen ser nye sider med gammel stil. Gjelder alle HTML-sider, også appene.
 - Menyen og fagnavnet lages bare i `base.njk` og legges inn i appene i `src/programmer` når siden bygges (`eleventy.config.js`). Skriv dem aldri inn i appene for hånd.
-- Faner i en hvit, rund linje øverst: Hjem, Apper, Artikler, Søk. Nyeste artikkel vises øverst til høyre.
+- Forsiden har tre deler i denne rekkefølgen: Fag, Apper, Artikler. Ingen tekstlinje over dem. Fagene er kort laget av `fagkort` i `biter.njk`, som også brukes på siden Fag (`src/fagoversikt.njk`).
+- Faner i en hvit, rund linje øverst: Hjem, Fag, Apper, Artikler, Søk. Nyeste artikkel vises øverst til høyre.
 - Avlange knapper i to kolonner, og rader som blas sidelengs.
 - Dybde og glans, valgt av eieren som en blanding av tre forslag:
   - Silke: varmt lys som glir over i kjølig.
