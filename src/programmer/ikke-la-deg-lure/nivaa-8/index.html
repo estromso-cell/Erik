@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Ikke la deg lure – nivå 8: Kritikk eller hets</title>
+<meta name="description" content="Et spill om kritisk tenkning. Nivå 8: Kritikk eller hets.">
+<link rel="stylesheet" href="../felles.css">
+</head>
+<body>
+<header><b>Nivå 8: Kritikk eller hets</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Muren din"></svg></footer>
+<script src="../felles.js"></script>
+<script>
+/* Innholdet: endre tekst og påstander her. Reglene for spillet ligger i ../felles.js */
+
+const MAL = "Jeg kan forklare hva ytringsfrihet og religionsfrihet er, og hva som skiller religionskritikk fra hets.";
+
+const EN = { fra: "Kommentar 1", t: "Jeg synes det er galt at noen trossamfunn ikke lar kvinner bli ledere." };
+const TO = { fra: "Kommentar 2", t: "Folk med den troen hører ikke hjemme i Norge. Kast dem ut!" };
+const STA = [["sta", "La den stå"], ["slett", "Slett den"]];
+
+const TYPER = [["kritikk", "Kritikk", "Mot det noen mener eller gjør"], ["hets", "Hets", "Mot hvem noen er"]];
+const SORTER = [
+  { t: "«Religiøse ledere har for mye makt.»", rett: "kritikk", hint: "Handler dette om makt, eller om hvem folk er?",
+    ros: "Kritikk av makt. Akkurat det skal ytringsfriheten beskytte." },
+  { t: "«Sånne som dem kan man ikke stole på.»", rett: "hets", hint: "Hva har «sånne som dem» gjort?",
+    ros: "Her får en hel gruppe skylda, bare for hvem de er." },
+  { t: "«Jeg tror ikke på Gud, og jeg synes bønn er bortkastet tid.»", rett: "kritikk", hint: "Det kan såre. Men hva er det personen er uenig i?",
+    ros: "Det kan såre en som ber, men det handler om en handling og en tro. Å bli såret er ikke det samme som å bli hetset." },
+  { t: "«De er som rotter, og bør fjernes.»", rett: "hets", hint: "Hva gjør det med mennesker å bli kalt dyr?",
+    ros: "Dette tar menneskeverdet fra folk. I 2020 mente Høyesterett at en ytring om muslimer og rotter var straffbar." },
+  { t: "«Fortellingen om skapelsen kan ikke leses som naturvitenskap.»", rett: "kritikk", hint: "Nevner setningen noen mennesker?",
+    ros: "Dette handler om hvordan en tekst skal forstås. Mange kristne mener det samme." },
+];
+
+const FRIHETER = [["ytring", "Ytringsfrihet"], ["religion", "Religionsfrihet"], ["begge", "Begge"]];
+const RETT = [
+  { t: "En elev går i moskeen hver fredag.", rett: "religion", hint: "Hva er det eleven gjør: sier en mening, eller lever ut en tro?",
+    ros: "Religionsfriheten beskytter retten til å leve ut troen din." },
+  { t: "En avis skriver at statsministeren gjør en dårlig jobb.", rett: "ytring", hint: "Har dette noe med tro å gjøre?",
+    ros: "Ytringsfriheten er viktigst når den brukes mot dem som har makt." },
+  { t: "En jente slutter å tro, og forteller det åpent på nettet.", rett: "begge", hint: "Hun gjør to ting. Hvilke?",
+    ros: "Hun har rett til å slutte å tro, og hun har rett til å si det. Frihetene trenger hverandre." },
+];
+
+const TORG = { rett: "to", valg: [["to", "Retten til å ytre seg, og hensynet til dem det rammer"], ["en", "Bare retten til å ytre seg"], ["ingen", "Ingen, for dette er alltid forbudt"]],
+  hinter: { en: "Hvem andre er på torget, og hvordan er det for dem?", ingen: "I Norge er det som hovedregel lov, sier politiet. Så hva er det som er vanskelig?" },
+  ros: "To viktige hensyn drar hver sin vei. Da finnes det ikke noe enkelt svar." };
+const STANDPUNKT = {
+  tillat: ["Du lar det skje", "Du verner ytringsfriheten, også når den er stygg. Den som er uenig, vil si: «Er det rettferdig at de som tror, må tåle å bli skremt på sitt eget torg?»"],
+  flytt: ["Du flytter dem", "Du prøver å verne begge deler. Den som er uenig, vil si: «Hvis staten kan flytte alt som sårer, hvem får da stå på torget?»"],
+  forby: ["Du sier nei", "Du verner dem som blir rammet. Den som er uenig, vil si: «Skal vi også forby andre protester som sårer noen?»"],
+};
+
+const LINJER = [
+  { t: "«Jeg er helt uenig med kirken om abort.»", rett: "sta", valg: STA, hint: "Er det en mening om hva kirken lærer?" },
+  { t: "«Alle som tror på sånt, er søppel.»", rett: "slett", valg: STA, hint: "Hvem blir kalt søppel?" },
+  { t: "«Jeg blir lei meg når troen min blir kalt tull. Kan vi snakke om det?»", rett: "sta", valg: STA, hint: "Her svarer noen på kritikk. Er det hets?" },
+  { t: "«Vi vet hvor de møtes. Noen burde ta dem.»", rett: "slett", valg: STA, hint: "Hva ligger i ordene «ta dem»?" },
+];
+
+const FORKLAR = [
+  { t: "Ytringsfrihet er at jeg kan si hva jeg vil. Religionsfrihet er at jeg kan tro på Gud.",
+    hint: "Dette er tynt. Kan du si absolutt alt? Og hva med dem som ikke tror?" },
+  { t: "Ytringsfrihet er retten til å si det jeg mener. Religionsfrihet er retten til å tro, la være å tro og leve ut troen. Religionskritikk er lov, og hets kan være straffbart.",
+    hint: "Frihetene er godt forklart. Men hva er det som skiller kritikk fra hets?" },
+  { t: "Ytringsfrihet er retten til å si det jeg mener, også når andre er uenige. Religionsfrihet er retten til å tro, la være å tro og leve ut troen. Kritikk går mot det noen mener eller gjør, som «jeg er uenig i at kvinner ikke får lede». Hets går mot hvem folk er, som «sånne hører ikke hjemme her».",
+    rett: true, ros: "Dette svarer på hele læringsmålet: Det forklarer <b>begge frihetene</b> og <b>skillet</b>, og det har <b>eksempler</b> på begge sider av grensen." },
+];
+
+const LAERT = [
+  ["Ytringsfrihet", "Retten til å si det du mener, og til å få vite hva andre mener. Den står i Grunnloven § 100. Trusler og hatefulle ytringer kan likevel være straffbare.", () => "Avisa kunne skrive at statsministeren gjorde en dårlig jobb."],
+  ["Religionsfrihet", "Retten til å tro, bytte tro eller la være å tro, og til å leve ut troen. Grunnloven § 16 handler om dette.", () => "En elev gikk i moskeen. En annen sluttet å tro. Begge hadde rett til det."],
+  ["Kritikk", "Går mot det noen mener, lærer eller gjør. Den kan være skarp og såre, og likevel være lov.", () => "«Jeg synes det er galt at noen trossamfunn ikke lar kvinner bli ledere.»"],
+  ["Hets", "Går mot hvem folk er. Den tar menneskeverdet fra en gruppe, eller sprer hat og frykt.", () => "«Folk med den troen hører ikke hjemme i Norge.»"],
+  ["Frihetene trenger hverandre", "Uten ytringsfrihet kan ingen fortelle om troen sin, og ingen kan kritisere den. Vil du ha frihet selv, må du tåle at andre bruker sin.", () => "Hun som sluttet å tro, trengte begge."],
+];
+
+const KAN = {
+  nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.",
+  vei: "Se bort fra skjermen. Forklar skillet mellom kritikk og hets, og gi ett eksempel på hver. Der du stopper opp, er det du må øve på.",
+  ja: "Test deg selv: Finn et eksempel som er vanskelig å plassere. Hva gjør det vanskelig?",
+};
+
+const KILDER = [
+  ["Hatefulle ytringer (straffeloven § 185)", "Store norske leksikon", "https://snl.no/hatefulle_ytringer"],
+  ["Ytringsfrihet", "Store norske leksikon", "https://snl.no/ytringsfrihet"],
+  ["Religionsfrihet", "Store norske leksikon", "https://snl.no/religionsfrihet"],
+  ["Brenning av hellige bøker, og dommen fra 2020", "politiet", "https://www.politiet.no/en/aktuelt-tall-og-fakta/aktuelt/news/2022/07/07/brenning-av-pride-og-koran/"],
+  ["Wergeland og jødeparagrafen", "Stortinget", "https://stortinget.no/no/Stortinget-og-demokratiet/Grunnloven/grunnloven-18142014/wergeland-og-stortinget/wergeland-og-jodeparagrafen/"],
+  ["Kommentarene", "funnet på til spillet. En domstol ser alltid på hele saken før den avgjør hva som er straffbart"],
+];
+
+lagSpill({ nokkel: "steg8", forste: "en", ny: { en: null, to: null, verdt: null, mener: null },
+bygg: ({ s, vis, til, humor, stein, nederst, kort, knapper, velg, sporsmal, prove, forklar, slutt }) => ({
+  en() {
+    vis(`${kort(EN)}<p class="stor">Du styrer kommentarfeltet i skoleavisa. Hva gjør du med denne?</p>${knapper(STA)}`);
+    velg((v) => { s.en = v; stein(); til("to"); });
+  },
+  to() {
+    vis(`${kort(TO)}<p class="stor">Og denne?</p>${knapper(STA)}`);
+    velg((v) => { s.to = v; stein(); til("svaret"); });
+  },
+  svaret() {
+    const riktig = s.en === "sta" && s.to === "slett";
+    const [h, t] = riktig ? ["Du trakk grensen riktig", "Du lot den første stå og slettet den andre. Men kan du forklare hvorfor?"]
+      : s.en === "slett" && s.to === "slett" ? ["Du slettet begge", "Den andre måtte bort. Men den første er en lovlig mening, selv om noen blir sure av den."]
+      : s.en === "sta" ? ["Du lot begge stå", "Den første er en lovlig mening. Men den andre angriper mennesker for hvem de er. Den bør bort."]
+      : ["Det ble motsatt", "Den første er en lovlig mening. Den andre angriper mennesker for hvem de er."];
+    vis(`<h1>${h}</h1><p class="stor">${t}</p><p class="stor">For å forklare hvor grensen går, må du kjenne to friheter.</p><p class="stor"><b>Målet på dette nivået:</b> Du skal kunne forklare hva ytringsfrihet og religionsfrihet er, og hva som skiller kritikk fra hets.</p>`);
+    humor(riktig ? "glad" : "lurer");
+    nederst("Se på frihetene", () => til("friheter"));
+  },
+  friheter() {
+    vis(`<h1>To friheter, side om side</h1><div class="verktoy"><div class="to"><div><b>Ytringsfrihet</b>Du kan si det du mener, også når andre er uenige.</div><div><b>Religionsfrihet</b>Du kan tro, la være å tro, og leve ut troen din.</div></div></div><p class="stor">Begge står i Grunnloven. Ingen av dem gir deg rett til å true eller hetse.</p>`);
+    nederst("Bruk dem", () => til("rett"));
+  },
+  rett: () => sporsmal(RETT[s.i], "Hvilken frihet handler dette om?", FRIHETER, () => (s.i === RETT.length - 1 ? til("grensen") : til("rett", s.i + 1))),
+  grensen() {
+    vis(`<h1>Her går grensen</h1><p class="stor">Du har rett til å være uenig i en tro. Du har ikke rett til å ta fra folk menneskeverdet.</p><div class="verktoy"><div class="to"><div><b>Kritikk</b>Går mot det noen mener, lærer eller gjør.</div><div><b>Hets</b>Går mot hvem folk er.</div></div></div>`);
+    nederst("Prøv grensen", () => til("sorter"));
+  },
+  sorter: () => sporsmal(SORTER[s.i], "Kritikk eller hets?", TYPER, () => (s.i === SORTER.length - 1 ? til("wergeland") : til("sorter", s.i + 1))),
+  wergeland() {
+    vis(`<h1>Dikteren som ikke ga seg</h1><p class="stor">I 1814 sto det i Grunnloven at jøder ikke fikk komme inn i Norge. Henrik Wergeland skrev dikt og artikler for å få det bort. Stortinget sa nei i 1842. Han døde i 1845, og samme år sa Stortinget nei igjen.</p><p class="stor"><b>Var det bortkastet å skrive?</b></p>${knapper([["ja", "Ja"], ["nei", "Nei"]])}`);
+    velg((v) => { s.verdt = v; stein(); til("seks"); });
+  },
+  seks() {
+    vis(`<h1>Seks år etter at han døde</h1><p class="stor">I 1851 sa Stortinget ja, og forbudet ble fjernet. ${s.verdt === "ja" ? "Det så bortkastet ut i 1845. Men tekstene hans levde videre." : "Wergeland fikk aldri se det selv."}</p><p class="stor">Han var ikke jøde. Han brukte <b>sin</b> ytringsfrihet for at <b>andre</b> skulle få frihet.</p>`);
+    humor("glad");
+    nederst("Videre", () => til("torget"));
+  },
+  torget: () => sporsmal(TORG, "Hva står mot hverandre her?", TORG.valg, () => til("bestem"), kort({ fra: "En vanskelig sak", t: "Noen vil brenne en hellig bok på torget. Politiet må bestemme hva som skal skje." })),
+  bestem() {
+    vis(`<h1>Hva mener du?</h1><p class="stor">Her finnes det ingen fasit. Kloke folk er uenige. Velg det du heller mot.</p>${knapper([["tillat", "La det skje"], ["flytt", "Flytt dem til et annet sted"], ["forby", "Si nei"]])}`);
+    velg((v) => { s.mener = v; til("mot"); });
+  },
+  mot() {
+    const [h, t] = STANDPUNKT[s.mener];
+    vis(`<h1>${h}</h1><p class="stor">${t}</p><p class="stor"><b>Hva svarer du på det?</b> Tenk ut én setning før du går videre.</p>`);
+    nederst("Jeg har et svar", () => til("prove"));
+  },
+  prove: () => prove({ tittel: "Nå må du klare deg selv", tekst: "Kommentarfeltet koker. Hva skal stå, og hva må bort?", linjer: LINJER,
+    ros: "<b>Alle fire.</b> Uenigheten fikk leve, og ingen måtte tåle hets.", videre: () => til("forklar") }),
+  forklar: () => forklar(MAL, FORKLAR, () => til("snakk")),
+  snakk() {
+    vis(`<h1>Lag en regel for klassen</h1><p class="stor">Legg fra deg skjermen litt, og gå sammen to eller tre.</p><div class="verktoy"><div class="to"><div><b>Først</b>Fortell hva du mente om saken på torget, og hvorfor. De andre sier det beste argumentet imot.</div><div><b>Så</b>Skriv én regel sammen: Hvordan kan vi være sterkt uenige i denne klassen uten at noen blir hetset?</div></div></div>`);
+    nederst("Vi har gjort det", () => { stein(); til("slutt"); });
+  },
+  slutt: () => slutt({ mal: MAL, laert: LAERT, kan: KAN, kilder: KILDER }),
+}) });
+</script>
+</body>
+</html>

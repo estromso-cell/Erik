@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Ikke la deg lure – nivå 6: To par briller</title>
+<meta name="description" content="Et spill om kritisk tenkning. Nivå 6: To par briller.">
+<link rel="stylesheet" href="../felles.css">
+</head>
+<body>
+<header><b>Nivå 6: To par briller</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Muren din"></svg></footer>
+<script src="../felles.js"></script>
+<script>
+/* Innholdet: endre tekst og påstander her. Reglene for spillet ligger i ../felles.js */
+
+const MAL = "Jeg kan forklare hva religionskritikk er, og forskjellen på innenfra- og utenfra-perspektiv.";
+
+const START = "Folk står i kø foran et bord. Hver av dem får en tynn bit brød og en liten slurk å drikke. Så går de tilbake og setter seg.";
+const INNE = "Jeg går fram til nattverd. Her er jeg ikke alene. Gud er nær, og jeg får begynne på nytt.";
+
+const BRILLER = [["inne", "Innenfra", "Fra en som selv tror"], ["ute", "Utenfra", "Fra en som ser på"]];
+const SORTER = [
+  { t: "«Forskeren telte hvor mange som ba i moskeen hver fredag.»", rett: "ute", hint: "Får du vite hva bønnen betyr for dem som ber?",
+    ros: "Forskeren beskriver det som kan ses og telles. Det er nyttig, men det er ikke alt." },
+  { t: "«I ramadan kommer jeg nærmere Gud, og nærmere familien min.»", rett: "inne", hint: "Hvem er «jeg» her?",
+    ros: "En som tror, forteller hva fasten betyr. Det kan du ikke telle deg fram til." },
+  { t: "«Den norske kirke er det største trossamfunnet i Norge.»", rett: "ute", hint: "Må du være med i kirken for å finne ut dette?",
+    ros: "Dette kan hvem som helst slå opp. Men det sier ikke hva det betyr å være med." },
+  { t: "«Da jeg tente lyset for bestefar, kjentes det som om han var nær.»", rett: "inne", hint: "Hva ville du sett hvis du sto utenfor og så på?",
+    ros: "Utenfra ser du en som tenner et lys. Innenfra får du vite hvorfor." },
+];
+// Kritikk kan også komme fra begge steder
+const KRITIKK = [
+  { t: "«Jeg er med i kirken, og jeg synes den er altfor streng. Jeg vil forandre den.»", rett: "inne", hint: "Er personen med i kirken eller ikke?",
+    ros: "Kritikk innenfra. Den som er med, vil ofte forandre, ikke rive ned." },
+  { t: "«Jeg tror ikke på Gud, og jeg mener at religion gir svar som ingen kan teste.»", rett: "ute", hint: "Tror personen selv?",
+    ros: "Kritikk utenfra. En som ikke tror på noen gud, kalles <b>ateist</b>. En som mener at vi ikke kan vite det, kalles <b>agnostiker</b>." },
+  { t: "«Jeg er kristen, og jeg synes kirken har tilpasset seg for mye.»", rett: "inne", hint: "Hva sier personen om seg selv først?",
+    ros: "Også innenfra, men kritikken går motsatt vei. Folk med samme tro er ikke alltid enige." },
+];
+
+const ORD = { fra: "En i klassen", t: "Jeg mener at ingen kan vite om det finnes en gud.", rett: "agno", valg: [["ate", "Ateist"], ["agno", "Agnostiker"], ["kri", "Kristen"]],
+  hinter: { ate: "En ateist tror ikke at det finnes noen gud. Hva sier denne personen om å vite?", kri: "Sier personen at hen tror på Gud?" },
+  ros: "En agnostiker mener at vi ikke kan vite det. En ateist tror ikke at det finnes noen gud." };
+
+const KOPERNIKUS = { fra: "Nicolaus Copernicus (1473–1543), arbeidet for kirken", t: "I 1543 kom boka hans: Det er sola som står i midten, ikke jorda. Han sluttet aldri å tro.", rett: "begge",
+  valg: [["begge", "At en som tror, også kan stille spørsmål"], ["slutt", "At den som spør, slutter å tro"], ["ute", "At bare de som står utenfor, kan se feil"]],
+  hinter: { slutt: "Les den siste setningen en gang til.", ute: "Hvor arbeidet han?" },
+  ros: "Boka gikk imot det nesten alle trodde, også kirken. I 1616 stanset kirken den. Den som stiller spørsmål, kan altså stå på innsiden." };
+
+const HVOR = [["inne", "Innenfra"], ["ute", "Utenfra"]];
+const LINJER = [
+  { t: "«Jeg ber fem ganger om dagen. Det gir meg ro.»", rett: "inne", valg: HVOR, hint: "Forteller personen hva det betyr, eller hva som kan telles?" },
+  { t: "«Undersøkelsen viser hvor mange som går i kirken.»", rett: "ute", valg: HVOR, hint: "Kan dette telles av en som ikke tror?" },
+  { t: "«Vi i menigheten må ta bedre vare på dem som tviler.»", rett: "inne", valg: HVOR, hint: "Se på ordet «vi»." },
+  { t: "«Jeg er ateist, og jeg synes religion får for mye makt.»", rett: "ute", valg: HVOR, hint: "Er personen med selv?" },
+];
+
+const FORKLAR = [
+  { t: "Religionskritikk er å kritisere folk som er religiøse. Innenfra er når de er inne i kirken.",
+    hint: "Dette er tynt. Religionskritikk handler om lære, tradisjon og makt, ikke om å ta folk. Og hva betyr det å se noe innenfra?" },
+  { t: "Religionskritikk er å undersøke og vurdere religioners lære, tradisjoner og makt. Med innenfra-perspektiv prøver jeg å forstå hva noe betyr for den som tror, som at nattverd er å begynne på nytt. Med utenfra-perspektiv beskriver jeg det som kan ses, som at folk står i kø og får brød. Kritikken kan også komme fra begge steder: fra en kristen som vil forandre kirken, eller fra en ateist.",
+    rett: true, ros: "Dette svarer på hele læringsmålet: hva religionskritikk <b>er</b>, og forskjellen på <b>innenfra og utenfra</b>, med <b>eksempler</b>." },
+  { t: "Innenfra er når en som selv tror, forteller hva det betyr. Utenfra er når en som ikke er med, beskriver det som skjer.",
+    hint: "Dette er et godt svar om perspektivene. Men læringsmålet har to deler. Hva er religionskritikk?" },
+];
+
+const LAERT = [
+  ["Innenfra", "Du prøver å forstå hva noe betyr for den som tror. Du trenger ikke å være enig.", () => "«Her er jeg ikke alene. Jeg får begynne på nytt.»"],
+  ["Utenfra", "Du beskriver eller vurderer religionen uten å gå ut fra at troen er sann.", () => "Folk sto i kø og fikk en tynn bit brød."],
+  ["Religionskritikk", "Å undersøke og vurdere lære, tradisjoner og makt i religioner. Det er ikke det samme som å angripe dem som tror.", () => "«Religion gir svar som ingen kan teste» gikk mot religionen, ikke mot folk."],
+  ["Kritikk fra begge steder", "Den som er med, kan kritisere for å forandre. Den som står utenfor, kan se noe de andre ikke ser.", () => "Én i kirken ville gjøre den mindre streng. Copernicus arbeidet for kirken og spurte likevel."],
+  ["To ord du trenger", "En ateist tror ikke at det finnes noen gud. En agnostiker mener at vi ikke kan vite det.", () => "«Ingen kan vite om det finnes en gud» sa en agnostiker."],
+];
+
+const KAN = {
+  nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.",
+  vei: "Se bort fra skjermen. Beskriv en religiøs handling først utenfra og så innenfra. Der du stopper opp, er det du må øve på.",
+  ja: "Test deg selv: Finn en nyhet om religion. Er den skrevet innenfra eller utenfra? Hva mangler?",
+};
+
+const KILDER = [
+  ["Ateist", "Store norske leksikon", "https://snl.no/ateisme"],
+  ["Agnostiker", "Store norske leksikon", "https://snl.no/agnostiker"],
+  ["Copernicus", "Stanford Encyclopedia of Philosophy (engelsk)", "https://plato.stanford.edu/entries/copernicus/"],
+  ["Innenfra og utenfra, og religionskritikk", "læreboka Unibok 10, kapittel 1"],
+  ["Personene og utsagnene ellers", "funnet på til spillet"],
+];
+
+lagSpill({ nokkel: "steg6", forste: "koen", ny: { forst: null, igjen: null },
+bygg: ({ s, vis, til, humor, stein, nederst, kort, knapper, velg, sporsmal, prove, forklar, slutt }) => ({
+  koen() {
+    vis(`${kort({ fra: "Du ser dette gjennom et vindu", t: START })}<p class="stor">Hva er det som skjer?</p>${knapper([["mat", "De får en liten smaksprøve"], ["mer", "Noe som betyr mye for dem"], ["vet", "Aner ikke"]])}`);
+    velg((v) => { s.forst = v; stein(); til("inn"); });
+  },
+  inn() {
+    const t = { mat: "Smaksprøve var ikke dumt, ut fra det du så. Men hør hva en av dem i køen sier.", mer: "Godt sett. Hør hva en av dem i køen sier.", vet: "Det er vanskelig å se utenfra. Hør hva en av dem i køen sier." }[s.forst];
+    vis(`<h1>Gå inn døra</h1><p class="stor">${t}</p>${kort({ fra: "En i køen", t: INNE })}<p class="stor">Begge beskrivelsene er sanne. Det var brillene som var forskjellige.</p>`);
+    humor("glad");
+    nederst("Videre", () => til("verktoy"));
+  },
+  verktoy() {
+    vis(`<h1>Du fikk to par briller</h1><div class="verktoy"><div class="to"><div><b>Innenfra</b>Hva betyr det for den som tror?</div><div><b>Utenfra</b>Hva ser en som ikke selv deltar?</div></div></div><p class="stor"><b>Målet på dette nivået:</b> Du skal kunne bruke begge brillene, og forklare hva religionskritikk er.</p>`);
+    nederst("Prøv brillene", () => til("sorter"));
+  },
+  sorter: () => sporsmal(SORTER[s.i], "Hvilke briller er dette?", BRILLER, () => (s.i === SORTER.length - 1 ? til("kritikk") : til("sorter", s.i + 1))),
+  kritikk() {
+    if (s.i === 0 && !s.lest) {
+      vis(`<h1>Nå blir det kritisk</h1><p class="stor"><b>Religionskritikk</b> er å undersøke og vurdere det en religion lærer, gjør og bestemmer. Det er ikke det samme som å angripe dem som tror.</p><p class="stor">Kritikken kan også komme innenfra eller utenfra. Ser du forskjellen?</p>`);
+      nederst("Hør på tre stemmer", () => { s.lest = true; til("kritikk"); });
+      return;
+    }
+    sporsmal(KRITIKK[s.i], "Hvor kommer kritikken fra?", BRILLER, () => (s.i === KRITIKK.length - 1 ? til("ord") : til("kritikk", s.i + 1)));
+  },
+  ord: () => sporsmal(ORD, "Hva kaller vi en som mener dette?", ORD.valg, () => til("kopernikus")),
+  kopernikus: () => sporsmal(KOPERNIKUS, "Hva viser historien om ham?", KOPERNIKUS.valg, () => til("prove")),
+  prove: () => prove({ tittel: "Nå må du klare deg selv", tekst: "Fire stemmer om religion. Hvor kommer de fra?", linjer: LINJER,
+    ros: "<b>Alle fire.</b> Du trenger begge for å forstå hele bildet.", videre: () => til("igjen") }),
+  igjen() {
+    vis(`${kort({ fra: "I kantina", t: "En i klassen lukker øynene og folder hendene før maten. Du har aldri lagt merke til det før." })}<p class="stor">Hva gjør du?</p>${knapper([["rart", "Sier at det ser rart ut"], ["spor", "Spør hva det betyr"], ["stille", "Sier ingenting"]])}`);
+    velg((v) => { s.igjen = v; stein(); til("speil"); });
+  },
+  speil() {
+    const [h, t] = s.igjen === "spor" ? ["Du ber om å få låne brillene", "Nå kan du få vite noe du ikke kan se utenfra. Du trenger ikke å være enig for å forstå."]
+      : s.igjen === "rart" ? ["Det er utenfra-brillene", "Mye ser rart ut utenfra, også det du selv gjør. Hva kunne du spurt om i stedet?"]
+      : ["Det er også greit", "Alle har rett til å spise i fred. Lurer du på det, kan du spørre vennlig en annen gang."];
+    vis(`<h1>${h}</h1><p class="stor">${t}</p>`);
+    nederst("Videre", () => til("forklar"));
+  },
+  forklar: () => forklar(MAL, FORKLAR, () => til("snakk")),
+  snakk() {
+    vis(`<h1>Gjør det vanlige rart</h1><p class="stor">Legg fra deg skjermen litt, og snu deg til en i klassen.</p><div class="verktoy"><div class="to"><div><b>Først utenfra</b>Beskriv noe dere gjør i Norge, som om du kom fra en annen planet. For eksempel: «En gang i året går de i gata og roper mens de vifter med tøystykker.»</div><div><b>Så innenfra</b>Den andre gjetter hva det er, og forteller hva det betyr for dem som er med.</div></div></div><p class="stor">Bytt roller. Hva mistet dere i den første beskrivelsen?</p>`);
+    nederst("Vi har gjort det", () => { stein(); til("slutt"); });
+  },
+  slutt: () => slutt({ mal: MAL, laert: LAERT, kan: KAN, kilder: KILDER }),
+}) });
+</script>
+</body>
+</html>

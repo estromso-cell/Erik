@@ -26,6 +26,30 @@ document.addEventListener("pointerover", pek, { passive: true });
 document.addEventListener("focusin", pek);
 document.documentElement.addEventListener("pointerleave", () => tenn(hvile));
 
+// Navnelapp ved siden av menyen når man peker med mus eller bruker tastatur
+const lapp = document.createElement("div");
+lapp.className = "navnelapp";
+lapp.setAttribute("aria-hidden", "true");
+document.body.append(lapp);
+const visLapp = (e) => {
+  const k = e.target.closest?.(".dokk a,.dokk button");
+  const ja = k && (e.type === "focusin" ? k.matches(":focus-visible") : e.pointerType === "mouse");
+  lapp.classList.toggle("vis", !!ja);
+  if (!ja) return;
+  k.removeAttribute("title"); // ellers viser nettleseren navnet en gang til
+  lapp.textContent = k.getAttribute("aria-label");
+  const r = k.getBoundingClientRect();
+  lapp.style.top = `${r.top + r.height / 2}px`;
+};
+document.addEventListener("pointerover", visLapp, { passive: true });
+document.addEventListener("focusin", visLapp);
+document.documentElement.addEventListener("pointerleave", () => lapp.classList.remove("vis"));
+
+// Fagnavnet øverst tones bort når man ruller, så det ikke blandes med innholdet. Menyen viser fortsatt faget.
+const rull = () => document.body.classList.toggle("rullet", scrollY > 8);
+addEventListener("scroll", rull, { passive: true });
+rull();
+
 // Piler på radene som blas sidelengs, bare når det er mer å se
 for (const rad of document.querySelectorAll(".bla")) {
   const piler = [["Forrige", -1], ["Neste", 1]].map(([navn, vei]) => {
@@ -49,29 +73,53 @@ for (const rad of document.querySelectorAll(".bla")) {
   new ResizeObserver(sjekk).observe(rad);
 }
 
+// «Kan du dette, har du god kontroll»: teller kryssene og husker dem i elevens egen nettleser
+const kontroll = document.getElementById("kontroll");
+if (kontroll) {
+  const kryss = [...kontroll.querySelectorAll("input")];
+  const teller = kontroll.querySelector(".teller");
+  const nokkel = `kontroll:${location.pathname.split("/").pop()}`;
+  const punkt = (k) => k.nextElementSibling.textContent;
+  let husket = [];
+  try { husket = JSON.parse(localStorage.getItem(nokkel)) ?? []; } catch {}
+  for (const k of kryss) k.checked = husket.includes(punkt(k));
+  const tell = () => {
+    const n = kryss.filter((k) => k.checked).length;
+    teller.textContent = n === kryss.length ? `${n} av ${n}. Du har god kontroll på hele emnet!` : `${n} av ${kryss.length} punkter`;
+    teller.classList.toggle("alt", n === kryss.length);
+  };
+  kontroll.addEventListener("change", () => {
+    tell();
+    try { localStorage.setItem(nokkel, JSON.stringify(kryss.filter((k) => k.checked).map(punkt))); } catch {}
+  });
+  teller.hidden = false;
+  tell();
+}
+
 // Søk
 const felt = document.getElementById("sokefelt");
 if (felt) {
   const knapper = [...document.querySelectorAll(".fagvalg button")];
-  const rader = [...document.querySelectorAll("#treff li")];
+  const rader = [...document.querySelectorAll("#treff>li")];
   let fag = "";
   const vis = () => {
     const q = felt.value.trim().toLowerCase();
     let antall = 0;
     for (const r of rader) {
-      const ja = (!fag || r.dataset.ord.split("|").includes(fag)) && r.textContent.toLowerCase().includes(q);
+      // Artikler i et tema ligger bak temaet, men dukker opp når man søker etter dem
+      const ja = (q || !("tema" in r.dataset)) && (!fag || r.dataset.fag === fag) && r.textContent.toLowerCase().includes(q);
       r.hidden = !ja;
       antall += ja;
     }
-    document.getElementById("tomt").hidden = antall > 0;
+    const tomt = document.getElementById("tomt");
+    tomt.hidden = antall > 0;
+    tomt.textContent = fag && !q ? `Her er det ikke noe ennå. ${fag} fylles på etter hvert.` : "Ingen treff. Prøv et annet ord eller velg «Alle fag».";
     for (const k of knapper) k.setAttribute("aria-pressed", k.dataset.fag === fag);
     if (hvile !== fag) tenn((hvile = fag));
   };
   const fraAdresse = () => {
     const navn = decodeURIComponent(location.hash.slice(1));
-    // Et fag velges med knappen, andre tilknytningsord skrives i søkefeltet
-    if (knapper.some((k) => k.dataset.fag === navn)) [fag, felt.value] = [navn, ""];
-    else [fag, felt.value] = ["", navn];
+    if (knapper.some((k) => k.dataset.fag === navn)) fag = navn;
     vis();
   };
   felt.addEventListener("input", vis);

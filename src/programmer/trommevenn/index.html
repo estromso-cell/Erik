@@ -19,6 +19,7 @@
 <a class="nyest" href="../../apper/trommevenn.html"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 46v26c0 7 15 13 34 13s34-6 34-13V46"/><ellipse class="f" cx="50" cy="46" rx="34" ry="13"/><path d="M20 12 45 43M80 12 55 43M33 62v18M67 62v18"/></svg></span><span><small>Om appen</small><b>Trommevenn 2.0</b></span></a>
 </header>
 <nav class="dokk" aria-label="Snarveier"><time class="klokke" hidden></time>
+<!-- Faget og appene legges inn her når nettsiden bygges -->
 <button id="dspill" aria-label="Spill"><svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.500z"/></svg><svg class="stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button>
 <a class="hjem" href="../../index.html" aria-label="Hjem" title="Hjem"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="3"/></svg></a></nav>
 <main id="innhold">
@@ -67,18 +68,19 @@
     <div class="amach flate">
       <div class="ahead">
         <button id="ago" aria-label="Spill mønsteret"><svg class="play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button>
-        <div class="abrand">808<small>16 steg · syntetisert</small></div>
+        <div class="abrand">808<small><span id="asteg">16</span> steg · syntetisert</small></div>
         <div class="aled"><button class="abt" id="aslow" aria-label="Saktere">−</button><b id="abpm">112</b><small>BPM</small><button class="abt" id="afast" aria-label="Raskere">+</button></div>
         <button id="atap">Tap</button>
       </div>
       <div id="aglob"></div>
-      <div class="arow"><div class="seg s3" id="apat" aria-label="Mønster"></div><div class="seg s2" id="aedit" aria-label="Rediger"></div><div class="seg s2" id="ameter" aria-label="Taktart"></div>
-        <select id="apreset" aria-label="Startmønster"><option value="">Velg startmønster</option><option value="tom">Tomt</option><option value="elektro">Elektro</option><option value="hiphop">Hiphop</option><option value="disco">Disco</option><option value="latin">Latin</option></select></div>
+      <div class="arow"><div class="seg s3" id="apat" aria-label="Mønster"></div><div class="seg s2" id="aedit" aria-label="Rediger"></div><div class="seg s3" id="ameter" aria-label="Taktart"></div>
+        <select id="apreset" aria-label="Startmønster"></select></div>
       <div class="amid">
         <div id="avoices" aria-label="Lyder"></div>
         <div class="avbox"><h3 id="aname"></h3><div id="avk"></div><p id="aacchint" hidden>Aksentsporet gjør alle lyder på de valgte stegene sterkere. Styrken stilles med Aksent-knappen øverst.</p></div>
       </div>
       <div id="akeys" aria-label="Steg"></div>
+      <p class="note" id="ataktnote" hidden>I 6/8 teller du 1 2 3 4 5 6, med tyngden på 1 og 4. Tempoet er de to tunge slagene. 6/8 har egne mønstre, så det du har laget i 4/4 og 3/4 blir liggende.</p>
       <div class="abtns"><button class="btn" id="aclr1">Tøm denne lyden</button><button class="btn" id="aclear">Tøm alt</button></div>
     </div>
     <p class="note">Først velger du en lyd. Så trykker du på et steg for å legge den inn, og på samme steg en gang til for å ta den bort. Å velge lyd legger aldri inn slag. A+B veksler mellom mønster A og B hver takt, og da tømmer Tøm-knappene begge. Alle lydene lages av maskinen selv, analogt inspirert. Egen design.</p>

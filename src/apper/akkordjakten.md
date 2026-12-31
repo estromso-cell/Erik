@@ -1,20 +1,20 @@
 ---
 title: Akkordjakten
 fag: Musikk
-ord: [gitar, akkorder]
 ikon: gitar
-rekke: 6
+rekke: 15
 ingress: Samme akkord finnes mange steder på gitarhalsen. Finn den på tre steder.
 lenke: ../programmer/akkordjakten/index.html
+knapp: Start jakten
+tegning: akkordjakten
+slikTittel: Slik gjør du
+# Hver linje: ikon, overskrift, tekst
+slik:
+  - [gitar, "Velg en akkord", "Du ser hvilke tre toner den er laget av."]
+  - [hals, "Bygg grepet", "Røde toner passer ikke. Når alt stemmer, blir grepet grønt."]
+  - [oppdrag, "Finn tre steder", "Trykk et nytt sted på halsen, og bygg akkorden på nytt."]
+timen:
+  - [tanke, "For dem som kan litt", "Passer når elevene kjenner de vanlige grepene."]
+  - [gruppe, "Konkurrer", "Hvilken gruppe finner flest steder?"]
+  - [oye, "Står noen fast?", "«Vis tonene» viser hele akkorden på halsen."]
 ---
-
-## Slik gjør du
-
-- **Velg en akkord** øverst. Du ser hvilke tre toner den er laget av.
-- **Bygg grepet:** Trykk på halsen for å sette en finger, på et båndtall for barre, og på «løs» for å mute en streng.
-- **Appen sier fra selv:** Røde toner passer ikke i akkorden. Når alt stemmer, blir grepet grønt.
-- **Finn neste sted:** Trykk et nytt sted på halsen. Målet er tre steder.
-
-## Greit å vite
-
-Står du fast, kan du trykke på «Vis tonene». Appen trenger ingen innlogging, og ingenting lagres. Tonen B er den som heter H i eldre norske noter.

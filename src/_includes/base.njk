@@ -1,10 +1,10 @@
-{% from "biter.njk" import farge, flis, pil %}{% set r = page.url | rot %}<!DOCTYPE html>
+{% from "biter.njk" import farge, flis, pil %}{% set r = page.url | rot %}{% set mittFag = "" %}{% for f in collections.fagsider %}{% if f.navn == fag %}{% set mittFag = f %}{% endif %}{% endfor %}<!DOCTYPE html>
 <html lang="nb">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>{% if title %}{{ title }} – {% endif %}{{ side.navn }}</title>
-<meta name="description" content="{{ ingress or side.om }}">
+<meta name="description" content="{{ ingress or side.tittel }}">
 <link rel="stylesheet" href="{{ r }}stil.css">
 <script src="{{ r }}skjerm.js" defer></script>
 </head>
@@ -13,10 +13,14 @@
 <a class="hopp" href="#innhold">Hopp til innholdet</a>
 <header class="topp">
 <nav class="faner" aria-label="Hovedmeny">{% for f in [["Hjem", "index.html", "/index.html"], ["Apper", "apper.html", "/apper"], ["Artikler", "artikler.html", "/artikler"], ["Søk", "sok.html", "/sok"]] %}<a href="{{ r }}{{ f[1] }}"{% if f[2] in page.url or (loop.first and page.url == '/') %} aria-current="{{ 'page' if loop.first or page.url == '/' + f[1] else 'true' }}"{% endif %}>{{ f[0] }}</a>{% endfor %}</nav>
-{% for a in collections.artikler | forste(1) %}<a class="nyest" data-fag="{{ a.data.fag }}" href="{{ r }}{{ a.url | replace('/', '', 1) }}" style="{{ farge(a.data.fag, side.fag) }}">{{ flis(a.data) }}<span><small>Nyeste artikkel</small><b>{{ a.data.title }}</b></span>{{ pil() }}</a>{% endfor %}
+{% if mittFag and not erFagside %}<a class="fagnavn" href="{{ r }}fag/{{ fag | slugify }}.html">{{ fag }}</a>{% endif %}
+{% for a in collections.hylla | forste(1) %}<a class="nyest" data-fag="{{ a.data.fag }}" href="{{ r }}{{ a.url | replace('/', '', 1) }}" style="{{ farge(a.data.fag, side.fag) }}">{{ flis(a.data) }}<span><small>{{ "Nytt tema" if a.data.erTema else "Nyeste artikkel" }}</small><b>{{ a.data.title }}</b></span>{{ pil() }}</a>{% endfor %}
 </header>
-<nav class="dokk" aria-label="Snarveier"><time class="klokke" hidden></time>
-{% for a in collections.apper | forste(3) %}<a href="{{ r }}{{ a.url | replace('/', '', 1) }}" data-fag="{{ a.data.fag }}" aria-label="{{ a.data.title }}" title="{{ a.data.title }}" style="{{ farge(a.data.fag, side.fag) }}">{{ flis(a.data) }}</a>{% endfor %}
+<nav class="dokk" aria-label="Fag"><time class="klokke" hidden></time>
+{# Uten fag: alle fagene. Inne i et fag: faget øverst og appene i faget under. #}<!--fagmeny-->
+{% for f in [mittFag] if mittFag else collections.fagsider %}<a class="fagknapp" href="{{ r }}fag/{{ f.navn | slugify }}.html" data-fag="{{ f.navn }}" aria-label="{{ f.navn }}" title="{{ f.navn }}"{% if erFagside %} aria-current="page"{% endif %} style="--fag:{{ f.farge }};--paa:{{ f.paa }}">{{ flis({ ikon: f.ikon, title: f.navn }) }}<small>{{ f.kort or f.navn }}</small></a>{% endfor %}
+{% if mittFag %}{% set egne = collections.apper | iFag(fag) %}<div class="fagapper" style="--antall:{{ egne.length }};--fag:{{ mittFag.farge }};--paa:{{ mittFag.paa }}">{% for a in egne %}<a href="{{ r }}{% if a.data.lenke %}{{ a.data.lenke | replace('../', '', 1) }}{% else %}{{ a.url | replace('/', '', 1) }}{% endif %}" aria-label="{{ a.data.title }}" title="{{ a.data.title }}"{% if a.url == page.url %} aria-current="true"{% endif %}>{{ flis(a.data) }}</a>{% endfor %}</div>{% endif %}
+<!--/fagmeny-->
 <a class="hjem" href="{{ r }}index.html" aria-label="Hjem" title="Hjem"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="3"/></svg></a></nav>
 <main id="innhold">
 {{ content | safe }}

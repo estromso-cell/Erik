@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Ikke la deg lure – nivå 7: Seks tenkere</title>
+<meta name="description" content="Et spill om kritisk tenkning. Nivå 7: Seks tenkere.">
+<link rel="stylesheet" href="../felles.css">
+</head>
+<body>
+<header><b>Nivå 7: Seks tenkere</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Muren din"></svg></footer>
+<script src="../felles.js"></script>
+<script>
+/* Innholdet: endre tekst og påstander her. Reglene for spillet ligger i ../felles.js */
+
+const MAL = "Jeg kan forklare hvordan religionskritikken har utviklet seg fra opplysningstiden til i dag.";
+
+const START = { fra: "Frankrike, 1766", t: "En ung mann går forbi en religiøs prosesjon uten å ta av seg hatten. Hva skjer med ham?" };
+
+// Tidsreisen. Teksten i kortet er forenklet, ikke sitater.
+const TENKERE = [
+  { fra: "Voltaire (1694–1778), fransk forfatter", t: "Ingen skal straffes fordi de tror noe annet enn kirken sier.", sp: "Hva er han mest kritisk til?", rett: "makt",
+    valg: [["makt", "Makta til kirken"], ["gud", "At folk tror på Gud"], ["vit", "Vitenskapen"]],
+    hinter: { gud: "Han trodde selv at det finnes en Gud. Hvem er det som straffer?", vit: "Tvert imot. Hvem er det som straffer?" },
+    ros: "Voltaire levde i <b>opplysningstiden</b>. Da ville mange at folk skulle bruke fornuften og velge tro selv." },
+  { fra: "Immanuel Kant (1724–1804), tysk filosof", t: "Fornuften er et godt verktøy, men den kan verken bevise eller motbevise at Gud finnes.", sp: "Hva mener han?", rett: "grense",
+    valg: [["grense", "Fornuften har en grense"], ["ikke", "Gud finnes ikke"], ["slutt", "Vi bør slutte å tenke"]],
+    hinter: { ikke: "Les ordet «motbevise» en gang til.", slutt: "Han kaller fornuften et godt verktøy. Men hva kan den ikke gjøre?" },
+    ros: "Kant mente likevel at troen på Gud kan gi mening til det å gjøre det rette." },
+  { fra: "Ludwig Feuerbach (1804–1872), tysk filosof", t: "Det var ikke Gud som skapte mennesket. Det var mennesket som skapte Gud.", sp: "Hva er Gud, ifølge ham?", rett: "bilde",
+    valg: [["bilde", "Et bilde av det vi ønsker å være"], ["natur", "En kraft i naturen"], ["konge", "En konge som levde før"]],
+    hint: "Tenk på hvordan Gud ofte blir beskrevet: sterk, god og evig. Hvem kunne ønske seg det?",
+    ros: "Nå har spørsmålet endret seg. Han spør ikke bare om kirkens makt, men om hvor Gud kommer fra." },
+  { fra: "Karl Marx (1818–1883), tysk tenker", t: "Religion er opium for folket.", sp: "Opium var et smertestillende middel. Hva mener han?", rett: "demper",
+    valg: [["demper", "Religion demper smerten, men fjerner ikke problemet"], ["gift", "Religion er gift som folk dør av"], ["dyrt", "Religion er dyrt"]],
+    hint: "Hva skjer med en vond tann hvis du bare tar smertestillende?",
+    ros: "Marx mente at fattige burde kjempe for et bedre liv nå, og ikke vente på himmelen. Dette er et ekte sitat, fra 1844." },
+  { fra: "Sigmund Freud (1856–1939), lege i Østerrike", t: "Gud ligner på en sterk far som passer på oss når verden er utrygg.", sp: "Hvorfor tror folk, ifølge Freud?", rett: "trygg",
+    valg: [["trygg", "De ønsker seg trygghet"], ["bevis", "De har sett bevis"], ["tvang", "De blir tvunget"]],
+    hint: "Hva trenger et lite barn når det er redd?",
+    ros: "Han kalte religion ønsketenkning. Men at vi ønsker noe, sier ikke om det er sant eller usant." },
+  { fra: "Richard Dawkins (født 1941), britisk biolog", t: "Vi bør bygge på det som kan observeres og testes.", sp: "Hva ville han spurt en som tror?", rett: "bevis",
+    valg: [["bevis", "Hvor er bevisene?"], ["feire", "Hvordan feirer dere jul?"], ["far", "Hvem har makta i kirken?"]],
+    hint: "Se på ordet «testes».",
+    ros: "I dag handler mye om religion og vitenskap. Mange svarer Dawkins at de to stiller ulike spørsmål: «Hvordan ble verden til?» og «Hva er meningen med livet?»" },
+];
+
+const NAVN = [["v", "Voltaire"], ["f", "Feuerbach"], ["m", "Marx"], ["d", "Dawkins"]];
+const LINJER = [
+  { t: "«Gud er alt det vi skulle ønske at vi var.»", rett: "f", valg: NAVN, hint: "Hvem mente at mennesket har skapt Gud?" },
+  { t: "«Krev bedre lønn nå. Ikke vent på himmelen!»", rett: "m", valg: NAVN, hint: "Hvem mente at religion bare demper smerten?" },
+  { t: "«Vis meg et forsøk som støtter det.»", rett: "d", valg: NAVN, hint: "Hvem ville bygge på det som kan testes?" },
+  { t: "«Ingen prest skal bestemme hva naboen min tror.»", rett: "v", valg: NAVN, hint: "Hvem var mest kritisk til makta til kirken?" },
+];
+
+// Hvordan spørsmålet forandret seg
+const SPM = [["makt", "Hvem skal bestemme?"], ["hvorfor", "Hvorfor tror folk?"], ["bevis", "Hvor er bevisene?"]];
+const UTVIKLING = [
+  { t: "1700-tallet: Voltaire", rett: "makt", valg: SPM, hint: "Hva var han mest kritisk til?" },
+  { t: "1800- og 1900-tallet: Feuerbach, Marx og Freud", rett: "hvorfor", valg: SPM, hint: "Et ønskebilde, noe som demper smerte, og trygghet. Hva forklarer de?" },
+  { t: "I dag: Dawkins", rett: "bevis", valg: SPM, hint: "Hva ville han bygge på?" },
+];
+
+const HVEM = [["vit", "Vitenskapen"], ["tro", "Tro og livssyn"]];
+const SVARER = [
+  { t: "Hvor gammel er jorda?", rett: "vit", hint: "Kan det undersøkes og måles?", ros: "Det kan måles. Mange som tror på Gud, er enige i det forskerne har funnet ut." },
+  { t: "Hva gir livet mitt mening?", rett: "tro", hint: "Hvilket forsøk kunne gitt deg svaret?", ros: "Det finnes ikke noe forsøk som avgjør dette. Du kan også finne svar uten å være religiøs." },
+];
+
+const FORSVAR = {
+  v: ["Voltaire", "En som tror, kan være helt enig med ham. Mange religiøse har også kjempet for at folk skal få velge tro selv."],
+  k: ["Kant", "Noen som tror, er enige. Andre mener at de kan kjenne Gud på andre måter enn med fornuften."],
+  f: ["Feuerbach", "En som tror, kan svare: «At vi lager oss bilder av Gud, beviser ikke at Gud er funnet på.»"],
+  m: ["Marx", "En som tror, kan svare: «Troen har også fått folk til å kjempe mot urett. Martin Luther King var prest.»"],
+  s: ["Freud", "En som tror, kan svare: «At jeg ønsker meg trygghet, betyr ikke at det jeg tror på, er feil.»"],
+  d: ["Dawkins", "En som tror, kan svare: «Ikke alt som er viktig, kan testes. Kan du måle kjærlighet?»"],
+};
+
+const FORKLAR = [
+  { t: "Før var det mange som trodde på Gud, men nå er det mange som er kritiske. Marx sa at religion er opium for folket, og Dawkins er ateist.",
+    hint: "Dette er tynt. Du nevner to navn, men hva var det som forandret seg?" },
+  { t: "Voltaire, Kant, Feuerbach, Marx, Freud og Dawkins var kritiske til religion. Voltaire levde på 1700-tallet, og Dawkins lever i dag.",
+    hint: "Rekkefølgen er riktig. Men læringsmålet spør om utviklingen. Hva spurte de om, og hvordan endret det seg?" },
+  { t: "I opplysningstiden handlet kritikken mest om makt. Voltaire mente at kirken ikke skulle straffe folk for det de trodde. På 1800- og 1900-tallet ble spørsmålet hvorfor folk tror. Marx sa at religion demper smerten uten å fjerne problemet. I dag handler mye om vitenskap, som når Dawkins spør etter bevis.",
+    rett: true, ros: "Dette svarer på læringsmålet: Det viser <b>hvordan spørsmålet forandret seg</b>, i riktig rekkefølge og med <b>eksempler</b>." },
+];
+
+const LAERT = [
+  ["Før kritikken ble fri", "Det kunne være farlig å gå imot kirken. Det var dette opplysningstiden tok et oppgjør med.", () => "La Barre ble dømt til døden i 1766."],
+  ["Opplysningstiden", "På 1700-tallet handlet det mest om fornuft, frihet og makta til kirken.", () => "Voltaire ville at folk skulle få velge tro selv. Kant viste hvor fornuften stopper."],
+  ["1800- og 1900-tallet", "Nå ble spørsmålet: Hvorfor tror folk, og hva gjør religionen med dem?", () => "Feuerbach: et ønskebilde. Marx: smertestillende. Freud: trygghet."],
+  ["I dag", "Mye handler om religion og vitenskap. Noen mener at de er i konflikt, og andre at de svarer på ulike spørsmål.", () => "Dawkins spør: Hvor er bevisene?"],
+  ["Kritikken kan også vurderes", "En tenker er ikke riktig bare fordi hen er kjent. Spør hva en som tror, ville svart.", (s) => s.best ? `Du valgte ${FORSVAR[s.best][0]}, og fikk høre et motargument.` : "Hver av dem fikk et motargument."],
+];
+
+const KAN = {
+  nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.",
+  vei: "Se bort fra skjermen. Fortell om tre av tenkerne i riktig rekkefølge. Si hva hver av dem spurte om. Der du stopper opp, er det du må øve på.",
+  ja: "Test deg selv: Hva tror du neste spørsmål blir? Hva vil folk spørre religionene om i 2050?",
+};
+
+const KILDER = [
+  ["La Barre", "Wikipedia (engelsk)", "https://en.wikipedia.org/wiki/Fran%C3%A7ois-Jean_de_la_Barre"],
+  ["Voltaire", "Store norske leksikon", "https://snl.no/Voltaire"],
+  ["Kant", "Store norske leksikon", "https://snl.no/Immanuel_Kant"],
+  ["Marx og Feuerbach", "Store norske leksikon", "https://snl.no/religion_er_opium_for_folket"],
+  ["Freud", "Internet Encyclopedia of Philosophy (engelsk)", "https://iep.utm.edu/freud-r/"],
+  ["Dawkins", "Store norske leksikon", "https://snl.no/Richard_Dawkins"],
+  ["Tankene til tenkerne er forenklet. Bare setningen om opium er et sitat. De andre utsagnene", "funnet på til spillet"],
+];
+
+lagSpill({ nokkel: "steg7", forste: "hatten", ny: { forst: null, best: null },
+bygg: ({ s, vis, til, humor, stein, nederst, kort, knapper, velg, sporsmal, prove, forklar, slutt }) => ({
+  hatten() {
+    vis(`${kort(START)}${knapper([["ingen", "Ingenting"], ["bot", "Han må betale en bot"], ["dod", "Han blir dømt til døden"]])}`);
+    velg((v) => { s.forst = v; stein(); til("dommen"); });
+  },
+  dommen() {
+    vis(`<h1>Han ble dømt til døden</h1><p class="stor">${s.forst === "dod" ? "Du hadde rett." : "Det er vanskelig å tro på i dag."} Han het François-Jean de la Barre og var 20 år. Han ble også anklaget for å ha hånet Gud. Forfatteren Voltaire ble rasende og skrev mot dommen.</p><p class="stor">I dag kan hvem som helst kritisere religion på nettet. <b>Hva skjedde på veien?</b></p>`);
+    humor("lurer");
+    nederst("Finn det ut", () => til("reise"));
+  },
+  reise() {
+    vis(`<h1>Følg spørsmålet</h1><p class="stor">Du skal møte seks tenkere, fra 1700-tallet til i dag. Alle spurte om religion, men de spurte ikke om det samme.</p><div class="verktoy"><div class="to"><div><b>Hva spør de om?</b>Makt, tro eller bevis?</div><div><b>Hva ville en som tror, svart?</b>Kritikk kan også vurderes.</div></div></div><p class="stor"><b>Målet på dette nivået:</b> Du skal kunne forklare hvordan religionskritikken har forandret seg fra opplysningstiden til i dag.</p>`);
+    nederst("Reis til 1700-tallet", () => til("tenker"));
+  },
+  tenker() {
+    const q = TENKERE[s.i];
+    sporsmal(q, q.sp, q.valg, () => (s.i === TENKERE.length - 1 ? til("prove") : til("tenker", s.i + 1)));
+  },
+  prove: () => prove({ tittel: "Nå må du klare deg selv", tekst: "Fire elever har lånt hver sin tenker. Hvem snakker?", linjer: LINJER,
+    ros: "<b>Alle fire.</b> Samme tema, men helt ulike spørsmål.", videre: () => til("utvikling") }),
+  utvikling: () => prove({ tittel: "Hvordan forandret spørsmålet seg?", tekst: "Finn spørsmålet som passer best til hver tid.", linjer: UTVIKLING,
+    ros: "<b>Der er utviklingen.</b> Fra makta til kirken, via hvorfor folk tror, til bevis.", videre: () => til("svarer") }),
+  svarer: () => sporsmal(SVARER[s.i], "Hvem kan svare best på dette?", HVEM, () => (s.i ? til("best") : til("svarer", 1)), `<h1>Tro og vitenskap</h1>${kort(SVARER[s.i])}`),
+  best() {
+    vis(`<h1>Hvem av de seks har det beste poenget?</h1><p class="stor">Her finnes det ingen fasit.</p>${knapper(Object.entries(FORSVAR).map(([v, [n]]) => [v, n]))}`);
+    velg((v) => { s.best = v; stein(); til("mot"); });
+  },
+  mot() {
+    vis(`<h1>Du valgte ${FORSVAR[s.best][0]}</h1><p class="stor">${FORSVAR[s.best][1]}</p><p class="stor"><b>Hva svarer du på det?</b> Tenk ut én setning før du går videre.</p>`);
+    nederst("Jeg har et svar", () => til("forklar"));
+  },
+  forklar: () => forklar(MAL, FORKLAR, () => til("snakk")),
+  snakk() {
+    vis(`<h1>Lån en tenker</h1><p class="stor">Legg fra deg skjermen litt, og snu deg til en i klassen.</p><div class="verktoy"><div class="to"><div><b>Den ene</b>er en av de seks, og forklarer hva hen mener om religion.</div><div><b>Den andre</b>er en som tror, og svarer med respekt.</div></div></div><p class="stor">Bytt roller. Hvilket argument var vanskeligst å svare på?</p>`);
+    nederst("Vi har gjort det", () => { stein(); til("slutt"); });
+  },
+  slutt: () => slutt({ mal: MAL, laert: LAERT, kan: KAN, kilder: KILDER }),
+}) });
+</script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Timeglass</title>
+<meta name="description" content="Stor nedtelling som synes fra bakerste rad.">
+<style>
+@font-face{font-family:Onest;src:url(../../skrift.woff2);font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:#f0dfd6}
+body{--blekk:#1c1b1a;--dus:#4a4540;--hvit:#fdfcfa;--sand:#d9668f;--sand2:#e88bac;margin:0;height:100vh;height:100dvh;min-height:500px;display:flex;flex-direction:column;color-scheme:light;color:var(--blekk);font:18px/1.4 Onest,system-ui,sans-serif;overflow-x:clip}
+/* To ferdige lyslag. Bare gjennomsiktigheten endres, så trege maskiner klarer det. */
+.lys{position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 70% at 92% 10%,#ffb0cdcc,#0000 76%),linear-gradient(118deg,#ecd9b4,#f5ede5 48%,#dcd5da)}
+.lys.slutt{opacity:0;transition:opacity 1.2s;background:radial-gradient(70% 80% at 88% 10%,#ff7a2e,#0000 78%),linear-gradient(118deg,#ffc04d,#ffae5c 52%,#ff9466)}
+.snart .lys.slutt,.ferdig .lys.slutt{opacity:1}
+.snart,.ferdig{--dus:#33241a;--sand:#a83200;--sand2:#c84d10}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #1c1b1a;outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(12px,2vw,28px) 0;font-size:16px}
+header b{font-weight:650;padding-left:8px}
+header div{display:flex;gap:4px}
+header a,header button{display:grid;place-items:center;min-height:44px;padding:0 14px;border:0;border-radius:99px;background:none;color:var(--dus);text-decoration:none}
+header a:hover,header button:hover{background:#fff9}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,27vw) minmax(0,1fr);align-items:center;gap:clamp(12px,3vw,56px);padding:8px clamp(16px,4vw,64px)}
+.glass{display:block;width:100%;height:100%;max-height:72vh;justify-self:end}
+.glass .ramme{fill:#8a6236}
+.glass .kropp{fill:#ffffff8c;stroke:#fdfcfa;stroke-width:7}
+.sand{fill:var(--sand)}.korn{fill:var(--sand2)}
+.renner .korn{animation:fall .7s linear infinite}
+.korn{opacity:0}.renner .korn{opacity:1}
+@keyframes fall{to{transform:translateY(24px)}}
+.midt{display:grid;gap:clamp(4px,1.4vh,16px);text-align:center}
+#tid{font-size:min(22vw,46vh);line-height:.95;font-weight:750;letter-spacing:-.045em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lang #tid{font-size:min(19vw,46vh)}
+.ferdig #tid{font-size:min(13.5vw,25vh);white-space:normal;text-wrap:balance}
+#oppgave{margin:0 auto;width:100%;max-width:24em;min-height:1.5em;padding:.2em .6em;border-radius:18px;font-size:clamp(20px,3.1vw,46px);line-height:1.2;font-weight:600;overflow-wrap:anywhere;max-height:25vh;overflow-y:auto}
+#oppgave:empty::before{content:"Skriv oppgaven her";color:var(--dus);font-weight:450}
+#oppgave:hover,#oppgave:focus{background:#fff8}
+.igang #oppgave:empty{visibility:hidden}
+footer{display:grid;gap:12px;justify-items:center;padding:0 16px clamp(14px,3vh,30px)}
+.rad{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.rad button{min-height:54px;padding:0 22px;border:1px solid #fff;border-bottom-color:#0002;border-radius:99px;background:linear-gradient(#fff,#fbf7f1);box-shadow:0 2px 3px #2a1f101f,0 10px 20px -12px #2a1f1080;font-weight:600;transition:transform .12s}
+.rad button:active{transform:scale(.96)}
+.rad button:disabled{opacity:.45;cursor:default}
+.rad [aria-pressed=true]{background:#1c1b1a;color:#fff;border-color:#1c1b1a}
+.rad .start{min-width:150px;background:linear-gradient(#ffffff2e,#0000 60%),#1c1b1a;color:#fff;border-color:#0000;font-weight:650;font-size:20px}
+.igang .tider{display:none}
+.skjult{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-aspect-ratio:1/1){
+main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:8px}
+.glass{max-height:none;justify-self:center}
+#tid,.lang #tid{font-size:min(31vw,30vh)}
+.ferdig #tid{font-size:min(19vw,17vh)}
+}
+@media(max-width:560px){header b{display:none}header{justify-content:flex-end}.rad{gap:8px}.rad button{min-height:48px;padding:0 15px}.rad .start{min-width:120px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="lys"></div><div class="lys slutt"></div>
+<header><b>Timeglass</b><div><button id="lyd" type="button" aria-pressed="true">Lyd: på</button><button id="full" type="button">Fullskjerm</button><a href="../../apper/timeglass.html">Lukk</a></div></header>
+<main>
+<svg class="glass" viewBox="0 0 300 420" aria-hidden="true">
+<defs><path id="form" d="M60 40C60 130 138 165 138 210C138 255 60 290 60 380H240C240 290 162 255 162 210C162 165 240 130 240 40Z"/>
+<clipPath id="over"><path d="M60 40C60 130 138 165 138 210H162C162 165 240 130 240 40Z"/></clipPath>
+<clipPath id="under"><path d="M138 210C138 255 60 290 60 380H240C240 290 162 255 162 210Z"/></clipPath></defs>
+<use href="#form" class="kropp"/>
+<g clip-path="url(#over)"><path id="topp" class="sand" d="M40 0q110 14 220 0v220H40z"/></g>
+<g clip-path="url(#under)"><g class="korn"><circle cx="150" cy="190" r="3.4"/><circle cx="148.500" cy="202" r="2.600"/><circle cx="150" cy="214" r="3.4"/><circle cx="151.500" cy="226" r="2.600"/><circle cx="150" cy="238" r="3.4"/><circle cx="148.500" cy="250" r="2.600"/><circle cx="150" cy="262" r="3.4"/><circle cx="151.500" cy="274" r="2.600"/><circle cx="150" cy="286" r="3.4"/><circle cx="148.500" cy="298" r="2.600"/><circle cx="150" cy="310" r="3.4"/><circle cx="151.500" cy="322" r="2.600"/><circle cx="150" cy="334" r="3.4"/><circle cx="148.500" cy="346" r="2.600"/><circle cx="150" cy="358" r="3.4"/><circle cx="151.500" cy="370" r="2.600"/></g>
+<path id="bunn" class="sand" d="M40 8Q150-14 260 8v220H40z"/></g>
+<path d="M82 62c4 52 28 74 46 98" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+<rect class="ramme" x="38" y="16" width="224" height="26" rx="13"/><rect class="ramme" x="38" y="378" width="224" height="26" rx="13"/>
+</svg>
+<div class="midt">
+<div id="tid" role="timer">5:00</div>
+<div id="oppgave" role="textbox" aria-label="Oppgaven til klassen (valgfritt)" contenteditable="true" spellcheck="false"></div>
+</div>
+</main>
+<footer>
+<div class="rad tider" role="group" aria-label="Velg minutter"></div>
+<div class="rad"><button id="minus" type="button" aria-label="Ett minutt mindre">−1 min</button><button id="start" class="start" type="button">Start</button><button id="pluss" type="button" aria-label="Ett minutt mer">+1 min</button><button id="null" type="button" hidden>Nullstill</button></div>
+</footer>
+<div id="melding" class="skjult" aria-live="polite"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const MIN = 60000;
+const kropp = document.body.classList;
+
+let valgt = 5 * MIN; // tiden læreren har satt
+let total = valgt;   // tiden glasset er fylt med
+let igjen = valgt;
+let slutt = 0;       // klokkeslettet nedtellingen er ferdig
+let gang = "klar";   // klar, gaar, pause, ferdig
+
+// Sanden: hvor høyt den står, regnet ut fra formen på glasset, så like mye forsvinner oppe som kommer nede
+const areal = [0]; // sand fra midten og ut til hver avstand
+{
+  const bez = (a, b, c, d, t) => (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t * t * c + t ** 3 * d;
+  let y0 = 210, sum = 0, neste = 1;
+  for (let i = 1; i <= 4000; i++) {
+    const t = 1 - i / 4000, y = bez(40, 130, 165, 210, t);
+    sum += 2 * (150 - bez(60, 60, 138, 138, t)) * (y0 - y);
+    y0 = y;
+    while (neste <= 170 && 210 - y >= neste - 1e-6) areal[neste++] = sum;
+  }
+}
+const avstand = (a) => {
+  let i = areal.findIndex((v) => v >= a);
+  if (i < 0) i = areal.length - 1;
+  return i ? i - 1 + (a - areal[i - 1]) / (areal[i] - areal[i - 1]) : 0;
+};
+const FULLT = areal[140];
+const sand = (del) => {
+  $("topp").setAttribute("transform", `translate(0 ${del > 0 ? 204 - avstand(FULLT * del) : 230})`);
+  $("bunn").setAttribute("transform", `translate(0 ${del < 1 ? 210 + avstand(areal[170] - FULLT * (1 - del)) : 400})`);
+};
+
+// Lyd: tre rolige klokkeslag når tiden er ute. Lages i nettleseren, så ingen lydfil trengs.
+let lydPaa = true, lyd;
+const vekkLyd = () => {
+  try { lyd ??= new AudioContext(); lyd.resume(); } catch { /* uten lyd virker resten likevel */ }
+};
+const klokkeslag = () => {
+  if (!lydPaa || !lyd) return;
+  [0, 0.9, 1.8].forEach((naar) => [[523, 0.3], [1047, 0.12], [1568, 0.05]].forEach(([hz, styrke]) => {
+    const tone = lyd.createOscillator(), volum = lyd.createGain(), t = lyd.currentTime + 0.05 + naar;
+    tone.frequency.value = hz;
+    volum.gain.setValueAtTime(0, t);
+    volum.gain.linearRampToValueAtTime(styrke, t + 0.015);
+    volum.gain.exponentialRampToValueAtTime(0.0001, t + 2.2);
+    tone.connect(volum).connect(lyd.destination);
+    tone.start(t);
+    tone.stop(t + 2.3);
+  }));
+};
+
+// Hold skjermen våken mens tiden går
+let vaaken;
+const holdVaaken = async () => {
+  try {
+    if (gang === "gaar" && !vaaken) {
+      vaaken = await navigator.wakeLock.request("screen");
+      vaaken.addEventListener("release", () => { vaaken = null; });
+      if (gang !== "gaar") vaaken?.release();
+    } else if (gang !== "gaar") vaaken?.release();
+  } catch { /* ikke støttet i alle nettlesere */ }
+};
+
+const si = (tekst) => { $("melding").textContent = tekst; };
+const skriv = (el, tekst) => { if (el.textContent !== tekst) el.textContent = tekst; };
+
+for (const m of [1, 3, 5, 10, 15, 20, 30]) {
+  const k = document.createElement("button");
+  k.type = "button";
+  k.textContent = m + " min";
+  k.dataset.min = m;
+  k.onclick = () => { valgt = total = igjen = m * MIN; vis(); };
+  document.querySelector(".tider").append(k);
+}
+
+function vis() {
+  const s = Math.ceil(igjen / 1000);
+  const tid = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  const snart = gang !== "klar" && gang !== "ferdig" && igjen <= (total > MIN ? MIN : 10000);
+  if (snart && !kropp.contains("snart")) si(total > MIN ? "Ett minutt igjen" : "Ti sekunder igjen");
+  kropp.toggle("snart", snart);
+  kropp.toggle("ferdig", gang === "ferdig");
+  kropp.toggle("igang", gang !== "klar");
+  kropp.toggle("renner", gang === "gaar");
+  kropp.toggle("lang", s >= 600);
+  skriv($("tid"), gang === "ferdig" ? "Tiden er ute" : tid);
+  sand(igjen / total);
+  skriv($("start"), { klar: "Start", gaar: "Pause", pause: "Fortsett", ferdig: "Ferdig" }[gang]);
+  $("start").hidden = gang === "ferdig";
+  $("null").hidden = gang === "klar";
+  $("minus").hidden = gang === "ferdig";
+  $("minus").disabled = igjen <= MIN;
+  $("pluss").disabled = igjen > 98 * MIN;
+  for (const k of document.querySelectorAll(".tider button")) k.setAttribute("aria-pressed", k.dataset.min * MIN === valgt);
+  const tittel = gang === "ferdig" ? "Tiden er ute" : gang === "klar" ? "Timeglass" : tid + " – Timeglass";
+  if (document.title !== tittel) document.title = tittel;
+}
+
+function tikk() {
+  if (gang !== "gaar") return;
+  igjen = Math.max(0, slutt - Date.now());
+  if (!igjen) {
+    const fokus = document.activeElement === $("start");
+    gang = "ferdig";
+    klokkeslag();
+    si("Tiden er ute");
+    holdVaaken();
+    vis();
+    if (fokus) $("null").focus();
+    return;
+  }
+  vis();
+}
+setInterval(tikk, 200);
+
+const gaa = () => { vekkLyd(); slutt = Date.now() + igjen; gang = "gaar"; holdVaaken(); vis(); };
+const startStopp = () => {
+  if (gang === "ferdig") return;
+  if (gang !== "gaar") return gaa();
+  tikk();
+  if (gang !== "gaar") return;
+  gang = "pause";
+  holdVaaken();
+  vis();
+};
+const juster = (ms) => {
+  tikk();
+  if (gang === "ferdig") {
+    if (ms < 0) return;
+    igjen = total = ms;
+    return gaa();
+  }
+  if (ms < 0 && igjen <= MIN) return;
+  igjen += ms;
+  slutt += ms;
+  if (gang === "klar") valgt = total = igjen;
+  else total = Math.max(total + ms, igjen);
+  vis();
+};
+$("start").onclick = startStopp;
+$("pluss").onclick = () => juster(MIN);
+$("minus").onclick = () => juster(-MIN);
+$("null").onclick = () => { gang = "klar"; total = igjen = valgt; si(""); holdVaaken(); vis(); $("start").focus(); };
+
+$("lyd").onclick = () => {
+  lydPaa = !lydPaa;
+  $("lyd").textContent = "Lyd: " + (lydPaa ? "på" : "av");
+  $("lyd").setAttribute("aria-pressed", lydPaa);
+};
+const full = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {});
+$("full").hidden = !document.fullscreenEnabled;
+$("full").onclick = full;
+document.addEventListener("fullscreenchange", () => { $("full").textContent = document.fullscreenElement ? "Avslutt fullskjerm" : "Fullskjerm"; });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { tikk(); holdVaaken(); } });
+
+// Oppgaven er ren tekst
+const oppgave = $("oppgave");
+oppgave.addEventListener("paste", (e) => { e.preventDefault(); document.execCommand("insertText", false, e.clipboardData.getData("text/plain").replace(/\s+/g, " ").trim()); });
+oppgave.addEventListener("drop", (e) => e.preventDefault());
+oppgave.addEventListener("input", () => { if (!oppgave.textContent.trim()) oppgave.textContent = ""; });
+oppgave.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === "Escape") { e.preventDefault(); oppgave.blur(); } });
+
+// Mellomrom starter og stopper, F gir fullskjerm
+document.addEventListener("keydown", (e) => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target === oppgave) return;
+  if (e.key === " " && !e.target.closest("button,a")) { e.preventDefault(); startStopp(); }
+  if (e.key.toLowerCase() === "f" && document.fullscreenEnabled) full();
+});
+
+vis();
+</script>
+</body>
+</html>

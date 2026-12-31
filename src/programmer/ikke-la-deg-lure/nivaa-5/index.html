@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Ikke la deg lure – nivå 5: Elefanten</title>
+<meta name="description" content="Et spill om kritisk tenkning. Nivå 5: Elefanten.">
+<link rel="stylesheet" href="../felles.css">
+</head>
+<body>
+<header><b>Nivå 5: Elefanten</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Muren din"></svg></footer>
+<script src="../felles.js"></script>
+<script>
+/* Innholdet: endre tekst og påstander her. Reglene for spillet ligger i ../felles.js */
+
+const MAL = "Jeg kan forklare hvorfor det er viktig å unngå generalisering, og hvordan fortellingen om de seks mennene og elefanten er et bilde på mangfoldets betydning.";
+
+// Tegningen, og hullene i veggen. Eleven får ett av de fire første, tilfeldig, så ikke alle i klassen ser det samme.
+const TEGNING = `<path d="M196 150q-34 18-30 62 2 20-8 30" fill="none" stroke="#8f8399" stroke-width="13" stroke-linecap="round"/><path d="M150 234q8 4 16 2 6 22-8 34-16-10-8-36z" fill="#4e4458"/><path d="M196 262h62v104q-31 9-62 0zM300 262h62v104q-31 9-62 0z" fill="#7d7188"/><path d="M190 200q0-108 142-112 130-2 138 96 4 90-66 102H232q-42-10-42-86z" fill="#a297ac"/><path d="M256 146q18 8 40 2M262 176q30 10 66 0M250 204q22 6 40 2M312 150q14 5 30 1M300 208q20 6 44 0" fill="none" stroke="#8b7f96" stroke-width="4" stroke-linecap="round"/><path d="M234 262h64v110q-32 9-64 0zM366 262h64v110q-32 9-64 0z" fill="#a297ac"/><path d="M240 362h52M372 362h52" stroke="#f1e9e2" stroke-width="9" stroke-linecap="round" stroke-dasharray="6 16"/><path d="M548 180q34 50 22 116-8 40 24 40 20 0 22-22" fill="none" stroke="#a297ac" stroke-width="40" stroke-linecap="round"/><path d="M566 236l28 6M568 262l24 4M562 288l26 2M570 316l22-12" stroke="#7d7188" stroke-width="4" stroke-linecap="round"/><ellipse cx="506" cy="160" rx="76" ry="72" fill="#a297ac"/><path d="M526 212q30 40 72 26-34-4-44-38z" fill="#fdf6ea" stroke="#d9cbb5" stroke-width="2"/><path d="M462 88q-76-22-90 50-6 74 44 98 48 0 62-52 14-60-16-96z" fill="#8b7f96"/><path d="M452 108q-50-12-60 38-2 48 28 66 30-6 38-44 6-38-6-60z" fill="#c2a9bd"/><circle cx="534" cy="146" r="7" fill="#1c1b1a"/><circle cx="536.500" cy="143.500" r="2.200" fill="#fff"/><path d="M522 128q12-8 24-2" fill="none" stroke="#7d7188" stroke-width="4" stroke-linecap="round"/>`;
+const HULL = {
+  hale: { x: 128, y: 190, b: 78, gjett: "et tau" },
+  snabel: { x: 530, y: 232, b: 90, gjett: "en slange" },
+  ore: { x: 380, y: 96, b: 96, gjett: "en vifte" },
+  side: { x: 246, y: 120, b: 100, gjett: "en mur" },
+  tann: { x: 540, y: 196, b: 58, gjett: "et spyd" },
+};
+const hull = (h) => `<svg class="hull" viewBox="${h.x} ${h.y} ${h.b} ${h.b}" role="img" aria-label="Noe grått sett gjennom et lite, rundt hull">${TEGNING}</svg>`;
+const HVA = [["hale", "Et tau"], ["snabel", "En slange"], ["ore", "En vifte"], ["side", "En mur"]];
+
+const HVEM = { rett: "alle", valg: [["en", "Den som var sikrest"], ["alle", "Alle har litt rett"], ["ingen", "Alle tar helt feil"]],
+  hinter: { en: "Å være sikker er ikke det samme som å ha rett. Se på alle hullene på en gang.", ingen: "Lyver noen av dem om det de ser?" },
+  ros: "Alle beskriver det de ser. Men ingen ser alt. Klarer du å sette delene sammen?" };
+
+// Når trenger vi ulike syn?
+const NAR = [
+  { t: "Klassen skal rydde etter et kakesalg. Dere har ti minutter.", rett: "enige",
+    hint: "Hva skjer med de ti minuttene hvis dere diskuterer først?",
+    ros: "Her går det fortest når alle gjør det samme. Enighet er praktisk i enkle oppgaver." },
+  { t: "Klassen skal lage regler som skal få alle til å trives.", rett: "ulike",
+    hint: "Hvem vet hvordan det er å være den som ikke trives?",
+    ros: "Hvis bare én gruppe bestemmer, ser dere bare ett hull. I vanskelige spørsmål er uenighet til hjelp." },
+];
+
+const FEIL = { fra: "Kommentar under en nyhet", t: "I går så jeg tre ungdommer som kastet søppel. Ungdom bryr seg ikke om naturen!", rett: "faa",
+  valg: [["faa", "Tre er for få til å si noe om alle"], ["lyver", "Det skjedde sikkert ikke"], ["lov", "Man får ikke mene noe om ungdom"]],
+  hinter: { lyver: "Kanskje skjedde det. Men hopp videre til den andre setningen. Hvem handler den om?", lov: "Jo, det er lov. Men er grunnen god nok?" },
+  ros: "Tre ble til alle. Det er som å se halen og si at elefanter er tau. Dette heter å <b>generalisere</b>." };
+
+const SETTER = [["alle", "Generaliserer", "Alle settes i samme bås"], ["noen", "Er nyansert", "Det er plass til forskjeller"]];
+const SORTER = [
+  { t: "«Ateister har ingen moral.»", rett: "alle", hint: "Hvor mange ateister handler dette om?",
+    ros: "Alle i én bås. De som ikke tror på Gud, begrunner bare hva som er rett på andre måter." },
+  { t: "«Noen kristne avviser evolusjonsteorien, og andre gjør det ikke.»", rett: "noen", hint: "Se på ordene «noen» og «andre».",
+    ros: "Her er det plass til at folk med samme tro tenker ulikt." },
+  { t: "«Naboen min er kristen og veldig streng. Kristne er strenge.»", rett: "alle", hint: "Hvor mange kristne vet personen noe om?",
+    ros: "Én nabo ble til over to milliarder mennesker. Eksempelet kan være sant, men slutningen holder ikke." },
+  { t: "«Mange muslimer faster i ramadan, men ikke alle.»", rett: "noen", hint: "Sier setningen noe om alle?",
+    ros: "Du kan fint si noe om en gruppe. «Mange» og «ikke alle» holder døra åpen." },
+];
+
+const REPARER = [
+  { t: "«Gutter er dårlige til å lese.»", rett: "c",
+    valg: [["a", "«Nesten alle gutter er dårlige til å lese.»"], ["b", "«Gutter er dårlige til å lese, men det er ikke deres skyld.»"], ["c", "«Noen gutter strever med å lese, og andre leser mye.»"]],
+    hinter: { a: "«Nesten alle» høres forsiktig ut. Men er det mer plass til forskjeller?", b: "Den er snillere. Men hvor mange gutter handler den fortsatt om?" },
+    ros: "Nå kan setningen være sann, og ingen er satt i bås." },
+  { t: "«Religiøse er imot skeive.»", rett: "a",
+    valg: [["a", "«Folk med samme tro kan mene ulike ting om dette.»"], ["b", "«Religiøse er imot skeive, men de mener det ikke vondt.»"], ["c", "«Alle vet hva religiøse mener om skeive.»"]],
+    hinter: { b: "Hva med alle som er religiøse og ikke er imot? Og alle som selv er både religiøse og skeive?", c: "Hvem er «alle»? Og har religiøse bare én mening?" },
+    ros: "Å dele en tro er ikke det samme som å dele alle meninger." },
+];
+
+const INNLEGG = { fra: "Innlegg med 2 300 delinger", t: "Se denne videoen av bråk etter kampen! Typisk fotballfans. Steng hele gjengen ute!" };
+const LINJER = [
+  { t: "Hva har personen sett?", rett: "video", valg: [["video", "Én video"], ["alle", "Hvordan fans er"]], hint: "Hold deg til det du kan se gjennom hullet." },
+  { t: "Hvem dømmer personen?", rett: "alle", valg: [["noen", "De som bråkte"], ["alle", "Alle fans"]], hint: "Se på «typisk» og «hele gjengen»." },
+  { t: "Hvem mangler vi synet fra?", rett: "fans", valg: [["ingen", "Ingen"], ["fans", "Fans som ikke bråkte"]], hint: "Hvem er til stede på kampen, men ikke i videoen?" },
+];
+
+const FORKLAR = [
+  { t: "Seks blinde menn kjente på hver sin del av en elefant. De ble uenige, men alle hadde litt rett. Det viser at vi trenger flere synsvinkler for å se helheten.",
+    hint: "Fortellingen er godt forklart. Men læringsmålet har to deler. Hva med generalisering?" },
+  { t: "Seks menn kjente på hver sin del av en elefant. Ingen tok helt feil, men ingen så alt. Sånn er det med oss også, så vi trenger folk med ulike erfaringer. Generalisering er når jeg gjør min lille del til hele bildet, som at tre ungdommer kaster søppel og «ungdom er sånn». Da blir folk satt i bås, og jeg slutter å undersøke.",
+    rett: true, ros: "Dette svarer på hele læringsmålet: Det forklarer <b>fortellingen</b> og hva den er et <b>bilde</b> på, og det viser med et <b>eksempel</b> hvorfor generalisering er et problem." },
+  { t: "Det er viktig å ikke generalisere, for alle er forskjellige. Elefanten viser at folk ser ting ulikt.",
+    hint: "Dette er tynt. Det er sant, men det forklarer ikke hva som skjer i fortellingen, og det mangler et eksempel." },
+];
+
+const LAERT = [
+  ["Elefanten", "Seks blinde menn kjente på hver sin del og ble uenige. Alle hadde litt rett, og ingen hadde hele bildet.", (s) => `Du så bare ${{ hale: "halen", snabel: "snabelen", ore: "øret", side: "siden" }[s.del]}. Andre i klassen kan ha sett noe helt annet.`],
+  ["Mangfold", "Vi har ulike erfaringer og ser ulike deler. I vanskelige spørsmål ser vi mer når flere får komme til orde.", () => "Reglene for trivsel ble bedre når flere var med. Ryddingen gikk fint uten."],
+  ["Å generalisere", "Du gjør noen få til alle, og setter en hel gruppe i samme bås.", () => "Tre ungdommer ble til «ungdom bryr seg ikke»."],
+  ["Hvorfor det er et problem", "Bildet blir feil, og det kan bli til fordommer. Den som er satt i bås, får ikke vise hvem hen er.", () => "Fansen som ikke bråkte, skulle også stenges ute."],
+  ["Slik unngår du det", "Bytt ut «alle» med det du faktisk vet. Spør hvem du ikke har hørt fra.", () => "«Noen gutter strever med å lese, og andre leser mye.»"],
+];
+
+const KAN = {
+  nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Kanskje får du se gjennom et annet hull.",
+  vei: "Se bort fra skjermen. Fortell historien om elefanten, og si hva den har med klassen din å gjøre. Der du stopper opp, er det du må øve på.",
+  ja: "Test deg selv: Finn en setning med «alle», «aldri» eller «typisk» i et kommentarfelt. Gjør den om så den stemmer.",
+};
+
+const KILDER = [
+  ["Fortellingen om elefanten er svært gammel. En av de eldste versjonene står i en buddhistisk tekst fra India", "Wikipedia (engelsk)", "https://en.wikipedia.org/wiki/Blind_men_and_an_elephant"],
+  ["Elefanten, mangfold og generalisering", "læreboka Unibok 10, kapittel 1"],
+  ["Kommentarene og innleggene", "funnet på til spillet"],
+];
+
+lagSpill({ nokkel: "steg5", forste: "hullet", ny: { del: null, forst: null, igjen: null },
+bygg: ({ s, scene, lagre, vis, til, humor, stein, nederst, kort, knapper, velg, sporsmal, prove, forklar, slutt }) => ({
+  hullet() {
+    if (!s.del) { s.del = HVA[Math.floor(Math.random() * 4)][0]; lagre(); }
+    vis(`<h1>Du kikker gjennom et hull i en vegg. Hva ser du?</h1>${hull(HULL[s.del])}${knapper(HVA)}`);
+    velg((v) => { s.forst = v; stein(); til("andre"); });
+  },
+  andre() {
+    sporsmal(HVEM, "<b>Hvem har rett?</b>", HVEM.valg, () => til("elefant"),
+      `<h1>Fire personer, fire hull</h1><div class="hullrad">${HVA.map(([k]) => `<figure>${hull(HULL[k])}<figcaption>«Det er ${HULL[k].gjett}!»</figcaption></figure>`).join("")}</div>`);
+  },
+  elefant() {
+    vis(`<h1>Det var en elefant</h1><svg class="hele" viewBox="110 70 540 310" role="img" aria-label="En hel elefant. En ring viser den delen du så.">${TEGNING}<circle cx="${HULL[s.del].x + HULL[s.del].b / 2}" cy="${HULL[s.del].y + HULL[s.del].b / 2}" r="${HULL[s.del].b / 2}" fill="none" stroke="#6b2a86" stroke-width="7"/></svg><p class="stor">Ringen viser det du så. I en gammel fortelling fra India kjenner seks blinde menn på hver sin del av en elefant. Alle er skråsikre, og de begynner å krangle.</p>`);
+    humor("glad");
+    nederst("Videre", () => til("verktoy"));
+  },
+  verktoy() {
+    vis(`<h1>Du fikk et nytt verktøy: Bytt synsvinkel</h1><div class="verktoy"><div class="to"><div><b>Hva ser jeg?</b>Og bare det.</div><div><b>Hva ser de andre?</b>Spør dem.</div><div><b>Hvem mangler?</b>Noen ser en del dere ikke har.</div></div></div><p class="stor"><b>Målet på dette nivået:</b> Du skal kunne forklare hva elefanten lærer oss om mangfold, og hvorfor vi må passe oss for å generalisere.</p>`);
+    nederst("Prøv verktøyet", () => til("nar"));
+  },
+  nar: () => sporsmal(NAR[s.i], "Hva hjelper mest?", [["enige", "At alle er enige"], ["ulike", "At vi ser det ulikt"]], () => (s.i ? til("feil") : til("nar", 1))),
+  feil: () => sporsmal(FEIL, "Hva er galt med denne tankegangen?", FEIL.valg, () => til("bas")),
+  bas() {
+    vis(`<h1>Når noen få blir til alle</h1><p class="stor">Hjernen liker enkle bilder. Derfor er det lett å se én del av en gruppe og tro at du har sett hele.</p><div class="verktoy"><div class="to"><div><b>Generaliserer</b>«Ungdom er late.»</div><div><b>Er nyansert</b>«Noen ungdommer i gata mi sover lenge.»</div></div></div>`);
+    nederst("Bruk det", () => til("sorter"));
+  },
+  sorter: () => sporsmal(SORTER[s.i], "Hva gjør denne setningen?", SETTER, () => (s.i === SORTER.length - 1 ? til("reparer") : til("sorter", s.i + 1))),
+  reparer: () => sporsmal(REPARER[s.i], "Reparer setningen. Hvilken er best?", REPARER[s.i].valg, () => (s.i ? til("prove") : til("reparer", 1))),
+  prove: () => prove({ tittel: "Nå må du klare deg selv", tekst: "Dette innlegget sprer seg. Hva er det egentlig personen har sett?", foran: kort(INNLEGG), linjer: LINJER,
+    ros: "<b>Ett hull, hele elefanten.</b> De som bråkte, må ta ansvar. Men videoen sier ingenting om alle de andre.", videre: () => til("igjen") }),
+  igjen() {
+    vis(`<h1>Et nytt hull</h1>${hull(HULL.tann)}<p class="stor">Hva gjør du først?</p>${knapper([["gjett", "Gjetter med en gang"], ["spor", "Spør hva de andre ser"], ["mer", "Leter etter et hull til"]])}`);
+    velg((v) => { s.igjen = v; til("speil"); });
+  },
+  speil() {
+    const [h, t] = s.igjen === "gjett" ? ["Hjernen vil ha et svar med en gang", "Det gjelder alle. Gjett gjerne, men husk at det er en gjetning. Spør så hva de andre ser."]
+      : s.igjen === "spor" ? ["Du bruker de andre", "Sammen ser dere mer. Du trenger ikke å bli enig med dem for å lære noe av dem."]
+      : ["Du vil se mer selv", "Bra. Du nøyer deg ikke med én del. Neste steg er å spørre dem som står ved de andre hullene."];
+    vis(`<h1>${h}</h1><p class="stor">${t}</p><p class="stor">Dette var forresten støttannen. En av mennene i fortellingen trodde at det var et spyd.</p>`);
+    nederst("Videre", () => til("forklar"));
+  },
+  forklar: () => forklar(MAL, FORKLAR, () => til("snakk")),
+  snakk() {
+    vis(`<h1>Finn elefanten i klasserommet</h1><p class="stor">Legg fra deg skjermen litt. Gå sammen tre eller fire.</p><div class="verktoy"><div class="to"><div><b>Først</b>Fortell hvilket hull du fikk, og hva du trodde det var.</div><div><b>Så</b>svarer alle på dette: «Hva er en god skoledag for deg?» Én setning hver.</div></div></div><p class="stor">Hva så de andre som du ikke hadde tenkt på? Lag én setning om en god skoledag som passer for alle i gruppa.</p>`);
+    nederst("Vi har gjort det", () => { stein(); til("slutt"); });
+  },
+  slutt: () => slutt({ mal: MAL, laert: LAERT, kan: KAN, kilder: KILDER }),
+}) });
+</script>
+</body>
+</html>

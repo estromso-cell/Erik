@@ -1,20 +1,20 @@
 ---
 title: Akkordvinduet
 fag: Musikk
-ord: [gitar, akkorder, komponering]
 ikon: lupe
-rekke: 5
+rekke: 14
 ingress: Sett fingre hvor du vil på gitarhalsen, og se hva akkorden heter med én gang.
 lenke: ../programmer/akkordvinduet/index.html
+knapp: Åpne vinduet
+tegning: akkordvinduet
+slikTittel: Slik gjør du
+# Hver linje: ikon, overskrift, tekst
+slik:
+  - [hals, "Sett en finger", "Trykk på halsen. Trykk igjen for å ta fingeren bort."]
+  - [grep, "Ta en barré", "Trykk på et båndtall øverst, så dekkes alle strengene."]
+  - [oye, "Se navnet", "Navnet og tonene i akkorden vises med én gang."]
+timen:
+  - [lupe, "Fant du et fint grep?", "Sett det inn, og finn ut hva det heter."]
+  - [tanke, "Flytt én finger", "Hva skjer med navnet når bare én tone endres?"]
+  - [ord, "Flere navn", "Samme toner kan ha flere navn. Appen velger det vanligste."]
 ---
-
-## Slik gjør du
-
-- **Sett en finger:** Trykk på et punkt på halsen. Trykk igjen for å ta den bort.
-- **Barre:** Trykk på et båndtall øverst, så dekker pekefingeren alle strengene.
-- **Mut en streng:** Trykk på strengen i kolonnen «løs».
-- **Se før du velger:** Hold markøren over et punkt, og les hvilken akkord det blir.
-
-## Greit å vite
-
-Appen trenger ingen innlogging, og ingenting lagres. Samme toner kan ha flere navn. Appen velger det vanligste, og legger mest vekt på den dypeste tonen. Tonen B er den som heter H i eldre norske noter.

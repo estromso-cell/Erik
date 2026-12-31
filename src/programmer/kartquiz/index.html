@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Kartquiz</title>
+<meta name="description" content="Finn land, hovedsteder, flagg og elver i alle verdensdeler. Hold streaken og ta makspoeng.">
+<link rel="stylesheet" href="../../stil.css">
+<link rel="stylesheet" href="kartquiz.css">
+<script src="../../skjerm.js" defer></script>
+<script src="innhold.js" defer></script>
+<script src="kartquiz.js" defer></script>
+</head>
+<body class="app">
+<div class="lys" aria-hidden="true"><i data-lys="Samfunnsfag" class="paa" style="--lys:#ffc917"></i></div>
+<a class="hopp" href="#start">Hopp til innholdet</a>
+<header class="topp">
+<nav class="faner" aria-label="Meny"><a id="tilStart" href="#start">Verdensdeler</a><a id="tilDel" hidden></a><a id="navn" aria-current="page" hidden></a></nav>
+<a class="nyest" href="../../apper/kartquiz.html"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M36 66 14 74v14l72-1V72l-22-7"/><path class="f" d="M50 78S26 54 26 36a24 24 0 0 1 48 0c0 18-24 42-24 42z"/><circle cx="50" cy="36" r="8"/></svg></span><span><small>Om appen</small><b>Kartquiz</b></span></a>
+</header>
+<nav class="dokk" aria-label="Snarveier"><time class="klokke" hidden></time>
+<!-- Faget og appene legges inn her når nettsiden bygges -->
+<button class="full" type="button" aria-label="Fullskjerm" title="Fullskjerm" hidden><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 16V9h7M24 9h7v7M31 24v7h-7M16 31H9v-7"/></svg></button>
+<a class="hjem" href="../../index.html" aria-label="Hjem" title="Hjem"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="3"/></svg></a></nav>
+
+<main id="verden">
+<h1>Velg verdensdel</h1>
+<ul class="deler" id="verdensdeler"></ul>
+</main>
+
+<main id="velg" hidden>
+<p id="melding" role="alert" hidden>Kartet kunne ikke hentes. Sjekk nettet og prøv igjen.</p>
+<div class="helt"><div><h1 id="delnavn"></h1><p>Finn stedene på kartet. Klarer du alle uten feil?</p></div><img id="delbilde" alt="" width="640" height="360"></div>
+<ul class="rader" id="liste"></ul>
+</main>
+
+<main id="spill" hidden>
+<h1 class="skjult" id="tittel"></h1>
+<div class="tavle">
+  <p class="streak"><svg viewBox="0 0 40 48" aria-hidden="true"><path d="M21 2c2 9 13 14 13 27a14 14 0 0 1-28 0c0-7 4-11 7-15 1 4 2 6 4 7 2-6 0-12 4-19z" fill="#f0560b"/><path d="M20 24c1 5 7 7 7 13a7 7 0 0 1-14 0c0-5 5-7 7-13z" fill="#ffc931"/></svg><b id="streak">0</b> <small>streak</small></p>
+  <p><b id="poeng">0</b> <small>av <span id="maks"></span> poeng</small></p>
+  <p class="antall"><b id="nr">1</b> <small>av <span id="alle"></span></small></p>
+  <div class="spor" id="spor" aria-hidden="true"></div>
+</div>
+<div class="kart" id="kart">
+  <svg id="svg" aria-label="Kart"><g id="lag"><path id="resten"/><g id="land"></g><g id="elver"></g></g><g id="merker"></g></svg>
+  <div class="skilt"><div id="sporsmal" aria-live="assertive"></div><p id="svar" aria-live="polite"></p></div>
+  <div class="zoom"><button type="button" id="inn" aria-label="Zoom inn">+</button><button type="button" id="ut" aria-label="Zoom ut">−</button><button type="button" id="helt" aria-label="Vis hele kartet"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="M9 16V9h7M24 9h7v7M31 24v7h-7M16 31H9v-7"/></svg></button></div>
+</div>
+</main>
+
+<dialog id="slutt" aria-labelledby="sluttTittel">
+<svg viewBox="424 82 52 72" aria-hidden="true"><path d="M430 148v-24q0-26 20-26t20 26v24q-20 7-40 0z" fill="#6b2a86"/><path d="M439 146v-14q0-14 11-14t11 14v14q-11 4-22 0z" fill="#e7d3ee"/><path d="M442 150v3M450 151v3M458 150v3" stroke="#e08a1e" stroke-width="4" stroke-linecap="round"/><path d="M428 86l5 9q17-10 34 0l5-9q4 34-22 34t-22-34z" fill="#7d3a99"/><circle cx="441" cy="101" r="8.500" fill="#fff"/><circle cx="459" cy="101" r="8.500" fill="#fff"/><circle cx="442.500" cy="101" r="4" fill="#1c1b1a"/><circle cx="457.500" cy="101" r="4" fill="#1c1b1a"/><path d="M446.500 107h7l-3.500 6z" fill="#e08a1e"/></svg>
+<h2 id="sluttTittel"></h2>
+<p class="sum"><b id="sluttPoeng"></b> <span id="sluttMaks"></span></p>
+<p id="sluttTekst"></p>
+<div id="bom"><h3>Se på disse en gang til</h3><ul id="bomliste"></ul></div>
+<div class="valg"><button type="button" class="go" id="igjen">Spill igjen</button><button type="button" id="ov">Øv på disse</button><a id="sluttUt" href="#start"></a></div>
+</dialog>
+</body>
+</html>

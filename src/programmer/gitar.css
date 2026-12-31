@@ -93,3 +93,7 @@ select{font:inherit;font-weight:600;min-height:48px;max-width:100%;padding:0 38p
 .lapp{fill:var(--hvit)}.lapp.ferdig{fill:var(--ok-myk)}.tone{font-size:18px;font-weight:650;fill:var(--blekk)}.tone.ferdig{fill:var(--ok)}.tone.svak{fill:#6f685e;font-weight:500}
 .lik{fill:var(--myk);stroke:var(--fag);stroke-width:2}.her{fill:var(--fag);stroke:var(--blekk);stroke-width:2.5}
 .vei{fill:#fff;stroke:var(--strek);stroke-width:1.5;stroke-dasharray:3 3}
+
+/* Nullstiller nettsidens regler for de samme navnene */
+.valg{margin-top:0;padding-top:0;flex-wrap:nowrap}
+svg .navn{display:inline;margin:0}

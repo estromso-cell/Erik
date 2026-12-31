@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Forbidden Words</title>
+<meta name="description" content="Explain the word without saying the forbidden words, and let the others guess.">
+<link rel="stylesheet" href="../../stil.css">
+<link rel="stylesheet" href="../engelsk.css">
+<style>
+#card{align-content:center;gap:clamp(12px,2.6vh,28px)}
+#word{font-size:clamp(36px,min(7.4vw,12vh),92px)}
+#word.long{font-size:clamp(30px,min(5.8vw,10vh),74px)}
+#say{color:var(--dus);font-size:clamp(17px,2.2vw,24px)}
+#no{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 16px;max-width:760px;padding:0;list-style:none}
+#no li{display:flex;align-items:center;gap:.4em;padding:.25em .9em .25em .6em;background:#ffdf3d;font-weight:700;font-size:clamp(21px,min(3.2vw,5vh),36px);line-height:1.25;transform:rotate(-1.6deg);clip-path:polygon(0 0,100% 0,calc(100% - 7px) 25%,100% 50%,calc(100% - 7px) 75%,100% 100%,0 100%,7px 75%,0 50%,7px 25%)}
+#no li:nth-child(even){transform:rotate(1.3deg)}
+#no svg{width:.9em;height:.9em;flex:none}
+#no.help li{padding-left:.9em;border-radius:.6em;background:var(--lyseblaa);clip-path:none;transform:none}
+#no.help svg{display:none}
+#hello{display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,56px);width:100%}
+#hello svg{flex:none;width:min(36%,250px);max-height:42vh}
+#hello ol{padding:0;list-style:none;text-align:left;font-weight:700;font-size:clamp(21px,min(3.2vw,5.2vh),36px);line-height:1.2;letter-spacing:-.02em}
+#hello li+li{margin-top:.6em}
+#sum{width:100%}#sum h2{font-size:clamp(28px,4.4vw,48px)}#sum p{margin:.3em 0 1em}
+#log{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#log .got{background:var(--fag);color:#fff}#log .oops{background:#ffdf3d}
+#clockrow{display:flex;align-items:center;gap:14px}
+#clock{min-width:2.3em;font-weight:700;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+#bar{flex:1;height:16px;border-radius:99px;background:#5b544a26;overflow:hidden}
+#bar i{display:block;height:100%;transform-origin:left;border-radius:99px;background:var(--fag)}
+.velg{display:flex;gap:8px}
+#score span{padding:8px 16px;border:2px solid #0000;border-radius:99px}#score b{margin-left:.3em;font-size:24px;font-weight:700}
+#score .now{border-color:var(--fag);background:#fff9}
+#count{margin-right:6px}
+@media(max-width:760px){#level button{flex:1;padding:6px 8px;font-size:15px}#level{width:100%}.velg button{padding:6px 12px}#hello{gap:14px}}
+</style>
+<script src="../../skjerm.js" defer></script>
+<script src="../engelsk.js" defer></script>
+<script src="forbidden-words.js" defer></script>
+</head>
+<body class="app">
+<div class="lys" aria-hidden="true"><i data-lys="Engelsk" class="paa" style="--lys:#2455e6"></i></div>
+<a class="hopp" href="#innhold">Skip to the content</a>
+<header class="topp">
+<nav id="modes" class="faner" aria-label="Game"><a href="#one-card">One card</a><a href="#beat-the-clock">Beat the clock</a></nav>
+<a class="nyest" href="../../apper/forbidden-words.html"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M14 16h72v50H48L30 84V66H14z"/><path d="M14 16h72v50H48L30 84V66H14zM38 29l24 24M62 29 38 53"/></svg></span><span><small>About the app</small><b>Forbidden Words</b></span></a>
+</header>
+<nav class="dokk" aria-label="Shortcuts"><time class="klokke" hidden></time>
+<!-- Faget og appene legges inn her når nettsiden bygges -->
+<button class="full" type="button" aria-label="Full screen" title="Full screen" hidden><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 16V9h7M24 9h7v7M31 24v7h-7M16 31H9v-7"/></svg></button>
+<a class="hjem" href="../../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="3"/></svg></a></nav>
+<main id="innhold">
+<h1 class="skjult">Forbidden Words</h1>
+<div id="deck" class="bunke"><div id="card" class="blad">
+  <div id="hello"><svg viewBox="0 0 220 270" aria-hidden="true"><g stroke="#08202e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M88 196L72 262l22-12 10 16 18-64z" fill="#1577c9"/>
+      <path d="M108 16C54 16 34 62 38 118c4 60 30 98 72 98 46 0 74-40 74-92C184 56 160 16 108 16z" fill="#ff7a2e"/>
+      <path d="M96 18C92 2 76 0 70 6c8 2 10 8 12 16M110 16c2-16 16-18 24-12-8 2-10 8-10 16" fill="#ff7a2e"/>
+      <path d="M184 112c14 34 2 84-40 98-18-26-16-72 8-96 8-8 26-12 32-2z" fill="#1577c9"/>
+      <path d="M160 132c-12 18-14 40-8 58M174 136c-4 16-6 30-8 42" fill="none"/>
+      <ellipse cx="84" cy="74" rx="26" ry="28" fill="#fff"/><ellipse cx="138" cy="74" rx="22" ry="25" fill="#fff"/>
+      <path d="M112 84c-28 0-36 20-32 40 4 18 18 26 30 34 10-8 26-18 28-36 2-20-6-38-26-38z" fill="#3a4a54"/>
+      <path d="M92 212v16M116 214v16M82 230h18M108 232h18" fill="none"/>
+      <path d="M66 98l82 34-6 16-82-34z" fill="#ffdf3d"/><path d="M150 94l-86 40 7 16 86-40z" fill="#ffdf3d"/></g>
+      <circle cx="90" cy="70" r="10" fill="#08202e"/><circle cx="133" cy="70" r="10" fill="#08202e"/><circle cx="93" cy="66" r="3.5" fill="#fff"/><circle cx="136" cy="66" r="3.5" fill="#fff"/>
+    </svg>
+    <ol><li>Explain the word.</li><li id="rule">Don’t say the yellow words.</li><li>The others guess.</li></ol>
+  </div>
+  <p id="word" class="stortekst" hidden></p>
+  <p id="say" hidden></p>
+  <ul id="no" hidden></ul>
+  <div id="sum" hidden><h2></h2><p>Wrong? Tap a word to change it.</p><div id="log"></div></div>
+</div></div>
+<p id="live" class="skjult" aria-live="polite"></p>
+<div class="acts" id="one">
+  <button id="prev" type="button">Back</button>
+  <button id="hide" type="button">Hide card</button>
+  <button id="draw" type="button" class="go">Draw a card</button>
+  <button id="swap" type="button">Swap card</button>
+  <button class="tipsb" type="button">Talk help</button>
+</div>
+<div id="clockrow" hidden><span id="clock" role="timer"></span><div id="bar" aria-hidden="true"><i></i></div></div>
+<div class="acts" id="ready" hidden>
+  <div class="velg" id="secs" role="group" aria-label="Time"><button type="button" data-s="60">1 min</button><button type="button" data-s="90">1½ min</button><button type="button" data-s="120">2 min</button></div>
+  <button id="go" type="button" class="go"></button>
+  <button class="tipsb" type="button">Talk help</button>
+</div>
+<div class="acts" id="play" hidden>
+  <button id="oops" type="button">Oops! Forbidden word</button>
+  <button id="got" type="button" class="go">Got it!</button>
+  <button id="skip" type="button">Skip</button>
+</div>
+<div class="linje">
+  <div id="level" role="group" aria-label="Level"><button type="button" data-l="0">Help words</button><button type="button" data-l="2">2 forbidden</button><button type="button" data-l="4">4 forbidden</button></div>
+  <div id="score" hidden><span>Team 1<b></b></span><span>Team 2<b></b></span><button id="newgame" type="button">New game</button></div>
+  <div><p id="count"></p><button id="choose" type="button">Choose cards</button></div>
+</div>
+<dialog id="dlg" aria-labelledby="dh">
+  <h2 id="dh">Cards in the deck</h2>
+  <div class="rad-knapper"><button id="done" type="button" class="go">Done</button><button id="reset" type="button">Shuffle all cards again</button></div>
+  <div id="list"></div>
+  <h3><label for="mine">My own cards</label></h3>
+  <p>One card on each line. First the forbidden words, then + and the help words:<br><b>volcano: hot, mountain, lava, fire + island, smoke, danger</b></p>
+  <textarea id="mine" spellcheck="false"></textarea>
+  <p id="minen" style="margin-top:8px"></p>
+</dialog>
+<dialog id="tips" aria-labelledby="th">
+  <h2 id="th">Talk help</h2>
+  <ul class="hjelp"><li>It’s a kind of …</li><li>It’s a person who …</li><li>It’s a place where …</li><li>It’s a feeling you get when …</li><li>You use it to …</li><li>You can find it in …</li><li>It looks like …</li><li>It’s the opposite of …</li><li>It’s the same as …</li><li>For example, when you …</li></ul>
+  <h3>Rules</h3>
+  <ul class="hjelp"><li>Only English.</li><li>No pointing or acting.</li><li>Don’t say a part of the word.</li></ul>
+  <p style="margin-top:18px"><button id="ok" type="button" class="go">Done</button></p>
+</dialog>
+</main>
+</body>
+</html>
