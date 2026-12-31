@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>Kartquiz</title>
-<meta name="description" content="Finn land, hovedsteder, flagg og elver på kartet over Europa. Hold streaken og ta makspoeng.">
+<meta name="description" content="Finn land, hovedsteder, flagg og elver i alle verdensdeler. Hold streaken og ta makspoeng.">
 <link rel="stylesheet" href="../../stil.css">
 <link rel="stylesheet" href="kartquiz.css">
 <script src="../../skjerm.js" defer></script>
-<script src="kart.js" defer></script>
+<script src="innhold.js" defer></script>
 <script src="kartquiz.js" defer></script>
 </head>
 <body class="app">
 <div class="lys" aria-hidden="true"><i data-lys="Samfunnsfag" class="paa" style="--lys:#ffc917"></i></div>
 <a class="hopp" href="#start">Hopp til innholdet</a>
 <header class="topp">
-<nav class="faner" aria-label="Meny"><a id="tilStart" href="#start">Alle quizer</a><a id="navn" aria-current="page" hidden></a></nav>
+<nav class="faner" aria-label="Meny"><a id="tilStart" href="#start">Verdensdeler</a><a id="tilDel" hidden></a><a id="navn" aria-current="page" hidden></a></nav>
 <a class="nyest" href="../../apper/kartquiz.html"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M36 66 14 74v14l72-1V72l-22-7"/><path class="f" d="M50 78S26 54 26 36a24 24 0 0 1 48 0c0 18-24 42-24 42z"/><circle cx="50" cy="36" r="8"/></svg></span><span><small>Om appen</small><b>Kartquiz</b></span></a>
 </header>
 <nav class="dokk" aria-label="Snarveier"><time class="klokke" hidden></time>
@@ -23,8 +23,14 @@
 <button class="full" type="button" aria-label="Fullskjerm" title="Fullskjerm" hidden><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 16V9h7M24 9h7v7M31 24v7h-7M16 31H9v-7"/></svg></button>
 <a class="hjem" href="../../index.html" aria-label="Hjem" title="Hjem"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="3"/></svg></a></nav>
 
-<main id="velg">
-<div class="helt"><div><h1>Europa</h1><p>Finn stedene på kartet. Klarer du alle uten feil?</p></div><img src="europa.svg" alt="" width="390" height="385"></div>
+<main id="verden">
+<h1>Velg verdensdel</h1>
+<ul class="deler" id="verdensdeler"></ul>
+</main>
+
+<main id="velg" hidden>
+<p id="melding" role="alert" hidden>Kartet kunne ikke hentes. Sjekk nettet og prøv igjen.</p>
+<div class="helt"><div><h1 id="delnavn"></h1><p>Finn stedene på kartet. Klarer du alle uten feil?</p></div><img id="delbilde" alt="" width="640" height="360"></div>
 <ul class="rader" id="liste"></ul>
 </main>
 
@@ -49,7 +55,7 @@
 <p class="sum"><b id="sluttPoeng"></b> <span id="sluttMaks"></span></p>
 <p id="sluttTekst"></p>
 <div id="bom"><h3>Se på disse en gang til</h3><ul id="bomliste"></ul></div>
-<div class="valg"><button type="button" class="go" id="igjen">Spill igjen</button><button type="button" id="ov">Øv på disse</button><a href="#start">Alle quizer</a></div>
+<div class="valg"><button type="button" class="go" id="igjen">Spill igjen</button><button type="button" id="ov">Øv på disse</button><a id="sluttUt" href="#start"></a></div>
 </dialog>
 </body>
 </html>

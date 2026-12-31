@@ -64,7 +64,7 @@ export default function (cfg) {
     c.getFilteredByGlob("src/apper/*.md").sort((a, b) => (a.data.rekke ?? 99) - (b.data.rekke ?? 99) || a.data.title.localeCompare(b.data.title, "nb")));
   cfg.addCollection("artikler", (c) => c.getFilteredByGlob("src/artikler/*.md").sort((a, b) => b.date - a.date));
   // Hovedemner, og appene som ikke hører til et av dem
-  cfg.addCollection("emner", (c) => c.getFilteredByGlob("src/tema/*.md").sort((a, b) => b.date - a.date));
+  cfg.addCollection("emner", (c) => c.getFilteredByGlob("src/tema/*.md").sort((a, b) => (a.data.rekke ?? 99) - (b.data.rekke ?? 99)));
   cfg.addCollection("andreApper", (c) => {
     const emner = c.getFilteredByGlob("src/tema/*.md").map((t) => t.data.title);
     return c.getFilteredByGlob("src/apper/*.md").filter((a) => !emner.includes(a.data.tema)).sort((a, b) => (a.data.rekke ?? 99) - (b.data.rekke ?? 99) || a.data.title.localeCompare(b.data.title, "nb"));
