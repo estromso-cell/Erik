@@ -1,4 +1,6 @@
 import { readFile, readdir, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { dirname, join } from "node:path";
 import side from "./src/_data/side.js";
 
 // Appene i src/programmer er ferdige HTML-sider. Etter byggingen får de samme fagmeny og fagnavn som appsiden sin,
@@ -23,8 +25,31 @@ async function fagIProgrammer(ut) {
   }
 }
 
+// Stil og skript får et merke i adressen som endres når filen endres. Uten det kan nettleseren vise
+// en ny side med gammel stil, fordi den tar vare på filene en stund.
+async function merkFiler(ut) {
+  const merker = new Map();
+  const merke = (fil) => {
+    if (!merker.has(fil)) merker.set(fil, readFile(fil).then((d) => createHash("sha256").update(d).digest("hex").slice(0, 8), () => ""));
+    return merker.get(fil);
+  };
+  for (const f of await readdir(ut, { recursive: true })) {
+    if (!f.endsWith(".html")) continue;
+    const fil = join(ut, f);
+    let html = await readFile(fil, "utf8");
+    for (const [hele, start, adr] of html.matchAll(/(<(?:link|script)\b[^>]*(?:href|src)=")([^":?]+\.(?:css|js))"/g)) {
+      const m = await merke(join(dirname(fil), adr));
+      if (m) html = html.replace(hele, `${start}${adr}?v=${m}"`);
+    }
+    await writeFile(fil, html);
+  }
+}
+
 export default function (cfg) {
-  cfg.on("eleventy.after", ({ directories }) => fagIProgrammer(directories.output));
+  cfg.on("eleventy.after", async ({ directories }) => {
+    await fagIProgrammer(directories.output);
+    await merkFiler(directories.output);
+  });
   cfg.addCollection("fagsider", () => side.fag.filter((f) => !f.ikkeFag));
   cfg.addFilter("iFag", (liste, fag) => liste.filter((a) => a.data.fag === fag));
 
