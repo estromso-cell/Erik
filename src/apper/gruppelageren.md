@@ -1,6 +1,6 @@
 ---
 title: Gruppelageren
-fag: Klasserommet
+fag: Verktøykasse
 ikon: gruppe
 rekke: 24
 ingress: Lim inn en liste og få tilfeldige grupper.

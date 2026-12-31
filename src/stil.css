@@ -250,9 +250,11 @@ body{padding:0 16px 120px}
 .dokk{top:auto;left:16px;right:16px;bottom:12px;width:auto;height:76px;flex-direction:row;justify-content:space-around;padding:0 12px;gap:8px}
 .dokk a{width:52px}.dokk .hjem{margin-top:0;order:-1}
 .dokk:has(.fagknapp){padding:0 6px;gap:0}.dokk .fagknapp{width:auto;flex:1 1 0}.dokk .fagknapp~.hjem{flex:0 0 44px}
-.dokk:has(.fagapper) .fagknapp{flex:0 0 58px}.dokk .fagknapp{height:58px;gap:3px;border-radius:16px}.dokk:has(.fagknapp){gap:5px}
+.dokk:has(.fagapper) .fagknapp{flex:0 0 58px}
+/* Alle fagene på rad: hjem-knappen viker, for «Hjem» står i fanene øverst */
+.dokk:has(.fagknapp):not(:has(.fagapper)) .hjem{display:none}.dokk .fagknapp{height:58px;gap:3px;border-radius:16px}.dokk:has(.fagknapp){gap:5px}
 .dokk .fagapper{flex:1 1 0;flex-direction:row;width:auto;padding:4px 0 4px 4px;overflow:auto hidden}.dokk .fagapper a{width:50px}
-.topp:has(.fagnavn){flex-wrap:wrap;gap:4px;top:-34px}.topp .fagnavn{order:-1;flex:0 0 100%;padding:0 4px;font-size:22px;line-height:30px}.fagknapp .flis{width:28px}.fagknapp small{font-size:12px;letter-spacing:-.02em}
+.topp:has(.fagnavn){flex-wrap:wrap;gap:4px;top:-34px}.topp .fagnavn{order:-1;flex:0 0 100%;padding:0 4px;font-size:22px;line-height:30px}.fagknapp .flis{width:28px}.fagknapp small{font-size:clamp(10.5px,3vw,12px);letter-spacing:-.02em}
 .rader,.trinn{grid-template-columns:1fr}.rader{gap:10px}
 .stort{border-radius:20px}
 /* Linjen går nedover, og appene rykkes inn under hovedemnet */

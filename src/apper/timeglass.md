@@ -1,6 +1,6 @@
 ---
 title: Timeglass
-fag: Klasserommet
+fag: Verktøykasse
 ikon: tid
 rekke: 8
 ingress: Stor nedtelling som synes fra bakerste rad.

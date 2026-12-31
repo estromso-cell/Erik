@@ -50,7 +50,7 @@ export default function (cfg) {
     await fagIProgrammer(directories.output);
     await merkFiler(directories.output);
   });
-  cfg.addCollection("fagsider", () => side.fag.filter((f) => !f.ikkeFag));
+  cfg.addCollection("fagsider", () => side.fag);
   cfg.addFilter("iFag", (liste, fag) => liste.filter((a) => a.data.fag === fag));
 
   // Skriften ligger på vår egen side, så ingen besøksdata sendes til Google.

@@ -1,6 +1,6 @@
 ---
 title: Fem minutter som starter timen
-fag: Klasserommet
+fag: Verktøykasse
 ikon: tid
 date: 2026-12-14
 ingress: En kort, fast oppstart gir ro. Her er en oppskrift med nedtelling på storskjerm.
