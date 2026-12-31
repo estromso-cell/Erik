@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Kristendom og kulturarv
 del: 3
 tegning: kiste
+nivaa: programmer/spor-overalt/nivaa-3/index.html
 mal: "Jeg kan forklare hva kulturarv er, og bruke Ninian Smarts sju punkter til å se en religion fra flere sider."
 ingress: "Hva ville du reddet hvis alt gammelt i kommunen din skulle kastes?"
 ---
@@ -73,6 +74,8 @@ Du kan bruke punktene til Ninian Smart for å undersøke feiringer du kjenner. J
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer at materiell kulturarv er fysiske ting mens immateriell kulturarv er levende tradisjoner, og bruker Ninian Smarts sju punkter til å vise at en religion inneholder både ritualer, fortellinger, følelser, fellesskap, etikk, lære og gjenstander.
+
+<a class="apne" href="../programmer/spor-overalt/nivaa-3/index.html">Spill nivå 3: Hva er kulturarv?</a>
 
 ## Kilder
 

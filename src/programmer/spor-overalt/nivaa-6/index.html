@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Spor overalt – nivå 6: Kirker som forteller</title>
+<meta name="description" content="Et spill om kristendom og kulturarv. Nivå 6: Kirker som forteller.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 6: Kirker som forteller</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Stavkirken din"></svg></footer>
+<template data-tegning="stavkirke"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const HVILKEN = [["s", "Stavkirke"], ["n", "Nordlyskatedralen"]];
+const SIER = [["v", "Kirken skulle synes"], ["m", "De brukte det de hadde"], ["n", "Naturen var viktig"]];
+
+lagSpill({ nokkel: "spor6", bilde: "kirke", mal: "Jeg kan forklare hva stavkirker og moderne kirker kan fortelle om tro og kultur.", lop: [
+  { type: "finn", h: "Drager på en kirke?", p: "Det er fire drager på taket. Finn dem.", bilde: "stavkirke", ros: "Drager på et kristent hus. Hvorfor det?", steder: [
+    ["Oppe til venstre", 408, 143, 26, true, "Der er en drage!"], ["Oppe til høyre", 532, 143, 26, true, "Der er en drage!"],
+    ["Nede til venstre", 379, 216, 26, true, "Der er en drage!"], ["Nede til høyre", 561, 216, 26, true, "Der er en drage!"],
+    ["Korset", 470, 40, 24, false, "Det er korset. Dragene sitter ytterst på taket."], ["Døra", 470, 318, 30, false, "Ingen drage her. Se på taket."]] },
+  { type: "tekst", h: "Et hus kan snakke", p: ["Den som bygger, forteller hva som er viktig. Du skal lære å lese det.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva stavkirker og moderne kirker kan fortelle om tro og kultur."], knapp: "Les stavkirken" },
+  { type: "sp", h: "Stavkirken", t: "Den er av tre og har stått ute i regnet i nesten 900 år.", sp: "Hvorfor har den ikke råtnet?", rett: "s", valg: [["s", "Treverket står på en ramme over steiner"], ["m", "Den er egentlig av stein"], ["n", "Den er bygd på nytt hver vinter"]],
+    hint: "Hva skjer med en planke som ligger rett på våt jord?", ros: "Kraftige stolper, <b>staver</b>, holder kirken oppe. De står på en ramme, så fukten i bakken ikke når dem." },
+  { type: "sp", t: "Forskere mener at det har stått minst 750 stavkirker i Norge.", sp: "Hvor mange er igjen?", rett: "28", valg: [["28", "28"], ["128", "128"], ["428", "428"]],
+    hint: "Færre enn du tror.", ros: "Bare <b>28</b>. Den eldste er <b>Urnes stavkirke</b> i Luster, fra 1130-tallet. Den er på UNESCOs verdensarvliste." },
+  { type: "velg", husk: "urnes", h: "Døra på Urnes", kort: { t: "Dyr biter hverandre og snor seg sammen i lange, tynne buer." }, p: "Hva tror du de som skar det ut, ville si?", valg: [["k", "Det gode kjemper mot det onde"], ["l", "Løven er Kristus"], ["f", "Det er bare fint"]],
+    etter: { k: "Det mener noen forskere også. Andre er uenige. <b>Ingen vet det sikkert.</b>", l: "Noen forskere mener at et av dyrene er en løve som viser Kristus. Andre er uenige. <b>Ingen vet det sikkert.</b>", f: "Kanskje. Forskere tror gjerne at dyrene betyr noe, men de er uenige om hva. <b>Ingen vet det sikkert.</b>" } },
+  { type: "sp", t: "Stilen er fra vikingtiden. Huset er kristent.", sp: "Hva forteller det oss?", rett: "b", valg: [["b", "Folk tok med seg det de kunne inn i den nye troen"], ["h", "Folk i kirken ba til Odin"], ["f", "Snekkeren tok feil av huset"]],
+    hint: "Hva gjør en snekker som har lært én stil, når han får en ny oppgave?", ros: "<b>Norrøne og kristne bilder møtes</b> på samme vegg. Ny tro, gammel kunst." },
+  { type: "sp", h: "900 år senere", fra: "Alta, 2013", t: "En ny kirke snor seg oppover som en spiral.", sp: "Hva er den inspirert av?", rett: "n", valg: [["n", "Nordlyset"], ["s", "En snegle"], ["d", "En drage"]],
+    hint: "Hva ser man på himmelen i Alta om vinteren?", ros: "<b>Nordlyskatedralen</b> henter bildet sitt fra naturen rundt. Det gjorde snekkerne på Urnes også, på sin måte: De brukte det folk kjente." },
+  { type: "prove", h: "Hvilken kirke?", p: "Bygningen gir deg svaret.", linjer: [
+    { t: "Dyr fra vikingtiden på veggene", rett: "s", valg: HVILKEN, hint: "Hvilken er bygd kort tid etter vikingtiden?" },
+    { t: "Ser ut som lyset på himmelen i nord", rett: "n", valg: HVILKEN, hint: "Hør på navnet." },
+    { t: "Bygd av kraftige trestolper", rett: "s", valg: HVILKEN, hint: "Hva er en stav?" }], ros: "To kirker, samme religion, helt ulike hus." },
+  { type: "sp", h: "Spor i en fortelling", fra: "Fra bøkene om Narnia", t: "Løven Aslan dør for å redde en annen. Så blir han levende igjen.", sp: "Hvem ligner det på?", rett: "j", valg: [["j", "Jesus"], ["o", "Olav den hellige"], ["l", "Luther"]],
+    hint: "Hvem tror kristne at døde og sto opp?", ros: "Kristne bilder finnes ikke bare i kirker. De er også i bøker, filmer og spill." },
+  { type: "prove", h: "Les bygningen selv", p: "Spør: Hvor står den? Hva er den laget av? Hva ser du først?", linjer: [
+    { t: "Den står på en høyde midt i bygda.", rett: "v", valg: SIER, hint: "Hvem kan se en kirke på en høyde?" },
+    { t: "Den er av tømmer fra skogen rett ved.", rett: "m", valg: SIER, hint: "Hvor kommer materialene fra?" },
+    { t: "Hele veggen bak alteret er et vindu mot fjorden.", rett: "n", valg: SIER, hint: "Hva ser folk på under gudstjenesten?" }], ros: "Tre spørsmål, og huset begynner å snakke." },
+  { type: "forklar", svar: [
+    { t: "Stavkirker er gamle og laget av tre. Moderne kirker er nye og ser rare ut.", hint: "Dette er hvordan de ser ut. Hva forteller de?" },
+    { t: "På stavkirkene ser vi drager og dyr fra vikingtiden. Det viser at norrøn stil ble med inn i den kristne troen.", hint: "Godt forklart. Men hva med moderne kirker?" },
+    { t: "På stavkirkene møtes norrøne dyr og kristen tro, så de viser at folk tok med seg det gamle inn i det nye. Nordlyskatedralen er formet etter nordlyset og viser at naturen der er viktig. Kirker forteller både om tro og om tiden de er bygd i.", rett: true, ros: "Du har <b>begge typer</b> kirker, og du forklarer hva de <b>forteller</b>." }] },
+  { type: "snakk", h: "Tegn en kirke", verktoy: [["Hvis noen skulle", "bygge et samlingssted der du bor, i dag:"], ["Tegn", "hvor det står, hva det er laget av, og hva folk ser først."]], p: "Hva ville huset fortalt om oss om 900 år?" },
+  { type: "slutt", laert: [
+    ["Stavkirke", "Trekirke fra middelalderen, bygd av kraftige staver på en ramme over stein.", () => "28 av minst 750."],
+    ["Urnes", "Den eldste stavkirken, med dyr fra vikingtidens kunst.", (s) => ({ k: "Du trodde at dyrene viser kampen mellom godt og ondt.", l: "Du trodde at løven er Kristus.", f: "Du trodde at dyrene bare er fine." }[s.urnes] ?? "Dyrene som biter hverandre.")],
+    ["To tradisjoner møtes", "Norrøn stil og kristen tro på samme vegg.", () => "De fire dragene på taket."],
+    ["Nordlyskatedralen", "Ny kirke i Alta, formet etter nordlyset.", () => "Spiralen fra 2013."],
+    ["Å lese en bygning", "Hvor står den? Hva er den laget av? Hva ser du først?", () => "Høyden, tømmeret og vinduet."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar hvorfor det er drager på en kirke.", ja: "Test deg selv: Bruk de tre spørsmålene på skolen din. Hva forteller den?" },
+    kilder: [["Læreboka", "Unibok 8, kapittel 1, s. 28–31"], ["Stavkirke", "Store norske leksikon", "https://snl.no/stavkirke"], ["Urnes stavkirke", "Store norske leksikon", "https://snl.no/Urnes_stavkirke"], ["Nordlyskatedralen", "Store norske leksikon", "https://snl.no/Nordlyskatedralen"], ["Bygningene i «Les bygningen selv»", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

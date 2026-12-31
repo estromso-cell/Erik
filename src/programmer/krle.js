@@ -1,4 +1,4 @@
-// Felles spillregler for KRLE-spillene («Ikke la deg lure» og «På jakt etter svar»).
+// Felles spillregler for KRLE-spillene («Ikke la deg lure», «På jakt etter svar» og «Spor overalt»).
 // Et nivå kaller lagSpill({...}) med sitt eget innhold: enten med bygg (egne steg), eller med lop (en liste med steg, se nederst). Hvert nivå har sitt eget navn på lagringen,
 // og leser aldri noe fra et annet nivå. Svarene ligger bare i fanen og forsvinner når den lukkes.
 const lagSpill = ({ nokkel, ny, lop, mal, forste = lop && "n0", bygg = stegFra(lop, mal), bilde = "mur" }) => {
@@ -9,14 +9,35 @@ const s = NY();
 try { Object.assign(s, JSON.parse(sessionStorage.getItem(nokkel) || "{}")); } catch {}
 const lagre = () => { try { sessionStorage.setItem(nokkel, JSON.stringify(s)); } catch {} };
 
-/* Bildet nederst: muren eller treet, og ugla */
+/* Bildet nederst: muren, treet eller stavkirken, og ugla */
 const FARGER = ["#c9a56f", "#b98f5b", "#d6b683", "#a98252"];
 const RADER = [5, 4, 5];
 const steiner = RADER.flatMap((n, r) => Array.from({ length: n }, (_, k) => ({ x: 450 - n * 48 + k * 96, y: 122 - r * 28, r })).sort((a, b) => Math.abs(a.x - 402) - Math.abs(b.x - 402))); // midten først, så ugla får stå
 const BAKKE = `<path d="M0 150v-9q225-14 450-6t450-4v19z" fill="#8a7391" opacity=".35"/>`;
 const LOV = [[452, 6, 30], [404, 26, 27], [500, 24, 28], [370, 50, 24], [540, 48, 25], [428, -16, 24], [480, -18, 25], [576, 66, 21], [384, 2, 22], [524, 2, 23], [456, 34, 24], [336, 34, 20], [566, 30, 22], [452, -24, 20]];
 const GRONT = ["#5f8f58", "#4f7a4a", "#76a368", "#c98a2b"];
+// Stavkirken, i den rekkefølgen den bygges: grunnmur, vegger, tak, tårn, drager og kors
+const TRE = "#8b6236", TAK = "#4a2c1d", dor = `<path d="M436 135v-15q0-13 14-13t14 13v15z" fill="#1c1b1a"/>`;
+const drage = (x, y, v) => `<path d="M${x} ${y}q${v * 14} 0 ${v * 17}-17" fill="none" stroke="#e08a1e" stroke-width="5" stroke-linecap="round"/>`;
+const KIRKE = [
+  `<rect x="322" y="134" width="256" height="11" rx="4" fill="#9a958c"/>`,
+  `<path d="M334 108h76v27h-76z" fill="${TRE}"/><path d="M350 110v24M368 110v24M386 110v24" stroke="${TAK}" stroke-width="3"/>`,
+  `<path d="M490 108h76v27h-76z" fill="${TRE}"/><path d="M514 110v24M532 110v24M550 110v24" stroke="${TAK}" stroke-width="3"/>`,
+  `<path d="M410 96h80v39h-80z" fill="${TRE}"/>${dor}`,
+  `<path d="M372 86h78v24H318z" fill="${TAK}"/>`,
+  `<path d="M528 86h-78v24h132z" fill="${TAK}"/>`,
+  `<path d="M386 62h128v24H386z" fill="${TRE}"/><circle cx="420" cy="74" r="6" fill="#efc14a"/><circle cx="450" cy="74" r="6" fill="#efc14a"/><circle cx="480" cy="74" r="6" fill="#efc14a"/>`,
+  `<path d="M404 40h92l42 24H362z" fill="${TAK}"/>`,
+  `<path d="M420 20h60v20h-60z" fill="${TRE}"/>`,
+  `<path d="M434 0h32l38 22H396z" fill="${TAK}"/>`,
+  `<path d="M440-10h20V0h-20z" fill="${TRE}"/><path d="M450-34l18 25h-36z" fill="${TAK}"/>`,
+  drage(320, 109, -1) + drage(580, 109, 1),
+  drage(364, 63, -1) + drage(536, 63, 1),
+  `<path d="M450-32v-12M445-39h10" stroke="#efc14a" stroke-width="3.500" stroke-linecap="round"/>`,
+];
 const BILDE = {
+  // Ugla står ved kirken og flyr opp på taket når det er lagt
+  kirke: { navn: "Stavkirken din", ord: "deler", ugle: (n) => (n > 7 ? [-108, -46] : [-178, -4]), tegn: () => BAKKE + KIRKE.map((d) => `<g class="stein">${d}</g>`).join("") },
   mur: { navn: "Muren din", ord: "steiner", ugle: (n) => [0, n > 9 ? -84 : n > 5 ? -58 : n > 0 ? -30 : -2],
     tegn: () => BAKKE + steiner.map((b, n) => `<g class="stein"><rect x="${b.x + 1.500}" y="${b.y}" width="93" height="26" rx="6" fill="${FARGER[(n * 3 + b.r) % 4]}"/><path d="M${b.x + 7} ${b.y + 3}h80" stroke="#fff" stroke-opacity=".5" stroke-width="2.500" stroke-linecap="round"/><path d="M${b.x + 7} ${b.y + 23.500}h80" stroke="#5a3d1c" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/></g>`).join("") },
   // Ugla står ved treet og flyr opp på greina når treet er halvferdig
@@ -138,13 +159,18 @@ tegnMur();
 (STEG[s.steg] || STEG[forste])();
 };
 
+// En tegning fra nettsiden. Den ligger i <template data-tegning="navn"> og legges inn når siden bygges.
+const tegning = (navn) => `<div class="scenebilde">${document.querySelector(`[data-tegning="${navn}"]`)?.innerHTML ?? ""}</div>`;
+
 /* Et nivå kan skrives som en liste med steg (lop). Teksten kan være en funksjon av s, så den kan bruke tidligere valg.
-   Hvert steg gir ett blad, unntatt tekst og slutt:
+   Hvert steg gir ett blad (eller én del av kirken), unntatt tekst og slutt. bilde = en tegning over teksten:
    tekst   { h, p, verktoy, knapp }
    velg    { h, p, kort, valg, husk, etter }   valg uten fasit. husk = navnet svaret lagres under, etter = kommentar til hvert svar
    flere   { h, p, valg, antall, husk, etter } velg nøyaktig så mange
    sp      { h, fra, t, sp, valg, rett, hint, hinter, ros }
    prove   { h, p, linjer, ros }
+   finn    { h, p, bilde, steder, ros }        let i en tegning. Hvert sted: [navn, x, y, radius, rett, tekst] på en flate som er 900 x 380
+   rekke   { h, p, ledd, hint, ros }           trykk på kortene i riktig rekkefølge. ledd skrives i riktig rekkefølge
    egen    { vis(api, videre) }                egne små eksperimenter
    forklar { svar }, snakk { h, p, verktoy }, slutt { laert, kan, kilder } */
 const stegFra = (lop, mal) => (api) => {
@@ -153,7 +179,7 @@ const stegFra = (lop, mal) => (api) => {
   const stokk = (a) => a.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
   const navn = (n) => (lop[n].type === "slutt" ? "slutt" : "n" + n);
   const avsnitt = (p) => (p ? [f(p)].flat().map((x) => `<p class="stor">${x}</p>`).join("") : "");
-  const topp = (q) => `${q.h ? `<h1>${f(q.h)}</h1>` : ""}${q.kort ? kort(q.kort) : ""}${avsnitt(q.p)}`;
+  const topp = (q) => `${q.bilde ? tegning(q.bilde) : ""}${q.h ? `<h1>${f(q.h)}</h1>` : ""}${q.kort ? kort(q.kort) : ""}${avsnitt(q.p)}`;
   const boks = (v) => (v ? `<div class="verktoy"><div class="to">${v.map(([b, t]) => `<div><b>${b}</b>${t}</div>`).join("")}</div></div>` : "");
   const TYPE = {
     tekst(q, videre) { vis(topp(q) + boks(q.verktoy)); nederst(q.knapp || "Videre", videre); },
@@ -181,15 +207,50 @@ const stegFra = (lop, mal) => (api) => {
       }; });
       si();
     },
-    sp: (q, videre) => api.sporsmal(q, q.sp, stokk(q.valg), videre, `${q.h ? `<h1>${q.h}</h1>` : ""}${kort(q)}`),
+    sp: (q, videre) => api.sporsmal(q, q.sp, stokk(q.valg), videre, `${q.bilde ? tegning(q.bilde) : ""}${q.h ? `<h1>${q.h}</h1>` : ""}${kort(q)}`),
     prove: (q, videre) => api.prove({ tittel: q.h, tekst: q.p, linjer: q.linjer, ros: q.ros, videre }),
+    finn(q, videre) {
+      const antall = q.steder.filter((x) => x[4]).length;
+      let funnet = 0;
+      vis(`${q.h ? `<h1>${q.h}</h1>` : ""}${avsnitt(q.p)}${tegning(q.bilde)}<div class="svar" aria-live="polite"><p>${antall > 1 ? `0 av ${antall} funnet` : "Trykk i bildet."}</p></div>`);
+      const bilde = scene.querySelector(".scenebilde"), svar = scene.querySelector(".svar");
+      const si = (t) => { svar.innerHTML = `<p>${t}</p>`; svar.scrollIntoView({ block: "nearest" }); };
+      const tell = () => (antall > 1 ? ` <b>${funnet} av ${antall} funnet.</b>` : "");
+      bilde.classList.add("let");
+      bilde.onclick = (e) => { if (e.target.closest("button") || funnet === antall) return; api.humor("lurer"); si(`Ikke der. Se nøyere.${tell()}`); };
+      for (const [navn, x, y, r, rett, tekst] of q.steder) {
+        const b = document.createElement("button");
+        b.setAttribute("aria-label", navn);
+        b.style.cssText = `left:${x / 9}%;top:${y / 3.8}%;width:${r / 4.5}%;--r:${r / 4.5}cqw`;
+        b.onclick = () => {
+          b.disabled = true;
+          if (!rett) { api.humor("lurer"); return si(tekst + tell()); }
+          b.classList.add("rett"); funnet++;
+          if (funnet < antall) { api.humor("glad"); return si(tekst + tell()); }
+          bilde.querySelectorAll("button").forEach((k) => (k.disabled = true));
+          stein(); etter(svar, `${tekst} ${q.ros}`, videre);
+        };
+        bilde.append(b);
+      }
+    },
+    rekke(q, videre) {
+      let neste = 0;
+      vis(`${topp(q)}<div class="svarvalg rekke">${stokk(q.ledd.map((t, n) => [t, n])).map(([t, n]) => `<button data-n="${n}"><i></i><span>${t}</span></button>`).join("")}</div>${SVAR}`);
+      const svar = scene.querySelector(".svar");
+      scene.querySelectorAll(".rekke button").forEach((b) => (b.onclick = () => {
+        if (+b.dataset.n !== neste) { api.humor("lurer"); svar.innerHTML = `<p>${neste ? "Noe annet kom før det." : "Det var ikke det første."} ${q.hint}</p>`; return; }
+        b.disabled = true; b.classList.add("rett"); b.style.order = neste; b.firstChild.textContent = ++neste;
+        svar.innerHTML = "";
+        if (neste === q.ledd.length) { stein(); etter(svar, q.ros, videre); }
+      }));
+    },
     egen: (q, videre) => q.vis(api, videre),
     forklar: (q, videre) => api.forklar(mal, stokk(q.svar), videre),
     snakk(q, videre) {
       vis(`<h1>${q.h}</h1><p class="stor">Legg fra deg skjermen litt, og snu deg til en i klassen.</p>${boks(q.verktoy)}${avsnitt(q.p)}`);
       nederst("Vi har gjort det", () => { stein(); videre(); });
     },
-    slutt(q) { while (s.stein < 14) stein(); api.slutt({ mal, ...q }); }, // treet er fullt når nivået er ferdig
+    slutt(q) { while (s.stein < 14) stein(); api.slutt({ mal, ...q }); }, // bildet er fullt når nivået er ferdig
   };
   return Object.fromEntries(lop.map((q, n) => [navn(n), () => TYPE[q.type](q, () => til(navn(n + 1)))]));
 };

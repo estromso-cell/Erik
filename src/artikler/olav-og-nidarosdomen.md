@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Kristendom og kulturarv
 del: 4
 tegning: domkirke
+nivaa: programmer/spor-overalt/nivaa-4/index.html
 mal: "Jeg kan forklare hvem Olav den hellige var, og hvorfor Nidarosdomen ble et mål for pilegrimer."
 ingress: "Hvordan ble en konge som tapte, Norges viktigste helgen?"
 ---
@@ -71,6 +72,8 @@ Etter reformasjonen på 1500-tallet sluttet folk med slike reiser i Norge. I dag
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar viser hvem Olav den hellige var, forklarer hva som skjedde på Stiklestad, og utdyper hva helgener og pilegrimer er og hvorfor Nidarosdomen ble et sentralt mål.
+
+<a class="apne" href="../programmer/spor-overalt/nivaa-4/index.html">Spill nivå 4: Olav den hellige og Nidarosdomen</a>
 
 ## Kilder
 

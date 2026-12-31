@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Kristendom og kulturarv
 del: 2
 tegning: skip
+nivaa: programmer/spor-overalt/nivaa-2/index.html
 mal: "Jeg kan forklare hvordan synet på livet og samfunnet endret seg da Norge ble kristnet."
 ingress: "Hva skjedde da folk i Norge byttet tro for tusen år siden?"
 ---
@@ -74,6 +75,8 @@ Ordet jul stammer for eksempel fra den gamle norrøne midtvinterfeiringen. Flere
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar viser hvordan synet på mennesket, lovene og samfunnet endret seg da Norge ble kristnet, samtidig som det forklarer hva som kjennetegnet norrøn tro og hvordan kristningen foregikk over tid.
+
+<a class="apne" href="../programmer/spor-overalt/nivaa-2/index.html">Spill nivå 2: Fra norrønt til kristent</a>
 
 ## Kilder
 

@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Kristendom og kulturarv
 del: 7
 tegning: love
+nivaa: programmer/spor-overalt/nivaa-7/index.html
 mal: "Jeg kan forklare hvor vi finner kristne spor i riksvåpenet og Grunnloven, og drøfte om de bør være der."
 ingress: "Det står en helgens øks på passet ditt. Visste du det?"
 ---
@@ -72,6 +73,8 @@ Hva synes du veier tyngst?
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar må forklare hvordan helgenøksen i riksvåpenet viser til Olav den hellige, redegjøre for Grunnlovens bestemmelser om verdigrunnlag, folkekirke og trosfrihet, og drøfte argumenter om tradisjon opp mot kongens rett til personlig trosfrihet.
+
+<a class="apne" href="../programmer/spor-overalt/nivaa-7/index.html">Spill nivå 7: Løven, loven og kongen</a>
 
 ## Kilder
 

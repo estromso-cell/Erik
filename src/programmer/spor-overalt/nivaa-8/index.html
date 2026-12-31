@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Spor overalt – nivå 8: Musikken som arv</title>
+<meta name="description" content="Et spill om kristendom og kulturarv. Nivå 8: Musikken som arv.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 8: Musikken som arv</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Stavkirken din"></svg></footer>
+<template data-tegning="noter"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const SJANGER = [["s", "Salme"], ["p", "Spiritual"], ["g", "Gospel"]];
+const BETYR = [["f", "Frihet"], ["h", "Hjelp"]];
+
+lagSpill({ nokkel: "spor8", bilde: "kirke", mal: "Jeg kan forklare hvordan kristen tro har satt spor i musikken, fra Bach til i dag.", lop: [
+  { type: "sp", fra: "En sang fra plantasjene i USA", t: "Elva er dyp, og hjemmet mitt ligger på den andre siden av Jordan.", sp: "Hva handler sangen om?", rett: "b", valg: [["b", "Himmelen, og kanskje frihet"], ["s", "En badetur"], ["f", "En fisker som vil hjem"]],
+    hint: "De som sang, levde i slaveri. Hva drømte de om?", ros: "Jordan er en elv i Bibelen. Å krysse den kunne bety å komme til himmelen. Det kunne også bety <b>å bli fri</b>." },
+  { type: "tekst", h: "Sanger bærer spor", p: ["Følg sporet fra kirken til spillelista di.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hvordan kristen tro har satt spor i musikken, fra Bach til i dag."], knapp: "Begynn i kirken" },
+  { type: "finn", h: "Hva fyller kirken med lyd?", p: "Ett instrument kan fylle en hel vegg i en kirke. Trykk på det.", bilde: "noter", ros: "Til orgelet synger menigheten <b>salmer</b>: religiøse sanger til gudstjenesten.", steder: [
+    ["Orgelet", 610, 215, 120, true, "Ja, orgelet!"],
+    ["Sangerne", 245, 285, 80, false, "De synger godt, men de er ikke et instrument på en vegg."],
+    ["Noten til venstre", 185, 100, 48, false, "Det er noter. Hvem spiller dem?"],
+    ["Notene i midten", 415, 140, 60, false, "Det er noter. Hvem spiller dem?"],
+    ["Ugla", 410, 305, 40, false, "Ugla synger bare om natta."]] },
+  { type: "sp", h: "Salmer", t: "Før sang prest og kor på latin. Så kom reformasjonen.", sp: "Hva ble nytt?", rett: "a", valg: [["a", "Alle kunne synge med på sitt eget språk"], ["i", "Ingen fikk synge i kirken"], ["o", "Orgelet ble forbudt"]],
+    hint: "Hva mente Luther om språk?", ros: "De eldste salmene står i Bibelen, i <b>Salmenes bok</b>. Noen jubler, og noen klager." },
+  { type: "sp", h: "Bach og Händel", fra: "Et stort kor synger", t: "Halleluja! Halleluja! Halleluja!", sp: "Verket heter «Messias». Hvor er ordene hentet fra?", rett: "b", valg: [["b", "Bibelen"], ["a", "En avis"], ["e", "Et eventyr"]],
+    hint: "Hva betyr Messias for kristne?", ros: "<b>Händel</b> skrev «Messias», som ble framført første gang i 1742. <b>Bach</b> skrev musikk til gudstjenester og verk om lidelsen til Jesus. Begge spilles fortsatt." },
+  { type: "prove", h: "Sangene i slaveriet", p: "De het <b>spirituals</b> og var fulle av bilder fra Bibelen. Hva kunne bildene bety?", linjer: [
+    { t: "«Vi krysser elva Jordan.»", rett: "f", valg: BETYR, hint: "Hva er på den andre siden?" },
+    { t: "«Moses førte folket ut av Egypt.»", rett: "f", valg: BETYR, hint: "Hva var folket i Egypt før Moses kom?" },
+    { t: "«Gud hører den som roper.»", rett: "h", valg: BETYR, hint: "Hva trenger en som roper?" }], ros: "I Bibelen fant de et folk som også var slaver, og som ble <b>fri</b>. Det ga håp." },
+  { type: "sp", t: "De sang ikke rett ut: «Vi vil være fri.»", sp: "Hvorfor ikke, tror du?", rett: "f", valg: [["f", "Det kunne vært farlig"], ["r", "Det rimte ikke"], ["i", "De hadde ikke tenkt på det"]],
+    hint: "Hvem kunne høre dem synge?", ros: "En sang om himmelen kunne synges høyt. De som visste det, hørte <b>mer</b>." },
+  { type: "sp", h: "Chicago, rundt 1930", t: "Koret klapper, en solist roper, koret svarer. Det ligner på blues og jazz.", sp: "Hva heter det?", rett: "g", valg: [["g", "Gospel"], ["o", "Opera"], ["s", "Stev"]],
+    hint: "Ordet betyr «godt budskap» på engelsk.", ros: "<b>Gospel</b> vokste ut av spirituals, blues og jazz. Mange kjente artister lærte å synge i slike kor." },
+  { type: "prove", h: "Hvilken sang er det?", p: "Salme, spiritual eller gospel?", linjer: [
+    { t: "Menigheten synger sammen fra en bok i gudstjenesten.", rett: "s", valg: SJANGER, hint: "Hva heter boka?" },
+    { t: "Folk i slaveri synger om å krysse en elv.", rett: "p", valg: SJANGER, hint: "Hva het sangene fra plantasjene?" },
+    { t: "Et kor med hammondorgel svarer en solist i en storby.", rett: "g", valg: SJANGER, hint: "Hvilken er yngst?" }], ros: "Tre sjangrer, samme bok i bunnen." },
+  { type: "rekke", h: "Fra Bibelen til spillelista", p: "Trykk på kortene i riktig rekkefølge.", hint: "Begynn med det som står i Bibelen.", ledd: ["Salmenes bok i Bibelen", "Bach skriver musikk til gudstjenester", "Gospel vokser fram i Chicago", "En rapper har et gospelkor i refrenget"], ros: "Sporet går hele veien. Soul, pop og hiphop har hentet mye fra kirkemusikken." },
+  { type: "velg", husk: "like", h: "Hva mener du?", kort: { t: "Du elsker en låt. Så oppdager du at den er en bønn." }, p: "Kan du like den selv om du ikke tror?", valg: [["j", "Ja, musikk er musikk"], ["l", "Ja, men jeg hører den annerledes"], ["n", "Nei, da blir det feil"]],
+    etter: { j: "Hva ville den som skrev bønnen, sagt til det?", l: "Hva er annerledes? Prøv å sette ord på det.", n: "Hva med Bach i en konsertsal, der mange i publikum ikke tror?" } },
+  { type: "forklar", svar: [
+    { t: "Bach skrev musikk til kirken for lenge siden. I dag hører folk mest på pop.", hint: "Er sporet borte i popmusikken?" },
+    { t: "Salmer synges i kirken. Spirituals ble sunget av folk i slaveri og brukte bilder fra Bibelen. Gospel kom rundt 1930.", hint: "Du har mye her. Men målet sier «fra Bach til i dag». Hva med begge endene?" },
+    { t: "Bach skrev musikk til gudstjenester. Folk i slaveri brukte bilder fra Bibelen, som elva Jordan, til å synge om himmel og frihet. Av dette vokste gospel, og derfra går det videre til soul, pop og hiphop, som bruker kor og ord fra kirken.", rett: true, ros: "Du følger sporet <b>hele veien</b> og forklarer hva som ble tatt med videre." }] },
+  { type: "snakk", h: "Lytt etter spor", verktoy: [["Finn en låt", "med et ord som engel, himmel, bønn eller nåde."], ["Finn ut", "om ordet handler om tro, eller om noe annet."]], p: "Hva ville låta mistet uten det ordet?" },
+  { type: "slutt", laert: [
+    ["Salme", "Religiøs sang til gudstjenesten. Etter reformasjonen kunne alle synge med.", () => "Orgelet som fyller veggen."],
+    ["Bach og Händel", "Skrev stor musikk til tekster fra Bibelen.", () => "Halleluja fra «Messias»."],
+    ["Spirituals", "Sanger fra slaveriet. Bibelske bilder ga håp om himmel og frihet.", () => "Elva Jordan."],
+    ["Gospel", "Vokste fram i amerikanske storbyer på 1920- og 30-tallet.", () => "Koret som svarer solisten."],
+    ["I dag", "Soul, pop og hiphop bruker fortsatt lyden og ordene.", (s) => ({ j: "Du mente at musikk er musikk.", l: "Du mente at du ville hørt låta annerledes.", n: "Du mente at det ville bli feil." }[s.like] ?? "Låta som var en bønn.")]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar hva elva Jordan kunne bety i en spiritual.", ja: "Test deg selv: Tegn veien fra Salmenes bok til en låt du kjenner." },
+    kilder: [["Læreboka", "Unibok 8, kapittel 1, s. 34–36"], ["Salme", "Store norske leksikon", "https://snl.no/salme"], ["Johann Sebastian Bach", "Store norske leksikon", "https://snl.no/Johann_Sebastian_Bach"], ["Messias", "Store norske leksikon", "https://snl.no/Messias_-_oratorium"], ["Spirituals", "Store norske leksikon", "https://snl.no/spirituals"], ["Gospel", "Store norske leksikon", "https://snl.no/gospel"], ["Den første sangen", "fritt etter bilder som er vanlige i spirituals"], ["De andre utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

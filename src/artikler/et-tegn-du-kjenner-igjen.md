@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Kristendom og kulturarv
 del: 1
 tegning: kors
+nivaa: programmer/spor-overalt/nivaa-1/index.html
 mal: "Jeg kan forklare hva et symbol er, og hva korset betyr for kristne."
 ingress: "Hvorfor gjør en fotballspiller korsets tegn før et straffespark?"
 ---
@@ -78,6 +79,8 @@ Det samme korset kan altså bety tro for én person, og pynt eller tradisjon for
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer at et symbol står for noe mer enn seg selv, viser hvordan korset minner kristne om Jesu død, oppstandelse og inkarnasjon, og nevner at korset kan brukes både som trossymbol, pynt og kulturarv.
+
+<a class="apne" href="../programmer/spor-overalt/nivaa-1/index.html">Spill nivå 1: Et tegn du kjenner igjen</a>
 
 ## Kilder
 

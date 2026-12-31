@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Spor overalt – nivå 3: Hva er kulturarv?</title>
+<meta name="description" content="Et spill om kristendom og kulturarv. Nivå 3: Hva er kulturarv?.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 3: Hva er kulturarv?</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Stavkirken din"></svg></footer>
+<template data-tegning="kiste"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const TA = [["m", "Kan tas på"], ["i", "Kan ikke tas på"]];
+const S1 = [["r", "Ritualer"], ["f", "Fortellinger"], ["o", "Opplevelser"], ["g", "Fellesskap"]];
+const S2 = [["e", "Regler og etikk"], ["l", "Lære"], ["t", "Ting og bygninger"]];
+
+lagSpill({ nokkel: "spor3", bilde: "kirke", mal: "Jeg kan forklare hva kulturarv er, og bruke Ninian Smarts sju punkter til å se en religion fra flere sider.", lop: [
+  { type: "flere", husk: "redd", antall: 3, h: "Alt gammelt skal kastes", p: "Kommunen rydder. Du får redde tre ting. Hvilke?", valg: [["kirke", "Trekirken"], ["sang", "Sangen alle kan"], ["bat", "Den gamle båten"], ["dialekt", "Dialekten"], ["klokke", "Kirkeklokka"], ["kake", "Oppskriften på julekaka"]],
+    etter: (s) => { const n = s.redd.filter((x) => ["kirke", "bat", "klokke"].includes(x)).length; return n === 3 ? "Du reddet bare ting du kan ta på. Hvem skal synge sangen nå?" : n === 0 ? "Du reddet bare ting du ikke kan ta på. Men hvor skal folk møtes?" : `Du reddet ${n === 1 ? "én ting" : "to ting"} du kan ta på, og ${n === 1 ? "to" : "én"} du ikke kan ta på.`; } },
+  { type: "tekst", h: "Dette er kulturarv", p: ["<b>Kulturarv</b> er det vi tar vare på og gir videre til dem som kommer etter oss.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva kulturarv er, og bruke Ninian Smarts sju punkter til å se en religion fra flere sider."], knapp: "Åpne kista" },
+  { type: "finn", h: "Hva er annerledes?", p: "Tre av disse skattene kan du ta på. Én kan du ikke ta på. Trykk på den.", bilde: "kiste", ros: "En sang finnes bare så lenge noen synger den.", steder: [
+    ["Notene", 300, 155, 62, true, "Ja, musikken!"],
+    ["Boka", 230, 285, 56, false, "Boka kan du holde i hånda."],
+    ["Kista", 440, 265, 80, false, "Kista kan du løfte, hvis du er sterk."],
+    ["Stavkirken", 690, 240, 100, false, "Kirken kan du gå inn i."]] },
+  { type: "prove", h: "Kan du ta på det?", p: "Det du kan ta på, heter <b>materiell</b> kulturarv. Resten er <b>immateriell</b>.", linjer: [
+    { t: "Et gammelt verktøy", rett: "m", valg: TA, hint: "Kan du holde det i hånda?" },
+    { t: "Eventyret om Askeladden, slik bestefar forteller det", rett: "i", valg: TA, hint: "Hvor er fortellingen når bestefar er stille?" },
+    { t: "En folkedans", rett: "i", valg: TA, hint: "Hvor er dansen når ingen danser?" },
+    { t: "En stavkirke", rett: "m", valg: TA, hint: "Kan du gå inn i den?" }], ros: "Begge deler trenger hjelp. Et hus må males, og en dans må danses." },
+  { type: "sp", t: "Bare én i bygda kan den gamle sangen. Hun er 91 år.", sp: "Hvordan redder du den best?", rett: "l", valg: [["l", "Jeg lærer den av henne"], ["g", "Jeg setter et gjerde rundt den"], ["v", "Jeg venter"]],
+    hint: "Kan du sette en sang på museum?", ros: "Et opptak hjelper. Men sangen <b>lever</b> først når noen andre synger den." },
+  { type: "sp", h: "Hva er en religion?", t: "Religion er det folk tror på. Ferdig.", sp: "Ta bort alt annet enn troen fra jula. Hva mister du?", rett: "m", valg: [["m", "Sangene, maten, treet og samlingen"], ["i", "Ingenting"], ["g", "Bare gavene"]],
+    hint: "Lukk øynene og tenk på julaften. Hva ser, hører og lukter du?", ros: "En religion er <b>mer enn hva folk tror</b>. Forskeren Ninian Smart laget sju punkter for å få med alt." },
+  { type: "prove", h: "De fire første punktene", p: "Prøv dem på jula. Hvilket punkt passer?", linjer: [
+    { t: "Vi går rundt juletreet hvert år.", rett: "r", valg: S1, hint: "Hva kalles noe man gjør på samme måte hver gang?" },
+    { t: "Et barn blir født i en stall.", rett: "f", valg: S1, hint: "Hvordan begynner den, og hvem har fortalt den?" },
+    { t: "Det kiler i magen når klokkene ringer.", rett: "o", valg: S1, hint: "Hva skjer inni deg?" },
+    { t: "Hele slekta samles.", rett: "g", valg: S1, hint: "Hvem er du sammen med?" }], ros: "<b>Ritualer, fortellinger, opplevelser og fellesskap.</b> Tre punkter igjen." },
+  { type: "prove", h: "De tre siste punktene", p: "Fortsatt jul.", linjer: [
+    { t: "Nå skal vi tenke litt ekstra på andre.", rett: "e", valg: S2, hint: "Handler det om hvordan vi skal oppføre oss?" },
+    { t: "Kristne tror at Gud ble menneske.", rett: "l", valg: S2, hint: "Er det en ting, en regel eller en tanke om Gud?" },
+    { t: "Julekrybba på bordet", rett: "t", valg: S2, hint: "Kan du ta på den?" }], ros: "<b>Regler, lære og ting.</b> Nå har du alle sju." },
+  { type: "sp", h: "Snu på det", fra: "På fotballstadion", t: "Tusen mennesker løfter skjerfene og synger den samme sangen før hver kamp.", sp: "Hvilket av Smarts punkter ligner det mest på?", rett: "r", valg: [["r", "Et ritual"], ["l", "En lære"], ["f", "En fortelling"]],
+    hint: "Noe alle gjør, på samme måte, hver gang.", ros: "Punktene kan brukes på mer enn religion." },
+  { type: "velg", husk: "ball", h: "Hva mener du?", p: "Fotball har ritualer, fellesskap, helter og regler. Er fotball en religion?", valg: [["j", "Ja, nesten"], ["n", "Nei"], ["v", "Det kommer an på"]],
+    etter: { j: "Hvilket av de sju punktene mangler? Hva sier fotballen om hva som skjer når vi dør?", n: "Hvilket punkt er det fotballen mangler? Kanskje lære om Gud og meningen med livet?", v: "Fint. På hva? Prøv å bruke et av Smarts punkter i svaret." } },
+  { type: "forklar", svar: [
+    { t: "Kulturarv er gamle ting på museum. Religion er å tro på Gud.", hint: "Hva med sangen og oppskriften? Og hva er religion mer enn tro?" },
+    { t: "Kulturarv er det vi gir videre, både det vi kan ta på og det vi ikke kan ta på, som kirker og sanger.", hint: "Dette er en god start. Men du har ikke brukt Smarts punkter." },
+    { t: "Kulturarv er det vi gir videre, både ting som kirker og tradisjoner som sanger. Med Smarts punkter ser jeg at jula har ritualer (gå rundt treet), fortellinger (barnet i stallen), fellesskap, følelser, regler, lære og ting. Derfor er en religion mer enn det folk tror.", rett: true, ros: "Du forklarer <b>begge typer</b> kulturarv og <b>bruker</b> punktene på et eksempel." }] },
+  { type: "snakk", h: "Prøv punktene selv", verktoy: [["Velg en feiring", "som en bursdag, 17. mai eller id."], ["Finn", "ett eksempel til hvert av de sju punktene."]], p: "Hvilket punkt var vanskeligst å finne?" },
+  { type: "slutt", laert: [
+    ["Kulturarv", "Det vi tar vare på og gir videre.", (s) => { const N = { kirke: "trekirken", sang: "sangen", bat: "båten", dialekt: "dialekten", klokke: "kirkeklokka", kake: "oppskriften" }, r = (s.redd ?? []).map((x) => N[x]); return r.length ? `Du reddet ${r.slice(0, -1).join(", ")} og ${r.at(-1)}.` : "Tingene du reddet."; }],
+    ["Materiell", "Kulturarv du kan ta på.", () => "Verktøyet og stavkirken."],
+    ["Immateriell", "Kulturarv du ikke kan ta på. Den må brukes for å leve.", () => "Sangen til hun på 91."],
+    ["Smarts sju punkter", "Ritualer, fortellinger, opplevelser, fellesskap, regler, lære og ting.", () => "Jula, bit for bit."],
+    ["Mer enn tro", "En religion er også det folk gjør, føler og lager sammen.", (s) => ({ j: "Du mente at fotball nesten er en religion.", n: "Du mente at fotball ikke er en religion.", v: "Du mente at det kommer an på." }[s.ball] ?? "Fotballstadion.")]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Tell de sju punktene på fingrene, og si et eksempel fra jula til hvert.", ja: "Test deg selv: Bruk punktene på en religion som ikke er kristendommen." },
+    kilder: [["Læreboka", "Unibok 8, kapittel 1, s. 16–18"], ["Kulturarv", "Store norske leksikon", "https://snl.no/kulturarv"], ["Religion", "Store norske leksikon", "https://snl.no/religion"], ["Kommunen, sangeren og stadion", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

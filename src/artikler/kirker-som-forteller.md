@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Kristendom og kulturarv
 del: 6
 tegning: stavkirke
+nivaa: programmer/spor-overalt/nivaa-6/index.html
 mal: "Jeg kan forklare hva stavkirker og moderne kirker kan fortelle om tro og kultur."
 ingress: "Hvorfor er det drager på en kirke?"
 ---
@@ -76,6 +77,8 @@ Svarene forteller deg noe om hva som var viktig for dem som bygde kirken.
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar må forklare at stavkirker viser hvordan norrøne tradisjoner møtte kristendommen i trearkitektur, mens moderne kirker som Nordlyskatedralen bruker ny formgivning og lokal natur til å uttrykke tro og kultur.
+
+<a class="apne" href="../programmer/spor-overalt/nivaa-6/index.html">Spill nivå 6: Kirker som forteller</a>
 
 ## Kilder
 

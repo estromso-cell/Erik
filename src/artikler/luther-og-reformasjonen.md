@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Kristendom og kulturarv
 del: 5
 tegning: bok
+nivaa: programmer/spor-overalt/nivaa-5/index.html
 mal: "Jeg kan forklare hva Luther mente, og hvordan reformasjonen forandret Norge."
 ingress: "Kan man kjøpe seg tilgivelse?"
 ---
@@ -75,6 +76,8 @@ Presten og forfatteren Petter Dass var en av dem som skrev kjente salmer i denne
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar må forklare at avlat var å betale for reduksjon av syndestraff, at Luther mente tilgivelse gis gratis som nåde, og at reformasjonen ga Norge konfirmasjon, skole for alle og gudstjenester på et språk folk forstod.
+
+<a class="apne" href="../programmer/spor-overalt/nivaa-5/index.html">Spill nivå 5: Luther og reformasjonen</a>
 
 ## Kilder
 

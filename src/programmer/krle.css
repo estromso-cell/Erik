@@ -125,3 +125,18 @@ footer svg{position:absolute;left:50%;bottom:0;width:900px;height:195px;margin-l
 .biller button{display:grid;place-items:center;min-height:56px;padding:4px;border:0;border-radius:16px;background:none}
 .biller svg{width:min(100%,62px);height:auto}
 .biller button:disabled{opacity:0}
+/* Tegninger, leting i bildet og riktig rekkefølge */
+.scenebilde{position:relative;container-type:inline-size;aspect-ratio:900/380;border-radius:28px;overflow:clip;box-shadow:0 2px 4px #2a1f1014,0 18px 36px -16px #2a1f1066}
+.scenebilde svg{display:block;width:100%;height:100%}
+.let button{position:absolute;aspect-ratio:1;min-width:44px;padding:0;border:0;border-radius:50%;background:none;transform:translate(-50%,-50%)}
+.let button:focus-visible{outline:4px solid #1c1b1a;box-shadow:0 0 0 8px #fff}
+/* Ringen følger størrelsen på tingen, også når knappen er større for fingeren */
+.let .rett{display:grid;place-items:center;pointer-events:none;animation:funn .3s ease-out}
+.let .rett::after{content:"";width:var(--r);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 max(2px,.5cqw) var(--fag),0 0 0 max(4px,1cqw) #fff}
+.let button:disabled{cursor:default}
+@keyframes funn{from{transform:translate(-50%,-50%) scale(1.500)}}
+.rekke button{order:9;display:flex;align-items:center;gap:16px;font-weight:600}
+.rekke i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:2px dashed #0003;font-style:normal;font-weight:700}
+.rekke .rett i{border-color:#fff;border-style:solid}
+@media(max-width:600px){.scenebilde{border-radius:20px}}
+@media(max-height:700px) and (min-width:601px){.scenebilde{width:min(100%,640px)}}
