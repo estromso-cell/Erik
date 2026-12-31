@@ -24,7 +24,8 @@ Uten en slik beskjed skal ingenting inn i `main`.
 - Planen for KRLE-opplegget (nivåer, artikler, presentasjon) står i `PLAN.md`. Oppdater den når noe er ferdig.
 - Artikkel: `src/artikler/navn.md`. Felter: `title`, `fag`, `ikon`, `date`, `ingress`.
 - Tema: artikler som hører sammen, samles bak én lenke. Temaet ligger i `src/tema/navn.md`, og hver artikkel får `tema` (navnet på temaet) og `del` (nummeret i rekkefølgen). «Kritisk tenkning» følger rekkefølgen i den opprinnelige læringsstien. Listene viser temaet, ikke artiklene i det, men søk finner dem.
-- Et tema er et **hovedemne**. Det står alltid til venstre (eller øverst på mobil), stort og i fagets farge. Appene som hører til, står til høyre med en linje inn til emnet og teksten «Hører til …». En app knyttes til emnet med `tema` i `src/apper/navn.md`. Lages av `emne` i `biter.njk` og er likt på forsiden, under Apper og i søk.
+- Et tema er et **hovedemne**. Det står alltid til venstre (eller øverst på mobil), stort og i fagets farge. Appene som hører til, står til høyre med en linje inn til emnet og teksten «Hører til …». En app knyttes til emnet med `tema` i `src/apper/navn.md`. Rekkefølgen styres av `rekke` i `src/tema/navn.md`. Lages av `emne` i `biter.njk` og er likt på forsiden, under Apper og i søk.
+- **Kan du dette, har du god kontroll:** Hvert hovedemne har en liste der eleven ser nøyaktig hva som skal til. Den ligger i feltet `kontroll` i `src/tema/navn.md` (`del` er steget, `kan` er punktene etter «Jeg kan forklare»), i samme rekkefølge som stegene, og lages av `kontroll` i `biter.njk`. Kryssene lagres bare i elevens egen nettleser.
 - Artikler i et tema har også `tegning` (bildet på kortet), `mal` (læringsmålet, skrives bare her) og `nivaa` (lenke til spillnivået). Kortene lages av `steg` i `biter.njk`, og brukes både på temasiden og på appsiden.
 - En appside skal være kort, bilder og ikoner, ikke en tekstvegg. Felter i `src/apper/navn.md`: `tegning` (stort bilde), `slik` og `timen` (tre faktakort hver: ikon, overskrift, tekst), `slikTittel` (overskrift i stedet for «Slik spiller du»), `nivaaer: true` (nivåkort fra hovedemnet i `tema`) og `knapp` (teksten på knappen).
 - KRLE-artiklene bruker egne felt fra `stil.css`: `.tegning`, `.viktig` (det viktigste), `details` («Tenk først»), `.mal` (læringsmålet) og `.apne` (knapp til nivået). Tegningene ligger i `src/_includes/tegning-*.svg`.
@@ -60,7 +61,7 @@ Eieren har valgt et utseende etter bilskjermen i CarPlay/Spotify, med de fargeri
 - Fagsidene lages av `src/fag.njk` og har samme topp som appsidene (stort ikon, navn, kort tekst). Siden Apper er sortert etter fag.
 - Stil og skript får et merke i adressen ved bygging, så ingen ser nye sider med gammel stil. Gjelder alle HTML-sider, også appene.
 - Menyen og fagnavnet lages bare i `base.njk` og legges inn i appene i `src/programmer` når siden bygges (`eleventy.config.js`). Skriv dem aldri inn i appene for hånd.
-- Forsiden har tre deler i denne rekkefølgen: Fag, Apper, Artikler. Ingen tekstlinje over dem. Fagene er kort laget av `fagkort` i `biter.njk`, som også brukes på siden Fag (`src/fagoversikt.njk`).
+- Forsiden har denne rekkefølgen, bestemt av eieren: Fag (alle fagene på en linje, også på mobil), Apper, Artikler. Ingen overskrift eller slagord over. Fagene er kort laget av `fagkort` i `biter.njk`, som også brukes på siden Fag (`src/fagoversikt.njk`).
 - Faner i en hvit, rund linje øverst: Hjem, Fag, Apper, Artikler, Søk. Nyeste artikkel vises øverst til høyre.
 - Avlange knapper i to kolonner, og rader som blas sidelengs.
 - Dybde og glans, valgt av eieren som en blanding av tre forslag:

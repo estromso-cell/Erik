@@ -73,6 +73,29 @@ for (const rad of document.querySelectorAll(".bla")) {
   new ResizeObserver(sjekk).observe(rad);
 }
 
+// «Kan du dette, har du god kontroll»: teller kryssene og husker dem i elevens egen nettleser
+const kontroll = document.getElementById("kontroll");
+if (kontroll) {
+  const kryss = [...kontroll.querySelectorAll("input")];
+  const teller = kontroll.querySelector(".teller");
+  const nokkel = `kontroll:${location.pathname.split("/").pop()}`;
+  const punkt = (k) => k.nextElementSibling.textContent;
+  let husket = [];
+  try { husket = JSON.parse(localStorage.getItem(nokkel)) ?? []; } catch {}
+  for (const k of kryss) k.checked = husket.includes(punkt(k));
+  const tell = () => {
+    const n = kryss.filter((k) => k.checked).length;
+    teller.textContent = n === kryss.length ? `${n} av ${n}. Du har god kontroll på hele emnet!` : `${n} av ${kryss.length} punkter`;
+    teller.classList.toggle("alt", n === kryss.length);
+  };
+  kontroll.addEventListener("change", () => {
+    tell();
+    try { localStorage.setItem(nokkel, JSON.stringify(kryss.filter((k) => k.checked).map(punkt))); } catch {}
+  });
+  teller.hidden = false;
+  tell();
+}
+
 // Søk
 const felt = document.getElementById("sokefelt");
 if (felt) {
