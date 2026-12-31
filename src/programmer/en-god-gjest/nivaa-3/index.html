@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>En god gjest – nivå 3: Moskeen</title>
+<meta name="description" content="Et spill om hellige hus, steder og tekster. Nivå 3: Moskeen.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 3: Moskeen</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Glassvinduet ditt"></svg></footer>
+<template data-tegning="moske"></template>
+<template data-tegning="rom-moske"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const BRUK = [["j", "Stemmer"], ["n", "Stemmer ikke"]];
+
+lagSpill({ nokkel: "gjest3", bilde: "vindu", mal: "Jeg kan beskrive en moské og forklare hvorfor Mekka og Kaba er viktige for muslimer.", lop: [
+  { type: "finn", h: "Hvor skal alle se?", p: "Rommet har ingen stoler. Snart skal alle vende seg samme vei. Hva i rommet viser retningen?", bilde: "rom-moske", ros: "Nisjen heter <b>mihrab</b>. Den er tom med vilje. Den er ikke til pynt, men viser vei.", steder: [
+    ["Buen i veggen", 450, 190, 108, true, "Ja, den tomme nisjen!"],
+    ["Lampa", 210, 145, 46, false, "Lampa gir lys, men den viser ingen retning."],
+    ["Trappa", 700, 225, 84, false, "Trappa er viktig, men den har en annen oppgave."],
+    ["Teppene til venstre", 200, 342, 40, false, "Teppene ligger klare. Men hvilken vei skal de vende?"],
+    ["Mønsteret øverst", 610, 23, 40, false, "Vakkert, men det går rundt hele rommet."]] },
+  { type: "tekst", h: "Uten sko, uten stoler", p: ["Du er gjest i en moské. Ugla venter ute, for her er det vanlig å unngå bilder av dyr og mennesker.", "<b>Målet på dette nivået:</b> Du skal kunne beskrive en moské og forklare hvorfor Mekka og Kaba er viktige for muslimer."], knapp: "Følg nisjen" },
+  { type: "sp", t: "I Norge, Indonesia og Marokko vender muslimer seg hver sin vei når de ber.", sp: "Hvordan kan alle likevel ha samme mål?", rett: "m", valg: [["m", "Alle vender seg mot Mekka"], ["s", "Alle vender seg mot sola"], ["n", "Alle vender seg mot nord"]],
+    hint: "Tenk på et hjul: Eikene peker hver sin vei, men mot samme punkt.", ros: "Nisjen viser retningen mot <b>Mekka</b>, uansett hvor i verden moskeen ligger." },
+  { type: "finn", h: "Imamen skal tale", p: "Hvor går <b>imamen</b>, som leder bønnen?", bilde: "rom-moske", ros: "Den heter <b>minbar</b> og ligner litt på en prekestol.", steder: [
+    ["Trappa", 700, 220, 92, true, "Ja, opp trappa!"],
+    ["Buen i veggen", 450, 190, 104, false, "Mihraben viser retningen. Imamen må opp for å bli hørt."],
+    ["Lampa", 210, 145, 46, false, "Det blir en vanskelig klatretur."],
+    ["Teppene til venstre", 200, 342, 40, false, "Der er plassene til dem som ber."]] },
+  { type: "rekke", h: "På vei til bønn", p: "En muslim kommer til moskeen. Trykk i riktig rekkefølge.", hint: "Føttene først, så hendene, så retningen.", ledd: ["Ta av seg skoene", "Vaske seg på en bestemt måte", "Vende seg mot Mekka", "Be"], ros: "Å vaske seg handler om å være <b>ren</b> før bønnen. Ordet moské betyr et sted der man bøyer seg i bønn." },
+  { type: "prove", h: "Bare bønn?", p: "Hva brukes en moské til?", linjer: [
+    { t: "Undervisning", rett: "j", valg: BRUK, hint: "Et sted der folk møtes, kan brukes til mye." },
+    { t: "Samtaler og samvær", rett: "j", valg: BRUK, hint: "Hva gjør folk når de er ferdige med å be?" },
+    { t: "Den er bare åpen under fasten", rett: "n", valg: BRUK, hint: "Ber muslimer bare én måned i året?" }], ros: "Moskeen er både bønnerom og <b>møteplass</b>." },
+  { type: "finn", h: "Sett fra utsiden", p: "Fra én del av bygningen kan de troende bli kalt til bønn. Trykk på den.", bilde: "moske", ros: "Tårnet heter <b>minaret</b>. Mange moskeer har kuppel og minaret, men de må ikke ha det.", steder: [
+    ["Tårnet", 622, 160, 76, true, "Ja, tårnet!"],
+    ["Kuppelen", 470, 170, 74, false, "Kuppelen er vanlig, men ropet kommer fra et høyere sted."],
+    ["Huset til høyre", 770, 290, 52, false, "Det er naboen. Han sover."],
+    ["Månen", 205, 115, 46, false, "Litt for høyt."],
+    ["Ugla", 300, 315, 36, false, "Her er ugla. Hun venter ute."]] },
+  { type: "sp", t: "Veggene er fulle av blomster, stjernemønstre og vakker skrift.", sp: "Hva pleier du ikke å finne?", rett: "d", valg: [["d", "Bilder av dyr og mennesker"], ["f", "Farger"], ["b", "Bokstaver"]],
+    hint: "Hvem måtte vente ute?", ros: "Den vakre skriften kalles <b>kalligrafi</b>. Sammen med mønstrene gjør den rommet vakkert uten bilder av levende vesener." },
+  { type: "sp", h: "En adresse i Norge", t: "Du leter etter moskeen, men finner bare et helt vanlig kontorbygg.", sp: "Er du på feil sted?", rett: "n", valg: [["n", "Ikke nødvendigvis"], ["j", "Ja, moskeer må ha kuppel"], ["k", "Ja, moskeer må ha tårn"]],
+    hint: "Hva er det som gjør et rom til en moské?", ros: "Mange moskeer i Norge holder til i vanlige bygg. <b>Det som gjør et rom til en moské, er at det brukes til bønn</b>, og at det viser retningen mot Mekka." },
+  { type: "sp", h: "Punktet alle peker mot", t: "Midt i den store moskeen i Mekka står en bygning som er formet som en terning.", sp: "Hva heter den?", rett: "k", valg: [["k", "Kaba"], ["m", "Minaret"], ["h", "Hajj"]],
+    hinter: { m: "Minareten er tårnet.", h: "Hajj er reisen dit." }, hint: "Tenk en gang til.", ros: "<b>Kaba</b> er målet for pilegrimsreisen <b>hajj</b>. Pilegrimene går sju ganger rundt den." },
+  { type: "prove", h: "Rett eller misforstått?", p: "Dette sier folk om Mekka og Kaba. Stemmer det?", linjer: [
+    { t: "«Muslimer tilber selve bygningen Kaba.»", rett: "n", valg: BRUK, hint: "Hvem ber muslimer til?" },
+    { t: "«Voksne muslimer som har mulighet til det, skal reise på hajj én gang i livet.»", rett: "j", valg: BRUK, hint: "Legg merke til ordene «som har mulighet til det»." },
+    { t: "«Mekka er den helligste byen i islam.»", rett: "j", valg: BRUK, hint: "Hvilken by peker nisjen mot?" }], ros: "Muslimer ber til <b>Gud</b>, ikke til bygningen. Kaba står for Guds enhet: at det bare er én Gud." },
+  { type: "velg", husk: "tur", h: "På klassetur", kort: { t: "En venn sier: «Jeg må be. Det tar noen minutter.» Bussen går om et kvarter." }, p: "Hva gjør du?", valg: [["f", "Finner et rolig sted til vennen min"], ["v", "Venter utenfor"], ["s", "Spør hva hen trenger"]],
+    etter: { f: "Omtenksomt. Hva må stedet ha for at det skal passe?", v: "Å gi noen fred er også respekt.", s: "Da slipper du å gjette. Kanskje hen trenger vann, eller å vite hvilken vei Mekka er." } },
+  { type: "forklar", svar: [
+    { t: "En moské har kuppel og tårn. Muslimer reiser til Mekka.", hint: "Må den ha kuppel? Og hvorfor reiser de dit?" },
+    { t: "I moskeen er det en mihrab som viser bønneretningen, tepper på gulvet og ofte en minbar. Mange har minaret.", hint: "Du beskriver godt. Nå mangler Mekka og Kaba." },
+    { t: "En moské er et sted for bønn og fellesskap. Mihraben viser retningen mot Mekka, og mange moskeer har minaret. I Mekka står Kaba, som er målet for hajj. Muslimer ber til Gud, ikke til bygningen, men retningen samler dem.", rett: true, ros: "Du <b>beskriver</b> moskeen og <b>forklarer hvorfor</b> Mekka og Kaba er viktige." }] },
+  { type: "snakk", h: "Finn retningen", verktoy: [["Mekka", "ligger sørøst for Norge."], ["Pek", "dit dere tror det er, og sjekk med et kompass eller et kart."]], p: "Hvordan kan det kjennes å vite at millioner vender seg mot det samme stedet?" },
+  { type: "slutt", laert: [
+    ["Mihrab", "Tom nisje som viser retningen mot Mekka.", () => "Pila i veggen."],
+    ["Minbar og minaret", "Trappa der imamen taler, og tårnet som kan brukes til å kalle til bønn.", () => "Trappa inne og tårnet ute."],
+    ["Moskeen", "Et sted for bønn, undervisning og fellesskap. Den kan ligge i et vanlig bygg.", () => "Kontorbygget."],
+    ["Kaba", "Bygningen i Mekka som muslimer vender seg mot når de ber til Gud.", () => "Terningen midt i moskeen."],
+    ["Hajj", "Pilegrimsreisen til Mekka, minst én gang i livet for voksne som har mulighet.", (s) => ({ f: "Et sted for bønn kan også være lite: Du fant et rolig sted til vennen din.", v: "Bønn trenger ikke store reiser: Du ga vennen din fred på klasseturen.", s: "Bønn trenger ikke store reiser: Du spurte hva vennen din trengte på klasseturen." }[s.tur] ?? "Sju ganger rundt Kaba.")]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar forskjellen på mihrab, minbar og minaret.", ja: "Test deg selv: Forklar hvorfor det er feil å si at muslimer ber til Kaba." },
+    kilder: [["Læreboka", "Unibok 8, kapittel 2, s. 56–59"], ["Moské", "Store norske leksikon", "https://snl.no/mosk%C3%A9"], ["Mihrab", "Store norske leksikon", "https://snl.no/mihrab"], ["Kaba", "Store norske leksikon", "https://snl.no/Kaba"], ["Hajj", "Store norske leksikon", "https://snl.no/hajj"], ["Klasseturen og kontorbygget", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

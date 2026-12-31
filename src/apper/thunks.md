@@ -3,6 +3,7 @@ title: Thunks
 fag: Engelsk
 ikon: tanke
 rekke: 2
+date: 2026-12-30T18:46:23Z
 ingress: "Enkle spørsmål uten fasit. Tenk først, og si hva du mener på engelsk."
 lenke: ../programmer/thunks/index.html
 knapp: Trekk en thunk

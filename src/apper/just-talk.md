@@ -3,6 +3,7 @@ title: Just Talk
 fag: Engelsk
 ikon: samtale
 rekke: 1
+date: 2026-12-30T18:46:23Z
 ingress: "Trekk et kort og snakk engelsk i vei. 90 kort, og et spill om den dårligste unnskyldningen."
 lenke: ../programmer/just-talk/index.html
 knapp: Start å prate

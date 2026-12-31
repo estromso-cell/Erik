@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Hva ville du gjort? Nivå 3: Tenk selv, lytt til andre</title>
+<meta name="description" content="Et spill om filosofi og etikk. Nivå 3: Tenk selv, lytt til andre.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 3: Tenk selv, lytt til andre</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Broen din"></svg></footer>
+<template data-tegning="torg"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const GRENSE = [["i", "Innenfor"], ["o", "Over grensen"]];
+const TYPE = [["f", "Fakta"], ["m", "Mening"], ["d", "Fordom"]];
+const MOT = [["s", "Saken"], ["p", "Personen"]];
+
+lagSpill({ nokkel: "gjort3", bilde: "bro", mal: "Jeg kan skille mellom fakta, meninger og fordommer og bruke det i en god samtale.", lop: [
+  { type: "finn", h: "Torget i Athen", p: "For over 2400 år siden var det en mann her som spurte mer enn han svarte. Trykk på ham.", bilde: "torg", ros: "Han het <b>Sokrates</b>. Han sa at han ikke satt med svarene selv.", steder: [
+    ["Den gamle mannen", 230, 280, 70, true, "Ja, han med skjegget!"],
+    ["Personen i rødt", 400, 285, 60, false, "Denne personen var skråsikker for et øyeblikk siden."],
+    ["Boblen", 330, 128, 54, false, "Der er spørsmålet. Hvem kom det fra?"],
+    ["Bygningen", 610, 230, 120, false, "Tempelet er stille. Se etter en som spør."],
+    ["Ugla", 842, 315, 36, false, "Uhu?"]] },
+  { type: "tekst", h: "Hvorfor spurte han?", p: ["Mange var helt sikre til Sokrates begynte å spørre.", "<b>Målet på dette nivået:</b> Du skal kunne skille mellom fakta, meninger og fordommer og bruke det i en god samtale."], knapp: "Prøv på en venn" },
+  { type: "sp", fra: "En venn", t: "Jeg er den beste i klassen på gaming.", sp: "Hva ville Sokrates sagt?", rett: "h", valg: [["h", "Hva betyr det å være best?"], ["n", "Nei, det er du ikke!"], ["j", "Ja, det stemmer nok."]],
+    hint: "Han ville ikke vinne. Han ville undersøke.", ros: "Handler det om å være rask, å tenke taktisk eller å samarbeide? Et godt <b>spørsmål</b> får den andre til å tenke selv." },
+  { type: "sp", t: "Til slutt ble Sokrates dømt til døden.", sp: "Hva var en av grunnene?", rett: "s", valg: [["s", "Spørsmålene hans utfordret de mektige"], ["b", "Han skrev farlige bøker"], ["t", "Han stjal fra tempelet"]],
+    hint: "Han skrev aldri ned noe selv.", ros: "Å spørre kan være farlig der folk ikke er frie til å si hva de mener." },
+  { type: "prove", h: "Ytringsfrihet", p: "Du har rett til å si det du mener uten å bli straffet. Men det finnes grenser. Hva er innenfor?", linjer: [
+    { t: "«Statsministeren tar helt feil.»", rett: "i", valg: GRENSE, hint: "Kan man kritisere dem som bestemmer?" },
+    { t: "«Jeg vet hvor du bor. Pass deg.»", rett: "o", valg: GRENSE, hint: "Er dette en mening?" },
+    { t: "«Jeg synes at leksene bør forsvinne.»", rett: "i", valg: GRENSE, hint: "Er det lov å være uenig med skolen?" }], ros: "Trusler og hatefulle ytringer er over grensen. <b>Uenighet</b> er derimot noe vi trenger for å lære." },
+  { type: "prove", h: "Tre setninger om skateboard", p: "<b>Fakta</b> kan sjekkes. En <b>mening</b> kan begrunnes. En <b>fordom</b> er laget uten nok kunnskap.", linjer: [
+    { t: "«Skateboardet har fire hjul.»", rett: "f", valg: TYPE, hint: "Kan du telle dem?" },
+    { t: "«Skating er den morsomste hobbyen, for du får frisk luft.»", rett: "m", valg: TYPE, hint: "Er alle enige? Er det en begrunnelse?" },
+    { t: "«Alle som skater, er bråkmakere.»", rett: "d", valg: TYPE, hint: "Hvor mange av dem har personen møtt?" }], ros: "Legg merke til ordet <b>«alle»</b>. Det er ofte et tegn på en fordom." },
+  { type: "prove", h: "Tre setninger om katter", p: "En gang til. Denne gangen er det vanskeligere.", linjer: [
+    { t: "«Kattefolk er ensomme.»", rett: "d", valg: TYPE, hint: "Ordet «alle» er skjult her. Ser du det?" },
+    { t: "«Katter er bedre enn hunder, for de klarer seg mer selv.»", rett: "m", valg: TYPE, hint: "Kan du være uenig uten at noen tar feil?" },
+    { t: "«Katten vår veier 40 kilo.»", rett: "f", valg: TYPE, hint: "Kan du sjekke det, selv om det er feil?" }], ros: "Den siste var lur. En påstand om <b>fakta</b> kan være usann. Poenget er at den kan <b>sjekkes</b>." },
+  { type: "sp", h: "Et ferdig bilde", t: "Når noen sier «gamer», ser du for deg en som sitter alene i et mørkt rom.", sp: "Hva kalles et slikt forenklet bilde av en gruppe?", rett: "s", valg: [["s", "En stereotypi"], ["f", "Et faktum"], ["d", "En drøm"]],
+    hint: "Det er i slekt med fordommen.", ros: "En <b>stereotypi</b> gjør verden enklere, men den skjuler hvem den enkelte faktisk er." },
+  { type: "velg", husk: "bygd", h: "Ved bordet", kort: { fra: "En du liker godt", t: "Alle på naboskolen er teite." }, p: "Hva gjør du?", valg: [["s", "Spør: «Hvor mange kjenner du der?»"], ["i", "Sier at det er feil"], ["l", "Lar det passere"]],
+    etter: { s: "Sokrates ville smilt. Nå må den andre tenke selv.", i: "Klart sagt. Hva kunne du spurt om, så den andre fant ut av det selv?", l: "Det er fort gjort. Hva kan skje hvis ingen sier noe?" } },
+  { type: "sp", h: "Å lytte", t: "Dere er uenige, og du er klar med et svar.", sp: "Hva er lurt å gjøre først?", rett: "g", valg: [["g", "Gjenta den andres poeng med egne ord"], ["h", "Snakke litt høyere"], ["a", "Avbryte før du glemmer det"]],
+    hint: "Hvordan kan den andre vite at du har forstått?", ros: "Da viser du at du har <b>forstått</b>, og den andre lytter bedre til deg." },
+  { type: "prove", h: "Saken eller personen?", p: "Hva går angrepet på?", linjer: [
+    { t: "«Du er jo så dum at du ikke skjønner det.»", rett: "p", valg: MOT, hint: "Hva handler setningen om?" },
+    { t: "«Jeg er uenig, for tallet du brukte, er gammelt.»", rett: "s", valg: MOT, hint: "Hva er det som blir kritisert?" },
+    { t: "«Typisk deg å mene det.»", rett: "p", valg: MOT, hint: "Er det en grunn her?" }], ros: "Gå etter <b>saken</b>, ikke <b>personen</b>. Da kan dere være uenige og fortsatt være venner." },
+  { type: "forklar", svar: [
+    { t: "Fakta er sant, og meninger er feil. Man bør ikke ha fordommer.", hint: "Er meninger feil? Hva er det som skiller dem?" },
+    { t: "Fakta kan sjekkes, en mening kan begrunnes, og en fordom er laget uten nok kunnskap.", hint: "Du skiller godt mellom dem. Men hvordan bruker du det i en samtale?" },
+    { t: "Fakta kan sjekkes, meninger kan begrunnes, og fordommer er laget uten nok kunnskap. Hvis noen sier at alle på naboskolen er teite, kan jeg spørre slik Sokrates gjorde: Hvor mange kjenner du? Jeg lytter først og går etter saken, ikke personen.", rett: true, ros: "Du <b>skiller</b> de tre og viser hvordan du <b>bruker</b> det." }] },
+  { type: "snakk", h: "Uenig med vilje", verktoy: [["Velg en sak", "for eksempel: Bør mobilen være forbudt i friminuttet?"], ["Før du svarer", "må du gjenta det den andre sa, med egne ord."]], p: "Hva la du merke til som du ellers ville gått glipp av?" },
+  { type: "slutt", laert: [
+    ["Sokrates", "Stilte spørsmål for å hjelpe andre å tenke selv.", () => "«Hva betyr det å være best?»"],
+    ["Ytringsfrihet", "Retten til å si hva du mener, men ikke til å true eller spre hat.", () => "Statsministeren og trusselen."],
+    ["Fakta, mening og fordom", "Kan sjekkes, kan begrunnes, og laget uten nok kunnskap.", () => "Skateboardet og katten på 40 kilo."],
+    ["Stereotypi", "Et forenklet bilde av en gruppe mennesker.", () => "Gameren i det mørke rommet."],
+    ["Den gode samtalen", "Spør, lytt, og gå etter saken.", (s) => ({ s: "Du spurte hvor mange vennen din kjente på naboskolen.", i: "Du sa at det var feil.", l: "Du lot det passere." }[s.bygd] ?? "Uttalelsen om naboskolen.")]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Lag én faktasetning, én mening og én fordom om det å spille fotball.", ja: "Test deg selv: Finn et kommentarfelt om et spill eller en film. Hva er fakta, og hva er mening?" },
+    kilder: [["Læreboka", "Unibok 8, kapittel 3, s. 118–123"], ["Sokrates", "Store norske leksikon", "https://snl.no/Sokrates"], ["Ytringsfrihet", "Store norske leksikon", "https://snl.no/ytringsfrihet"], ["Fordom", "Store norske leksikon", "https://snl.no/fordom"], ["Stereotypi", "Store norske leksikon", "https://snl.no/stereotypi"], ["Utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

@@ -20,9 +20,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid #1c1b1a;outline-offset:3px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(12px,2vw,28px) 0;font-size:16px}
 header b{font-weight:650;padding-left:8px}
-/* Navnet på området legges inn når nettsiden bygges */
-header .fagnavn{padding:0 8px;font-size:28px;font-weight:700;letter-spacing:-.025em;color:var(--blekk)}
-header .fagnavn+b{margin-right:auto}
 header div{display:flex;gap:4px}
 header a,header button{display:grid;place-items:center;min-height:44px;padding:0 14px;border:0;border-radius:99px;background:none;color:var(--dus);text-decoration:none}
 header a:hover,header button:hover{background:#fff9}
@@ -57,7 +54,7 @@ main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:8px}
 #tid,.lang #tid{font-size:min(31vw,30vh)}
 .ferdig #tid{font-size:min(19vw,17vh)}
 }
-@media(max-width:560px){header b{display:none}header{gap:0}header .fagnavn{font-size:18px;padding:0 4px;margin-right:auto}header a,header button{padding:0 9px}.rad{gap:8px}.rad button{min-height:48px;padding:0 15px}.rad .start{min-width:120px}}
+@media(max-width:560px){header b{display:none}header{justify-content:flex-end}.rad{gap:8px}.rad button{min-height:48px;padding:0 15px}.rad .start{min-width:120px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>

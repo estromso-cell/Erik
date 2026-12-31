@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Spor overalt – nivå 4: Olav den hellige og Nidarosdomen</title>
+<meta name="description" content="Et spill om kristendom og kulturarv. Nivå 4: Olav den hellige og Nidarosdomen.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 4: Olav den hellige og Nidarosdomen</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Stavkirken din"></svg></footer>
+<template data-tegning="domkirke"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const NAAR = [["m", "Middelalderen"], ["i", "I dag"], ["b", "Begge"]];
+
+lagSpill({ nokkel: "spor4", bilde: "kirke", mal: "Jeg kan forklare hvem Olav den hellige var, og hvorfor Nidarosdomen ble et mål for pilegrimer.", lop: [
+  { type: "velg", husk: "tap", kort: { fra: "Stiklestad, 29. juli 1030", t: "En konge taper slaget og blir drept." }, p: "Hvordan tror du at han blir husket?", valg: [["g", "Han blir glemt"], ["t", "Som en taper"], ["h", "Som en helt"]] },
+  { type: "tekst", h: "Mer enn en helt", p: (s) => [(s.tap === "h" ? "Du var inne på noe. " : "Det skulle man tro. ") + "Året etter ble han erklært hellig. Snart kom folk langveisfra for å be ved graven hans.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hvem Olav den hellige var, og hvorfor Nidarosdomen ble et mål for pilegrimer."], knapp: "Hvem var han?" },
+  { type: "sp", h: "Olav Haraldsson", fra: "Konge fra 1015", t: "Ett land trenger én konge og én …", sp: "Hva var det siste ordet?", rett: "r", valg: [["r", "religion"], ["h", "hovedstad"], ["f", "flåte"]],
+    hint: "Han hadde vært på tokt i Europa. Hva hadde de der?", ros: "Olav ville samle landet under <b>én konge og én religion</b>: kristendommen." },
+  { type: "sp", t: "Sagaene forteller hva som kunne skje med dem som ikke ville bli kristne.", sp: "Hva tror du de forteller?", rett: "s", valg: [["s", "De ble straffet hardt"], ["g", "De fikk gå i fred"], ["b", "De fikk penger for å bli døpt"]],
+    hint: "Hvordan fikk en konge viljen sin i vikingtiden?", ros: "Olav brukte <b>tvang og harde straffer</b>. Det hører også med til historien om en helgen." },
+  { type: "sp", h: "Stiklestad", t: "Det var kristne på begge sider i slaget.", sp: "Hva handlet det da mest om?", rett: "m", valg: [["m", "Hvem som skulle ha makten"], ["t", "Kristne mot hedninger"], ["l", "Hvem som eide gården Stiklestad"]],
+    hint: "Hvis begge sider har kristne, kan det være troen de slåss om?", ros: "Historikere mener at slaget først og fremst handlet om <b>kongemakt</b>." },
+  { type: "sp", h: "Etter slaget", t: "Folk sier at de er blitt friske ved graven til Olav!", sp: "Hva gjør kirken med ham?", rett: "h", valg: [["h", "Erklærer ham hellig"], ["k", "Gjør ham til konge igjen"], ["g", "Forbyr folk å gå dit"]],
+    hint: "Hva kaller den katolske kirken en person som har stått Gud nær?", ros: "Olav ble en <b>helgen</b>. Mange så ham også som en <b>martyr</b>, en som dør for troen sin. Det var døden og undrene, ikke livet, som gjorde ham hellig." },
+  { type: "rekke", h: "Fra viking til helgen", p: "Trykk på kortene i riktig rekkefølge.", hint: "Følg livet hans, og så det som skjedde etterpå.", ledd: ["Olav er på vikingtokt i Europa", "Han blir konge i Norge", "Han dør på Stiklestad", "Kirken erklærer ham hellig", "En stor kirke blir bygd over graven"], ros: "Den kirken ble til <b>Nidarosdomen</b> i Trondheim. Byen het Nidaros den gangen." },
+  { type: "finn", h: "Noen er på vei", p: "Hvem i bildet er pilegrim? Trykk.", bilde: "domkirke", ros: "En <b>pilegrim</b> er en som reiser til et hellig sted på grunn av troen sin.", steder: [
+    ["Vandreren", 225, 285, 66, true, "Ja, hen har stav i hånda og veien foran seg."],
+    ["Nidarosdomen", 590, 230, 130, false, "Det er målet for reisen. Hvem er på vei dit?"],
+    ["Ugla", 320, 315, 38, false, "Ugla er med på turen, men hun flyr."],
+    ["Treet", 840, 250, 50, false, "Treet står stille."]] },
+  { type: "sp", fra: "En pilegrim i middelalderen", t: "Jeg har gått i fire uker. Datteren min er syk.", sp: "Hvorfor går hun akkurat til Nidaros?", rett: "g", valg: [["g", "Graven til Olav er der"], ["l", "Der bor den beste legen"], ["k", "Kongen deler ut penger"]],
+    hint: "Hva fortalte folk om graven?", ros: "Folk trodde at bønn ved graven kunne hjelpe mot sykdom og ulykke. <b>Derfor ble Nidarosdomen målet.</b>" },
+  { type: "prove", h: "Pilegrimer før og nå", p: "Etter reformasjonen ble det slutt på reisene. I dag går folk igjen. Når passer utsagnet best?", linjer: [
+    { t: "«Olav kan gjøre meg frisk.»", rett: "m", valg: NAAR, hint: "Når var troen på undere ved graven vanlig?" },
+    { t: "«Jeg trenger en pause fra mobilen.»", rett: "i", valg: NAAR, hint: "Hva fantes ikke i middelalderen?" },
+    { t: "«Jeg går for å komme nærmere Gud.»", rett: "b", valg: NAAR, hint: "Kan noen ha den samme grunnen i dag?" }], ros: "Samme vei, ulike grunner. Og noen er de samme." },
+  { type: "velg", husk: "fest", h: "I 2030 er det tusen år siden", kort: { t: "Olav brukte vold. Han har også betydd mye for Norge." }, p: "Bør vi feire ham?", valg: [["j", "Ja"], ["n", "Nei"], ["m", "Vi bør markere det, men ikke hylle ham"]],
+    etter: { j: "Hvordan ville du fått med dem han var hard mot?", n: "Hva ville vi mistet hvis ingen snakket om det?", m: "Hva ville du sagt i talen? Husk både volden og arven." } },
+  { type: "forklar", svar: [
+    { t: "Olav var en snill konge som gjorde Norge kristent. Derfor bygde de en kirke til ham.", hint: "Var han snill? Og hvorfor reiste folk dit?" },
+    { t: "Olav Haraldsson var konge fra 1015. Han ville samle og kristne landet, og brukte tvang. Han døde på Stiklestad i 1030.", hint: "Du forklarer kongen godt. Men hva med helgenen og Nidarosdomen?" },
+    { t: "Olav var konge og ville samle og kristne landet, også med tvang. Han døde på Stiklestad i 1030. Folk fortalte om undere ved graven, og han ble erklært hellig. Nidarosdomen ble bygd over graven, og pilegrimer gikk dit for å be om hjelp.", rett: true, ros: "Du har med <b>kongen</b>, <b>helgenen</b> og <b>grunnen</b> til at folk reiste til Nidaros." }] },
+  { type: "snakk", h: "Pakk sekken", verktoy: [["Du skal gå", "i to uker til et sted som betyr noe for deg."], ["Fortell", "hvor du går, og hva du håper skjer på veien."]], p: "Må målet være hellig for at turen skal bety noe?" },
+  { type: "slutt", laert: [
+    ["Olav Haraldsson", "Konge som ville samle Norge med én konge og én religion. Han brukte også tvang.", () => "Det sagaene forteller."],
+    ["Stiklestad 1030", "Olav tapte og døde. Slaget handlet mest om makt.", (s) => ({ g: "Først trodde du at han ville bli glemt.", t: "Først trodde du at han ville bli husket som en taper.", h: "Du gjettet at han ville bli husket som en helt." }[s.tap] ?? "Kongen som tapte.")],
+    ["Helgen", "En person kirken regner som hellig.", () => "Undrene ved graven."],
+    ["Nidarosdomen", "Bygd over graven til Olav.", () => "Den siste brikken i rekken."],
+    ["Pilegrim", "En som reiser til et hellig sted på grunn av troen sin.", () => "Hun som gikk for datteren sin."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Fortell historien om Olav i fem setninger, fra viking til helgen.", ja: "Test deg selv: Forklar hvordan en konge som tapte, kunne bli viktigere enn dem som vant." },
+    kilder: [["Læreboka", "Unibok 8, kapittel 1, s. 20–22"], ["Olav den hellige", "Store norske leksikon", "https://snl.no/Olav_den_hellige"], ["Nidarosdomen", "Store norske leksikon", "https://snl.no/Nidarosdomen"], ["Helgen", "Store norske leksikon", "https://snl.no/helgen"], ["Pilegrim", "Store norske leksikon", "https://snl.no/pilegrim"], ["Pilegrimene og sitatene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Hva ville du gjort? Nivå 9: Vis hva du kan</title>
+<meta name="description" content="Et spill om filosofi og etikk. Nivå 9: Vis hva du kan.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 9: Vis hva du kan</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Broen din"></svg></footer>
+<template data-tegning="kasse-filosofi-og-etikk"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const INNSIKT = [["1", "Tenke og gjøre"], ["2", "Å ikke velge"], ["3", "Briller, ikke fasit"], ["4", "Tåle er ikke å være enig"]];
+const VERKTOY = [["d", "Et godt menneske?"], ["p", "Hva hvis alle?"], ["k", "Hvem rammes?"], ["f", "Fakta eller fordom?"]];
+const TYPE = [["f", "Fakta"], ["m", "Mening"], ["d", "Fordom"]];
+const SIDE = [["j", "For roboten"], ["n", "Mot roboten"]];
+const ENIG = ["helt imot", "litt imot", "midt på", "litt for", "helt for"];
+
+lagSpill({ nokkel: "gjort9", bilde: "bro", mal: "Jeg kan bruke det jeg har lært om filosofi og etikk til å drøfte et dilemma fra flere sider og begrunne hva jeg selv mener.", lop: [
+  { type: "skala", husk: "forst", h: "En robot i skolegården", kort: { fra: "Beskjed fra skolen", t: "En robot skal følge med i friminuttene. Den ser hvem som ofte er alene, så de voksne kan hjelpe." }, p: "Hva tenker du med en gang?", fra: "Dårlig idé", til: "God idé", trinn: ["Et klart nei. Husk det, for du får spørsmålet en gang til.", "Mest imot. Husk det, for du får spørsmålet en gang til.", "Midt på. Husk det, for du får spørsmålet en gang til.", "Mest for. Husk det, for du får spørsmålet en gang til.", "Et klart ja. Husk det, for du får spørsmålet en gang til."] },
+  { type: "tekst", bilde: "kasse-filosofi-og-etikk", h: "Nå henter du fram alt du kan", p: ["Du får ingen nye begreper her, bare en ordentlig sak.", "<b>Målet på dette nivået:</b> Du skal kunne bruke det du har lært til å drøfte et dilemma fra flere sider og begrunne hva du selv mener."], knapp: "Hent innsiktene" },
+  { type: "prove", h: "De fire innsiktene", p: "Hvilken innsikt passer til hva?", linjer: [
+    { t: "Først grubler rektor. Så bestemmer hun seg.", rett: "1", valg: INNSIKT, hint: "Etikk og moral er to ulike ting." },
+    { t: "Skolen lar være å bestemme noe. De ensomme er fortsatt ensomme.", rett: "2", valg: INNSIKT, hint: "Hva ville Sartre sagt?" },
+    { t: "Kant og Mill gir hvert sitt råd, men rektor må velge selv.", rett: "3", valg: INNSIKT, hint: "Hva gir teoriene deg?" },
+    { t: "«Jeg er uenig med deg, men du skal få si det.»", rett: "4", valg: INNSIKT, hint: "Hvilket ord betyr å tåle?" }], ros: "<b>Alle fire.</b> Dette er kjernen i hele emnet." },
+  { type: "prove", h: "De fire verktøyene", p: "Hvilket verktøy bruker de?", linjer: [
+    { t: "«Tenk om alle skoler og jobber hadde slike roboter!»", rett: "p", valg: VERKTOY, hint: "Hvilket spørsmål stilte Kant?" },
+    { t: "«Hvem får det bedre, og hvem får det verre?»", rett: "k", valg: VERKTOY, hint: "Hvilket verktøy ser på følgene?" },
+    { t: "«Ville en god lærer gjort dette?»", rett: "d", valg: VERKTOY, hint: "Hvilket verktøy ser på personen?" },
+    { t: "«Vet vi at roboten har rett, eller tror vi det?»", rett: "f", valg: VERKTOY, hint: "Hva kan sjekkes?" }], ros: "Verktøykassa er full. Nå undersøker du roboten." },
+  { type: "prove", h: "Hva vet vi?", p: "Fakta, mening eller fordom?", linjer: [
+    { t: "«Roboten samler informasjon om hvem som står alene.»", rett: "f", valg: TYPE, hint: "Står det i beskjeden fra skolen?" },
+    { t: "«Alle som står alene, er ulykkelige.»", rett: "d", valg: TYPE, hint: "Hva med dem som liker å være i fred?" },
+    { t: "«En lærer ville gjort jobben bedre, for mennesker forstår følelser.»", rett: "m", valg: TYPE, hint: "Er det en begrunnelse her?" }], ros: "Roboten ser hvem som er <b>alene</b>. Den ser ikke hvem som er <b>ensom</b>. Det er ikke det samme." },
+  { type: "sp", h: "Hvem går det ut over?", t: "Roboten hjelper noen å finne venner. Andre liker ikke å bli fulgt med på.", sp: "Hva må konsekvensetikeren gjøre?", rett: "v", valg: [["v", "Veie det gode mot det vonde"], ["r", "Slå opp i en regelbok"], ["m", "Spørre bare dem som liker roboten"]],
+    hint: "Tenk på vekta.", ros: "Og husk svakheten: Vi vet ikke hvordan det går, og noen få kan få det verre." },
+  { type: "sp", h: "Hva hvis alle gjorde det?", t: "Tenk deg slike roboter på skolen, på jobben, på bussen og i parken.", sp: "Hva ville forsvunnet?", rett: "p", valg: [["p", "Muligheten til å være i fred"], ["f", "Friminuttene"], ["v", "Alle vennskap"]],
+    hint: "Hvordan oppfører du deg når noen alltid ser på?", ros: "Pliktetikken spør også om vi har rett til <b>privatliv</b>, uansett hvor god hensikten er." },
+  { type: "sp", h: "Hva ville et godt menneske gjort?", t: "En lærer vil hjelpe, men vil heller ikke snoke.", sp: "Hva ligner mest på den gylne middelvei?", rett: "s", valg: [["s", "Bry seg, og spørre eleven selv"], ["i", "Ikke bry seg i det hele tatt"], ["f", "Følge med på alt, hele tiden"]],
+    hint: "Finn det som ligger mellom for lite og for mye.", ros: "<b>Omsorg</b> uten snoking. Dydsetikken gir ofte et tredje alternativ." },
+  { type: "prove", h: "Se det fra flere sider", p: "Hvem sier hva?", linjer: [
+    { t: "«De voksne ser ikke alt. Noen blir aldri oppdaget.»", rett: "j", valg: SIDE, hint: "Hva vil denne personen løse?" },
+    { t: "«Friminuttet er vårt. Der vil vi ikke bli overvåket.»", rett: "n", valg: SIDE, hint: "Hva er denne personen redd for å miste?" },
+    { t: "«Å si at man er ensom, er vanskelig. En robot kan gjøre det lettere.»", rett: "j", valg: SIDE, hint: "Er dette et problem eller en fordel?" }], ros: "Begge sider vil at elevene skal ha det <b>bra</b>. De er uenige om hva det koster." },
+  { type: "skala", husk: "sist", h: "Spørsmålet en gang til", kort: { t: "Skal roboten få trille rundt i skolegården?" }, p: "Hvor står du nå?", fra: "Dårlig idé", til: "God idé", trinn: ["Et klart nei. Hva sier du til en som er ensom og aldri blir sett?", "Mest imot. Hva måtte endres for at du skulle si ja?", "Midt på. Hvilket argument veier tyngst på hver side?", "Mest for. Hvilke regler måtte roboten følge?", "Et klart ja. Hva sier du til en som ikke vil bli fulgt med på?"] },
+  { type: "forklar", svar: [
+    { t: "Det er bra med roboten fordi den hjelper dem som er ensomme.", hint: "Dette er én side. Hva sier de som er uenige?" },
+    { t: "Jeg synes det er feil. Roboten overvåker elevene, og det er ikke greit selv om skolen vil hjelpe.", hint: "Du har en mening og en grunn. Men hvilke briller kan vise den andre siden?" },
+    { t: "Konsekvensetikk kan si ja, fordi roboten kan finne dem som er ensomme. Pliktetikk kan si nei, fordi vi har rett til privatliv. Roboten ser heller ikke forskjell på alene og ensom. Jeg mener at voksne heller bør snakke med elevene selv.", rett: true, ros: "Du <b>drøfter</b> med flere briller og <b>begrunner</b> det du mener. Du kan mene det motsatte og ha et like godt svar." }] },
+  { type: "snakk", h: "Folkemøte", verktoy: [["Fire roller", "rektor, en elev som er alene, en elev som vil være i fred, og en som selger roboter."], ["Hver får ett minutt", "Etterpå stemmer dere."]], p: "Hvilket argument fikk flest til å tenke seg om?" },
+  { type: "slutt", laert: [
+    ["Etikk og moral", "Etikk er å tenke, mens moral er det vi gjør.", () => "Rektor som først grublet og så bestemte seg."],
+    ["Å la være å velge", "Det er også et valg.", () => "Skolen som ikke gjorde noe."],
+    ["Tre par briller", "Dyd, plikt og konsekvens viser ulike sider av saken.", () => "Omsorg, privatliv og hvem det går ut over."],
+    ["Fakta, mening og fordom", "Skill mellom det vi vet, og det vi tror.", () => "Alene er ikke det samme som ensom."],
+    ["Toleranse", "Å tåle en mening er ikke det samme som å være enig.", () => "«Du skal få si det.»"],
+    ["Å ta stilling", "Se flere sider først. Si så hva du mener, og hvorfor.", (s) => (ENIG[s.forst] && ENIG[s.sist] ? (s.forst === s.sist ? `Du var ${ENIG[s.sist]} både før og etter. Nå kan du begrunne det.` : `Først var du ${ENIG[s.forst]}. Til slutt var du ${ENIG[s.sist]}.`) : "Roboten i skolegården.")]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si de fire verktøyene, og bruk ett av dem på kameraer i butikken.", ja: "Test deg selv: Gå til «Kan du dette, har du god kontroll» på siden til emnet. Hvor mange punkter kan du krysse av?" },
+    kilder: [["Læreboka", "Unibok 8, kapittel 3, s. 105–145"], ["Roboten, skolen og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

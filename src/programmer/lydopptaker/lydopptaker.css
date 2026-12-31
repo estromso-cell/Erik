@@ -1,0 +1,35 @@
+/* Lydopptaker. Flater, knapper og farger kommer fra ../gitar.css */
+.appnavn{margin:0;padding:0 22px;font-size:18px;font-weight:600;line-height:50px;letter-spacing:0}
+.opptaker{text-align:center}
+#tid{font-size:clamp(34px,4.4vw,52px);font-weight:700;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.lydbilde{position:relative;height:clamp(110px,20vh,170px);margin:12px 0 14px;border-radius:18px;background:#5b544a12;overflow:hidden}
+#bilde{display:block;width:100%;height:100%}
+.midt{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;padding:0 16px;font-size:19px;line-height:1.35}
+#tall{font-size:64px;font-weight:700;line-height:1;min-height:64px}
+#strek{position:absolute;inset:0;pointer-events:none}
+#strek::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;border-radius:2px;background:var(--blekk)}
+#spol{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.lydbilde:has(#spol:focus-visible){outline:3px solid #1c1b1a;outline-offset:3px}
+.nivaa{height:12px;margin:0 auto 14px;max-width:420px;border-radius:99px;background:#5b544a24;overflow:hidden}
+#maaler{height:100%;background:var(--ok);transform:scaleX(0);transform-origin:left;transition:transform .08s linear}
+.nivaa[data-hoyt=true] #maaler{background:var(--feil)}
+.hovedrad{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#hoved{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:172px;min-height:58px;font-size:20px;background:var(--glans),var(--feil);color:#fff;border-color:#0000;box-shadow:var(--knapp)}
+[data-fase=ferdig] #hoved{background:var(--glans),var(--fag);color:var(--paa)}
+#hoved[aria-disabled=true]{opacity:.6;cursor:default}
+#hoved svg{width:22px;height:22px;fill:currentColor}
+#hoved path{display:none}
+#hoved[data-ikon=ta] .ta,#hoved[data-ikon=stopp] .stopp,#hoved[data-ikon=spill] .spill,#hoved[data-ikon=pause] .pause{display:block}
+#hoved[data-ikon=vent] svg{display:none}
+.hovedrad .btn{min-height:58px}
+.btn:disabled{opacity:.6;cursor:default}
+#mikvalg{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;margin-top:16px;max-width:100%}
+#mikvalg select{max-width:min(100%,420px);text-overflow:ellipsis}
+#melding{margin:14px 0 0;min-height:1.55em}
+.to{margin-top:20px}
+.to h2{margin-bottom:12px}
+.bryter{display:grid;grid-template-columns:7em 1fr 3.4em;align-items:center;gap:14px;min-height:50px}
+.bryter output{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.bryter input{width:100%;height:44px;margin:0;accent-color:var(--ord);cursor:pointer}
+#ferdige{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+@media(max-width:760px){.bryter{grid-template-columns:6.2em 1fr 3.2em;gap:10px}#hoved{flex:1 0 100%}.hovedrad .btn:not(#hoved){flex:1 1 auto;min-height:50px;padding:0 14px}}

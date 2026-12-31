@@ -3,9 +3,10 @@ title: Kartquiz
 fag: Samfunnsfag
 ikon: kart
 rekke: 9
-ingress: "Finn land, hovedsteder, flagg og elver på kartet over Europa."
+date: 2026-12-29T12:11:24Z
+ingress: "Finn land, hovedsteder, flagg og elver i alle verdensdeler."
 lenke: ../programmer/kartquiz/index.html
-knapp: Åpne kartet
+knapp: Velg verdensdel
 tegning: kartquiz
 # Hver linje: ikon, overskrift, tekst
 slik:
@@ -13,7 +14,7 @@ slik:
   - [flamme, Bygg streak, "Hvert riktige svar på rad gir ett poeng mer enn det forrige."]
   - [skjold, Unngå feil, "Bommer du, begynner streaken på nytt. Alt riktig gir makspoeng."]
 timen:
-  - [tid, Oppstart, "Norden har åtte steder og passer godt til de første minuttene."]
+  - [tid, Oppstart, "Norden og Sør-Amerika er korte og passer til de første minuttene."]
   - [gruppe, Sammen på tavla, "Klassen blir enig før én trykker. Hvor lang streak klarer dere?"]
   - [tanke, Øv på det vanskelige, "Etter runden kan elevene øve bare på stedene de bommet på."]
 ---

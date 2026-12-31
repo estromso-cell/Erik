@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Spor overalt – nivå 5: Luther og reformasjonen</title>
+<meta name="description" content="Et spill om kristendom og kulturarv. Nivå 5: Luther og reformasjonen.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 5: Luther og reformasjonen</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Stavkirken din"></svg></footer>
+<template data-tegning="bok"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const HVEM = [["l", "Luther"], ["s", "Selgeren"]];
+const FOLGE = [["k", "Konfirmasjon"], ["s", "Skole"], ["m", "Salmer"]];
+
+lagSpill({ nokkel: "spor5", bilde: "kirke", mal: "Jeg kan forklare hva Luther mente, og hvordan reformasjonen forandret Norge.", lop: [
+  { type: "velg", husk: "app", kort: { fra: "Ny app", t: "Har du såret en venn? Betal 99 kroner, så er du tilgitt. Du slipper å si unnskyld." }, p: "Laster du den ned?", valg: [["j", "Ja, det er lettvint"], ["n", "Nei, det blir feil"], ["v", "Bare hvis vennen får pengene"]],
+    etter: { j: "Lettvint er det. Men er vennen din mindre lei seg?", n: "Hva er det som blir feil? Det spørsmålet forandret Europa.", v: "Da får vennen betalt. Men er dere venner igjen?" } },
+  { type: "tekst", h: "For 500 år siden fantes den nesten", p: ["Den var ikke på mobilen. Den var et brev med stempel fra kirken.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva Luther mente, og hvordan reformasjonen forandret Norge."], knapp: "Gå til torget" },
+  { type: "sp", h: "På torget i 1517", fra: "En mann med pengekiste", t: "Kjøp et brev! Da slipper du noe av straffen for syndene dine etter døden.", sp: "Hva selger han?", rett: "a", valg: [["a", "Avlat"], ["b", "Bibler"], ["m", "Medisin"]],
+    hint: "Det er ikke en ting, men et løfte om mindre straff.", ros: "<b>Avlat</b> var at kirken ettergav straff for synder. Mange var redde for <b>skjærsilden</b>, der man skulle sone etter døden. Noen kjøpte også brev for døde slektninger." },
+  { type: "sp", h: "Munken blir sint", fra: "Martin Luther, Tyskland", t: "Paven kan ikke selge det som er Guds!", sp: "Hva gjør han?", rett: "t", valg: [["t", "Skriver 95 påstander mot avlaten"], ["k", "Kjøper alle brevene"], ["f", "Flytter til Norge"]],
+    hint: "Han er professor. Hva gjør en professor som er uenig?", ros: "Påstandene kalles <b>teser</b>. De ble starten på <b>reformasjonen</b>. Paven erklærte Luther for <b>kjetter</b>, en som sprer feil lære." },
+  { type: "prove", h: "Hvem kunne sagt det?", p: "Luther eller mannen som selger brev?", linjer: [
+    { t: "«Tilgivelse er en gave.»", rett: "l", valg: HVEM, hint: "Hvem tjener ikke noe på dette?" },
+    { t: "«Jo mer du betaler, jo bedre.»", rett: "s", valg: HVEM, hint: "Hvem har pengekista?" },
+    { t: "«Les selv hva som står i Bibelen.»", rett: "l", valg: HVEM, hint: "Hvem vil at folk skal kunne sjekke?" }], ros: "Luther mente at mennesket får tilgivelse av <b>nåde</b>: en gave du ikke kan kjøpe eller gjøre deg fortjent til." },
+  { type: "sp", h: "I kirken i middelalderen", fra: "Presten leser", t: "In principio erat Verbum.", sp: "Hva sier han?", rett: "o", valg: [["o", "I begynnelsen var Ordet"], ["p", "Prinsen er på vei"], ["v", "Vinteren er forbi"]],
+    hint: "Det er begynnelsen på en av bøkene i Bibelen.", ros: "Det var ikke lett? Slik var det for folk flest hver søndag. Teksten er på <b>latin</b>, som nesten ingen forsto." },
+  { type: "finn", h: "Hva ville Luther gi folk?", p: "Trykk på det i bildet som han mente at alle måtte få forstå selv.", bilde: "bok", ros: "Luther oversatte Bibelen til tysk, så folk kunne lese den på sitt eget språk.", steder: [
+    ["Boka", 450, 155, 150, true, "Ja, Bibelen!"],
+    ["Lyset til venstre", 200, 180, 46, false, "Lys hadde de. Men hva skulle de lese?"],
+    ["Lyset til høyre", 700, 180, 46, false, "Lys hadde de. Men hva skulle de lese?"],
+    ["Ugla", 800, 315, 42, false, "Ugla kan lese allerede."]] },
+  { type: "sp", h: "Til Norge", fra: "Norge, 1537", t: "Fra i dag er landet luthersk.", sp: "Hvem bestemte det?", rett: "k", valg: [["k", "Kongen i København"], ["f", "Folk i Norge"], ["l", "Luther selv"]],
+    hint: "Hvem styrte Norge på denne tiden?", ros: "Folk flest hadde ikke bedt om det. Kongen overtok også <b>makten og eiendommene</b> til kirken." },
+  { type: "rekke", h: "Reformasjonen i Norge", p: "Trykk på kortene i riktig rekkefølge.", hint: "Først ideen, så kongen, så de unge.", ledd: ["Luther protesterer i Tyskland (1517)", "Kongen gjør Norge luthersk", "Konfirmasjon blir påbudt for alle", "Barn på landet får skole"], ros: "1517, <b>1537</b>, <b>1736</b> og <b>1739</b>. Det tok 200 år før ideen nådde alle barna." },
+  { type: "prove", h: "Hvorfor kom det?", p: "Alle skulle forstå troen selv. Hva løste hva?", linjer: [
+    { t: "Barna kan ikke lese Bibelen.", rett: "s", valg: FOLGE, hint: "Hvor lærer man å lese?" },
+    { t: "Presten vil vite om de unge kan nok om troen.", rett: "k", valg: FOLGE, hint: "Hva gjør noen 15-åringer fortsatt?" },
+    { t: "Folk i kirken vil synge med.", rett: "m", valg: FOLGE, hint: "Hva synger man i en kirke?" }], ros: "Så når du leser denne setningen, er det <b>også</b> et spor etter Luther." },
+  { type: "velg", husk: "side", h: "En mørk side", kort: { t: "Luther skrev også hatefulle ting om jødene." }, p: "Hva bør vi gjøre med det når vi lærer om ham?", valg: [["f", "Fortelle det"], ["i", "La det være"], ["s", "Slutte å snakke om Luther"]],
+    etter: { f: "Ja. Den som har gjort noe viktig, kan også ha gjort noe galt. Begge deler er sant.", i: "Hva mister vi hvis vi bare forteller det som er fint?", s: "Da mister vi også forklaringen på skolen, salmene og kirken i Norge. Kan vi fortelle begge deler?" } },
+  { type: "forklar", svar: [
+    { t: "Luther var en munk som skrev 95 teser. Han likte ikke paven.", hint: "Hva mente han var feil? Og hva skjedde i Norge?" },
+    { t: "Luther mente at tilgivelse er en gave fra Gud som ikke kan kjøpes, og at folk måtte få Bibelen på sitt eget språk.", hint: "Dette er hva Luther mente. Hva med Norge?" },
+    { t: "Luther mente at Guds tilgivelse er en gave som ikke kan kjøpes, og at alle måtte forstå Bibelen selv. Kongen gjorde Norge luthersk i 1537. Senere kom konfirmasjon og skole for alle, fordi alle skulle kunne lese og forstå troen.", rett: true, ros: "Du forklarer <b>ideen</b> og viser <b>hva den førte til</b> i Norge." }] },
+  { type: "snakk", h: "Lag en tese", verktoy: [["En tese", "er en påstand du er klar til å forsvare."], ["Skriv én", "om noe som er urettferdig i dag. Forsvar den for den andre."]], p: "Hva ville du risikert for å si den høyt?" },
+  { type: "slutt", laert: [
+    ["Avlat", "Kirken ettergav straff for synder, og solgte brev på det.", (s) => ({ j: "Du ville laste ned appen til 99 kroner.", n: "Du sa nei til appen til 99 kroner.", v: "Du ville at vennen skulle få pengene." }[s.app] ?? "Appen til 99 kroner.")],
+    ["Nåde", "Tilgivelse er en gave fra Gud. Den kan ikke kjøpes.", () => "Luther mot selgeren."],
+    ["Eget språk", "Folk skulle forstå Bibelen selv.", () => "Presten som leste på latin."],
+    ["Norge 1537", "Kongen bestemte at landet skulle bli luthersk.", () => "Ordren fra København."],
+    ["Konfirmasjon, skole og salmer", "Alle skulle kunne lese, forstå og synge med.", () => "Hva løste hva?"]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar nåde uten å bruke ordet «gave».", ja: "Test deg selv: Hvordan kan en krangel om avlat i Tyskland ha gitt barn i Norge skole?" },
+    kilder: [["Læreboka", "Unibok 8, kapittel 1, s. 24–26"], ["Avlat", "Store norske leksikon", "https://snl.no/avlat"], ["Martin Luther", "Store norske leksikon", "https://snl.no/Martin_Luther"], ["Reformasjonen", "Store norske leksikon", "https://snl.no/reformasjonen"], ["Konfirmasjon", "Store norske leksikon", "https://snl.no/konfirmasjon"], ["In principio erat Verbum", "Johannesevangeliet 1,1 på latin"], ["Appen, selgeren og replikkene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

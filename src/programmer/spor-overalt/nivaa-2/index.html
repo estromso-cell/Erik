@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Spor overalt – nivå 2: Fra norrønt til kristent</title>
+<meta name="description" content="Et spill om kristendom og kulturarv. Nivå 2: Fra norrønt til kristent.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 2: Fra norrønt til kristent</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Stavkirken din"></svg></footer>
+<template data-tegning="skip"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const TRO = [["n", "Norrøn tro"], ["k", "Kristen tro"]];
+const TID = [["f", "Før"], ["e", "Etter"]];
+
+lagSpill({ nokkel: "spor2", bilde: "kirke", mal: "Jeg kan forklare hvordan synet på livet og samfunnet endret seg da Norge ble kristnet.", lop: [
+  { type: "finn", h: "Noe er på feil sted", p: "Én ting på kirken ser ut som den hører hjemme på et vikingskip. Trykk på den.", bilde: "skip", ros: "De ligner på stavnen til skipet. Den gamle stilen ble med over i den nye troen.", steder: [
+    ["Pynten nederst til venstre på taket", 678, 230, 26, true, "Ja, dragene!"],
+    ["Korset", 740, 104, 26, false, "Korset hører til den nye troen. Se lenger ned."],
+    ["Døra", 740, 300, 32, false, "Døra er bare en dør. Se på taket."],
+    ["Skipet", 300, 270, 130, false, "Det er selve skipet. Hva på kirken ligner på det?"],
+    ["Ugla", 600, 300, 40, false, "Ugla kom hverken med skipet eller kirken."]] },
+  { type: "velg", husk: "bord", h: "Middag for tusen år siden", kort: { t: "Bestemor ber til Odin og Tor. Broren din er nettopp hjemme fra utlandet, og nå er han døpt." }, p: "Hvem følger du?", valg: [["b", "Bestemor"], ["d", "Broren min"], ["t", "Begge to"]],
+    etter: { b: "Du er ikke alene. Mange holdt fast ved det gamle lenge.", d: "Mange gjorde som deg. Andre ble tvunget.", t: "Det gjorde nok flere. Men den nye troen hadde bare plass til én gud." } },
+  { type: "tekst", h: "Et helt land bytter tro", p: ["Det tok et par hundre år.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hvordan synet på livet og samfunnet endret seg da Norge ble kristnet."], knapp: "Bli med bestemor ut" },
+  { type: "sp", h: "Bestemor går ut", t: "Hun ofrer til gudene for at kornet skal vokse og familien holde seg frisk.", sp: "Hva heter det hun gjør?", rett: "b", valg: [["b", "Blot"], ["d", "Dåp"], ["t", "Ting"]],
+    hinter: { d: "Det er broren din som er døpt.", t: "På tinget laget de lover og løste saker." }, hint: "Tenk en gang til.", ros: "<b>Blot</b> var å ofre til gudene. For folk den gangen var religion mest noe man <b>gjorde</b> sammen, ikke noe man trodde for seg selv." },
+  { type: "prove", h: "Hvem kunne sagt dette?", p: "Bestemor eller broren din?", linjer: [
+    { t: "«Vi har mange guder. Tor passer på oss.»", rett: "n", valg: TRO, hint: "Hvor mange guder har kristendommen?" },
+    { t: "«Det finnes bare én Gud.»", rett: "k", valg: TRO, hint: "Hvem er nettopp døpt?" },
+    { t: "«Vi møtes ved den hellige lunden, slik vi alltid har gjort.»", rett: "n", valg: TRO, hint: "Hvor holdt folk ofte til før det fantes kirker?" },
+    { t: "«Hvert menneske er skapt i Guds bilde.»", rett: "k", valg: TRO, hint: "Hvilken tro har én Gud som skapte alle?" }], ros: "To helt ulike måter å se verden på, rundt det samme bordet." },
+  { type: "rekke", h: "Slik ble Norge kristnet", p: "Trykk på kortene i riktig rekkefølge.", hint: "Tenk: møte, lov, slag, kirke.", ledd: ["Vikinger møter kristne når de handler og reiser på tokt", "Kongen og biskopen lager kristne lover på Moster", "Olav Haraldsson dør på Stiklestad i 1030", "Folk begynner å bygge en stor kirke over graven til Olav"], ros: "Først kom <b>møtene</b>, så kom <b>makten</b>. Kongene brukte både lover og tvang." },
+  { type: "sp", fra: "Moster, 1020-årene", t: "Fra nå av gjelder kristne lover i hele landet.", sp: "Hvem står bak?", rett: "k", valg: [["k", "Kongen og biskopen"], ["f", "Folket, etter en avstemning"], ["p", "Bestemødrene"]],
+    hint: "Hvem hadde makt og hvem hadde kunnskap om den nye troen?", ros: "Kong Olav og biskop Grimkjell laget en <b>kristenrett</b>: lover for kirken og for hvordan folk skulle leve." },
+  { type: "prove", h: "Før eller etter?", p: "Når gjaldt dette: før eller etter kristningen?", linjer: [
+    { t: "Et nyfødt barn kan settes ut for å dø.", rett: "f", valg: TID, hint: "Hva sier den nye troen om hvert menneske?" },
+    { t: "De døde skal ligge i vigslet jord ved kirken.", rett: "e", valg: TID, hint: "Når fikk Norge kirkegårder?" },
+    { t: "Den døde får med seg tingene sine i graven på gården.", rett: "f", valg: TID, hint: "Tenk på funn fra vikinggraver." }], ros: "Lovene endret både starten og slutten på livet." },
+  { type: "sp", t: "Nå skal ingen nyfødte settes ut for å dø.", sp: "Hvilken tanke ligger bak den nye loven?", rett: "g", valg: [["g", "Hvert menneske er skapt i Guds bilde"], ["m", "Kongen trengte flere soldater"], ["t", "Tor ville det"]],
+    hint: "Hva sa broren din ved middagsbordet?", ros: "Tror man at hvert barn er skapt i Guds bilde, må loven verne det. <b>Et nytt syn på mennesket ga nye lover.</b>" },
+  { type: "sp", h: "Det gamle ble med", t: "Mandag, tirsdag, onsdag, torsdag …", sp: "Hvem er torsdag oppkalt etter?", rett: "t", valg: [["t", "Tor"], ["o", "Olav"], ["p", "Paven"]],
+    hint: "Si dagen sakte.", ros: "Torsdag er dagen til Tor, og ordet <b>jul</b> er også eldre enn kristendommen i Norge. Ny tro visker ikke ut alt det gamle." },
+  { type: "velg", husk: "dom", h: "Hva mener du?", kort: { t: "Kongene brukte tvang. Men de nye lovene vernet også barn." }, p: "Var kristningen bra for folk i Norge?", valg: [["j", "Mest bra"], ["n", "Mest dårlig"], ["b", "Både og"]],
+    etter: { j: "Hva ville du sagt til en som ble tvunget til å gi opp gudene sine?", n: "Hva ville du sagt til en mor som fikk beholde barnet sitt?", b: "Da må du kunne si hva som var bra, hva som var dårlig, og for hvem." } },
+  { type: "forklar", svar: [
+    { t: "Norge ble kristent i 1030 da Olav døde på Stiklestad. Etter det trodde alle på Gud.", hint: "Det tok et par hundre år. Og hvordan endret synet på livet seg?" },
+    { t: "Før hadde folk mange guder, blot og ære. Etterpå trodde de på én Gud og gikk i kirken.", hint: "Dette er om troen. Men hva skjedde med lovene og synet på mennesket?" },
+    { t: "Før hadde folk mange guder og blotet sammen. Kristendommen kom gjennom møter med Europa og gjennom lover og tvang fra kongene. Kristne mente at hvert menneske var skapt i Guds bilde, så nyfødte skulle ikke lenger settes ut. Noe gammelt levde videre, som navnet torsdag.", rett: true, ros: "Du viser <b>før</b>, <b>hvordan</b> det skjedde, og <b>hva som endret seg</b> i synet på mennesket." }] },
+  { type: "snakk", h: "Middagen fortsetter", verktoy: [["En er bestemor", "og sier hva familien mister."], ["En er broren", "og sier hva familien får."]], p: "Hva kunne de to blitt enige om?" },
+  { type: "slutt", laert: [
+    ["Norrøn tro", "Mange guder, og skikker man gjorde sammen, som blot.", () => "Bestemor som ofret for kornet."],
+    ["Kristningen", "Tok et par hundre år. Først møter og handel, så lover og tvang.", (s) => ({ b: "Du ville følge bestemor.", d: "Du ville følge broren din.", t: "Du ville følge begge." }[s.bord] ?? "Middagsbordet for tusen år siden.")],
+    ["Kristenretten", "Kristne lover for hele landet.", () => "Kongen og biskopen på Moster."],
+    ["Nytt syn på mennesket", "Hvert menneske er skapt i Guds bilde. Nyfødte skulle vernes.", () => "Før eller etter?"],
+    ["Det gamle ble med", "Ord, stil og skikker levde videre.", () => "Dragene på kirken og dagen til Tor."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si to ting som endret seg, og én ting som levde videre.", ja: "Test deg selv: Forklar hvorfor et nytt syn på Gud ga nye lover for barn." },
+    kilder: [["Læreboka", "Unibok 8, kapittel 1, s. 12–14"], ["Norrøn religion", "Store norske leksikon", "https://snl.no/norr%C3%B8n_religion"], ["Kristendommens historie i Norge", "Store norske leksikon", "https://snl.no/Kristendommens_historie_i_Norge"], ["Mostertinget", "Store norske leksikon", "https://snl.no/Mostertinget"], ["Middagsbordet og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

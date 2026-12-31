@@ -2,10 +2,12 @@
 layout: base.njk
 permalink: index.html
 ---
-{% from "biter.njk" import emne, knapp, kort, pil %}
-<h1 class="liten">{{ side.tittel }}</h1>
-<h2 class="tett"><a class="videre" href="apper.html">Apper {{ pil() }}</a></h2>
-<ul class="rader">{% for t in collections.emner %}{{ emne(t, collections.apper, "", side.fag) }}{% endfor %}{% for a in collections.andreApper | forste(10) %}{{ knapp(a, "", side.fag) }}{% endfor %}</ul>
-<section class="hylle"><h2><a href="artikler.html">Artikler {{ pil() }}</a></h2>
-<ul class="bla">{% for a in collections.hylla | forste(10) %}{% if not a.data.erTema %}{{ kort(a, "", side.fag) }}{% endif %}{% endfor %}</ul></section>
+{% from "biter.njk" import fagkort, knapp, kort, pil %}
+<h1 class="skjult">Hjem</h1>
+<h2><a class="videre" href="fag.html">Fag {{ pil() }}</a></h2>
+{{ fagkort(collections, "", side.fag, true) }}
+<h2 class="neste"><a class="videre" href="apper.html">Nyeste apper {{ pil() }}</a></h2>
+<ul class="rader">{% for a in collections.nyesteApper | forste(4) %}{{ knapp(a, "", side.fag) }}{% endfor %}</ul>
+<section class="hylle"><h2><a href="artikler.html">Nyeste artikler {{ pil() }}</a></h2>
+<ul class="bla">{% for a in collections.nyesteArtikler | forste(4) %}{{ kort(a, "", side.fag) }}{% endfor %}</ul></section>
 {% if side.eksempel %}<p class="dus">Noen av appene og artiklene er foreløpig bare eksempler.</p>{% endif %}

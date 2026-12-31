@@ -3,6 +3,7 @@ title: Akkordvinduet
 fag: Musikk
 ikon: lupe
 rekke: 14
+date: 2026-12-30T19:20:54Z
 ingress: Sett fingre hvor du vil på gitarhalsen, og se hva akkorden heter med én gang.
 lenke: ../programmer/akkordvinduet/index.html
 knapp: Åpne vinduet

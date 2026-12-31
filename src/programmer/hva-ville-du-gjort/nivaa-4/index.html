@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Hva ville du gjort? Nivå 4: Dydsetikk: hvem vil jeg bli?</title>
+<meta name="description" content="Et spill om filosofi og etikk. Nivå 4: Dydsetikk: hvem vil jeg bli?">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 4: Dydsetikk: hvem vil jeg bli?</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Broen din"></svg></footer>
+<template data-tegning="vaner"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const DYD = [["j", "En dyd"], ["n", "Ikke en dyd"]];
+const MENGDE = [["l", "For lite"], ["p", "Passe"], ["m", "For mye"]];
+const SS = [["s", "Styrke"], ["v", "Svakhet"]];
+
+lagSpill({ nokkel: "gjort4", bilde: "bro", mal: "Jeg kan forklare hva dydsetikk er, og bruke den på en situasjon.", lop: [
+  { type: "velg", husk: "keeper", h: "Du er ny keeper", kort: { t: "Kampen er om fire uker. Du har aldri stått i mål." }, p: "Hva gjør du mest av?", valg: [["o", "Øver hver dag"], ["l", "Leser om keepere"], ["v", "Ser på kamper"]],
+    etter: { o: "Du kommer til å slippe inn mange. Det er slik man lærer.", l: "Nyttig, men hva skjer når den første ballen kommer?", v: "Nyttig, men hva skjer når den første ballen kommer?" } },
+  { type: "tekst", h: "Kan man øve på å bli god?", p: ["Ikke god i fotball, men et godt menneske. En gresk filosof mente at det er akkurat på samme måte.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva dydsetikk er, og bruke den på en situasjon."], knapp: "Hvem var han?" },
+  { type: "rekke", h: "Tre berømte grekere", p: "Hvem var lærer for hvem? Begynn med den eldste.", hint: "Han som spurte på torget, var først. Aristoteles var elev av Platon.", ledd: ["Sokrates", "Platon", "Aristoteles"], ros: "Det var <b>Aristoteles</b> som mente at vi blir gode mennesker ved å øve." },
+  { type: "sp", t: "Aristoteles mente også at kvinner og slaver sto lavere enn frie menn.", sp: "Hva gjør vi med det?", rett: "s", valg: [["s", "Lærer av ham, men sier at dette var galt"], ["k", "Kaster alt han skrev"], ["g", "Godtar det, for han var klok"]],
+    hint: "Kan noen ha rett i én ting og ta feil i en annen?", ros: "Også store tenkere kan ta feil. Derfor må du alltid <b>tenke selv</b>." },
+  { type: "prove", h: "Hva er en dyd?", p: "En dyd er en god egenskap du kan øve opp. Hva er en dyd?", linjer: [
+    { t: "Raushet", rett: "j", valg: DYD, hint: "Kan du øve på å dele?" },
+    { t: "Å være høy", rett: "n", valg: DYD, hint: "Kan du øve på det?" },
+    { t: "Mot", rett: "j", valg: DYD, hint: "Kan du øve på å tørre?" },
+    { t: "Å ha rike foreldre", rett: "n", valg: DYD, hint: "Sier det noe om karakteren din?" }], ros: "Andre dyder er <b>rettferdighet</b> og <b>måtehold</b>. Vi er ikke født med dem, men vi er født med evnen til å lære dem." },
+  { type: "finn", h: "En vane vokser", p: "Hvilken plante ligner mest på noe du har øvd på i mange år?", bilde: "vaner", ros: "En dyd er ikke én god handling, men en <b>vane</b>. Den begynner som en spire.", steder: [
+    ["Det største treet", 700, 185, 110, true, "Ja, det med dypest røtter!"],
+    ["Spiren", 150, 300, 58, false, "Slik er det første gang du prøver. Se etter noe som har vokst lenge."],
+    ["Det minste treet", 300, 275, 50, false, "Godt i gang, men det har ikke vokst lengst."],
+    ["Det mellomste treet", 470, 235, 78, false, "Nesten! Ett har vokst enda lenger."],
+    ["Ugla", 580, 310, 40, false, "Ugla er en fugl."]] },
+  { type: "velg", husk: "kantina", h: "I kantina", kort: { t: "En i klassen spiser alene, i dag også." }, p: "Hva ville et godt menneske gjort? Og hva gjør du?", valg: [["s", "Setter meg der"], ["i", "Roper: «Kom og sitt med oss!»"], ["g", "Går forbi, for det er litt flaut"]],
+    etter: { s: "Første gang er det litt rart. Det er spiren.", i: "Fint. Passet det for den andre å bli ropt på, eller kunne du gått bort?", g: "Ærlig svart. Å øve begynner med å legge merke til det. Hva kunne du gjort i morgen?" } },
+  { type: "sp", t: "Første gang måtte du tenke deg om. Tiende gang satte du deg bare ned.", sp: "Hva har skjedd?", rett: "v", valg: [["v", "Vennligheten er blitt en vane"], ["r", "Du følger en regel på veggen"], ["h", "Du har sluttet å bry deg"]],
+    hint: "Tenk på keeperen etter fire uker.", ros: "Da er det blitt en del av <b>hvem du er</b>. Gode <b>forbilder</b> gjør det lettere å øve." },
+  { type: "skala", rett: 2, h: "Den gylne middelvei", kort: { t: "Noen plager vennen din i gangen." }, p: "Finn det modige punktet mellom feig og dumdristig.", fra: "Feig", til: "Dumdristig", trinn: ["Du snur og går en annen vei. Det er trygt for deg, men hva med vennen din?", "Du sier det til noen neste uke. Det er noe, men vennen din trenger hjelp nå.", "Du sier rolig «stopp», tar med deg vennen din og henter en voksen. Det er <b>mot</b>: ikke for lite og ikke for mye. Aristoteles kalte det <b>den gylne middelvei</b>.", "Du roper og dytter. Nå er det to som krangler.", "Du går løs på hele gjengen. Nå er både du og vennen din i fare."] },
+  { type: "prove", h: "Middelvei for raushet", p: "Hvor mye er passe?", linjer: [
+    { t: "Du gir bort hele matpakka og er sulten hele dagen, hver dag.", rett: "m", valg: MENGDE, hint: "Hva skjer med deg?" },
+    { t: "Du deler når noen har glemt maten sin.", rett: "p", valg: MENGDE, hint: "Får begge det bra?" },
+    { t: "Du skjuler kjeksen så ingen skal spørre.", rett: "l", valg: MENGDE, hint: "Hva får de andre?" }], ros: "Midten er ikke lik for alle. Det krever <b>klokskap</b> og trening å finne den." },
+  { type: "prove", h: "Styrke eller svakhet?", p: "Ingen teori er perfekt. Hva er dette ved dydsetikken?", linjer: [
+    { t: "Den ser hele mennesket, ikke bare én handling.", rett: "s", valg: SS, hint: "Er det fint å bli sett som et helt menneske?" },
+    { t: "To gode mennesker kan være uenige, og ingen regelbok gir svaret.", rett: "v", valg: SS, hint: "Hva gjør du når du må vite svaret nå?" },
+    { t: "Alle kan bli bedre med øvelse.", rett: "s", valg: SS, hint: "Gir det håp eller problemer?" }], ros: "Dydsetikken spør: <b>Hvem vil jeg bli?</b>" },
+  { type: "forklar", svar: [
+    { t: "Dydsetikk er å være snill og følge reglene.", hint: "Handler det om regler? Hvordan blir man god?" },
+    { t: "Dydsetikk handler om gode egenskaper som mot og raushet. Vi øver dem opp til de blir vaner.", hint: "Godt forklart. Men målet sier også «bruke den på en situasjon»." },
+    { t: "Dydsetikk handler om hvem jeg vil bli. Dyder som mot er vaner vi øver opp, og de ligger midt mellom ytterpunkter. Hvis noen blir plaget, er det feigt å gå og dumdristig å slåss. Et modig menneske sier stopp og henter hjelp.", rett: true, ros: "Du <b>forklarer</b> teorien og <b>bruker</b> den." }] },
+  { type: "snakk", h: "Et forbilde", verktoy: [["Tenk på en du ser opp til", "fra en bok, en film, et lag eller familien."], ["Si", "hvilken dyd personen har, og hvor du ser den."]], p: "Hvilken dyd vil du øve på denne uka? Hva er det første lille steget?" },
+  { type: "slutt", laert: [
+    ["Dydsetikk", "Spør: Hvem vil jeg bli? Kommer fra blant andre Aristoteles.", (s) => ({ o: "Du ville øve hver dag som keeper.", l: "Du ville lese om keepere.", v: "Du ville se på kamper." }[s.keeper] ?? "Keeperen som øvde.")],
+    ["Dyd", "En god egenskap, som mot, raushet eller rettferdighet.", () => "Raushet, men ikke det å være høy."],
+    ["Vane", "Dyder øves opp til de blir en del av deg.", (s) => ({ s: "Du satte deg hos en som spiste alene.", i: "Du ropte på en som spiste alene.", g: "Du gikk forbi en som spiste alene, og kan øve i morgen." }[s.kantina] ?? "Treet med dype røtter.")],
+    ["Den gylne middelvei", "Balansen mellom for lite og for mye.", () => "Mellom feig og dumdristig."],
+    ["Styrke og svakhet", "Ser hele mennesket, men gir ikke alltid et klart svar.", () => "To gode mennesker som er uenige."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar den gylne middelvei med mot som eksempel.", ja: "Test deg selv: Finn for lite, passe og for mye av ærlighet." },
+    kilder: [["Læreboka", "Unibok 8, kapittel 3, s. 124–128"], ["Dydsetikk", "Store norske leksikon", "https://snl.no/dydsetikk"], ["Dyd", "Store norske leksikon", "https://snl.no/dyd"], ["Aristoteles", "Store norske leksikon", "https://snl.no/Aristoteles"], ["Platon", "Store norske leksikon", "https://snl.no/Platon"], ["Situasjonene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>På jakt etter svar – nivå 3: Guder, vesener og sjelen</title>
+<meta name="description" content="Et spill om nyreligiøsitet og livssyn. Nivå 3: Guder, vesener og sjelen.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 3: Guder, vesener og sjelen</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Treet ditt"></svg></footer>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const HVOR = [["over", "Over verden"], ["i", "I verden"]];
+const VESEN = [["engel", "Engel"], ["and", "Ånd etter en død"], ["natur", "Naturånd"]];
+const HVEM = [["h", "Hindu"], ["n", "Nyreligiøs"], ["k", "Kristen"]];
+
+lagSpill({ nokkel: "nyrel3", bilde: "tre", mal: "Jeg kan beskrive gudsbilder og åndelige vesener i nyreligiøsiteten, og forklare hvordan sjelevandring og karma forstås på ulike måter.", lop: [
+  { type: "velg", husk: "konge", kort: { fra: "En gjest på festen", t: "Du var nok en konge i et tidligere liv!" }, p: "Hva svarer du?", valg: [["kult", "Kult!"], ["tull", "Det tror jeg ikke på"], ["hva", "Hva mener du?"]] },
+  { type: "tekst", h: "Ett liv eller mange?", p: (s) => [{ kult: "Det høres jo fint ut. Men ikke alle synes det er en gave å bli født igjen.", tull: "Det er mange enige med deg i. Og mange er uenige.", hva: "Godt spurt. Svaret kommer an på hvem du spør." }[s.konge], "<b>Målet på dette nivået:</b> Du skal kunne beskrive gudsbilder og åndelige vesener i nyreligiøsiteten, og forklare hvordan sjelevandring og karma forstås på ulike måter."], knapp: "Begynn med gudene" },
+  { type: "prove", h: "Hvor er det guddommelige?", p: "Er det over verden, eller i verden?", linjer: [
+    { t: "«Gud har skapt alt og står over alt.»", rett: "over", valg: HVOR, hint: "Den som har laget noe, er ikke det samme som det." },
+    { t: "«Skogen er hellig. Der møter jeg gudinnen.»", rett: "i", valg: HVOR, hint: "Hvor møter hen gudinnen?" },
+    { t: "«Det guddommelige bor i meg.»", rett: "i", valg: HVOR, hint: "Er du en del av verden?" }],
+    ros: "I kristendom, islam og jødedom er Gud skaperen, som står over verden. Mange kjenner likevel at Gud er nær. I nyreligiøsiteten er det guddommelige ofte <b>i</b> verden." },
+  { type: "sp", fra: "1970-tallet", t: "Hvorfor er Gud alltid en «han»?", sp: "Hvilken bevegelse vokste fram av dette spørsmålet?", rett: "g", valg: [["g", "Gudinnebevegelsen"], ["t", "Teosofien"], ["d", "Darwinismen"]],
+    hint: "Hva er det motsatte av en mannlig gud?", ros: "<b>Gudinnebevegelsen</b> kom samtidig med kvinnekampen. Mange i den dyrker Moder Jord." },
+  { type: "sp", t: "«Jeg må finne …»", sp: "Hvilket ord hører du oftest i nyreligiøse miljøer?", rett: "b", valg: [["b", "Balanse"], ["s", "Synd"], ["d", "Dom"]],
+    hint: "Hvis det guddommelige er i deg, er det da en dommer du trenger?", ros: "Synd og dom hører til der Gud er dommer. I nyreligiøsiteten er ordene heller <b>balanse, vekst og energi</b>." },
+  { type: "prove", h: "Hvem er på besøk?", p: "Mange tror på vesener uten kropp. Hvem beskrives her?", linjer: [
+    { t: "«Hun kommer med bud fra Gud og passer på meg.»", rett: "engel", valg: VESEN, hint: "Ordet betyr sendebud." },
+    { t: "«Mediet sa at bestefar er stolt av meg.»", rett: "and", valg: VESEN, hint: "Bestefar lever ikke lenger." },
+    { t: "«Hun hører til i fossen.»", rett: "natur", valg: VESEN, hint: "Hvor holder hun til?" }],
+    ros: "I nyreligiøsiteten er engler ofte <b>personlige hjelpere</b>." },
+  { type: "sp", t: "Engler, ånder og vesener i fossen er svært gamle.", sp: "Hva er da nytt i nyreligiøsiteten?", rett: "v", valg: [["v", "Folk velger fritt mellom dem"], ["o", "Noen fant dem opp i fjor"], ["b", "De er bevist"]],
+    hint: "Tenk på en som tror på både engler og naturånder.", ros: "Nå blander folk <b>på tvers av religioner</b>." },
+  { type: "sp", h: "Første svar", fra: "En hindu forteller", t: "Sjelen min har levd mange liv, og livene går i ring.", sp: "Hva håper hen på til slutt?", rett: "ut", valg: [["ut", "Å slippe ut av ringen"], ["flest", "Å få flest mulig liv"], ["konge", "Å bli konge"]],
+    hint: "Hvert liv har også sykdom og sorg. Hva blir da drømmen?", ros: "Målet er å bli <b>fri</b>. Å bli født igjen er altså ikke premien." },
+  { type: "sp", h: "Andre svar", fra: "En i et New Age-miljø forteller", t: "Jeg har levd før, og jeg skal leve igjen.", sp: "Hvorfor gleder hen seg over det?", rett: "ny", valg: [["ny", "Hvert liv er en ny sjanse til å vokse"], ["straff", "Det er en straff"], ["ut", "Da slipper hen ut av ringen"]],
+    hint: "Hva er det viktigste i New Age? Tenk på utvikling.", ros: "Den samme tanken, men med et <b>nytt innhold</b>. Her er det fint å bli født igjen. Ikke alle nyreligiøse tror på dette." },
+  { type: "sp", h: "Tredje svar", fra: "En kristen forteller", t: "Jeg har ett liv her på jorda.", sp: "Hva håper hen på etter døden?", rett: "evig", valg: [["evig", "Evig liv hos Gud"], ["ny", "Et nytt liv på jorda"], ["natur", "Å bli en naturånd"]],
+    hint: "Hva handler påsken om?", ros: "I kristendommen er det en <b>gave fra Gud</b>, ikke noe du må fortjene." },
+  { type: "prove", h: "Nå må du klare deg selv", p: "Hvem kunne ha sagt dette?", linjer: [
+    { t: "«Jeg vil bli fri fra ringen.»", rett: "h", valg: HVEM, hint: "For hvem er målet å slippe ut?" },
+    { t: "«I neste liv skal jeg lære tålmodighet. Jeg gleder meg!»", rett: "n", valg: HVEM, hint: "For hvem er et nytt liv en ny sjanse?" },
+    { t: "«Jeg får ett liv, og så håper jeg på himmelen.»", rett: "k", valg: HVEM, hint: "Hvem har bare ett liv på jorda?" }],
+    ros: "<b>Tre svar på det samme spørsmålet.</b>" },
+  { type: "sp", fra: "Melding i klassechatten", t: "Han lo av meg, og så gikk han på trynet. Karma!", sp: "Hva mener folk med karma når de sier det slik?", rett: "f", valg: [["f", "At han fikk som fortjent"], ["l", "At han var uheldig i et tidligere liv"], ["g", "At Gud tilga ham"]],
+    hint: "Hva gjorde han rett før han falt?", ros: "I hverdagen er karma en slags rask rettferdighet. I hinduismen og buddhismen betyr <b>karma</b> handling: Det du gjør, får følger, i dette livet eller i det neste." },
+  { type: "velg", husk: "karma", kort: { t: "Alt som skjer deg, har du selv skyld i fra før." }, p: "Er det en trøst eller en byrde?", valg: [["trost", "En trøst"], ["byrde", "En byrde"], ["begge", "Begge deler"]],
+    etter: { trost: "Det kan gi mening at det gode lønner seg. Men hva sier du til en som er født syk?", byrde: "Ja, den som er syk, kan få skylda selv. Samtidig kan det gi håp at gode handlinger teller.", begge: "Den samme tanken kan gi håp til én og skam til en annen." } },
+  { type: "forklar", svar: [
+    { t: "Nyreligiøse tror på engler og ånder. De tror at man blir født på nytt, og at karma straffer dem som er slemme.", hint: "Tror alle nyreligiøse det? Og hva med de ulike måtene å forstå sjelevandring på?" },
+    { t: "Sjelevandring betyr at sjelen blir født på nytt i en ny kropp. Karma betyr at det du gjør, får følger.", hint: "Begrepene er riktig forklart. Men læringsmålet spør om ulike måter å forstå dem på, og om gudsbilder." },
+    { t: "I nyreligiøsiteten er det guddommelige ofte i naturen eller i deg selv, og mange tror på engler og ånder. I hinduismen er målet å slippe ut av ringen av liv. Mange nyreligiøse ser heller hvert liv som en ny sjanse. Karma betyr at handlinger får følger, men i hverdagen betyr det ofte bare at noen får som fortjent.", rett: true, ros: "Du har med <b>gudsbilder og vesener</b>, og du <b>sammenligner</b>. Legg merke til ordet «mange»." }] },
+  { type: "snakk", h: "Spør som en forsker", verktoy: [["Den ene", "velger ett av de tre svarene: hindu, New Age eller kristen."], ["Den andre", "spør: Hva betyr det for hvordan du lever i dag?"]], p: "Bytt roller, og velg et annet svar. Svar med respekt for dem som tror det." },
+  { type: "slutt", laert: [
+    ["Gudsbilder", "Det guddommelige kan være over verden eller i verden. Noen dyrker en gudinne.", () => "Skaperen, skogen og «det bor i meg»."],
+    ["Åndelige vesener", "Engler, ånder og naturånder er gamle. Det nye er at folk velger fritt.", () => "Hun i fossen og bestefar hos mediet."],
+    ["Sjelevandring", "Hinduismen: ut av ringen. New Age: en ny sjanse. Kristendommen: ett liv.", () => "Tre fortalte, og du fant ut hva de håpet på."],
+    ["Karma", "Handling som får følger, i dette livet eller i det neste.", (s) => ({ trost: "Du kalte det en trøst.", byrde: "Du kalte det en byrde.", begge: "Du kalte det både trøst og byrde." }[s.karma] ?? "Meldingen i klassechatten.")],
+    ["Mange, ikke alle", "Nyreligiøsiteten er ikke én lære. Skriv «mange tror».", () => "Ikke alle tror på flere liv."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Tegn en ring, en trapp og en rett vei. Hvem hører til hvor, og hvorfor?", ja: "Test deg selv: I buddhismen blir man også gjenfødt, men der finnes det ingen fast sjel. Hva er det da som går videre?" },
+    kilder: [["Reinkarnasjon", "Store norske leksikon", "https://snl.no/reinkarnasjon"],["Karma", "Store norske leksikon", "https://snl.no/karma"],["Gudinnebevegelsen", "Store norske leksikon", "https://snl.no/gudinnebevegelsen"], ["Menneskene og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

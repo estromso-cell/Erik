@@ -3,6 +3,7 @@ title: Short Stories
 fag: Engelsk
 ikon: bok
 rekke: 6
+date: 2026-12-30T18:56:07Z
 ingress: "18 korte noveller på engelsk av John Storm. Les selv, eller hør dem opplest."
 lenke: ../programmer/short-stories/index.html
 knapp: Åpne novellene

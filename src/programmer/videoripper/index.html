@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Videoripperen</title>
+<meta name="description" content="Hent lyden, et klipp eller et stillbilde ut av en video. Alt skjer på din egen maskin.">
+<link rel="stylesheet" href="../../stil.css">
+<link rel="stylesheet" href="../gitar.css">
+<link rel="stylesheet" href="videoripper.css">
+<script type="importmap">{"imports":{"mediabunny":"./mediabunny.js"}}</script>
+<script src="../../skjerm.js" defer></script>
+<script type="module" src="videoripper.js"></script>
+</head>
+<body>
+<div class="lys" aria-hidden="true"><i data-lys="Verktøykasse" class="paa"></i></div>
+<a class="hopp" href="#innhold">Hopp til innholdet</a>
+<header class="topp">
+<div class="faner"><h1 class="appnavn">Videoripperen</h1></div>
+<a class="nyest" href="../../apper/videoripper.html"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M12 24h76v52H12z"/><path d="M12 24h76v52H12zM28 24v52M72 24v52M12 41h16M12 59h16M72 41h16M72 59h16"/><path class="p" d="M44 40v20l16-10z"/></svg></span><span><small>Verktøykasse</small><b>Slik gjør du</b></span></a>
+</header>
+<nav class="dokk" aria-label="Snarveier"><time class="klokke" hidden></time>
+<!-- Faget og appene legges inn her når nettsiden bygges -->
+<a class="hjem" href="../../index.html" aria-label="Hjem" title="Hjem"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="3"/></svg></a></nav>
+<main id="innhold">
+<input class="skjult" id="fil" type="file" accept="video/*,.mkv,.mov,.m4v" aria-label="Velg en video">
+<section class="flate" id="velg">
+<svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M12 24h76v52H12z"/><path d="M12 24h76v52H12zM28 24v52M72 24v52M12 41h16M12 59h16M72 41h16M72 59h16"/><path class="p" d="M44 40v20l16-10z"/></svg>
+<h2>Dra en video hit</h2>
+<button class="btn hoved" id="finn">Velg en video</button>
+<p class="tips">Videoen blir på maskinen din og sendes ikke noe sted.</p>
+</section>
+<section class="flate" id="jobb" aria-label="Videoen" hidden>
+<div class="hode"><p id="navn"></p><button class="btn" id="ny">Velg en annen</button></div>
+<video id="film" controls playsinline preload="auto"></video>
+<p id="uten" hidden>Nettleseren kan ikke vise bildet i denne videoen.</p>
+<div id="linje"><div id="valgt"></div><div id="naa"></div>
+<input id="start" type="range" min="0" step="0.1" aria-label="Start"><input id="slutt" type="range" min="0" step="0.1" aria-label="Slutt"></div>
+<div id="tider"><button class="btn" id="startHer">Start her</button><p id="utdrag"></p><button class="btn" id="sluttHer">Slutt her</button></div>
+<div id="ut">
+<button class="btn hoved" id="lyd"><b>Lyden</b><small>MP3</small></button>
+<button class="btn hoved" id="klipp"><b>Klippet</b><small>MP4</small></button>
+<button class="btn hoved" id="bilde"><b>Bildet du ser nå</b><small>PNG</small></button>
+</div>
+<div id="arbeid" hidden><progress id="frem" max="1" value="0" aria-label="Fremdrift"></progress><button class="btn" id="avbryt">Avbryt</button></div>
+</section>
+<p id="melding" role="status"></p>
+</main>
+</body>
+</html>

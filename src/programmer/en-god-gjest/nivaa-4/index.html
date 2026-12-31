@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>En god gjest – nivå 4: Synagogen</title>
+<meta name="description" content="Et spill om hellige hus, steder og tekster. Nivå 4: Synagogen.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 4: Synagogen</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Glassvinduet ditt"></svg></footer>
+<template data-tegning="rom-synagoge"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const SYMBOL = [["m", "Menora"], ["d", "Davidsstjerne"], ["k", "Kippa"]];
+
+lagSpill({ nokkel: "gjest4", bilde: "vindu", mal: "Jeg kan beskrive en synagoge og forklare hvorfor Jerusalem og Vestmuren er viktige for jøder.", lop: [
+  { type: "finn", h: "Lyset som alltid brenner", p: "Ett lys i rommet skal aldri slukkes. Hvilket tror du det er?", bilde: "rom-synagoge", ros: "Det heter <b>ner tamid</b>, det evige lyset. Det minner om lysene som brant i tempelet i Jerusalem.", steder: [
+    ["Det hengende lyset", 450, 44, 34, true, "Ja, det som henger foran skapet!"],
+    ["Lysestaken", 700, 205, 88, false, "Den er også viktig, og du møter den snart. Men se høyere opp."],
+    ["Skapet", 450, 220, 84, false, "Skapet gjemmer noe viktig. Lyset henger like ved."],
+    ["Bordet", 210, 270, 84, false, "Det er ikke noe lys på bordet."],
+    ["Ugla", 842, 320, 32, false, "Ugla har gode øyne, men de lyser ikke."]] },
+  { type: "tekst", h: "Hva er i skapet?", p: ["Noen passer på at lyset aldri slukner. Da må det som ligger bak forhenget, være viktig.", "<b>Målet på dette nivået:</b> Du skal kunne beskrive en synagoge og forklare hvorfor Jerusalem og Vestmuren er viktige for jøder."], knapp: "Se bak forhenget" },
+  { type: "sp", t: "I skapet ligger ruller av pergament, som er dyrehud. Teksten er de fem Mosebøkene.", sp: "Hva kalles de?", rett: "t", valg: [["t", "Tora-rullene"], ["k", "Koranen"], ["e", "Evangeliene"]],
+    hinter: { k: "Koranen er den hellige boka i islam.", e: "Evangeliene er kristne tekster om Jesus." }, hint: "Tenk en gang til.", ros: "<b>Tora-rullene</b> er det helligste i synagogen. Skapet heter <b>aron ha-kodesh</b>." },
+  { type: "sp", h: "Hvem mangler?", t: "Det er ortodoks gudstjeneste. Åtte voksne menn har kommet, men de kan ikke begynne ennå.", sp: "Hvor mange må de vente på?", rett: "2", valg: [["2", "To til"], ["4", "Fire til"], ["12", "Tolv til"]],
+    hint: "De må være minst ti.", ros: "Minst ti må være til stede. Det kalles <b>minyan</b>. Synagoge betyr <b>samling</b>, og her holdes også kurs og andre møter." },
+  { type: "finn", h: "Nå skal det leses høyt", p: "Rullen er tatt ut av skapet. Hvor legges den når teksten skal leses?", bilde: "rom-synagoge", ros: "Det heter <b>bima</b>.", steder: [
+    ["Bordet med rullen", 210, 262, 92, true, "Ja, på lesebordet!"],
+    ["Skapet", 450, 220, 84, false, "Der ligger den når den ikke er i bruk."],
+    ["Lysestaken", 700, 205, 88, false, "Ild og pergament er en dårlig idé."],
+    ["Ugla", 842, 320, 32, false, "Vingene er for små."]] },
+  { type: "prove", h: "Tre symboler", p: "Hva er hva?", linjer: [
+    { t: "Sjuarmet lysestake som minner om den i tempelet", rett: "m", valg: SYMBOL, hint: "Den sto til høyre i rommet." },
+    { t: "Liten lue som noen jødiske menn bruker for å vise respekt for Gud", rett: "k", valg: SYMBOL, hint: "Hvilket av ordene er noe man kan ha på seg?" },
+    { t: "Stjerne med seks takker", rett: "d", valg: SYMBOL, hint: "Ordet røper det nesten." }], ros: "Legg merke til <b>«noen»</b>. Ikke alle jødiske menn bruker kippa." },
+  { type: "sp", h: "Tempelet i Jerusalem", t: "I oldtiden var ett stort tempel sentrum for jødisk tro. I år 70 ble det ødelagt.", sp: "Hvem ødela det?", rett: "r", valg: [["r", "Romerne"], ["v", "Vikingene"], ["g", "Egypterne"]],
+    hint: "Hvem styrte området rundt Middelhavet på den tiden?", ros: "Tempelet er ikke bygd opp igjen. Derfor er synagoger over hele verden ofte vendt mot <b>Jerusalem</b>." },
+  { type: "rekke", h: "Fra tempel til mur", p: "Trykk på kortene i riktig rekkefølge.", hint: "Først må det finnes noe som kan ødelegges.", ledd: ["Tempelet er sentrum for jødisk tro", "Romerne ødelegger tempelet i år 70", "En rest av støttemuren blir et sted for bønn"], ros: "Tempelet er borte, men en del av muren rundt plassen står fortsatt." },
+  { type: "sp", h: "Vestmuren", t: "Mellom de store steinene er det små papirlapper.", sp: "Hva står på dem?", rett: "b", valg: [["b", "Bønner"], ["h", "Hilsener til venner"], ["n", "Navnene på dem som bygde muren"]],
+    hint: "Hva kommer folk dit for å gjøre?", ros: "<b>Vestmuren</b> er det helligste stedet jøder kan be ved i dag, fordi den er en rest av muren rundt tempelplassen." },
+  { type: "sp", h: "Synagogene i Norge", t: "Det finnes synagoger i Oslo og i en by til. Den er verdens nordligste.", sp: "Hvilken by?", rett: "t", valg: [["t", "Trondheim"], ["b", "Bergen"], ["s", "Stavanger"]],
+    hint: "Hvilken av byene ligger lengst nord?", ros: "Jødene er en <b>nasjonal minoritet</b>. De har en lang historie i Norge." },
+  { type: "tekst", h: "Et alvorlig kapittel", p: ["Under andre verdenskrig ble jøder i Norge arrestert og sendt til nazistenes leirer. De fleste av dem ble drept.", "Fortsatt finnes det trusler mot jøder. Derfor kan synagogene ha vakter."], knapp: "Videre" },
+  { type: "velg", husk: "vakt", h: "Vakten ved døra", kort: { t: "Klassen skal på besøk i synagogen. En vakt sjekker sekkene. Noen i klassen klager på køen." }, p: "Hva sier du?", valg: [["f", "Jeg forklarer hvorfor vakten er der"], ["v", "Jeg venter rolig"], ["t", "Jeg sier at det er trist at det trengs"]],
+    etter: { f: "Når flere vet hvorfor, blir køen lettere å stå i.", v: "Det er også å være en god gjest. Hva ville du svart hvis noen spurte hvorfor?", t: "Det er mange enige i. Hva kan gjøre at det trengs mindre?" } },
+  { type: "forklar", svar: [
+    { t: "En synagoge er en jødisk kirke med en stjerne på.", hint: "Hva er inni? Og hva har Jerusalem med saken å gjøre?" },
+    { t: "I synagogen er det et skap med Tora-ruller, et evig lys og en bima der det leses høyt.", hint: "Du beskriver synagogen godt. Hva med Jerusalem og Vestmuren?" },
+    { t: "I synagogen ligger Tora-rullene i et skap med et evig lys foran, og de leses fra bimaen. Tempelet sto i Jerusalem til romerne ødela det i år 70. Vestmuren er en rest av muren rundt tempelplassen, og derfor er den det helligste stedet å be.", rett: true, ros: "Du <b>beskriver</b> rommet og <b>forklarer hvorfor</b> Jerusalem og Vestmuren er viktige." }] },
+  { type: "snakk", h: "Det som er igjen", verktoy: [["Tenk på noe", "som er borte, men som folk fortsatt husker ved hjelp av en ting eller et sted."], ["Fortell", "hva som er igjen, og hva det minner om."]], p: "Hvorfor kan en rest bety like mye som noe helt?" },
+  { type: "slutt", laert: [
+    ["Tora-rullene", "De fem Mosebøkene på pergament. Det helligste i synagogen.", () => "Det bak forhenget."],
+    ["Ner tamid", "Lyset som alltid brenner foran skapet.", () => "Det første du lette etter."],
+    ["Bima og minyan", "Lesebordet, og de ti som må være til stede i en ortodoks gudstjeneste.", () => "Åtte hadde kommet, og to manglet."],
+    ["Jerusalem", "Der sto tempelet som romerne ødela i år 70.", () => "Fra tempel til mur."],
+    ["Vestmuren", "Rest av støttemuren rundt tempelplassen. Det helligste stedet jøder kan be ved i dag.", () => "Lappene mellom steinene."],
+    ["Synagogene i Norge", "I Oslo og Trondheim. Jødene er en nasjonal minoritet med en lang og alvorlig historie.", (s) => ({ f: "Du forklarte hvorfor vakten sto ved døra.", v: "Du ventet rolig ved vakten.", t: "Du sa at det er trist at det trengs en vakt." }[s.vakt] ?? "Vakten ved døra.")]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si tre ting du finner i en synagoge, og hva de betyr.", ja: "Test deg selv: Forklar sammenhengen mellom det evige lyset og Vestmuren." },
+    kilder: [["Læreboka", "Unibok 8, kapittel 2, s. 60–66"], ["Synagoge", "Store norske leksikon", "https://snl.no/synagoge"], ["Vestmuren", "Store norske leksikon", "https://snl.no/Vestmuren"], ["Toraen", "Store norske leksikon", "https://snl.no/Toraen"], ["Davidsstjerne", "Store norske leksikon", "https://snl.no/davidsstjerne"], ["Klassebesøket", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

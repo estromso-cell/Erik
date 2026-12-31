@@ -3,6 +3,7 @@ title: Akkordkart
 fag: Musikk
 ikon: tabell
 rekke: 13
+date: 2026-12-30T19:20:54Z
 ingress: Se hvilke akkorder som hører sammen i alle tonearter, og lag din egen akkordrekke.
 lenke: ../programmer/akkordkart/index.html
 knapp: Åpne kartet

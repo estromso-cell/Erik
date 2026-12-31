@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Spor overalt – nivå 1: Et tegn du kjenner igjen</title>
+<meta name="description" content="Et spill om kristendom og kulturarv. Nivå 1: Et tegn du kjenner igjen.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 1: Et tegn du kjenner igjen</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Stavkirken din"></svg></footer>
+<template data-tegning="kors"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const HVA = [["s", "Symbol"], ["t", "Bare en ting"]];
+const KORS = [["t", "Tomt kors"], ["k", "Krusifiks"]];
+const HVORFOR = [["tro", "Tro"], ["pynt", "Pynt"], ["arv", "Arv"]];
+
+lagSpill({ nokkel: "spor1", bilde: "kirke", mal: "Jeg kan forklare hva et symbol er, og hva korset betyr for kristne.", lop: [
+  { type: "finn", h: "Let i bildet", p: "Det samme tegnet gjemmer seg flere steder. Trykk på alle korsene du finner.", bilde: "kors", ros: "Tre kors på ett bilde. De fleste går forbi dem hver dag uten å tenke på det.", steder: [
+    ["Flagget", 213, 168, 62, true, "Ja, det norske flagget har et kors."],
+    ["Det gule tegnet", 440, 235, 92, true, "Ja, den var stor."],
+    ["Toppen av tårnet", 648, 90, 30, true, "Ja, helt øverst på kirken."],
+    ["Ugla", 320, 300, 44, false, "Ugla hjelper deg å lete, men hun er ikke et kors."],
+    ["Vinduene", 734, 297, 46, false, "Vinduene er fine, men de har ikke kors."]] },
+  { type: "tekst", h: "Du er på sporet", p: ["Slik er spillet: Du leter, velger og får forklaringen etterpå. For hvert steg bygges det en ny del på stavkirken nederst.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva et symbol er, og hva korset betyr for kristne."], knapp: "Neste spor" },
+  { type: "sp", fra: "Melding fra en venn", t: "Bare et rødt hjerte. Ingen ord.", sp: "Hva har du fått?", rett: "g", valg: [["g", "En beskjed om at noen er glad i deg"], ["o", "Et bilde av et organ"], ["i", "Ingenting"]],
+    hint: "Hva mente vennen din med det?", ros: "Et <b>symbol</b> er et tegn som står for noe mer enn seg selv. Hjertet er bare en rød figur, men alle skjønner hva det betyr." },
+  { type: "prove", h: "Symbol eller bare en ting?", p: "Står det for noe mer enn seg selv?", linjer: [
+    { t: "Et flagg på halv stang", rett: "s", valg: HVA, hint: "Hva har skjedd når flagget henger slik?" },
+    { t: "En skrutrekker i skuffen", rett: "t", valg: HVA, hint: "Forteller den deg noe annet enn at den kan skru?" },
+    { t: "En gullring på fingeren til et ektepar", rett: "s", valg: HVA, hint: "Hvorfor går de med akkurat den ringen?" }], ros: "Flagget sier at noen er døde. Ringen sier at to hører sammen. Nå til korset." },
+  { type: "sp", h: "Et mørkt tegn", fra: "Romerriket for 2000 år siden", t: "Utenfor byen står det et kors av tre.", sp: "Hva ble det brukt til?", rett: "h", valg: [["h", "Å henrette mennesker"], ["v", "Å vise vei til kirken"], ["p", "Å pynte til fest"]],
+    hint: "Det fantes ingen kirker ennå. Hvordan døde Jesus?", ros: "Korset var et redskap for <b>henrettelse</b>. Jesus ble drept på et kors." },
+  { type: "sp", t: "Et redskap for å drepe ble det viktigste tegnet i kristendommen.", sp: "Hvorfor valgte kristne akkurat dette?", rett: "o", valg: [["o", "De tror at Jesus sto opp fra de døde"], ["s", "De ville skremme andre"], ["e", "Det var enkelt å tegne"]],
+    hint: "Hva tror kristne skjedde etter korsfestelsen?", ros: "For kristne minner korset om at Jesus døde og sto opp igjen. Tegnet på død ble et tegn på <b>håp</b> og tilgivelse." },
+  { type: "prove", h: "To slags kors", p: "Et <b>krusifiks</b> er et kors der du ser Jesus.", linjer: [
+    { t: "Det minner mest om lidelsen.", rett: "k", valg: KORS, hint: "På hvilket kors ser du at Jesus har det vondt?" },
+    { t: "Det minner mest om at Jesus sto opp.", rett: "t", valg: KORS, hint: "Hvorfor er det ingen på korset?" }], ros: "Samme tegn, men de løfter fram hver sin del av fortellingen." },
+  { type: "sp", h: "Kongen som flyttet ut", t: "En konge vil forstå folket sitt. Han flytter ut av slottet, arbeider, fryser og sulter sammen med dem.", sp: "Hva i kristen tro ligner på dette?", rett: "m", valg: [["m", "At Gud ble menneske i Jesus"], ["k", "At Jesus bodde i et slott"], ["b", "At Gud bor i kirken"]],
+    hint: "Hvem forlot noe stort for å leve som vanlige folk?", ros: "Det heter <b>inkarnasjon</b>. Bildet med kongen halter litt: Kristne tror ikke at Gud bare besøkte menneskene, men at han virkelig ble ett av dem." },
+  { type: "velg", husk: "kjede", h: "En ny i klassen", kort: { t: "Hen har et lite kors i et kjede rundt halsen." }, p: "Hva tenker du?", valg: [["k", "Hen er kristen"], ["p", "Det er pynt"], ["v", "Det vet jeg ikke"]],
+    etter: { k: "Kanskje. Men du kan ikke se det på kjedet. <b>Spør, ikke gjett.</b>", p: "Kanskje. Men for noen er det noe av det viktigste de har. <b>Spør, ikke gjett.</b>", v: "Nettopp. Vil du vite det, må du <b>spørre</b>." } },
+  { type: "prove", h: "Tre like kjeder", p: "Du spør tre stykker. Hva er korset for dem?", linjer: [
+    { t: "«Jeg holder i det når jeg ber.»", rett: "tro", valg: HVORFOR, hint: "Hva gjør hen med korset?" },
+    { t: "«Det passer så godt til øredobbene.»", rett: "pynt", valg: HVORFOR, hint: "Er det noe her om tro eller familie?" },
+    { t: "«Oldemor fikk det da hun ble konfirmert.»", rett: "arv", valg: HVORFOR, hint: "Hvor kommer korset fra?" }], ros: "<b>Samme kors, tre betydninger.</b> Og én person kan mene alle tre på en gang." },
+  { type: "forklar", svar: [
+    { t: "Et symbol er et tegn. Korset er symbolet til de kristne, og de som har det på seg, er kristne.", hint: "Hva med øredobbene og oldemor? Og hva betyr korset?" },
+    { t: "Et symbol er et tegn som står for noe mer enn seg selv, slik et hjerte kan bety kjærlighet.", hint: "Dette er riktig, men bare halve målet. Hva med korset?" },
+    { t: "Et symbol står for noe mer enn seg selv, slik et hjerte kan bety kjærlighet. For kristne minner korset om at Jesus døde og sto opp, så det betyr håp. For andre kan det samme korset være pynt eller arv.", rett: true, ros: "Du forklarer <b>symbolet</b> med et eksempel, sier hva korset betyr <b>for kristne</b>, og viser at det kan bety noe annet for andre." }] },
+  { type: "snakk", h: "Ett minutt", verktoy: [["Først", "leter dere etter kors i rommet: på ting, klær, bøker og bilder."], ["Så", "velger dere ett og finner ut om det er tro, pynt, arv eller noe helt annet."]], p: "Hvilket annet symbol betyr mye for deg?" },
+  { type: "slutt", laert: [
+    ["Symbol", "Et tegn som står for noe mer enn seg selv.", () => "Hjertet på mobilen og flagget på halv stang."],
+    ["Korset", "Minner kristne om at Jesus døde og sto opp. Det betyr håp og tilgivelse.", () => "Redskapet fra Romerriket som fikk ny mening."],
+    ["Krusifiks", "Et kors der du ser Jesus. Det minner om lidelsen.", () => "To slags kors."],
+    ["Inkarnasjon", "Troen på at Gud ble menneske i Jesus.", () => "Kongen som flyttet ut av slottet."],
+    ["Spør, ikke gjett", "Samme kors kan være tro, pynt eller arv.", (s) => ({ k: "Først trodde du at eleven var kristen.", p: "Først trodde du at det var pynt.", v: "Du så med en gang at du ikke kunne vite det." }[s.kjede] ?? "Tre like kjeder.")]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si hva et symbol er, og hvorfor et redskap for henrettelse ble et tegn på håp.", ja: "Test deg selv: Forklar inkarnasjon til en som aldri har hørt ordet." },
+    kilder: [["Læreboka", "Unibok 8, kapittel 1, s. 6–11"], ["Kors", "Store norske leksikon", "https://snl.no/kors"], ["Inkarnasjon", "Store norske leksikon", "https://snl.no/inkarnasjon"], ["Norges flagg", "Store norske leksikon", "https://snl.no/Norges_flagg"], ["Kongen, eleven og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

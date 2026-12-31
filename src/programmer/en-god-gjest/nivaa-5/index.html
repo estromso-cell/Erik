@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>En god gjest – nivå 5: Templene</title>
+<meta name="description" content="Et spill om hellige hus, steder og tekster. Nivå 5: Templene.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 5: Templene</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Glassvinduet ditt"></svg></footer>
+<template data-tegning="tempel"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const TEMPEL = [["h", "Hindutempel"], ["b", "Buddhisttempel"]];
+
+lagSpill({ nokkel: "gjest5", bilde: "vindu", mal: "Jeg kan beskrive hindutempler og buddhisttempler og forklare symbolene i dem.", lop: [
+  { type: "velg", husk: "gave", h: "Du er bedt på besøk", kort: { t: "Verten er en gud, og huset er hjemmet hans." }, p: "Hva tar du med?", valg: [["b", "Blomster"], ["f", "Frukt"], ["i", "Ingenting, jeg blir for nervøs"]],
+    etter: { b: "Godt valg. Mange hinduer tar med akkurat det.", f: "Godt valg. Mange hinduer gir guden mat eller frukt.", i: "Det går bra. Du får låne en blomst av ugla." } },
+  { type: "tekst", h: "Når guden bor i huset", p: ["Du skal til to slags templer. De kan ligne på hverandre, men tanken bak er ulik.", "<b>Målet på dette nivået:</b> Du skal kunne beskrive hindutempler og buddhisttempler og forklare symbolene i dem."], knapp: "Til hindutempelet" },
+  { type: "rekke", h: "Slik kan et besøk begynne", p: "Trykk på kortene i riktig rekkefølge.", hint: "Hva gjør du med en gang du kommer til døra?", ledd: ["Ta av skoene ved inngangen", "Ringe i klokka", "Gå inn og gi guden blomstene"], ros: "I hinduismen er tempelet <b>gudens bolig på jorden</b>. Den som kommer, er gjest." },
+  { type: "sp", h: "Puja", t: "Statuen av guden blir vasket. Den får mat, lys og røkelse.", sp: "Hva ligner det mest på?", rett: "g", valg: [["g", "Å ta godt imot en gjest"], ["s", "Å gjøre rent på et museum"], ["l", "Å pynte til bursdag"]],
+    hint: "For dem som ber, er guden til stede.", ros: "Det heter <b>puja</b>: tilbedelse som viser guden respekt og gjestfrihet." },
+  { type: "sp", t: "Noen gjentar en hellig lyd igjen og igjen: «Om …»", sp: "Hva kalles en slik lyd eller setning?", rett: "m", valg: [["m", "Et mantra"], ["p", "En pagode"], ["s", "En stupa"]],
+    hint: "De to andre er bygninger.", ros: "<b>Om</b> er det mest kjente <b>mantraet</b>." },
+  { type: "sp", h: "Til buddhisttempelet", t: "Også her står det en statue, og også her er det blomster og røkelse.", sp: "Hvem er statuen av?", rett: "b", valg: [["b", "Et menneske som våknet opp og viste vei"], ["g", "Guden som skapte verden"], ["k", "Kongen som bygde tempelet"]],
+    hint: "Buddhister ser ikke på Buddha som en skapergud.", ros: "<b>Buddha</b> fikk en dyp innsikt og viste andre veien til å slippe lidelse. Mange templer hører sammen med et kloster." },
+  { type: "prove", h: "Hvilket tempel?", p: "Hindutempel eller buddhisttempel?", linjer: [
+    { t: "Huset er boligen til en gud.", rett: "h", valg: TEMPEL, hint: "Hvor var du gjest hos en gud?" },
+    { t: "Her minnes man en som fant veien og viste den til andre.", rett: "b", valg: TEMPEL, hint: "Hvem våknet opp?" },
+    { t: "Her holdes det puja for guden.", rett: "h", valg: TEMPEL, hint: "Hvilken statue ble vasket og fikk mat?" }], ros: "Blomster, lys og røkelse kan du finne begge steder. <b>Tanken bak</b> er ulik." },
+  { type: "finn", h: "Finn stupaen", p: "En <b>stupa</b> er formet som en kuppel. Trykk på den.", bilde: "tempel", ros: "Stupaen var først et <b>gravminne</b>. Den kan ha relikvier inni: ting knyttet til Buddha eller hellige personer.", steder: [
+    ["Det hvite bygget", 622, 225, 98, true, "Ja, den hvite kuppelen!"],
+    ["Det oransje tårnet", 270, 215, 92, false, "Det er høyt og spisst. Se etter noe rundt."],
+    ["Den store blomsten", 442, 335, 48, false, "Det er en blomst. Du får bruk for den snart."],
+    ["Ugla", 788, 275, 30, false, "Hun er rund, men ikke en stupa."]] },
+  { type: "sp", t: "Noen steder har stupaen utviklet seg til et tårn i flere etasjer.", sp: "Hva heter tårnet?", rett: "p", valg: [["p", "Pagode"], ["m", "Minaret"], ["k", "Klokketårn"]],
+    hint: "Minareter hører til moskeer, og klokketårn til kirker.", ros: "Både stupa og <b>pagode</b> er symboler på Buddhas vei til <b>nirvana</b>." },
+  { type: "finn", h: "Ren midt i søla", p: "Dette symbolet vokser opp fra gjørme uten å bli skittent. Trykk på det.", bilde: "tempel", ros: "<b>Lotusen</b> står for renhet.", steder: [
+    ["Den store blomsten", 442, 332, 60, true, "Ja, lotusblomsten!"],
+    ["Den lille blomsten", 800, 338, 44, true, "Ja, lotusblomsten! Ugla lånte en."],
+    ["Det hvite bygget", 622, 210, 88, false, "Hvitt og rent, men det vokser ikke."],
+    ["Det oransje tårnet", 270, 215, 92, false, "Det er bygd, ikke grodd."]] },
+  { type: "sp", h: "Hjulet", t: "På veggen ser du et hjul med åtte eiker.", sp: "Hva minner det buddhister om?", rett: "v", valg: [["v", "Den åttedelte veien"], ["d", "De åtte dagene i uka"], ["r", "Den åttende reisen til Buddha"]],
+    hint: "Buddha lærte bort hvordan man bør leve.", ros: "<b>Den åttedelte veien</b> er Buddhas lære om hvordan man skal leve." },
+  { type: "sp", h: "Et tegn som gjør vondt", t: "På et gammelt tempel i India ser du en svastika. Du kjenner den igjen som hakekorset til nazistene.", sp: "Hva betyr tegnet på tempelet?", rett: "l", valg: [["l", "Lykke"], ["n", "At nazistene har vært der"], ["f", "At det er farlig å gå inn"]],
+    hint: "Tegnet er mye eldre enn nazismen.", ros: "I India har <b>svastikaen</b> vært et lykketegn i tusenvis av år. Nazistene gjorde den til et hatsymbol. <b>Begge deler er sant</b>, og derfor gjør tegnet fortsatt vondt for mange." },
+  { type: "sp", h: "I Norge", t: "Utenpå er det et helt vanlig lokale. Inni er det et alter, blomster og røkelse, og folk samles for å be.", sp: "Kan dette være et tempel?", rett: "j", valg: [["j", "Ja, det er bruken som teller"], ["n", "Nei, et tempel må ha tårn"], ["i", "Nei, templer finnes ikke i Norge"]],
+    hint: "Hva gjør folk der?", ros: "Noen templer i Norge er store bygg. Andre holder til i vanlige lokaler." },
+  { type: "forklar", svar: [
+    { t: "Hinduer og buddhister har like templer med statuer og blomster.", hint: "Hvem er statuene av? Og hva med symbolene?" },
+    { t: "Hindutempelet er boligen til en gud, og der holder man puja. I buddhisttempelet minnes man Buddha.", hint: "Du skiller templene godt. Nå mangler symbolene." },
+    { t: "Hindutempelet er boligen til en gud, og i puja får guden mat, lys og blomster. I buddhisttempelet minnes man Buddha, som viste veien. Hjulet står for den åttedelte veien og lotusen for renhet. Svastikaen er et gammelt lykketegn som nazistene misbrukte.", rett: true, ros: "Du viser <b>forskjellen</b> på templene og <b>forklarer symbolene</b>, også det vanskelige." }] },
+  { type: "snakk", h: "Et tegn, to historier", verktoy: [["En i klassen", "har vært på ferie i India og vil vise et bilde av et tempel med svastika på veggen."], ["Bli enige om", "hva hen bør si før bildet vises, og hvorfor."]], p: "Kan et ødelagt symbol bli fint igjen?" },
+  { type: "slutt", laert: [
+    ["Hindutempelet", "Gudens bolig på jorden. Den som kommer, er gjest.", (s) => ({ b: "Du ville ta med blomster.", f: "Du ville ta med frukt.", i: "Du fikk låne en blomst av ugla." }[s.gave] ?? "Besøket hos en gud.")],
+    ["Puja", "Tilbedelse med mat, lys, røkelse og blomster.", () => "Å ta godt imot en gjest."],
+    ["Buddhisttempelet", "Et sted for å minnes Buddha og lære om veien hans.", () => "Mennesket som våknet opp."],
+    ["Stupa og pagode", "Kuppel og tårn. Symboler på veien til nirvana.", () => "Det hvite bygget."],
+    ["Hjulet og lotusen", "Den åttedelte veien og renhet.", () => "Åtte eiker, og blomsten fra søla."],
+    ["Svastikaen", "Et gammelt lykketegn i India, misbrukt av nazistene.", () => "Et tegn, to historier."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si én ting som er likt og én ting som er ulikt i de to templene.", ja: "Test deg selv: Forklar svastikaen til en som bare kjenner den fra krigen." },
+    kilder: [["Læreboka", "Unibok 8, kapittel 2, s. 68–73"], ["Tempel", "Store norske leksikon", "https://snl.no/tempel"], ["Puja", "Store norske leksikon", "https://snl.no/puja"], ["Stupa", "Store norske leksikon", "https://snl.no/stupa"], ["Svastika", "Store norske leksikon", "https://snl.no/svastika"], ["Buddha", "Store norske leksikon", "https://snl.no/Buddha"], ["Besøkene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

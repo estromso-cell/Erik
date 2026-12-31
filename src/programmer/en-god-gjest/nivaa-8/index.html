@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>En god gjest – nivå 8: Bønn</title>
+<meta name="description" content="Et spill om hellige hus, steder og tekster. Nivå 8: Bønn.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 8: Bønn</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Glassvinduet ditt"></svg></footer>
+<template data-tegning="bonn"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const FORM = [["p", "Personlig"], ["f", "Fast"]];
+const TING = [["t", "Bønneteppe"], ["k", "Bønnekjede"], ["h", "Bønnehjul"]];
+const LIK = [["l", "Likt"], ["u", "Ulikt"]];
+
+lagSpill({ nokkel: "gjest8", bilde: "vindu", mal: "Jeg kan forklare hva bønn er, og sammenligne hvordan mennesker ber i ulike religioner.", lop: [
+  { type: "velg", husk: "buss", kort: { t: "På bussen sitter en med lukkede øyne. Leppene beveger seg, men du hører ingenting." }, p: "Hva gjør personen?", valg: [["b", "Ber"], ["s", "Synger inni seg"], ["v", "Det kan jeg ikke vite"]],
+    etter: { b: "Kanskje. Bønn kan være helt stille.", s: "Kanskje. Utenfra kan det se helt likt ut.", v: "Riktig. Mye av det som skjer i en bønn, er usynlig for andre." } },
+  { type: "tekst", h: "Kan man be uten å si et ord?", p: ["Mennesker ber høyt, stille, med sang, med kropp og med ting i hendene.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva bønn er, og sammenligne hvordan mennesker ber i ulike religioner."], knapp: "Hva er bønn?" },
+  { type: "sp", t: "Noen ber om hjelp. Andre takker. Noen vil bare være nær noe større enn seg selv.", sp: "Hva er felles?", rett: "h", valg: [["h", "De henvender seg til noe hellig"], ["k", "De kneler"], ["o", "De bruker de samme ordene"]],
+    hint: "Må man knele for å be? Må man si noe?", ros: "<b>Bønn</b> er å henvende seg til noe guddommelig. Det finnes ikke én måte å gjøre det på." },
+  { type: "prove", h: "Personlig eller fast?", p: "Personlig bønn er med egne ord. Fast bønn følger bestemte ord og regler.", linjer: [
+    { t: "«Kjære Gud, i morgen er det prøve, og jeg gruer meg.»", rett: "p", valg: FORM, hint: "Er dette noe mange har sagt på akkurat samme måte?" },
+    { t: "Fadervår", rett: "f", valg: FORM, hint: "Kan kristne si den sammen?" },
+    { t: "Salah, den rituelle bønnen i islam", rett: "f", valg: FORM, hint: "Har den bestemte regler?" }], ros: "Mange bruker <b>begge deler</b>. Faste ord samler, og egne ord gir plass til det du har på hjertet." },
+  { type: "sp", h: "Salah", t: "Bønnen er en av de fem søylene i islam. Den gjøres til bestemte tider.", sp: "Hvor mange ganger om dagen?", rett: "5", valg: [["5", "Fem"], ["1", "Én"], ["12", "Tolv"]],
+    hint: "Like mange som søylene.", ros: "Muslimer ber <b>salah fem ganger om dagen</b> og vender seg mot Mekka." },
+  { type: "sp", h: "Takk og lovprisning", t: "I et hindutempel synger mange sammen til gudene. Sangen heter bhajan.", sp: "Er det bønn?", rett: "j", valg: [["j", "Ja, sang kan være bønn"], ["n", "Nei, bønn må være stille"], ["k", "Nei, det er en konsert"]],
+    hint: "Hvem synger de til?", ros: "Mye bønn handler ikke om å be om noe, men om å <b>gi noe tilbake</b>: takk og ære." },
+  { type: "sp", h: "Meditasjon", t: "En buddhistmunk sitter stille og følger pusten sin.", sp: "Hva er målet?", rett: "o", valg: [["o", "Å nærme seg oppvåkning"], ["s", "Å sovne"], ["b", "Å be Buddha om en gave"]],
+    hint: "Hva var det Buddha gjorde da han fikk innsikt?", ros: "I buddhismen er <b>meditasjon</b> en viktig vei til oppvåkning. Den ligner på bønn, men man trenger ikke å henvende seg til en gud." },
+  { type: "sp", t: "Treneren til fotballaget ber alle lukke øynene og puste rolig før kampen.", sp: "Hva er dette?", rett: "u", valg: [["u", "Meditasjon uten religion"], ["r", "En buddhistisk bønn"], ["s", "Salah"]],
+    hint: "Handler det om tro eller om ro?", ros: "Mange mediterer uten at det har med tro å gjøre. Da handler det om <b>hvile og konsentrasjon</b>." },
+  { type: "finn", h: "Et rent sted å be", p: "Én av personene bruker en ting som gir et rent sted å be. Trykk på tingen.", bilde: "bonn", ros: "<b>Bønneteppet</b> brukes av muslimer under salah.", steder: [
+    ["Teppet", 210, 335, 74, true, "Ja, teppet!"],
+    ["Det gule lyset", 330, 305, 38, false, "Lyset er fint, men man kan ikke stå på det."],
+    ["Det hvite lyset", 560, 295, 40, false, "Lyset er fint, men man kan ikke stå på det."],
+    ["Personen i midten", 440, 270, 58, false, "Denne personen ber med foldede hender, helt uten ting."],
+    ["Personen til høyre", 670, 280, 58, false, "Denne personen sitter rett på gulvet."]] },
+  { type: "prove", h: "Ting man ber med", p: "Hva brukes?", linjer: [
+    { t: "Bønner ligger inni, og de spres når det snurrer.", rett: "h", valg: TING, hint: "Hva kan snurre?" },
+    { t: "Perler hjelper deg å telle bønner.", rett: "k", valg: TING, hint: "Hva er laget av perler?" },
+    { t: "Rosenkransen til en katolikk", rett: "k", valg: TING, hint: "Den er en krans av perler." }], ros: "<b>Bønnekjeder</b> finnes i flere religioner: rosenkrans hos katolikker, mala i hinduismen og buddhismen, og kjeder hos muslimer. <b>Bønnehjulet</b> hører til tibetansk buddhisme." },
+  { type: "prove", h: "Sammenlign", p: "En katolikk med rosenkrans og en muslim med bønnekjede sitter på hver sin benk. Hva er likt, og hva er ulikt?", linjer: [
+    { t: "Perlene hjelper dem å telle.", rett: "l", valg: LIK, hint: "Hva gjør begge med fingrene?" },
+    { t: "Ordene de sier", rett: "u", valg: LIK, hint: "Har de samme religion?" },
+    { t: "De vil samle tankene om Gud.", rett: "l", valg: LIK, hint: "Hvorfor sitter de der?" }], ros: "Å <b>sammenligne</b> er å finne både det som er likt, og det som er ulikt. Du trenger ikke å si hva som er best." },
+  { type: "velg", husk: "ro", h: "Ett stille minutt", kort: { fra: "Forslag fra elevrådet", t: "Hver skoledag begynner med ett minutt stillhet. Du kan be, puste eller bare tenke." }, p: "Hva stemmer du?", valg: [["j", "Ja"], ["n", "Nei"], ["f", "Ja, hvis det er frivillig"]],
+    etter: { j: "Hva sier du til en som synes at det ligner for mye på religion?", n: "Hva sier du til en som trenger litt ro om morgenen?", f: "Hva skal de som ikke vil, gjøre det minuttet?" } },
+  { type: "forklar", svar: [
+    { t: "Bønn er når man kneler og ber Gud om ting.", hint: "Må man knele? Og handler bønn bare om å få noe?" },
+    { t: "Bønn er å henvende seg til noe guddommelig. Det kan være med egne ord eller med faste ord som Fadervår.", hint: "Godt forklart. Men målet sier også «sammenligne» religioner." },
+    { t: "Bønn er å henvende seg til noe guddommelig, med egne eller faste ord. Muslimer ber salah fem ganger om dagen mot Mekka, kristne kan be Fadervår, og hinduer synger bhajan. I buddhismen er meditasjon viktig. Både katolikker og muslimer kan bruke bønnekjede for å telle.", rett: true, ros: "Du <b>forklarer</b> hva bønn er, og <b>sammenligner</b> både likheter og forskjeller." }] },
+  { type: "snakk", h: "Uten ord", verktoy: [["Vis", "takk, sorg og glede uten å si noe."], ["Den andre", "gjetter hva du viser."]], p: "Hva kan kroppen si som ordene ikke får til?" },
+  { type: "slutt", laert: [
+    ["Bønn", "Å henvende seg til noe guddommelig, høyt eller stille.", (s) => ({ b: "Du trodde at personen på bussen ba.", s: "Du trodde at personen på bussen sang inni seg.", v: "Du så at du ikke kunne vite hva personen på bussen gjorde." }[s.buss] ?? "Personen på bussen.")],
+    ["Personlig og fast bønn", "Egne ord, eller bestemte ord og regler.", () => "Prøven i morgen og Fadervår."],
+    ["Salah", "Den faste bønnen i islam, fem ganger om dagen mot Mekka.", () => "Like mange som søylene."],
+    ["Takk og lovprisning", "Bønn kan være å gi noe tilbake, for eksempel med sang.", () => "Bhajan i tempelet."],
+    ["Meditasjon", "Å samle oppmerksomheten. Viktig i buddhismen, og mange gjør det uten religion.", () => "Munken og fotballaget."],
+    ["Teppe, kjede og hjul", "Ting som gir et rent sted, hjelper deg å telle eller sprer bønner.", () => "Perlene på hver sin benk."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si et eksempel på personlig bønn og ett på fast bønn.", ja: "Test deg selv: Sammenlign bønn i to religioner. Finn én likhet og én forskjell." },
+    kilder: [["Læreboka", "Unibok 8, kapittel 2, s. 98–102"], ["Bønn", "Store norske leksikon", "https://snl.no/b%C3%B8nn"], ["Bønneteppe", "Store norske leksikon", "https://snl.no/b%C3%B8nneteppe"], ["Bønnekjede", "Store norske leksikon", "https://snl.no/b%C3%B8nnekjede"], ["Meditasjon", "Store norske leksikon", "https://snl.no/meditasjon"], ["Bussen, laget og elevrådet", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

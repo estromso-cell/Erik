@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>På jakt etter svar – nivå 1: Hva er nyreligiøsitet?</title>
+<meta name="description" content="Et spill om nyreligiøsitet og livssyn. Nivå 1: Hva er nyreligiøsitet?.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 1: Hva er nyreligiøsitet?</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Treet ditt"></svg></footer>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const RETNING = [["t", "Teosofi"], ["a", "Antroposofi"], ["n", "New Age"]];
+const RIKTIG = [["ja", "Stemmer"], ["nei", "Stemmer ikke"]];
+const rams = (a) => a.slice(0, -1).join(", ") + " og " + a.at(-1);
+const BOD = { liv: "mange liv", yoga: "yoga", engler: "engler", natur: "hellig natur", stjerner: "stjernetegn", jul: "julefeiring" };
+
+lagSpill({ nokkel: "nyrel1", bilde: "tre", mal: "Jeg kan forklare hva nyreligiøsitet er, hvorfor den vokste fram, og hva som skiller teosofi, antroposofi og New Age.", lop: [
+  { type: "velg", husk: "start", kort: { fra: "En by, 1880", t: "Du har flyttet fra bygda til byen. Kirken er full av fremmede. Avisa skriver at du er i slekt med apene. Hva tror du på nå?" },
+    valg: [["gammel", "Det samme som før"], ["ingen", "Ingenting"], ["ny", "Jeg leter etter noe nytt"]] },
+  { type: "tekst", h: "Mange sto der du står nå", p: (s) => [{ gammel: "Mange gjorde som deg og holdt fast ved det gamle.", ingen: "Noen gjorde som deg og sluttet å tro.", ny: "Noen gjorde som deg. Det er dem du skal bli kjent med nå." }[s.start] + " Andre valgte en av de to andre veiene.", "Ser du treet nederst? <b>Det får et nytt blad for hvert steg du klarer.</b>", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva nyreligiøsitet er, hvorfor den vokste fram, og hva som skiller tre retninger."], knapp: "Finn ut hvorfor" },
+  { type: "prove", h: "Hva var det som skjedde?", p: "Tre ting rystet de gamle svarene. Hva gjorde hver av dem?", linjer: [
+    { t: "Darwins bok fra 1859", rett: "b", valg: [["b", "Utfordret Bibelen"], ["k", "Flyttet folk"], ["v", "Forklarte mer"]], hint: "Hva sa Darwin om hvordan artene ble til?" },
+    { t: "Fabrikkene", rett: "k", valg: [["b", "Utfordret Bibelen"], ["k", "Flyttet folk"], ["v", "Forklarte mer"]], hint: "Hvor lå fabrikkene, og hvor bodde folk før?" },
+    { t: "Vitenskapen", rett: "v", valg: [["b", "Utfordret Bibelen"], ["k", "Flyttet folk"], ["v", "Forklarte mer"]], hint: "Før var lyn og sykdom noe religionen forklarte." }],
+    ros: "<b>Der har du grunnen.</b> Noen ville ta vitenskapen på alvor, men fortsatt ha plass til det åndelige. Slik vokste nyreligiøsiteten fram." },
+  { type: "sp", fra: "New York, 1875", t: "Bak alle religioner ligger den samme skjulte visdommen. Og sjelen lever mange liv.", sp: "Dette er teosofi. Hvor hentet teosofene mye av dette?", rett: "i",
+    valg: [["i", "Fra India"], ["n", "Fra Norge"], ["v", "Fra naturfag"]], hint: "Hvor finner du religioner der sjelen lever mange liv?",
+    ros: "Teosofisk samfunn ble stiftet av Helena Blavatsky og Henry Steel Olcott. <b>Teosofi</b> betyr guddommelig visdom." },
+  { type: "sp", fra: "Tyskland, 1913", t: "Vi bør forske på det åndelige, slik andre forsker på naturen.", sp: "Rudolf Steiner forlot teosofene og startet antroposofien. Hva la han mer vekt på enn dem?", rett: "k",
+    valg: [["k", "Kristendommen"], ["i", "India"], ["h", "Hekser"]], hinter: { i: "Det var teosofene som så mot India.", h: "Se mot en religion som sto sterkt i Europa." },
+    hint: "Se mot en religion som sto sterkt i Europa.", ros: "<b>Antroposofi</b> betyr visdom om mennesket. Steiner ville ha ånd og vitenskap sammen." },
+  { type: "sp", fra: "I dag", t: "En skole med mye kunst, håndverk og natur.", sp: "Hvem av dem står bak tankene her?", rett: "s",
+    valg: [["s", "Steiner"], ["b", "Blavatsky"], ["d", "Darwin"]], hint: "Navnet på skolene er det samme som navnet på ham.", ros: "Det er <b>steinerskolen</b>. Du kan altså møte spor av antroposofien i dag." },
+  { type: "sp", fra: "USA, 1970-tallet", t: "En ny tid er på vei. Det guddommelige finnes i deg.", sp: "Dette er New Age. Hvem bestemmer hva folk skal tro her?", rett: "i",
+    valg: [["i", "Ingen. Hver enkelt velger"], ["p", "En prest"], ["g", "Grunnleggeren"]], hint: "Hvis det guddommelige finnes i deg, hvem må du spørre da?",
+    ros: "<b>New Age</b> betyr ny tidsalder. Den har ingen grunnlegger, ingen hellig bok og ingen felles leder." },
+  { type: "prove", h: "Hvem er hvem?", p: "Hvilken retning passer best?", linjer: [
+    { t: "«Vi er ikke en organisasjon. Jeg velger det som passer for meg.»", rett: "n", valg: RETNING, hint: "Hvem hadde ingen leder?" },
+    { t: "«Alle religioner har den samme skjulte visdommen.»", rett: "t", valg: RETNING, hint: "Ordet betyr guddommelig visdom." },
+    { t: "«Barna mine går på steinerskolen.»", rett: "a", valg: RETNING, hint: "Hva startet Rudolf Steiner?" }],
+    ros: "<b>Alle tre.</b> To av dem har en grunnlegger. Den siste ligner mer på et marked." },
+  { type: "flere", husk: "blanding", antall: 3, h: "Velkommen til markedet", p: "Her får du ideer fra mange kanter. Plukk ut <b>tre</b> som en nyreligiøs person kunne satt sammen. Du trenger ikke å tro på dem selv.",
+    valg: Object.entries({ liv: ["Mange liv", "fra India"], yoga: ["Yoga", "fra hinduismen"], engler: ["Engler", "fra kristendommen og andre"], natur: ["Hellig natur", "fra urfolk"], stjerner: ["Stjernetegn", "fra gammel astrologi"], jul: ["Julefeiring", "fra egen barndom"] }).map(([k, [n, u]]) => [k, n, u]),
+    etter: (s) => `Du satte sammen ${rams(s.blanding.map((b) => BOD[b]))}. Med bare seks boder finnes det <b>20 ulike blandinger</b>. I virkeligheten finnes det uendelig mange.` },
+  { type: "sp", t: "Alle nyreligiøse tror på engler.", sp: "Hva svarer du?", rett: "n",
+    valg: [["n", "Noen gjør det, andre ikke"], ["j", "Ja, det er regelen"], ["i", "Nei, ingen gjør det"]], hint: "Tenk på markedet. Plukket alle det samme?",
+    ros: "<b>Nyreligiøsitet har ingen fasit.</b> Hver enkelt setter sammen sin egen tro. Skriv «mange» eller «noen», ikke «alle»." },
+  { type: "sp", fra: "Oppslag på treningssenteret", t: "Yoga klokka 17. Ta med håndkle!", sp: "Er de som kommer, nyreligiøse?", rett: "v",
+    valg: [["v", "Det kan vi ikke vite"], ["j", "Ja"], ["n", "Nei"]], hint: "Du vet hva de skal gjøre. Vet du hva de tror?",
+    ros: "Deler av nyreligiøsiteten har løsnet fra religionen. For mange er yoga bare trening." },
+  { type: "prove", h: "Nå må du klare deg selv", p: "Stemmer det, eller stemmer det ikke?", linjer: [
+    { t: "Nyreligiøsitet har én hellig bok.", rett: "nei", valg: RIKTIG, hint: "Tenk på markedet." },
+    { t: "Den henter ideer fra mange tradisjoner.", rett: "ja", valg: RIKTIG, hint: "Hvor kom ideene i bodene fra?" },
+    { t: "Den vokste fram i Vesten fra slutten av 1800-tallet.", rett: "ja", valg: RIKTIG, hint: "Når ble Teosofisk samfunn stiftet?" },
+    { t: "Den handler ofte om din egen utvikling.", rett: "ja", valg: RIKTIG, hint: "Hvor finnes det guddommelige ifølge New Age?" }],
+    ros: "<b>Der har du hele forklaringen</b> på hva nyreligiøsitet er." },
+  { type: "velg", husk: "igjen", h: "Tilbake til 1880", p: "Nå vet du mer. Hva ville du ha gjort?", valg: [["gammel", "Holdt på det gamle"], ["ingen", "Sluttet å tro"], ["ny", "Lett etter noe nytt"]],
+    etter: { gammel: "Det ga trygghet i en verden som forandret seg fort.", ingen: "For noen var det en lettelse. For andre ble det tomt.", ny: "Da kunne du ha havnet hos teosofene." } },
+  { type: "forklar", svar: [
+    { t: "Nyreligiøsitet er en ny religion der folk tror på engler, krystaller og yoga. Den kom fra USA.", hint: "Dette er tynt. Tror alle på det samme? Og hvorfor vokste den fram?" },
+    { t: "Nyreligiøsitet vokste fram på slutten av 1800-tallet fordi Darwin, fabrikkene og vitenskapen rystet de gamle svarene. Den henter ideer fra mange religioner.", hint: "Dette er en god start. Men læringsmålet spør også om hva som skiller de tre retningene." },
+    { t: "Nyreligiøsitet er et samlenavn på nye former for tro som henter ideer fra mange tradisjoner. Den vokste fram på slutten av 1800-tallet, da Darwin, byene og vitenskapen rystet de gamle svarene. Teosofien så mot India, antroposofien la mer vekt på kristendommen, og New Age har verken leder eller hellig bok.", rett: true, ros: "Dette svarer på alt: <b>hva</b> det er, <b>hvorfor</b> det kom, og hva som <b>skiller</b> de tre." }] },
+  { type: "snakk", h: "Hvor finner folk svar i dag?", verktoy: [["Den ene", "nevner et sted der folk leter etter svar på store spørsmål i dag."], ["Den andre", "sier hva som er bra med det, og hva som kan gå galt."]], p: "Bytt roller. Hva er likt med 1880?" },
+  { type: "slutt", laert: [
+    ["Hvorfor akkurat da", "Darwin, fabrikkene og vitenskapen rystet svarene folk hadde levd med.", (s) => ({ gammel: "Du holdt først på det gamle.", ingen: "Du sluttet først å tro.", ny: "Du lette etter noe nytt med en gang." }[s.start])],
+    ["Teosofi", "Skjult visdom bak alle religioner. Så mot India. Stiftet i New York i 1875.", () => "Blavatsky og Olcott."],
+    ["Antroposofi", "Ånd og vitenskap sammen, med mer vekt på kristendommen.", () => "Rudolf Steiner og steinerskolen."],
+    ["New Age", "En ny tid og det guddommelige i deg selv. Ingen leder.", () => "Hver enkelt velger."],
+    ["Ingen fasit", "Hver enkelt setter sammen sin egen tro, og mye har løsnet fra religionen.", (s) => (s.blanding ? `Din blanding var ${rams(s.blanding.map((b) => BOD[b]))}.` : "Markedet med seks boder.")]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si de tre retningene, og én ting om hver. Der du stopper opp, er det du må øve på.", ja: "Test deg selv: Forklar for en i 1880 hva New Age er. Hva ville hen ha blitt mest overrasket over?" },
+    kilder: [["Nyreligiøsitet", "Store norske leksikon", "https://snl.no/nyreligi%C3%B8sitet"],["Teosofi", "Store norske leksikon", "https://snl.no/teosofi"],["Antroposofi", "Store norske leksikon", "https://snl.no/antroposofi"],["New Age", "Store norske leksikon", "https://snl.no/New_Age"], ["Byen i 1880, markedet og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

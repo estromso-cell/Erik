@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>På jakt etter svar – nivå 4: Praksis: det folk faktisk gjør</title>
+<meta name="description" content="Et spill om nyreligiøsitet og livssyn. Nivå 4: Praksis: det folk faktisk gjør.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 4: Praksis: det folk faktisk gjør</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Treet ditt"></svg></footer>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const PRAKSIS = [["m", "Manifestering"], ["k", "Kanalisering"], ["h", "Healing"], ["a", "Astrologi"]];
+const TEST = [["ja", "Kan testes"], ["nei", "Kan ikke testes"]];
+
+lagSpill({ nokkel: "nyrel4", bilde: "tre", mal: "Jeg kan gjøre rede for seks vanlige praksiser, og skille mellom handling og tro og mellom det som kan testes og det som er tro.", lop: [
+  { type: "velg", husk: "matte", kort: { fra: "På treningssenteret", t: "Sara og Noah gjør den samme øvelsen på hver sin matte." }, p: "Hvem av dem er religiøs?", valg: [["sara", "Sara"], ["noah", "Noah"], ["ingen", "Ingen av dem"], ["vet", "Det kan jeg ikke se"]] },
+  { type: "tekst", h: "Du kan ikke se det på dem", p: (s) => [(s.matte === "vet" ? "Akkurat. " : "Du gjettet. ") + "Sara har vondt i ryggen. Noah kjenner at han kommer nærmere noe som er større enn ham selv.", "<b>Samme handling kan være trening for én og religion for en annen.</b>", "<b>Målet på dette nivået:</b> Du skal kunne gjøre rede for seks vanlige praksiser, og skille mellom handling og tro og mellom det som kan testes og det som er tro."], knapp: "Prøv den første" },
+  { type: "sp", h: "Meditasjon", fra: "En stemme i en app", t: "Kjenn på pusten din. Kommer det en tanke, så la den gå.", sp: "Må du være religiøs for å gjøre dette?", rett: "n", valg: [["n", "Nei"], ["j", "Ja"], ["b", "Bare hvis du er buddhist"]],
+    hint: "Hørte du noe om en gud eller en lære?", ros: "<b>Meditasjon</b> er å samle oppmerksomheten. <b>Mindfulness</b> har røtter i buddhismen, men brukes ofte mot stress, helt uten religion." },
+  { type: "sp", h: "Yoga", t: "Målet er å bli åndelig fri.", sp: "Hvor hører dette målet til?", rett: "h", valg: [["h", "I hinduismen"], ["t", "På treningssenteret"], ["s", "Hos legen"]],
+    hint: "Hvilken religion har yogaen røtter i?", ros: "Yoga kommer fra India. På treningssenteret er målet kanskje bare en mykere rygg." },
+  { type: "sp", h: "Kanalisering", fra: "USA, 1848", t: "To søstre sier at en ånd svarer dem ved å banke i veggene. Folk strømmer til.", sp: "Hva tror du skjedde førti år senere?", rett: "j", valg: [["j", "En av dem sa at det var juks"], ["b", "Forskere beviste at det var ånder"], ["g", "Alle hadde glemt det"]],
+    hint: "Hvordan kan man lage bankelyder uten at noen ser det?", ros: "Året etter tok hun det tilbake. Å si at man får beskjeder fra ånder, engler eller døde, kalles <b>kanalisering</b>. Bak ligger ofte et ekte ønske: å få høre fra en man savner." },
+  { type: "velg", husk: "horoskop", h: "Astrologi", kort: { fra: "Horoskopet ditt i dag", t: "Du er sterkere enn du tror. Noen ganger tviler du på deg selv, men du viser det sjelden til andre." }, p: "Hvor godt passer det på deg?", valg: [["godt", "Godt"], ["litt", "Litt"], ["ikke", "Ikke i det hele tatt"]],
+    etter: { godt: "Alle som spiller, får <b>nøyaktig den samme teksten</b>. Den er vag nok til å passe på nesten alle.", litt: "Alle som spiller, får <b>nøyaktig den samme teksten</b>. Likevel passet den litt på deg.", ikke: "Da er du blant de få. Alle som spiller, får <b>nøyaktig den samme teksten</b>, og den passer på mange." } },
+  { type: "sp", fra: "Et forsøk i 1948", t: "Psykologen Forer ga alle studentene sine den samme beskrivelsen. I snitt ga de den over 4 av 5 poeng for å treffe.", sp: "Hvorfor traff den så godt?", rett: "v", valg: [["v", "Den var vag"], ["s", "Han hadde lest stjernene"], ["l", "Studentene var helt like"]],
+    hint: "Tenk på teksten du selv fikk.", ros: "Det kalles <b>Barnum-effekten</b>. Husk også: <b>Astrologi</b> er troen på at stjernene påvirker livet ditt. <b>Astronomi</b> er vitenskap." },
+  { type: "sp", h: "Manifestering", fra: "Video på mobilen", t: "Jeg så for meg at jeg kom på laget. Universet svarte!", sp: "Hva kan også forklare det?", rett: "o", valg: [["o", "Hun begynte å øve mer"], ["i", "Ingenting"], ["s", "Hun er født i juli"]],
+    hint: "Hva gjør du når du har et klart mål?", ros: "Å <b>manifestere</b> er å se for seg det du ønsker deg, som om du alt har fått det. Et klart mål kan hjelpe. Men er det universet som virker, eller er det du?" },
+  { type: "sp", h: "Healing", fra: "En kjent kommer til deg", t: "Jeg er syk, men jeg dropper legen. Healeren skal overføre energi til meg.", sp: "Hva er viktigst å si?", rett: "l", valg: [["l", "Gå til legen"], ["t", "Du er dum"], ["i", "Ikke noe, det er hens valg"]],
+    hinter: { t: "Da slutter hen nok å høre på deg. Hva trenger hen?", i: "Hva kan skje hvis sykdommen er alvorlig?" }, hint: "Hva trenger hen?", ros: "<b>Healing</b> er å overføre energi, ofte med hendene. Slik energi er aldri blitt målt. Healing kan føles godt, men <b>er du syk, går du til legen</b>." },
+  { type: "prove", h: "Hvilken praksis er det?", p: "Nå må du klare deg selv.", linjer: [
+    { t: "«Det er fordi du er født i mai.»", rett: "a", valg: PRAKSIS, hint: "Hva bestemmer stjernetegnet ditt?" },
+    { t: "«Bestemor sier gjennom meg at hun har det fint.»", rett: "k", valg: PRAKSIS, hint: "Hvem er det som gir beskjed?" },
+    { t: "«Lat som du alt har fått jobben.»", rett: "m", valg: PRAKSIS, hint: "Hva er det å se for seg det du ønsker?" },
+    { t: "«Kjenner du varmen fra hendene mine?»", rett: "h", valg: PRAKSIS, hint: "Hva overføres med hendene?" }], ros: "<b>Alle fire.</b> Sammen med meditasjon og yoga har du nå seks praksiser." },
+  { type: "prove", h: "Kan det testes?", p: "Spør: Hva måtte skje for at det skulle vise seg å være feil?", linjer: [
+    { t: "«Folk født i mai er mer sta enn andre.»", rett: "ja", valg: TEST, hint: "Kan du undersøke mange mennesker?" },
+    { t: "«Universet har en plan for deg.»", rett: "nei", valg: TEST, hint: "Finnes det noe som kunne vist at det er feil?" },
+    { t: "«De som mediterer hver dag, sover lenger.»", rett: "ja", valg: TEST, hint: "Kan du måle hvor lenge folk sover?" }],
+    ros: "At noe <b>kan testes</b>, betyr ikke at det er sant. Det betyr at vi kan finne det ut. Resten er tro." },
+  { type: "sp", t: "Healeren fjernet den dårlige energien min.", sp: "Er dette en opplevelse eller en forklaring?", rett: "f", valg: [["f", "En forklaring"], ["o", "En opplevelse"]], hint: "«Jeg følte meg roligere» er en opplevelse. Hva sier denne setningen mer?",
+    ros: "Opplevelsen kan være helt sann: Hun føler seg bedre. <b>Forklaringen</b> vet vi ikke er riktig." },
+  { type: "forklar", svar: [
+    { t: "Noen driver med yoga, meditasjon, astrologi og healing. De som gjør det, er nyreligiøse og tror på energi.", hint: "Husk Sara og Noah. Kan du vite hva folk tror?" },
+    { t: "Meditasjon er å samle oppmerksomheten. Kanalisering er å få beskjeder fra ånder. Astrologi er å tro på stjernene. Manifestering er å ønske seg fram, og healing er å overføre energi.", hint: "Dette forklarer nesten alt. Men hvor er skillet mellom handling og tro, og hva kan testes?" },
+    { t: "Yoga og meditasjon kan være trening for én og religion for en annen. Kanalisering, astrologi, manifestering og healing handler om ånder, stjerner, universet og energi. «Folk født i mai er sta» kan testes, for vi kan undersøke mange. «Universet har en plan» kan ikke testes, så det er tro.", rett: true, ros: "Du har med <b>alle seks</b>, og du viser begge skillene med eksempler." }] },
+  { type: "snakk", h: "Lag et horoskop", verktoy: [["Først", "skriver dere to setninger som passer på alle i klassen."], ["Så", "leser dere dem for et annet par: Passer det på dere?"]], p: "Hva er trikset?" },
+  { type: "slutt", laert: [
+    ["Meditasjon og yoga", "Kan være ro og trening, eller en del av en religion.", (s) => (s.matte === "vet" ? "Du så med en gang at du ikke kunne vite det." : "Du gjettet på mattene, og fant ut at det ikke synes.")],
+    ["Kanalisering", "Å få beskjeder fra ånder, engler eller døde.", () => "Søstrene i 1848."],
+    ["Astrologi", "Troen på at stjernene påvirker livet ditt. Vage tekster passer på nesten alle.", (s) => ({ godt: "Du syntes at horoskopet passet godt.", litt: "Du syntes at horoskopet passet litt.", ikke: "Du syntes ikke at horoskopet passet." }[s.horoskop] ?? "Horoskopet alle får.")],
+    ["Manifestering", "Å se for seg det du ønsker deg, og tro at universet svarer.", () => "Hun som kom på laget."],
+    ["Healing", "Å overføre energi. Slik energi er aldri målt.", () => "Den syke som ville droppe legen."],
+    ["Kan det testes?", "Hvis ingenting kan vise at det er feil, er det tro.", () => "Født i mai mot universets plan."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si de seks praksisene, og hva folk håper å få ut av hver av dem.", ja: "Test deg selv: Lag en påstand om yoga som kan testes, og en som ikke kan det." },
+    kilder: [["Læreboka", "Unibok 10, kapittel 2, s. 52–57"], ["Yoga", "Store norske leksikon", "https://snl.no/yoga"], ["Spiritisme", "Store norske leksikon", "https://snl.no/spiritisme"], ["Astrologi", "Store norske leksikon", "https://snl.no/astrologi"], ["Healing", "Norsk helseinformatikk", "https://nhi.no/livsstil/alternativ-medisin/healing"], ["Barnum effect", "Wikipedia (på engelsk)", "https://en.wikipedia.org/wiki/Barnum_effect"], ["Lov om alternativ behandling av sykdom", "Lovdata", "https://lovdata.no/dokument/NL/lov/2003-06-27-64"], ["Sara, Noah, horoskopet og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

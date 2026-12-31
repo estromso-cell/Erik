@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>På jakt etter svar – nivå 9: Vis hva du kan</title>
+<meta name="description" content="Et spill om nyreligiøsitet og livssyn. Nivå 9: Vis hva du kan.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 9: Vis hva du kan</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Treet ditt"></svg></footer>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const INNSIKT = [["1", "Ingen fasit"], ["2", "Samme handling, ulik tro"], ["3", "Ekte opplevelse, feil forklaring"], ["4", "Trenger ikke en gud"]];
+const VERKTOY = [["h", "Handling og tro"], ["o", "Opplevelse og forklaring"], ["t", "Kan det testes?"], ["s", "Hvem snakker du om?"]];
+const TEST = [["ja", "Kan testes"], ["nei", "Vanskelig å teste"]];
+
+lagSpill({ nokkel: "nyrel9", bilde: "tre", mal: "Jeg kan bruke det jeg har lært om nyreligiøsitet og livssyn til å undersøke et eksempel, se det fra flere sider og begrunne hva jeg selv mener.", lop: [
+  { type: "velg", husk: "forst", kort: { fra: "Video med tusenvis av hjerter", t: "Denne krystallen fjerner dårlig energi og gir deg toppkarakterer. Jeg var alltid stressa. Ikke nå lenger. Bare 499 kroner!" }, p: "Hva tenker du?", valg: [["kjop", "Den vil jeg ha"], ["tull", "Det er bare tull"], ["vet", "Jeg må vite mer"]] },
+  { type: "tekst", h: "Nå henter du fram alt du kan", p: (s) => [{ kjop: "Du er ikke alene. Mange trykket på hjertet.", tull: "Kanskje. Men hva med at hun er mindre stressa?", vet: "Da begynner vi der." }[s.forst] + " Du får ingen nye begreper her. Du skal bruke dem du har.", "<b>Målet på dette nivået:</b> Du skal kunne bruke det du har lært til å undersøke et eksempel, se det fra flere sider og begrunne hva du selv mener."], knapp: "Hent innsiktene" },
+  { type: "prove", h: "De fire innsiktene", p: "Hvilken innsikt passer til hva?", linjer: [
+    { t: "Søsteren min tror på engler, men ikke på krystaller.", rett: "1", valg: INNSIKT, hint: "Hvem bestemmer hva hun skal tro?" },
+    { t: "Vi går på samme yogatime. Hun ber, og jeg tøyer.", rett: "2", valg: INNSIKT, hint: "Hva er likt, og hva er ulikt?" },
+    { t: "Han ble roligere av steinen. Den strålte ikke.", rett: "3", valg: INNSIKT, hint: "Hva kjente han, og hvorfor?" },
+    { t: "Hun er humanist og vet hva hun synes er rett.", rett: "4", valg: INNSIKT, hint: "Hva tror en humanist om Gud?" }], ros: "<b>Alle fire.</b> Dette er kjernen i hele emnet." },
+  { type: "prove", h: "De fire verktøyene", p: "Hvilket verktøy trenger du?", linjer: [
+    { t: "«Hun har en krystall, så hun er nyreligiøs.»", rett: "h", valg: VERKTOY, hint: "Kan du se på noen hva de tror?" },
+    { t: "«Alle nyreligiøse kjøper slikt.»", rett: "s", valg: VERKTOY, hint: "Se på det første ordet." },
+    { t: "«Jeg ble rolig, så den fjernet dårlig energi.»", rett: "o", valg: VERKTOY, hint: "Her er det to ting i samme setning." },
+    { t: "«Du får bedre karakterer med den.»", rett: "t", valg: VERKTOY, hint: "Hvordan kunne du funnet ut om det er sant?" }], ros: "Nå har du både innsiktene og verktøyene. Tilbake til krystallen." },
+  { type: "sp", h: "Handling og tro", t: "En venninne har på seg et helt likt smykke.", sp: "Hva vet du om hva hun tror?", rett: "i", valg: [["i", "Ingenting ennå"], ["k", "At hun tror på krystaller"], ["n", "At hun er nyreligiøs"]], hint: "Hva ser du, og hva gjetter du?", ros: "For henne kan det bare være et fint smykke." },
+  { type: "sp", h: "Opplevelse og forklaring", t: "Jeg var alltid stressa. Ikke nå lenger.", sp: "Hun lyver ikke. Hva kan ellers forklare det?", rett: "a", valg: [["a", "Smykket minner henne på å puste rolig"], ["e", "Bare energien i krystallen"], ["i", "Det finnes ingen annen forklaring"]], hint: "Tenk på hva som skjer når hun tar på smykket.", ros: "Eller hun tror mer på seg selv, eller har øvd bedre. <b>Det finnes ofte flere forklaringer på en ekte opplevelse.</b>" },
+  { type: "prove", h: "Kan det testes?", p: "Hva måtte skje for at det skulle vise seg å være feil?", linjer: [
+    { t: "«Den gir bedre karakterer.»", rett: "ja", valg: TEST, hint: "Kan du sammenligne karakterene til mange?" },
+    { t: "«Den fjerner dårlig energi.»", rett: "nei", valg: TEST, hint: "Hvordan skulle du målt den energien?" }], ros: "Den første tar vi med til laboratoriet." },
+  { type: "sp", h: "Lag en rettferdig test", t: "Vi vil finne ut om krystallen gir bedre karakterer.", sp: "Hvilken test er best?", rett: "g", valg: [["g", "Halvparten får glass, og ingen vet hvem"], ["s", "Vi spør dem som har kjøpt den"], ["e", "Én elev prøver den i en uke"]], hinter: { s: "De har betalt 499 kroner og håper nok at den virker.", e: "Hva om eleven bare hadde en god uke?" }, hint: "Hva om det er troen på den som virker?", ros: "Får begge gruppene like gode karakterer, er det ikke krystallen som virker." },
+  { type: "sp", h: "Hvem snakker vi om?", t: "… tror at krystaller har energi.", sp: "Hvilket ord skal stå først?", rett: "n", valg: [["n", "Noen nyreligiøse"], ["a", "Alle nyreligiøse"], ["i", "Ingen vanlige folk"]], hint: "Nyreligiøsitet har ingen fasit.", ros: "Presise ord gjør svaret ditt sterkere, og mer rettferdig." },
+  { type: "prove", h: "Se det fra flere sider", p: "Hvem ville sagt hva?", linjer: [
+    { t: "«Den gir meg ro. Hvorfor skal du ta det fra meg?»", rett: "t", valg: [["t", "Tilhenger"], ["s", "Skeptiker"]], hint: "Hvem har glede av krystallen?" },
+    { t: "«Hun tjener 499 kroner hver gang noen tror på henne.»", rett: "s", valg: [["t", "Tilhenger"], ["s", "Skeptiker"]], hint: "Hvem er kritisk til den som selger?" }], ros: "Begge har et poeng. Nå er det din tur." },
+  { type: "velg", husk: "sist", h: "Ta stilling", kort: { t: "Bare 499 kroner, link i bio." }, p: "Hva gjør du nå?", valg: [["kjop", "Kjøper den"], ["ikke", "Kjøper den ikke"], ["billig", "Finner en fin stein selv"]],
+    etter: { kjop: "Det er ditt valg. Men si hvorfor: Er det for at den er fin, eller for at den virker?", ikke: "Si hvorfor, uten å le av henne. Du har argumentene nå.", billig: "Smart! Virker den like godt, har du lært noe om forklaringen." } },
+  { type: "forklar", svar: [
+    { t: "Krystaller er bare tull, og folk som kjøper dem, er dumme.", hint: "Dette er en mening uten begrunnelse. Og hva med opplevelsen hennes?" },
+    { t: "Krystaller hører til nyreligiøsitet. Noen tror at de har energi, men det er ikke bevist.", hint: "Dette er greit. Men du mangler hva hun opplevde, og hva du selv mener." },
+    { t: "Noen nyreligiøse tror at krystaller påvirker energien i kroppen. Slik energi kan ikke måles, så det er tro. Men hun kan godt ha blitt roligere. Jeg ville ikke kjøpt den, fordi hun tjener penger på at jeg tror på forklaringen.", rett: true, ros: "Du <b>undersøker</b>, ser det <b>fra flere sider</b> og <b>begrunner</b> det du mener. Du kan være uenig med svaret og likevel lære av det." }] },
+  { type: "snakk", h: "Undersøk noe selv", verktoy: [["Velg en sak", "et horoskop, en app, en film eller et kurs. Ikke en person dere kjenner."], ["Bruk to verktøy", "Hva lover det? Hva sier en tilhenger, og hva sier en skeptiker?"]], p: "Hva mener dere, og hvorfor?" },
+  { type: "slutt", laert: [
+    ["Ingen fasit", "Hver enkelt setter sammen sin egen tro. Skriv «noen» eller «mange».", () => "Søsteren som tror på engler, men ikke på krystaller."],
+    ["Handling og tro", "Samme handling kan være trening for én og religion for en annen.", () => "To like smykker."],
+    ["Opplevelse og forklaring", "Opplevelsen kan være ekte selv om forklaringen er feil.", () => "Hun ble mindre stressa."],
+    ["Kan det testes?", "Lag en rettferdig test. Kan det ikke testes, er det tro.", () => "Ekte krystaller mot glassbiter."],
+    ["Et livssyn trenger ikke en gud", "Mennesker finner svar på ulike måter, også uten religion.", () => "Humanisten som vet hva hun synes er rett."],
+    ["Å ta stilling", "Se flere sider først. Si så hva du mener, og hvorfor.", (s) => `${{ kjop: "Først ville du ha krystallen.", tull: "Først kalte du det tull.", vet: "Først ville du vite mer." }[s.forst] ?? ""} ${{ kjop: "Til slutt kjøpte du den.", ikke: "Til slutt lot du være å kjøpe den.", billig: "Til slutt fant du en stein selv." }[s.sist] ?? ""}`]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si de fire verktøyene, og bruk ett av dem på et horoskop.", ja: "Test deg selv: Gå til «Kan du dette, har du god kontroll» på siden til emnet. Hvor mange punkter kan du krysse av?" },
+    kilder: [["Læreboka", "Unibok 10, kapittel 2, s. 42–73"], ["Videoen og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>
