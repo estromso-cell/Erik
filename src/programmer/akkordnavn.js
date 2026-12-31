@@ -1,4 +1,4 @@
-/* Finner navnet på en akkord ut fra tonene. Deles av Akkordvinduet og Akkordverkstedet.
+/* Finner navnet på en akkord ut fra tonene. Deles av Akkordvinduet og Akkordjakten.
    s = det som står etter grunntonen, iv = halvtoner fra grunntonen, no = forklaring */
 const AKKORDFORMLER = [
   { s:'',        iv:[0,4,7],        no:'dur' },
@@ -59,3 +59,23 @@ function kjennAkkord(pcSet, bassPc){
   });
   return best;
 }
+
+/* ---------- skrivemåte ---------- */
+const ROT_DUR = ["C", "D♭", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"];
+const ROT_MOLL = ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "G♯", "A", "B♭", "B"];
+const HVIT = [["C", 0], ["D", 2], ["E", 4], ["F", 5], ["G", 7], ["A", 9], ["B", 11]];
+const ROLLE = ["grunntone", "liten none", "none", "liten ters", "stor ters", "kvart", "senket kvint", "kvint", "hevet kvint", "sekst", "liten septim", "stor septim"];
+const STEG = [0, 1, 1, 2, 2, 3, 4, 4, 4, 5, 6, 6];
+/* Hver tone i akkorden skrives ut fra grunntonen, så C-moll får E♭ og ikke D♯ */
+function toneI(rot, i, s) {
+  let steg = STEG[i], rolle = ROLLE[i];
+  if (s === "dim7" && i === 9) [steg, rolle] = [6, "forminsket septim"];
+  if (s === "7♯9" && i === 3) [steg, rolle] = [1, "hevet none"];
+  if (s === "sus2" && i === 2) rolle = "sekund";
+  const nr = HVIT.findIndex((x) => x[0] === rot[0]), rotPc = (HVIT[nr][1] + (rot[1] === "♯" ? 1 : rot[1] === "♭" ? 11 : 0)) % 12;
+  const p = (rotPc + i) % 12, [b, hvit] = HVIT[(nr + steg) % 7], avvik = ((p - hvit + 18) % 12) - 6;
+  return { pc: p, rolle, navn: navn(b, avvik, p) };
+}
+
+/* Enkle navn: C♭ og E♯ skrives som B og F */
+const navn = (b, avvik, p) => (avvik === 0 ? b : avvik === 1 && !"EB".includes(b) ? b + "♯" : avvik === -1 && !"CF".includes(b) ? b + "♭" : KRYSS[p]);
