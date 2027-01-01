@@ -210,6 +210,10 @@ h2 .pil{opacity:.6}
 .tekst summary{padding:14px 0;font-weight:600;cursor:pointer}
 .tekst details p{max-width:66ch;padding-bottom:16px}
 .tekst .apne{text-decoration:none}
+/* Lenke til en dybdeartikkel, rett under avsnittet den hører til */
+.tekst .dypere{display:flex;align-items:center;gap:12px;width:fit-content;min-height:48px;padding:10px 20px;border:1.5px solid color-mix(in srgb,var(--fag) 45%,#fff);border-radius:24px;background:#fff;color:var(--blekk);font-weight:600;line-height:1.3;text-decoration:none}
+.tekst .dypere::before{content:"Gå dypere";flex:none;padding:3px 10px;border-radius:999px;background:var(--fag);color:var(--paa);font-size:14px}
+.tekst .dypere+.dypere{margin-top:10px}
 
 /* ---- Dybde ----
    Silke: varmt og kjølig lys. Fargelys: lyset følger faget (skjerm.js). Klarlakk: buet, skarpt gjenskinn. */

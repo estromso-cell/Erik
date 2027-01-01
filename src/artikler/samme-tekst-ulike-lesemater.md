@@ -21,7 +21,7 @@ Religionene har ulike røtter. Jødedom, kristendom og islam stammer fra Midtøs
 
 ## Én tekst, tre lesemåter
 
-Læren om hvordan vi tolker tekster, heter **hermeneutikk**. La oss prøve den på skapelsesfortellingen i Første Mosebok. Der står det at Gud skapte verden på seks dager. Hvordan skal det forstås?
+Læren om hvordan vi tolker tekster, heter **hermeneutikk**. La oss prøve den på skapelsesfortellingen i [Første Mosebok](https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.1). Der står det at Gud skapte verden på seks dager. Hvordan skal det forstås?
 
 ## Bokstavelig
 

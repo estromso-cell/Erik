@@ -88,5 +88,7 @@ Et godt svar må forklare de tre delene i Tanakh og de to delene i Bibelen, hva 
 - [Tanakh](https://snl.no/Tanakh), Store norske leksikon
 - [Talmud](https://snl.no/Talmud), Store norske leksikon
 - [Bibelen](https://snl.no/Bibelen), Store norske leksikon
+- [Les Bibelen på norsk](https://bibel.no/nettbibelen), Bibelselskapet
 - [Koranen](https://snl.no/Koranen), Store norske leksikon
+- [Les Koranen på norsk](https://surahquran.com/quran-no.html), surahquran.com
 - [Hadith](https://snl.no/hadith), Store norske leksikon

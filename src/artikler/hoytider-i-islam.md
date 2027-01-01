@@ -31,7 +31,7 @@ Islam har fem grunnleggende plikter som kalles for de **fem søylene**. Disse ha
 
 ## Ramadan
 
-Fasten foregår i måneden som heter **ramadan**. Ifølge troen begynte Koranen å bli åpenbart på denne tiden.
+Fasten foregår i måneden som heter **ramadan**. Ifølge troen begynte Koranen å bli åpenbart på denne tiden ([sure 2](https://surahquran.com/surah-2-no.html), vers 185).
 
 I løpet av denne måneden skal man avstå fra mat og drikke fra daggry til solnedgang. Måltidet om kvelden kalles **iftar**, og mange spiser det sammen med familie og venner. For mange handler fasten om selvkontroll, takknemlighet og å huske dem som har lite. Barn, gravide, syke, reisende og eldre er fritatt fra å faste.
 

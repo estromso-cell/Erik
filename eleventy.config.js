@@ -107,14 +107,17 @@ export default function (cfg) {
   });
   // Listene viser temaer og de artiklene som ikke ligger i et tema.
   cfg.addCollection("hylla", (c) =>
-    [...c.getFilteredByGlob("src/tema/*.md"), ...c.getFilteredByGlob("src/artikler/*.md").filter((a) => !a.data.tema)].sort((a, b) => b.date - a.date));
+    [...c.getFilteredByGlob("src/tema/*.md"), ...c.getFilteredByGlob("src/artikler/*.md").filter((a) => !a.data.tema && !a.data.under)].sort((a, b) => b.date - a.date));
   // Forsiden viser bare de nyeste. Kom flere hovedemner samme dag, vises første steg i hvert av dem, ikke fire steg fra det samme.
   cfg.addCollection("nyesteApper", (c) => c.getFilteredByGlob("src/apper/*.md").sort((a, b) => b.date - a.date || a.data.title.localeCompare(b.data.title, "nb")));
   cfg.addCollection("nyesteArtikler", (c) => {
     const tema = Object.fromEntries(c.getFilteredByGlob("src/tema/*.md").map((t) => [t.data.title, t.data.rekke ?? 0]));
-    return c.getFilteredByGlob("src/artikler/*.md").sort((a, b) => b.date - a.date || (a.data.del ?? 0) - (b.data.del ?? 0) || (tema[b.data.tema] ?? 99) - (tema[a.data.tema] ?? 99));
+    return c.getFilteredByGlob("src/artikler/*.md").filter((a) => !a.data.under).sort((a, b) => b.date - a.date || (a.data.del ?? 0) - (b.data.del ?? 0) || (tema[b.data.tema] ?? 99) - (tema[a.data.tema] ?? 99));
   });
   cfg.addFilter("iTema", (liste, tema) => liste.filter((a) => tema && a.data.tema === tema).sort((a, b) => (a.data.del ?? 0) - (b.data.del ?? 0)));
+
+  // Dybdeartikler ligger under en annen artikkel (under = filnavnet på den)
+  cfg.addFilter("dybde", (liste, fil) => liste.filter((a) => fil && a.data.under === fil).sort((a, b) => a.data.nr - b.data.nr));
 
   // Relativ vei til roten, så siden virker uansett hvilken adresse den ligger på.
   cfg.addFilter("rot", (url) => "../".repeat(url.split("/").length - 2));

@@ -35,6 +35,8 @@ I 1859 ga **Charles Darwin** ut *Om artenes opprinnelse*. Slik kan du forklare d
 
 Alt liv er i slekt, som greiner på det samme treet. Mennesket kommer ikke fra apene du ser i dyreparken. Vi har **felles forfedre** med dem.
 
+<a class="dypere" href="darwin.html">Darwin: verden før og etter 1859</a>
+
 Du kan se evolusjon i dag også. Når bakterier tåler en medisin som pleide å drepe dem, er det fordi de som tålte den, overlevde og ble flere.
 
 ## Bare en teori?
@@ -52,7 +54,7 @@ En teori kan endres hvis noen finner noe nytt. Det er ikke en svakhet. Det er sl
 
 Det finnes flere svar:
 
-- **Nei, sier kreasjonister.** De mener at Gud har skapt artene, og mange av dem leser skapelsesfortellingen ord for ord. Da kan ikke evolusjonsteorien stemme.
+- **Nei, sier kreasjonister.** De mener at Gud har skapt artene, og mange av dem leser [skapelsesfortellingen](https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.1) ord for ord. Da kan ikke evolusjonsteorien stemme.
 - **Nei, sier noen naturalister.** Evolusjonen forklarer livet uten en gud, så da trengs ingen gud.
 - **Ja, sier mange troende.** Vitenskapen forklarer *hvordan* livet ble til. Troen handler om *hvorfor* vi er her. For dem er skapelsesfortellingen en fortelling om mening, ikke en naturfagbok.
 

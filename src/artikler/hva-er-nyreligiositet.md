@@ -23,9 +23,11 @@ Hva skal hun tro på nå?
 
 Tre ting skjedde på 1800-tallet:
 
-- **Darwin** la fram evolusjonsteorien i 1859. Den passet dårlig med å lese skapelsesfortellingen i Bibelen ord for ord.
+- **Darwin** la fram evolusjonsteorien i 1859. Den passet dårlig med å lese [skapelsesfortellingen](https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.1) i Bibelen ord for ord.
 - **Fabrikkene** trakk folk til byene, bort fra bygda og kirken de kjente.
 - **Vitenskapen** forklarte stadig mer av det religionen før hadde forklart.
+
+<a class="dypere" href="darwin.html">Darwin: Hvorfor rystet han så mange?</a>
 
 Noen sluttet å tro. Andre holdt fast ved det gamle. Og noen lette etter en tredje vei: noe som tok vitenskapen på alvor, men som fortsatt hadde plass til det åndelige.
 
@@ -35,13 +37,19 @@ Noen sluttet å tro. Andre holdt fast ved det gamle. Og noen lette etter en tred
 
 I New York i 1875 stiftet Helena Blavatsky og Henry Steel Olcott Teosofisk samfunn. Ordet betyr **guddommelig visdom**. Teosofene mente at det ligger en skjult visdom bak alle religioner. De hentet mye fra India, blant annet tanken om at sjelen lever mange liv.
 
+<a class="dypere" href="teosofi.html">Teosofi: Hvorfor kom den?</a>
+
 ## Antroposofi: ånd og vitenskap sammen
 
 Rudolf Steiner var teosof, men ble uenig med de andre. I 1913 gikk han sin egen vei med antroposofien, som betyr **visdom om mennesket**. Han la mer vekt på kristendommen enn på India, og ville forske på det åndelige. Steinerskolene kommer herfra.
 
+<a class="dypere" href="antroposofi.html">Antroposofi: Hvorfor kom den?</a>
+
 ## New Age: en ny tid
 
 På 1970- og 1980-tallet spredte New Age seg fra blant annet USA. Navnet betyr **ny tidsalder**. Her er det ingen grunnlegger, ingen hellig bok og ingen felles leder. Mange mener at det guddommelige finnes i deg selv.
+
+<a class="dypere" href="new-age.html">New Age: Hvorfor kom den?</a>
 
 <details><summary>Tenk først: Hva er den største forskjellen på New Age og de to andre?</summary>
 
@@ -52,6 +60,8 @@ Teosofi og antroposofi har grunnleggere og organisasjoner. New Age er mer som et
 ## Så løsnet det fra religionen
 
 I dag finner du deler av dette overalt: yoga på treningssenteret, krystaller i butikken, mindfulness på jobben. Mange som bruker det, tenker ikke på det som religion i det hele tatt.
+
+<a class="dypere" href="losnet-fra-religionen.html">Hvordan løsnet det? Om tiden det skjedde i</a>
 
 <p class="viktig">Nyreligiøsitet har ingen fasit. Hver enkelt setter sammen sin egen tro.</p>
 
