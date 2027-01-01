@@ -65,4 +65,5 @@ Likevel dukker den opp, for eksempel når folk snakker om selvkjørende biler. H
 - [Philippa Foot, Store norske leksikon](https://snl.no/Philippa_Foot)
 - [Sporvognsproblemet, Store norske leksikon](https://snl.no/sporvognsproblemet)
 - [Hvordan diskutere et etisk spørsmål?, NDLA](https://ndla.no/r/religion-og-etikk/hvordan-diskutere-et-etisk-sporsmal/30bd77a6b3)
+- [Philippa Foot](https://plato.stanford.edu/entries/philippa-foot/), Stanford Encyclopedia of Philosophy (engelsk)
 - [Philippa Foot, engelsk Wikipedia](https://en.wikipedia.org/wiki/Philippa_Foot)
