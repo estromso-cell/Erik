@@ -35,6 +35,8 @@ I 1859 ga **Charles Darwin** ut *Om artenes opprinnelse*. Slik kan du forklare d
 
 Alt liv er i slekt, som greiner på det samme treet. Mennesket kommer ikke fra apene du ser i dyreparken. Vi har **felles forfedre** med dem.
 
+<a class="dypere" href="darwin.html">Darwin: verden før og etter 1859</a>
+
 Du kan se evolusjon i dag også. Når bakterier tåler en medisin som pleide å drepe dem, er det fordi de som tålte den, overlevde og ble flere.
 
 ## Bare en teori?

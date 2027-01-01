@@ -35,6 +35,12 @@ Mange tror på vesener uten kropp:
 
 Flere av disse er svært gamle. Det nye er at folk velger fritt mellom dem, på tvers av religioner.
 
+<a class="dypere" href="engler.html">Engler: seks fortellinger</a>
+
+<a class="dypere" href="ander.html">Ånder: fem fortellinger om de døde</a>
+
+<a class="dypere" href="naturander.html">Naturånder: sju steder på kartet</a>
+
 ## Sjelen på tre måter
 
 **Sjelevandring** (reinkarnasjon) betyr at sjelen blir født på nytt i en ny kropp. **Karma** betyr handling: Det du gjør, får følger, i dette livet eller i det neste. Ordet er det samme overalt, men innholdet er ikke det.

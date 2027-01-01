@@ -23,9 +23,15 @@ I dag ligger skarp religionskritikk åpent på YouTube. Hva skjedde på veien?
 
 I **opplysningstiden** ville mange at folk skulle bruke fornuften og ikke bare gjøre som konger og kirker sa.
 
+<a class="dypere" href="opplysningstiden.html">Opplysningstiden: Hvorfor akkurat da?</a>
+
 **Voltaire** (1694–1778) var en fransk forfatter. Han skrev mot dommen over La Barre, og han kjempet mot at folk ble straffet for å tro noe annet enn kirken. Han trodde selv at det finnes en Gud. Det var **makta og intoleransen** han ville til livs.
 
+<a class="dypere" href="voltaire.html">Voltaire: Hva var makta og intoleransen?</a>
+
 **Immanuel Kant** (1724–1804) var en tysk filosof. Han mente at fornuften er et godt verktøy, men at den har en grense. Den kan **verken bevise eller motbevise** at Gud finnes. Likevel mente han at troen på Gud kan gi mening til det å gjøre det rette.
+
+<a class="dypere" href="kant.html">Kant: Hvorfor har fornuften en grense?</a>
 
 ## 1800-tallet: Hvorfor tror folk?
 
@@ -33,7 +39,11 @@ Nå endrer spørsmålet seg. Det handler ikke bare om kirken, men om selve troen
 
 **Ludwig Feuerbach** (1804–1872) snudde alt på hodet. Gud har ikke skapt mennesket, sa han. **Mennesket har skapt Gud**, som et bilde av alt vi ønsker å være: sterke, gode og evige.
 
+<a class="dypere" href="feuerbach.html">Feuerbach: Hvorfor var det så farlig å si?</a>
+
 **Karl Marx** (1818–1883) skrev i 1844 at religion er «opium for folket». Opium ble brukt mot smerter. Religion demper altså smerten, mente han, men **fjerner ikke det som gjør vondt**. Fattige burde kjempe for et bedre liv nå, ikke vente på himmelen.
+
+<a class="dypere" href="marx.html">Marx: Hvem var folket, og hvor hadde de vondt?</a>
 
 <details><summary>Tenk først: Mente Marx at religion er gift?</summary>
 
@@ -45,11 +55,15 @@ Ikke akkurat. Poenget var at religion lindrer. Har du vondt i en tann, hjelper d
 
 **Sigmund Freud** (1856–1939) var lege og er kjent for psykoanalysen. Han mente at små barn trenger en sterk far som passer på dem, og at voksne ønsker seg det samme når verden er utrygg. **Religion er ønsketenkning**, mente han, og vi bør bli voksne nok til å klare oss uten.
 
+<a class="dypere" href="freud.html">Freud: Hva hadde skjedd i verden rundt ham?</a>
+
 Tenk kritisk om dette også: At vi ønsker at noe er sant, sier ikke om det er sant eller usant.
 
 ## I dag: Hvor er bevisene?
 
 **Richard Dawkins** (født 1941) er en britisk biolog. Han mener at vi bør bygge på det som kan observeres og testes. I 2006 ga han ut en bok der han argumenterer mot at Gud finnes.
+
+<a class="dypere" href="dawkins.html">Dawkins: Hvorfor så høyt akkurat da?</a>
 
 Mange er uenige med ham. De sier at vitenskap og religion svarer på ulike spørsmål. Vitenskapen kan fortelle hvordan livet ble til. Den kan ikke fortelle deg hva som gir livet ditt mening. **Det finnes troende forskere og forskere som ikke tror.**
 
