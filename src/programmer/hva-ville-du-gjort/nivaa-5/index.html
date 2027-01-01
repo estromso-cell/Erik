@@ -45,7 +45,8 @@ lagSpill({ nokkel: "gjort5", bilde: "bro", mal: "Jeg kan forklare Kants to regle
     { t: "Du får hjelp av en venn, og du er der for vennen din også.", rett: "r", valg: MID, hint: "Bryr du deg om mer enn hjelpen?" },
     { t: "Du hilser på sjåføren når du går på bussen.", rett: "r", valg: MID, hint: "Sjåføren kjører deg. Ser du også mennesket?" }], ros: "Vi trenger hjelp av hverandre hele tiden. Det er greit, så lenge vi også ser <b>mennesket</b>." },
   { type: "velg", husk: "dor", h: "Når plikter krasjer", kort: { t: "En venninne gjemmer seg hos deg. En som vil skade henne, banker på: «Er hun her?»" }, p: "Du har plikt til å ikke lyve og plikt til å beskytte. Hva gjør du?", valg: [["l", "Lyver: «Nei»"], ["s", "Sier sannheten"], ["h", "Åpner ikke og ringer etter hjelp"]],
-    etter: { l: "Du brøt én plikt for å holde en annen. Mange ville gjort det samme. Kant hadde fått det vanskelig.", s: "Du holdt én plikt og brøt en annen. Mange vil si at det å beskytte henne veier tyngst.", h: "Et tredje valg. Er noen i fare på ordentlig, ringer du politiet på 112." } },
+    mer: [["Hva svarte Kant?", "Han skrev om nesten akkurat dette. Svaret var at du ikke kan lyve, heller ikke da. Hvis løgn er lov når det passer, kan ingen stole på noen."], ["Hvem er uenig?", "Mange filosofer, særlig de som ser på følgene. De mener at livet til et menneske er viktigere enn regelen."]],
+      etter: { l: "Du brøt én plikt for å holde en annen. Mange ville gjort det samme, men ikke Kant.", s: "Du holdt én plikt og brøt en annen. Mange vil si at det å beskytte henne veier tyngst.", h: "Et tredje valg. Er noen i fare på ordentlig, ringer du politiet på 112." } },
   { type: "prove", h: "Styrke eller svakhet?", p: "Hva er dette ved pliktetikken?", linjer: [
     { t: "Ingen kan ofres for at det skal gå bra for flertallet.", rett: "s", valg: SS, hint: "Er det trygt å vite?" },
     { t: "To plikter kan krasje, og da er svaret uklart.", rett: "v", valg: SS, hint: "Husk den som banket på." },
@@ -62,7 +63,7 @@ lagSpill({ nokkel: "gjort5", bilde: "bro", mal: "Jeg kan forklare Kants to regle
     ["Styrke", "Hvert menneske har et sterkt vern.", () => "Ingen kan ofres for flertallet."],
     ["Svakhet", "Plikter kan krasje.", (s) => ({ l: "Du løy for å beskytte venninna di.", s: "Du sa sannheten til den som banket på.", h: "Du åpnet ikke og ringte etter hjelp." }[s.dor] ?? "Den som banket på døra.")]],
     kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si de to reglene med egne ord.", ja: "Test deg selv: Bruk begge reglene på det å dele et bilde av noen uten å spørre." },
-    kilder: [["Læreboka", "Unibok 8, kapittel 3, s. 130–131"], ["Pliktetikk", "Store norske leksikon", "https://snl.no/pliktetikk"], ["Immanuel Kant", "Store norske leksikon", "https://snl.no/Immanuel_Kant"], ["Det kategoriske imperativ", "Store norske leksikon", "https://snl.no/det_kategoriske_imperativ"], ["Tanten, bussen og venninna", "funnet på til spillet"]] },
+    kilder: [["Læreboka", "Unibok 8, kapittel 3, s. 130–131"], ["Pliktetikk", "Store norske leksikon", "https://snl.no/pliktetikk"], ["Immanuel Kant", "Store norske leksikon", "https://snl.no/Immanuel_Kant"], ["Det kategoriske imperativ", "Store norske leksikon", "https://snl.no/det_kategoriske_imperativ"], ["Kant om løgnen og morderen", "Wikipedia (på engelsk)", "https://en.wikipedia.org/wiki/On_a_Supposed_Right_to_Tell_Lies_from_Benevolent_Motives"], ["Tanten, bussen og venninna", "funnet på til spillet"]] },
 ] });
 </script>
 </body>

@@ -43,7 +43,9 @@ Norsk lov har endret seg mye for å gi alle like rettigheter. Fram til 1972 var 
 
 ## Ulike syn i religionene
 
-Mennesker har mange ulike livssyn, og religioner har derfor ulike måter å forstå familie og kjærlighet på. Innenfor mange religioner finnes det også store uenigheter mellom troende. Noen mener at ekteskap er forbeholdt mann og kvinne, mens andre trossamfunn legger vekt på kjærligheten mellom to mennesker uavhengig av kjønn. I mange land i verden er homofili fortsatt forbudt ved lov, noe som viser at rettighetene vi har i Norge ikke er en selvfølge overalt.
+Mennesker har mange ulike livssyn, og religioner har derfor ulike måter å forstå familie og kjærlighet på. Innenfor mange religioner finnes det også store uenigheter mellom troende. Den katolske kirken og mange muslimske ledere mener at ekteskapet er for mann og kvinne. De viser til fortellingen om at Gud skapte mann og kvinne for hverandre, og til at slik har det alltid vært i deres tradisjon. Den norske kirke har viet par av samme kjønn siden 2017, og det gjør også mange reformjøder. De legger mest vekt på kjærlighet, troskap og at alle er skapt i Guds bilde.
+
+Rundt 65 land har fortsatt lover mot at to av samme kjønn er sammen. Noen viser til religion og tradisjon. I flere land kom loven da britene styrte der. Rettighetene vi har i Norge, er altså ikke en selvfølge overalt.
 
 Hvis du opplever at ord som «homo» blir brukt som et skjellsord, kan du si fra om at det ikke er greit. Går det ut over deg, har du rett til hjelp fra de voksne på skolen. Dersom du lurer på ting rundt din egen identitet, kan du alltid snakke med helsesykepleier på skolen.
 
@@ -74,3 +76,5 @@ Noe av dette kan være tungt å tenke på. Snakk med en voksen du stoler på, el
 - [Seksuell orientering](https://snl.no/seksuell_orientering), Store norske leksikon
 - [Skeiv](https://snl.no/skeiv), Store norske leksikon
 - [Homofili](https://snl.no/homofili), Store norske leksikon
+- [Kart over lover om homofili](https://ilga.org/news/pride-month-2026-lgbti-maps-data/), ILGA World (på engelsk)
+- [Sex og religion](https://snl.no/sex_og_religion), Store norske leksikon

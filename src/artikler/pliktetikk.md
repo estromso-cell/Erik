@@ -49,7 +49,7 @@ Et eksempel er hvis du er venn med en klassekamerat bare fordi du trenger hjelp 
 
 En styrke ved pliktetikken er at den gir hvert menneske et sterkt vern. Ingen kan ofres bare for at det skal gå bra med flertallet. Dine rettigheter står sterkt, selv om samfunnet rundt deg er uenig.
 
-En svakhet er at regler noen ganger kan krasje. Tenk deg at en venninne gjemmer seg hos deg fordi noen vil skade henne. Personen som vil henne vondt, banker på døren og spør om hun er der. Her har du to plikter: Du skal ikke lyve, og du skal beskytte en person i nød. Pliktetikken gir ikke alltid et enkelt svar på hva du skal gjøre når to slike plikter står mot hverandre.
+En svakhet er at regler noen ganger kan krasje. Tenk deg at en venninne gjemmer seg hos deg fordi noen vil skade henne. Personen som vil henne vondt, banker på døren og spør om hun er der. Her har du to plikter: Du skal ikke lyve, og du skal beskytte en person i nød. Kant skrev om nesten akkurat dette. Han svarte at du ikke kan lyve, heller ikke da, for hvis løgn er lov når det passer, kan ingen stole på noen. Mange filosofer er uenige med ham. De mener at livet til et menneske er viktigere enn regelen.
 
 <p class="viktig">Pliktetikken lærer oss at noe kan være rett eller galt uansett hvordan det går, og at et menneske aldri bare er et verktøy.</p>
 
@@ -75,3 +75,4 @@ Et godt svar forklarer Kants to regler om allmenn lov og menneskeverd, og viser 
 - [Pliktetikk](https://snl.no/pliktetikk), Store norske leksikon
 - [Immanuel Kant](https://snl.no/Immanuel_Kant), Store norske leksikon
 - [Det kategoriske imperativ](https://snl.no/det_kategoriske_imperativ), Store norske leksikon
+- [Kant om løgnen og morderen](https://en.wikipedia.org/wiki/On_a_Supposed_Right_to_Tell_Lies_from_Benevolent_Motives), Wikipedia (på engelsk)

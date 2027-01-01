@@ -43,7 +43,8 @@ lagSpill({ nokkel: "lapp9", bilde: "teppe", mal: "Jeg kan bruke det jeg har lær
   { type: "prove", h: "Tre måter å se det på", p: "Hvilken lesemåte ligner dette på?", linjer: [
     { t: "«Det står i teksten, så slik er det.»", rett: "b", valg: MAATE, hint: "Ordene tas for det de er." },
     { t: "«For meg er plagget et tegn på hvem jeg er.»", rett: "s", valg: MAATE, hint: "Plagget står for noe mer." },
-    { t: "«Hvordan kledde folk seg da teksten ble til?»", rett: "h", valg: MAATE, hint: "Her spør noen om tiden." }], ros: "Også <b>muslimer</b> leser tekstene ulikt og er uenige om hijab." },
+    { t: "«Hvordan kledde folk seg da teksten ble til?»", rett: "h", valg: MAATE, hint: "Her spør noen om tiden." }], mer: [["For noen er det en plikt", "Koranen ber kvinner trekke sløret rundt seg. Mange lærde mener at det også gjelder håret."], ["For andre er det et valg", "De peker på at Koranen ikke nevner håret, og at den ber både kvinner og menn kle seg og oppføre seg sømmelig. Da må hver kvinne få bestemme selv."]],
+      ros: "Også <b>muslimer</b> leser tekstene ulikt og er uenige om hijab." },
   { type: "flere", husk: "sporsmal", antall: 2, h: "Du møter Mira", p: "Hun har tid til to spørsmål. Hvilke velger du?", valg: [["b", "Hva betyr det for deg?"], ["h", "Hvordan har du det med kommentarene?"], ["v", "Var det ditt eget valg?"], ["m", "Kan du fortelle om musikken din?"]],
     etter: (s) => `${(s.sporsmal ?? []).includes("m") ? "Du husket at hun er artist også, og ikke bare et plagg." : "Ingen spurte om musikken. Hun er jo artist."} ${(s.sporsmal ?? []).includes("v") ? "Spørsmålet om valg kan vise omsorg, men det kan også høres ut som en mistanke. Hvordan ville du stilt det?" : ""}` },
   { type: "sp", fra: "Mira", t: "Dere skrev fire hundre kommentarer om meg. Ingen av dem var til meg.", sp: "Hva er kjernen i det hun sier?", rett: "d", valg: [["d", "Andre tok makten til å si hvem hun er"], ["f", "Hun ville hatt flere kommentarer"], ["b", "Bildet var for dårlig"]],
@@ -64,7 +65,7 @@ lagSpill({ nokkel: "lapp9", bilde: "teppe", mal: "Jeg kan bruke det jeg har lær
     ["Hvem definerer?", "Spør personen før du setter på en lapp.", () => "400 kommentarer om Mira."],
     ["Hva vet du?", "Skill mellom det du vet, og det du tror.", (s) => { const M = ["helt usikker", "ganske usikker", "midt på", "ganske sikker", "helt sikker"]; return M[s.forst] && M[s.sist] ? (s.forst === s.sist ? `Du var ${M[s.sist]} både før og etter.` : `Først var du ${M[s.forst]}. Til slutt var du ${M[s.sist]}.`) : "Spørsmålet du fikk to ganger."; }]],
     kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si de fire verktøyene, og bruk ett av dem på en sak fra nyhetene.", ja: "Test deg selv: Gå til «Kan du dette, har du god kontroll» på siden til emnet. Hvor mange punkter kan du krysse av?" },
-    kilder: [["Læreboka", "Unibok 9, kapittel 3, s. 92–125"], ["Hijab", "Store norske leksikon", "https://snl.no/hijab"], ["Mira, bildet og kommentarene", "funnet på til spillet"]] },
+    kilder: [["Læreboka", "Unibok 9, kapittel 3, s. 92–125"], ["Hijab", "Store norske leksikon", "https://snl.no/hijab"], ["Sure 24, vers 31", "Koranen på norsk", "https://surahquran.com/surah-24-no.html"], ["Mira, bildet og kommentarene", "funnet på til spillet"]] },
 ] });
 </script>
 </body>

@@ -30,14 +30,17 @@ lagSpill({ nokkel: "lys7", bilde: "lykter", mal: "Jeg kan gjøre rede for samisk
   { type: "bytt", h: "Tre blikk på den samme tromma", p: "Hør på alle tre.", bilde: "sami", par: [
     ["Noaiden", "#c04400", "«Tromma hjelper meg å få kontakt med åndene, så jeg kan hjelpe folket mitt.»"],
     ["Misjonæren", "#2f5f8a", "«Jeg tror at tromma er farlig. Den må bort, så de blir kristne.»"],
-    ["En ung same i dag", "#2f8a86", "«Den minner meg om dem som var her før meg.»"]], ros: "Den som hadde <b>makten</b>, bestemte hva som skjedde med tromma. Noen samer ble dømt for <b>trolldom</b>." },
+    ["En ung same i dag", "#2f8a86", "«Den minner meg om dem som var her før meg.»"]], mer: [["Hvorfor var misjonærene redde?", "De mente at det bare fantes én gud, og noen av dem trodde at tromma ga kontakt med onde krefter. Trolldom var forbudt, og straffen kunne være døden."]],
+      ros: "Den som hadde <b>makten</b>, bestemte hva som skjedde med tromma. Noen samer ble dømt for <b>trolldom</b>." },
   { type: "rekke", h: "Fra lyd til stillhet, og tilbake", p: "Sett historien i riktig rekkefølge.", hint: "Trommene ble tatt før staten begynte med fornorsking i skolen.", ledd: ["Noaiden bruker tromma", "Misjonærer samler inn trommer", "Staten vil gjøre samene norske", "Stortinget får en rapport om uretten"], ros: "Misjonen var sterkest på <b>1700-tallet</b>. Fornorskingen begynte på midten av <b>1800-tallet</b>. Rapporten kom i <b>2023</b>." },
   { type: "velg", husk: "sprak", h: "Første skoledag", kort: { t: "Læreren snakker et språk du ikke kan. Ditt eget språk er ikke lov." }, p: "Hva ville vært vanskeligst?", valg: [["h", "Å be om hjelp"], ["v", "Å få venner"], ["s", "Å være meg selv"]],
     etter: { h: "Da kan du sitte lenge med noe du ikke forstår. Hva tror du det gjør med lysten til å lære?", v: "Hvordan blir du kjent med noen når du ikke har lov til å bruke ordene dine?", s: "Språket er en del av deg. Hva lærer du om deg selv når det er forbudt?" } },
   { type: "sp", h: "Fornorsking", t: "Dette opplevde mange samiske barn på skolen.", sp: "Hva ville staten oppnå?", rett: "n", valg: [["n", "At samene skulle bli norske"], ["f", "At alle skulle lære flere språk"], ["r", "At flere skulle drive med rein"]],
-    hint: "Ordet sier det.", ros: "<b>Fornorsking</b> svekket språket og kulturen. Mange kjenner fortsatt følgene." },
+    hint: "Ordet sier det.", mer: [["Hvorfor gjorde staten dette?", "Norge var et ungt land, og mange politikere ville ha ett folk med ett språk. De så ned på samisk kultur. De var også redde for at kvenene, som hadde røtter i Finland, kunne være en fare for landet."]],
+      ros: "<b>Fornorsking</b> svekket språket og kulturen. Mange kjenner fortsatt følgene." },
   { type: "sp", h: "Læstadius", t: "Lars Levi Læstadius var prest og startet en kristen vekkelse i nord på 1800-tallet.", sp: "Hvorfor nådde han fram til så mange samer?", rett: "s", valg: [["s", "Han snakket til dem på samisk og finsk"], ["p", "Han delte ut penger"], ["t", "Han tvang dem med loven"]],
-    hint: "Hva gjør det med deg når noen bruker ditt språk?", ros: "<b>Læstadianismen</b> står fortsatt sterkt i flere samiske miljøer." },
+    hint: "Hva gjør det med deg når noen bruker ditt språk?", mer: [["Hvorfor traff han så mange?", "Han var selv fra Nord-Sverige og kjente livet deres. Han talte hardt mot brennevin, som hadde ødelagt mange hjem, også barndomshjemmet hans."]],
+      ros: "<b>Læstadianismen</b> står fortsatt sterkt i flere samiske miljøer." },
   { type: "prove", h: "Feiring i dag", p: "Stemmer det?", linjer: [
     { t: "Samenes nasjonaldag er 6. februar.", rett: "j", valg: SANT, hint: "Den markerer et landsmøte i Trondheim i 1917." },
     { t: "Alle samer har den samme religionen.", rett: "n", valg: SANT, hint: "Gjelder det noe folk i verden?" },
@@ -54,7 +57,7 @@ lagSpill({ nokkel: "lys7", bilde: "lykter", mal: "Jeg kan gjøre rede for samisk
     ["Fornorsking", "Staten ville at samene skulle bli norske. Språket ble motarbeidet.", (s) => ({ h: "Du mente at det vanskeligste ville vært å be om hjelp.", v: "Du mente at det vanskeligste ville vært å få venner.", s: "Du mente at det vanskeligste ville vært å være deg selv." }[s.sprak] ?? "Første skoledag.")],
     ["I dag", "Joik, påskefestivaler og samenes nasjonaldag 6. februar.", () => "Kautokeino i påsken."]],
     kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Fortell historien om tromma fra noaiden til i dag.", ja: "Test deg selv: Forklar forskjellen på misjon og fornorsking." },
-    kilder: [["Læreboka", "Unibok 9, kapittel 2, s. 84–86"], ["Samisk religion", "Store norske leksikon", "https://snl.no/samisk_religion"], ["Noaide", "Store norske leksikon", "https://snl.no/noaide"], ["Joik", "Store norske leksikon", "https://snl.no/joik"], ["Lars Levi Læstadius", "Store norske leksikon", "https://snl.no/Lars_Levi_L%C3%A6stadius"], ["Samenes nasjonaldag", "Store norske leksikon", "https://snl.no/samenes_nasjonaldag"], ["De tre stemmene", "funnet på til spillet"]] },
+    kilder: [["Læreboka", "Unibok 9, kapittel 2, s. 84–86"], ["Samisk religion", "Store norske leksikon", "https://snl.no/samisk_religion"], ["Noaide", "Store norske leksikon", "https://snl.no/noaide"], ["Joik", "Store norske leksikon", "https://snl.no/joik"], ["Lars Levi Læstadius", "Store norske leksikon", "https://snl.no/Lars_Levi_L%C3%A6stadius"], ["Samenes nasjonaldag", "Store norske leksikon", "https://snl.no/samenes_nasjonaldag"], ["Samiske trommer", "Store norske leksikon", "https://snl.no/runebomme_-_samiske_trommer"], ["Fornorsking", "Store norske leksikon", "https://snl.no/fornorsking"], ["De tre stemmene", "funnet på til spillet"]] },
 ] });
 </script>
 </body>

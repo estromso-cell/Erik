@@ -55,7 +55,7 @@ De første kristne var jøder, og Jesus var jøde. De kristne overtok derfor jø
 
 For muslimer er **Koranen** den viktigste hellige boken. Muslimer tror at Koranen er Guds egne ord, gitt til profeten Muhammad på arabisk via engelen Gabriel. Teksten er delt inn i 114 kapitler, som kalles **surer**. I Koranen regnes Jesus som en stor profet, men muslimer ser ham ikke som Guds sønn.
 
-Muslimer leser også **hadith**. Dette er samlinger av fortellinger om hva profeten Muhammad sa og gjorde i livet sitt. Mange muslimer bruker disse fortellingene som veiledning for god oppførsel og leveregler.
+Muslimer leser også **hadith**. Dette er samlinger av fortellinger om hva profeten Muhammad sa og gjorde i livet sitt. Mange muslimer bruker disse fortellingene som veiledning for god oppførsel og leveregler. Koranen sier for eksempel at muslimer skal be, men ikke nøyaktig hvordan. Det finner de i hadith. Sunni- og sjiamuslimer har hver sine samlinger.
 
 <a class="dypere" href="abraham-i-tre-boker.html">Abraham: samme fortelling, tre bøker</a>
 
@@ -65,7 +65,7 @@ For troende er de hellige bøkene svært verdifulle, og de blir behandlet med dy
 
 Mennesker leser og forstår hellige tekster på ulike måter:
 
-- Noen leser teksten bokstavelig, og tenker at hvert ord er en direkte sannhet som gjelder alltid.
+- Noen leser teksten bokstavelig. De tror at hvert ord kommer fra Gud, og at det derfor gjelder alltid.
 - Andre leser teksten i lys av tiden den ble skrevet i, og prøver å finne ut hva budskapet kan bety for oss i vår egen tid.
 
 Slike ulike måter å lese på finnes i både jødedommen, kristendommen og islam.

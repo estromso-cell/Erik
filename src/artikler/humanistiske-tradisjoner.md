@@ -52,7 +52,7 @@ Begge bruker faste former som taler og musikk, men **begrunnelsen er ulik**. Den
 
 Mange lurer på hvordan man kan feire jul uten det kristne innholdet. For mange humanister handler julen om lys, familie og raushet.
 
-Det er verdt å huske at vinterfester har eksistert lenge. Før kristendommen kom til Norge, feiret folk jol midt på vinteren. Romerne hadde festen saturnalia. Historikere er uenige om hvor mye den kristne julefeiringen har hentet fra disse eldre tradisjonene. Mange humanister ser på julen som en tid for å ta vare på hverandre, uavhengig av religiøst innhold.
+Det er verdt å huske at vinterfester har eksistert lenge. Før kristendommen kom til Norge, feiret folk jol midt på vinteren. Romerne hadde festen saturnalia. Historikere er uenige om hvor mye den kristne julefeiringen har hentet fra disse eldre tradisjonene. Noen viser til at 25. desember var festdagen til den romerske solguden. Andre viser til at noen kristne regnet seg fram til datoen selv: De trodde at Jesus ble til i magen 25. mars, og la til ni måneder. Mange humanister ser på julen som en tid for å ta vare på hverandre, uavhengig av religiøst innhold.
 
 ## FN-dagen
 
@@ -84,3 +84,4 @@ Et godt svar forklarer at livssynshumanisme bygger på menneskelige verdier og f
 - [Navnefest](https://snl.no/navnefest), Store norske leksikon
 - [Konfirmasjon](https://snl.no/konfirmasjon), Store norske leksikon
 - [FN-dagen](https://snl.no/FN-dagen), Store norske leksikon
+- [Jul](https://snl.no/jul), Store norske leksikon

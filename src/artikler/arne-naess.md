@@ -44,7 +44,7 @@ Likevel regnes aksjonen som en start. Det var første gang noen brukte **sivil u
 
 ## Kritikken
 
-Noen mener at dypøkologien gjør naturen viktigere enn fattige mennesker. Andre sier at den er vakker, men ikke hjelper når to hensyn krasjer. Næss svarte at den ikke var en ferdig oppskrift. Alle måtte tenke gjennom sin egen filosofi.
+Den indiske historikeren Ramachandra Guha mente at dypøkologien kan ramme de fattige: Når store områder skal stå helt urørt, mister folk skogen de lever av. Andre sier at den er vakker, men ikke hjelper når to hensyn krasjer. Næss svarte at den ikke var en ferdig oppskrift. Alle måtte tenke gjennom sin egen filosofi.
 
 ## Snakk sammen
 
@@ -57,3 +57,4 @@ Noen mener at dypøkologien gjør naturen viktigere enn fattige mennesker. Andre
 - [Arne Næss, Store norske leksikon](https://snl.no/Arne_N%C3%A6ss)
 - [Mardøla-aksjonen, Store norske leksikon](https://snl.no/Mard%C3%B8la-aksjonen)
 - [Arne Næss, engelsk Wikipedia](https://en.wikipedia.org/wiki/Arne_N%C3%A6ss)
+- [Guha om dypøkologi, 1989](https://users.manchester.edu/Facstaff/SSNaragon/Online/texts/425/Guha%20%281989%29,%20Radical%20American%20Environmentalism.pdf), artikkel på engelsk

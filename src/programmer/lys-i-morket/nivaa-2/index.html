@@ -23,7 +23,8 @@ lagSpill({ nokkel: "lys2", bilde: "lykter", mal: "Jeg kan forklare hva kristne f
   { type: "velg", husk: "storst", h: "Hva er størst i kirken?", p: "Gjett hvilken høytid som er viktigst.", valg: [["j", "Jul"], ["p", "Påske"], ["n", "Pinse"]],
     etter: { j: "Mange ville svart det samme. Men i kirken er svaret påske. Hvorfor, tror du?", p: "Ja, i kirken er påsken størst. Men ser det slik ut i butikkene?", n: "Pinsen kommer vi til. Men i kirken er påsken størst. Hvorfor, tror du?" } },
   { type: "tekst", bilde: "paske", h: "Fra sorg til glede på tre dager", p: ["<b>Målet på dette nivået:</b> Du skal kunne forklare hva kristne feirer i påsken, pinsen og jula, og sammenligne hvordan det gjøres."], knapp: "Påsken dag for dag" },
-  { type: "rekke", h: "Påsken dag for dag", p: "Hva kommer først i fortellingen? Trykk i riktig rekkefølge.", hint: "Fortellingen begynner ved et bord og slutter med glede.", ledd: ["Jesus spiser det siste måltidet med disiplene", "Jesus dør på korset", "Jesus står opp fra de døde"], ros: "Uten den siste delen ville det ikke vært noe å feire. Derfor er <b>påsken størst</b>." },
+  { type: "rekke", h: "Påsken dag for dag", p: "Hva kommer først i fortellingen? Trykk i riktig rekkefølge.", hint: "Fortellingen begynner ved et bord og slutter med glede.", ledd: ["Jesus spiser det siste måltidet med disiplene", "Jesus dør på korset", "Jesus står opp fra de døde"], mer: [["Hvorfor er det så viktig?", "Kristne tror at Jesus vant over døden da han sto opp, og at døden derfor ikke er slutten for dem heller. Paulus skriver i Bibelen at troen er tom hvis Jesus ikke sto opp."]],
+      ros: "Uten den siste delen ville det ikke vært noe å feire. Derfor er <b>påsken størst</b>." },
   { type: "prove", h: "Hvilken dag?", p: "Hva hører sammen?", linjer: [
     { t: "En stille dag med sorg", rett: "l", valg: DAG, hint: "Hvilken dag døde Jesus?" },
     { t: "Opphavet til nattverden", rett: "s", valg: DAG, hint: "Nattverden er et måltid." },
@@ -41,7 +42,8 @@ lagSpill({ nokkel: "lys2", bilde: "lykter", mal: "Jeg kan forklare hva kristne f
   { type: "sp", t: "Kristne samles hver uke, ikke bare i høytidene.", sp: "Hvorfor akkurat på søndag?", rett: "o", valg: [["o", "Da sto Jesus opp, ifølge Bibelen"], ["f", "Da er det fri fra skolen"], ["v", "Det er tilfeldig"]],
     hint: "Hva skjedde første påskedag?", ros: "Hver søndag er en <b>liten påskedag</b>." },
   { type: "sp", h: "Jul og advent", t: "Julen feires til minne om at Jesus ble født.", sp: "Hva vet vi om datoen?", rett: "u", valg: [["u", "Den er ukjent"], ["b", "Den står i Bibelen"], ["s", "Det var 24. desember"]],
-    hint: "Noen ortodokse feirer 7. januar. Hva kan det bety?", ros: "Datoen er valgt i ettertid. Før jul kommer <b>advent</b>, en ventetid på omtrent fire uker. Hos ortodokse varer den i førti dager." },
+    hint: "Noen ortodokse feirer 7. januar. Hva kan det bety?", mer: [["Hvorfor 7. januar?", "Noen ortodokse kirker, blant annet i Russland og Serbia, følger den gamle julianske kalenderen. Den ligger nå 13 dager etter vår. Når den viser 25. desember, er det 7. januar hos oss."]],
+      ros: "Datoen er valgt i ettertid. Før jul kommer <b>advent</b>, en ventetid på omtrent fire uker. Hos ortodokse varer den i førti dager." },
   { type: "prove", h: "I den samme stua", p: "Hvor kommer dette fra?", linjer: [
     { t: "Krybba med Jesusbarnet", rett: "k", valg: ROT, hint: "Hvem ligger i den?" },
     { t: "Nissen", rett: "f", valg: ROT, hint: "Er nissen med i Bibelen?" },
@@ -59,7 +61,7 @@ lagSpill({ nokkel: "lys2", bilde: "lykter", mal: "Jeg kan forklare hva kristne f
     ["Tre kirker", "Katolsk, ortodoks og protestantisk. Samme budskap, ulike måter.", () => "Tre kristne på påskenatt."],
     ["Tro og skikk", "I Norge blandes kristne fortellinger og folkelige tradisjoner.", () => "Krybba og nissen på samme hylle."]],
     kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Fortell hva som skjer på skjærtorsdag, langfredag og første påskedag.", ja: "Test deg selv: Nevn to forskjeller på hvordan kirkene feirer påske." },
-    kilder: [["Læreboka", "Unibok 9, kapittel 2, s. 41–52"], ["Påske", "Store norske leksikon", "https://snl.no/p%C3%A5ske"], ["Pinse", "Store norske leksikon", "https://snl.no/pinse"], ["Jul", "Store norske leksikon", "https://snl.no/jul"], ["Advent", "Store norske leksikon", "https://snl.no/advent"], ["Jesus står opp", "Lukas 24, Bibelselskapet", "https://bibel.no/nettbibelen/les/nb-2024/LUK/LUK.24"], ["De tre som forteller", "funnet på til spillet"]] },
+    kilder: [["Læreboka", "Unibok 9, kapittel 2, s. 41–52"], ["Påske", "Store norske leksikon", "https://snl.no/p%C3%A5ske"], ["Pinse", "Store norske leksikon", "https://snl.no/pinse"], ["Jul", "Store norske leksikon", "https://snl.no/jul"], ["Advent", "Store norske leksikon", "https://snl.no/advent"], ["Jesus står opp", "Lukas 24, Bibelselskapet", "https://bibel.no/nettbibelen/les/nb-2024/LUK/LUK.24"], ["Om oppstandelsen", "1. Korinterbrev 15", "https://bibel.no/nettbibelen/les/nb-2024/1CO/1CO.15"], ["Kalender", "Store norske leksikon", "https://snl.no/kalender"], ["De tre som forteller", "funnet på til spillet"]] },
 ] });
 </script>
 </body>

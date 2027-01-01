@@ -29,7 +29,9 @@ I den tradisjonelle samiske religionen var naturen levende. Fjell, vann og stein
 
 ## Misjon og fornorsking
 
-Fra 1600-tallet og særlig utover 1700-tallet ble det satt i gang en intens misjonsaktivitet. Myndighetene og kirken tok mange trommer, og noen ble dømt for trolldom. Fra midten av 1800-tallet startet staten en aktiv politikk for **fornorsking**. Målet var at samer skulle bli norske, og barn fikk blant annet ikke lov til å bruke sitt eget språk på skolen. Dette var en tung periode som svekket samisk kultur og språk.
+Fra 1600-tallet og særlig utover 1700-tallet ble det satt i gang en intens misjonsaktivitet. Misjonærene mente at det bare fantes én gud, og noen av dem trodde at tromma ga kontakt med onde krefter. Myndighetene og kirken tok mange trommer, og noen samer ble dømt for trolldom.
+
+Fra midten av 1800-tallet startet staten en aktiv politikk for **fornorsking**. Norge var et ungt land, og mange politikere ville ha ett folk med ett språk. De så også ned på samisk kultur. Målet var at samer skulle bli norske, og barn fikk blant annet ikke lov til å bruke sitt eget språk på skolen. Dette var en tung periode som svekket samisk kultur og språk.
 
 <details><summary>Tenk først: Hvordan påvirket misjon og fornorsking samiske tradisjoner?</summary>
 
@@ -69,3 +71,5 @@ Et godt svar beskriver noaidens rolle, hvordan fornorsking påvirket samisk spr�
 - [Joik](https://snl.no/joik), Store norske leksikon
 - [Lars Levi Læstadius](https://snl.no/Lars_Levi_L%C3%A6stadius), Store norske leksikon
 - [Samenes nasjonaldag](https://snl.no/samenes_nasjonaldag), Store norske leksikon
+- [Fornorsking](https://snl.no/fornorsking), Store norske leksikon
+- [Samiske trommer](https://snl.no/runebomme_-_samiske_trommer), Store norske leksikon

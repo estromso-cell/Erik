@@ -21,7 +21,7 @@ Det høres jo fint ut. Men spør du en hindu, en kristen og en som er med i New 
 
 I kristendom, islam og jødedom er Gud skaperen, som står over verden. Du møter Gud blant annet i bønn og hellige tekster.
 
-I nyreligiøsiteten er det guddommelige ofte **nær**. Det kan være i naturen, i universet eller i deg selv. Noen tror på en eller flere gudinner, for eksempel Moder Jord. **Gudinnebevegelsen** vokste fram på 1970-tallet, samtidig med kvinnekampen. Mange spurte: Hvorfor skal Gud alltid være en «han»?
+I nyreligiøsiteten er det guddommelige ofte **nær**. Det kan være i naturen, i universet eller i deg selv. Noen tror på en eller flere gudinner, for eksempel Moder Jord. **Gudinnebevegelsen** vokste fram på 1970-tallet, samtidig med kvinnekampen. Mange spurte: Hvorfor skal Gud alltid være en «han»? Mange kvinner opplever at det styrker dem å se noe guddommelig som ligner dem selv.
 
 <p class="viktig">Du hører sjelden om synd og dom i nyreligiøse miljøer. Ordene der er heller balanse, vekst og energi.</p>
 

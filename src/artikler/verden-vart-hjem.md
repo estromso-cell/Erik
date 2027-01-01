@@ -31,7 +31,9 @@ Det finnes mange slike fortellinger rundt om i verden. Felles for dem er at de p
 
 Ved siden av de religiøse fortellingene finnes naturvitenskapens forklaring. Ifølge vitenskapen er universet omtrent 13,8 milliarder år gammelt, og jorda er rundt 4,5 milliarder år. Livet på jorda har utviklet seg gjennom **evolusjon**, der artene gradvis har forandret seg over svært lang tid.
 
-Mange troende opplever ikke noe problem med å godta både naturvitenskap og religion samtidig. For dem svarer vitenskapen på hvordan ting skjedde, mens religionen svarer på hvorfor. Andre er uenige i dette og mener at de to måtene å forstå verden på ikke går sammen.
+Mange troende opplever ikke noe problem med å godta både naturvitenskap og religion samtidig. For dem svarer vitenskapen på hvordan ting skjedde, mens religionen svarer på hvorfor. Slik tenker de fleste kristne i Norden, og også mange muslimer og jøder.
+
+Andre mener at de to måtene å forstå verden på ikke går sammen. Noen kristne, særlig i USA, og noen muslimer leser fortellingen om skapelsen bokstavelig. Da kan ikke livet ha utviklet seg over millioner av år. Biologen Richard Dawkins er uenig med dem, men mener også at det ikke går sammen: Han sier at vitenskapen gjør at vi ikke trenger Gud.
 
 ## To slags spørsmål
 
@@ -83,3 +85,4 @@ Et godt svar inneholder en forklaring på minst to skapelsesfortellinger og hva 
 - [Skapelsesmyter](https://snl.no/skapelsesmyter), Store norske leksikon
 - [Bærekraftig utvikling](https://snl.no/b%C3%A6rekraftig_utvikling), Store norske leksikon
 - [FNs bærekraftsmål](https://snl.no/FNs_b%C3%A6rekraftsm%C3%A5l), Store norske leksikon
+- [Kreasjonisme](https://snl.no/kreasjonisme), Store norske leksikon

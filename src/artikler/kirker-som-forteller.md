@@ -31,9 +31,9 @@ Forskere mener det har stått minst 750 stavkirker i Norge gjennom tidene. I dag
 
 Urnes stavkirke i Luster er den eldste bevarte stavkirken vi har. Den ble bygd på 1130-tallet. Noen av utskjæringene på kirken er enda eldre, fra tiden mellom 1050 og 1100. Fordi kirken er så spesiell, står den på UNESCOs verdensarvliste.
 
-På veggene ser du mønstre av dyr i kamp. Forskere er ikke helt enige om hva disse dyrene betyr.
+På veggene ser du mønstre av dyr i kamp. Forskere er ikke helt enige om hva disse dyrene betyr, for ingen skrev ned hva de mente med dem. Forskerne må sammenligne med andre bilder fra samme tid.
 
-- Noen forskere mener at en løve på veggen kan forestille Kristus.
+- Noen forskere mener at en løve på veggen kan forestille Kristus, slik den gjorde andre steder i Europa. Løven kan også være et tegn på makt.
 - Andre mener at kampen mellom dyrene viser det godes kamp mot det onde.
 
 Utskjæringene viser hvordan **norrøn** stil fra vikingtiden ble flettet sammen med den nye kristne troen.

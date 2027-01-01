@@ -43,7 +43,7 @@ Mange hinduer ser på disse tekstene som en nøkkel til å forstå sammenhengen 
 
 <details><summary>Tenk først: Hvorfor finnes det ikke én hellig bok i hinduismen?</summary>
 
-Hinduismen har vokst fram over flere tusen år med mange ulike tradisjoner. **Det finnes ingen enkelt «bibel» eller samlet lovbok**, for ulike grupper legger vekt på ulike tekster.
+Hinduismen har vokst fram over flere tusen år med mange ulike tradisjoner. **Det finnes ingen enkelt «bibel» eller samlet lovbok**, for ulike grupper legger vekt på ulike tekster. Hinduismen har ingen grunnlegger og ingen øverste leder. De som særlig dyrker Vishnu, har sine fortellinger, og de som dyrker Shiva, har sine.
 
 </details>
 
@@ -89,3 +89,5 @@ Et godt svar inneholder forklaringer på hva Veda, Bhagavadgita og Tripitaka er,
 - [Bhagavadgita](https://snl.no/Bhagavadgita), Store norske leksikon
 - [Tripitaka](https://snl.no/Tripitaka), Store norske leksikon
 - [Buddhas første tale](https://suttacentral.net/sn56.11/no/lie) og [vers fra Dhammapada](https://suttacentral.net/dhp1-20/no/lie), oversatt av Kåre A. Lie, SuttaCentral
+- [Buddhistisk litteratur](https://snl.no/buddhistisk_litteratur), Store norske leksikon
+- [Hinduisme](https://snl.no/hinduisme), Store norske leksikon

@@ -21,9 +21,9 @@ Hvorfor er det slik at folk flest tenker på én ting, mens kirken feirer en ann
 
 ## Påsken dag for dag
 
-Påsken er den viktigste høytiden i kirkeåret, og den minner om Jesu lidelse, død og oppstandelse. I den stille uke skjer det flere ting som kristne markerer. På skjærtorsdag feires det siste måltidet Jesus hadde med disiplene sine, og dette er opphavet til nattverden. Langfredag minnes dagen da Jesus døde på korset. Første påskedag er den store gledens dag, fordi den feirer at Jesus sto opp fra de døde igjen.
+Påsken er den viktigste høytiden i kirkeåret, og den minner om Jesu lidelse, død og oppstandelse. I den stille uke skjer det flere ting som kristne markerer. På skjærtorsdag feires det siste måltidet Jesus hadde med disiplene sine, og dette er opphavet til nattverden. Langfredag minnes dagen da Jesus døde på korset. Første påskedag er den store gledens dag, fordi den feirer at Jesus sto opp fra de døde igjen. Kristne tror at han da vant over døden. Paulus skriver at [troen er tom](https://bibel.no/nettbibelen/les/nb-2024/1CO/1CO.15) hvis Jesus ikke sto opp.
 
-Feiringen av påsken ser litt ulik ut i ulike kirkesamfunn. I den protestantiske kirken er det vanlig med gudstjenester og salmesang. I den katolske kirken begynner forberedelsene med askeonsdag og førti dagers faste. På påskenatt tenner katolikker lys i en mørk kirke for å markere at lyset har seiret over mørket. Den ortodokse kirken har en streng faste og feirer påsken ved midnatt. Ofte faller den ortodokse påsken på en annen dato enn i Vesten fordi de følger en annen kalender.
+Feiringen av påsken ser litt ulik ut i ulike kirkesamfunn. I den protestantiske kirken er det vanlig med gudstjenester og salmesang. I den katolske kirken begynner forberedelsene med askeonsdag og førti dagers faste. På påskenatt tenner katolikker lys i en mørk kirke for å markere at lyset har seiret over mørket. Den ortodokse kirken har en streng faste og feirer påsken ved midnatt. Ofte faller den ortodokse påsken på en annen dato enn i Vesten fordi de følger den gamle julianske kalenderen når de regner ut datoen.
 
 ## Tre kirker, tre måter
 
@@ -49,7 +49,7 @@ Ifølge Det nye testamentet ([Apostlenes gjerninger 2](https://bibel.no/nettbibe
 
 Julen feires til minne om Jesu fødsel, selv om datoen i virkeligheten er ukjent. Ordet jul er eldre enn kristendommen i Norge, og høytiden har også røtter i eldre feiringer av midtvinter og solens gjenkomst.
 
-Før jul kommer adventstiden som varer i omtrent fire uker. I kirken markerer advent ventetiden fram til jul. Folk tenner fire lys på en stake søndag for søndag, og noen kirkesamfunn bruker fiolette farger som tegn på faste og ettertanke. I den ortodokse kirken varer advent i førti dager, og noen av dem feirer jul den 7. januar.
+Før jul kommer adventstiden som varer i omtrent fire uker. I kirken markerer advent ventetiden fram til jul. Folk tenner fire lys på en stake søndag for søndag, og noen kirkesamfunn bruker fiolette farger som tegn på faste og ettertanke. I den ortodokse kirken varer advent i førti dager, og noen av dem feirer jul den 7. januar. Det gjelder blant annet kirkene i Russland og Serbia. Den julianske kalenderen ligger nå 13 dager etter vår, så når den viser 25. desember, er det 7. januar hos oss.
 
 <a class="dypere" href="julens-historie.html">Hvor gammel er egentlig jula?</a>
 
@@ -80,3 +80,4 @@ Et godt svar forklarer hendelsene i påsken, pinsen og jula, og viser hvordan di
 - [Pinse](https://snl.no/pinse), Store norske leksikon
 - [Jul](https://snl.no/jul), Store norske leksikon
 - [Advent](https://snl.no/advent), Store norske leksikon
+- [Kalender](https://snl.no/kalender), Store norske leksikon

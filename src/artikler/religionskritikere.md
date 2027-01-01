@@ -65,7 +65,7 @@ Tenk kritisk om dette også: At vi ønsker at noe er sant, sier ikke om det er s
 
 <a class="dypere" href="dawkins.html">Dawkins: Hvorfor så høyt akkurat da?</a>
 
-Mange er uenige med ham. De sier at vitenskap og religion svarer på ulike spørsmål. Vitenskapen kan fortelle hvordan livet ble til. Den kan ikke fortelle deg hva som gir livet ditt mening. **Det finnes troende forskere og forskere som ikke tror.**
+Mange er uenige med ham, både troende og noen som ikke tror. Genforskeren Francis Collins er kristen. Han og andre sier at vitenskap og religion svarer på ulike spørsmål. Vitenskapen kan fortelle hvordan livet ble til. Den kan ikke fortelle deg hva som gir livet ditt mening. **Det finnes troende forskere og forskere som ikke tror.**
 
 ## Hele reisen på ett minutt
 

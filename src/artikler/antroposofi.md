@@ -50,7 +50,7 @@ Steiner satte også i gang **biodynamisk** jordbruk, der bonden ikke bruker kuns
 
 <details><summary>Tenk først: Kan en skole være god selv om du er uenig i tankene bak?</summary>
 
-Mange foreldre velger steinerskolen for kunsten og håndverket uten å være antroposofer. Andre mener at man må vite hvor ideene kommer fra. **Du kan like noe og likevel spørre hva det bygger på.**
+Mange foreldre velger steinerskolen for kunsten og håndverket uten å være antroposofer. Andre mener at foreldre bør vite hvor ideene kommer fra, særlig på grunn av det Steiner skrev om raser. **Du kan like noe og likevel spørre hva det bygger på.**
 
 </details>
 

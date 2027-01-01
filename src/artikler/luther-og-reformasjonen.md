@@ -31,7 +31,7 @@ Martin Luther var en tysk munk og professor i teologi. Han mente at salg av tilg
 
 I 1517 offentliggjorde Luther 95 **teser**, som betyr læresetninger eller påstander. Her kritiserte han avlatshandelen og maktbruken til paven i Roma. Luther mente at kirken lurte folk, og at paven ikke hadde makt til å selge Guds tilgivelse.
 
-Luthers kritikk skapte store reaksjoner. Paven erklærte ham for **kjetter**, altså en som sprer feil lære. Likevel fikk Luther støtte fra mange. Protestene hans var starten på **reformasjonen**, som var en stor religiøs og kulturell endring i Europa. Luther hadde også mørke sider, og han skrev blant annet hatefullt om jødene.
+Luthers kritikk skapte store reaksjoner. Paven erklærte ham for **kjetter**, altså en som sprer feil lære. Likevel fikk Luther støtte fra mange. Den mektige fyrsten Fredrik den vise beskyttet ham. Mange i byene likte tankene hans, og flere fyrster så at de kunne ta over makten og eiendommene til kirken. Protestene hans var starten på **reformasjonen**, som var en stor religiøs og kulturell endring i Europa. Luther hadde også mørke sider. Først håpet han at jødene ville bli kristne. Senere ble han fiendtlig, og i 1543 skrev han en hatefull bok om dem. 400 år senere brukte nazistene den i propagandaen sin.
 
 <a class="dypere" href="luther-i-samtiden.html">Hvorfor lyttet folk til akkurat Luther?</a>
 
@@ -49,7 +49,7 @@ Luther mente at tilgivelse fra Gud var en gratis gave til menneskene. **Guds nå
 
 ## Reformasjonen i Norge
 
-Reformasjonen kom til Norge i 1537. Endringen kom ikke fordi folk flest i Norge ba om det. Det var kongen i København som bestemte at Norge skulle gå fra å være katolsk til å bli luthersk.
+Reformasjonen kom til Norge i 1537. Endringen kom ikke fordi folk flest i Norge ba om det. Det var kongen i København som bestemte at Norge skulle gå fra å være katolsk til å bli luthersk. Christian 3. var selv lutheraner, og nå slapp han å dele makten med paven og biskopene. Den siste katolske erkebiskopen, Olav Engelbrektsson, måtte flykte fra landet.
 
 Konsekvensen var at kongen overtok kirkens makt og eiendommer. Gudstjenestene ble endret slik at presten skulle tale på et språk folk forstod. I Norge ble kirkelivet og språket i kirken preget av dansk.
 
@@ -89,3 +89,6 @@ Et godt svar må forklare at avlat var å betale for reduksjon av syndestraff, a
 - [Reformasjonen](https://snl.no/reformasjonen), Store norske leksikon
 - [Konfirmasjon](https://snl.no/konfirmasjon), Store norske leksikon
 - [Petter Dass](https://snl.no/Petter_Dass), Store norske leksikon
+- [Christian 3.](https://snl.no/Christian_3.), Store norske leksikon
+- [Den kristne antijudaismen](https://snl.no/Den_kristne_antijudaismen), Store norske leksikon
+- [Olav Engelbrektsson](https://snl.no/Olav_Engelbrektsson), Store norske leksikon

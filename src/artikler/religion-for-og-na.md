@@ -27,7 +27,7 @@ Fra 1736 ble **konfirmasjon** innført som en obligatorisk plikt for alle. Ordet
 
 ## Friheten kommer
 
-I lang tid var det få valgmuligheter for den som hadde en annen tro enn den lutherske. Men gradvis ble lovene endret fordi noen kjempet for retten til å tro og mene fritt.
+I lang tid var det få valgmuligheter for den som hadde en annen tro enn den lutherske. Men gradvis ble lovene endret fordi noen kjempet for det. Haugianerne ville ha rett til å holde egne kristne møter. Dikteren Henrik Wergeland ville at jøder skulle få komme til Norge.
 
 - 1814: Grunnloven gjorde den evangelisk-lutherske religionen til statens religion og nektet jøder adgang til riket.
 - 1842: **Konventikkelplakaten** ble opphevet. Det var en gammel lov som forbød lekfolk å holde religiøse møter uten prestens tillatelse. Nå kunne folk samles fritt.
@@ -42,7 +42,7 @@ Mennesker kjempet for retten til å tro på sin egen måte. **Gjennom politiske 
 
 ## Nye religioner
 
-I 1951 ble den første borgerlige konfirmasjonen holdt i Oslo, for ungdom som ville markere overgangen uten religion. I 1964 kom religionsfriheten inn i Grunnloven. Fra slutten av 1960-årene flyttet flere mennesker til Norge fra andre deler av verden, og med dem kom flere religioner.
+I 1951 ble den første borgerlige konfirmasjonen holdt i Oslo, for ungdom som ville markere overgangen uten religion. I 1964 kom religionsfriheten inn i Grunnloven. Fra slutten av 1960-årene flyttet flere mennesker til Norge fra andre deler av verden, og med dem kom flere religioner. De første kom for å arbeide. Senere kom familiene deres, og mange som flyktet fra krig.
 
 ## Mangfoldet i dag
 
@@ -72,3 +72,4 @@ Et godt svar forklarer hvordan skolen og konfirmasjonen ble brukt til å lære b
 - [Jødeparagrafen](https://snl.no/J%C3%B8deparagrafen), Store norske leksikon
 - [Dissenterloven](https://snl.no/dissenterloven), Store norske leksikon
 - [Religion i Norge](https://snl.no/Religion_i_Norge), Store norske leksikon
+- [Innvandring](https://snl.no/innvandring), Store norske leksikon

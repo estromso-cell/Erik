@@ -35,7 +35,7 @@ Du møter religiøse ideer uten å lete etter dem:
 - Marvel har gjort den norrøne guden **Tor** til superhelt.
 - **Karma** er et ord mange kjenner bedre fra sosiale medier enn fra hinduismen.
 
-Nyreligiøsitet blir også til nyheter. Prinsesse Märtha Louise startet i 2007 kurs om blant annet engler, og fikk både ros og kritikk. Mye av striden handlet om tittelen: Er det riktig å tjene penger på slike tilbud når man er prinsesse? I 2022 sluttet hun å ha offisielle oppdrag for kongehuset, for å skille tydeligere mellom de to rollene.
+Nyreligiøsitet blir også til nyheter. Prinsesse Märtha Louise startet i 2007 kurs om blant annet engler, og fikk både støtte og kritikk. Biskoper sa at det ikke er så enkelt å få kontakt med engler og døde. Andre sa at hun må få tro det hun vil, og at mange kristne også tror på skytsengler. Men mye av striden handlet om tittelen: Er det riktig å tjene penger på slike tilbud når man er prinsesse? I 2022 sluttet hun å ha offisielle oppdrag for kongehuset, for å skille tydeligere mellom de to rollene.
 
 ## Skeptikere og tilhengere
 
@@ -82,3 +82,4 @@ Et godt svar gir eksempler på nye og gamle spesialister, viser minst ett argume
 - [Kunngjøring om prinsesse Märtha Louise](https://www.royalcourt.no/artikkel.html?tid=216587), Kongehuset (på engelsk)
 
 Damen hos healeren er funnet på.
+- [Märtha Louise](https://snl.no/M%C3%A4rtha_Louise), Store norske leksikon

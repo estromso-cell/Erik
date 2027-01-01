@@ -52,7 +52,7 @@ Noen saker er vanskelige. Da ser en domstol på hele saken: hva som ble sagt, hv
 
 ## Dikteren som ikke ga seg
 
-I 1814 sto det i Grunnloven at jøder ikke fikk komme inn i Norge. Dikteren Henrik Wergeland ville ha det bort. Han skrev artikler og dikt for å få folk til å endre mening.
+I 1814 sto det i Grunnloven at jøder ikke fikk komme inn i Norge. Mange på Eidsvoll mente at jøder aldri ville være trofaste mot landet, og at de ville skade handelen. Det var fordommer som var vanlige i Europa på den tiden. Dikteren Henrik Wergeland ville ha det bort. Han skrev artikler og dikt for å få folk til å endre mening.
 
 Stortinget sa nei i 1842. Wergeland døde i 1845, og samme år ble det nei igjen. Først i 1851, seks år etter at han døde, ble forbudet fjernet.
 
@@ -63,6 +63,9 @@ Wergeland var ikke jøde. **Han brukte sin frihet for at andre skulle få sin.**
 ## Når frihetene kolliderer
 
 Noen vil brenne en hellig bok på torget. Politiet i Norge sier at det som hovedregel er lov. Men mange som tror, opplever det som et angrep. Hva bør samfunnet gjøre?
+
+- **De som vil tillate det,** sier at det er en ytring, og at trusler ikke skal få bestemme hva som er lov.
+- **De som vil forby det,** sier at det skaper hat mot en gruppe og kan føre til uro. Danmark gjorde det forbudt i 2023, blant annet fordi det satte landet i fare.
 
 Her finnes det ingen fasit. Når politiet passer på en slik demonstrasjon, betyr det ikke at de er enige. **De beskytter retten til å ytre seg, ikke meningen.**
 
@@ -90,3 +93,4 @@ Et godt svar forklarer begge frihetene, sier hvor grensen går, og har et eksemp
 - [Hatefulle ytringer](https://snl.no/hatefulle_ytringer), Store norske leksikon
 - [Brenning av hellige bøker, og dommen fra 2020](https://www.politiet.no/en/aktuelt-tall-og-fakta/aktuelt/news/2022/07/07/brenning-av-pride-og-koran/), politiet
 - [Wergeland og jødeparagrafen](https://stortinget.no/no/Stortinget-og-demokratiet/Grunnloven/grunnloven-18142014/wergeland-og-stortinget/wergeland-og-jodeparagrafen/), Stortinget
+- [Jødeparagrafen](https://snl.no/J%C3%B8deparagrafen), Store norske leksikon

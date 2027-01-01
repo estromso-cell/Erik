@@ -38,7 +38,7 @@ En **sjaman** er et bindeledd mellom menneskene og åndenes verden. Hos samene h
 
 <details><summary>Tenk først: Kan hvem som helst holde kurs i samisk sjamanisme?</summary>
 
-Det er folk uenige om. Noen mener at gamle tradisjoner må få leve videre og forandre seg. Andre reagerer på at noe samene ble straffet for, nå selges av folk som ikke er samer. **Spør alltid: Hvem eier fortellingen, og hvem tjener på den?**
+Det er folk uenige om. De som driver med nysjamanisme, mener at gamle tradisjoner må få leve videre og forandre seg. Noen av dem er selv samer. En del andre samer og forskere reagerer. De sier at mye av det som blir kalt samisk, kommer fra amerikanske bøker, og at noe samene ble straffet for, nå selges av folk som ikke er samer. **Spør alltid: Hvem eier fortellingen, og hvem tjener på den?**
 
 </details>
 

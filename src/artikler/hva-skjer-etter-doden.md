@@ -47,7 +47,7 @@ Karma er tanken om at handlinger får følger, også i neste liv. **Det du gjør
 
 I kristendommen, islam og jødedommen er det vanlig å tenke at vi bare lever ett liv på jorden. Etter døden venter en **oppstandelse**, som betyr at de døde skal vekkes til liv igjen.
 
-Kristne tror at håpet om et liv etter døden bygger på at Jesus stod opp fra de døde. De ser på det evige livet som en gave fra Gud som man får gjennom tro. I islam er tanken på en **dommedag** sentral. Da skal Gud dømme alle rettferdig, og de troende skal få komme til paradis. Jødedommen lærer også om en dom, men mange jøder er mest opptatt av hvordan vi lever livene våre her og nå.
+Kristne tror at håpet om et liv etter døden bygger på at Jesus stod opp fra de døde. De ser på det evige livet som en gave fra Gud som man får gjennom tro. I islam er tanken på en **dommedag** sentral. Da skal Gud dømme alle rettferdig, og de troende skal få komme til paradis. Jødedommen lærer også om en dom, men mange jøder er mest opptatt av hvordan vi lever livene våre her og nå. Det er fordi jødedommen legger mest vekt på budene om hvordan mennesker skal leve sammen på jorda.
 
 <a class="dypere" href="dodsrikene.html">Tre gamle reiser til dødsriket</a>
 
@@ -85,3 +85,4 @@ Noe av dette kan være tungt å tenke på. Snakk med en voksen du stoler på, el
 - [Oppstandelse](https://snl.no/oppstandelse), Store norske leksikon
 - [Dommedag](https://snl.no/dommedag), Store norske leksikon
 - [Sjel](https://snl.no/sjel), Store norske leksikon
+- [Jødedom](https://snl.no/j%C3%B8dedom), Store norske leksikon

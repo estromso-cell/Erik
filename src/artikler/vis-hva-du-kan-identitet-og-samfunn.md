@@ -41,7 +41,7 @@ Dette er kjernen i hele emnet:
 
 - **Spør hvem som får definere hvem:** I kommentarfeltet prøver fremmede å forklare Mira hvem hun er og hva hun føler. På den ene siden kan de mene det godt, men på den andre siden tar de fra henne retten til å definere seg selv.
 - **Se etter forventninger i ordene som brukes:** Bruken av ordet frihet viser at folk har ulike forventninger til Mira. Noen mener frihet er å la være å bruke hijab, mens andre mener frihet er å ha rett til å velge å bruke det.
-- **Skill mellom bokstavelig, symbolsk og historisk lesing:** Noen ser på hijab som et bokstavelig krav fra religiøse tekster. For Mira kan plagget kanskje være et personlig symbol på hennes tro og identitet i dagens samfunn.
+- **Skill mellom bokstavelig, symbolsk og historisk lesing:** Noen ser på hijab som et krav. De viser til at Koranen ber kvinner trekke sløret rundt seg. Andre muslimer peker på at Koranen ikke nevner håret, og mener at hver kvinne må bestemme selv. For Mira kan plagget kanskje være et personlig symbol på hennes tro og identitet i dagens samfunn.
 - **Si «noen», ikke «alle»:** Det er lett å tenke at alle som bruker hijab gjør det av samme grunn. Ved å si at noen velger det selv og noen kan føle seg presset, ser vi at saken er mer sammensatt og har flere sider.
 
 <p class="viktig">Identitet handler om din rett til å være deg selv, og samfunnet må gi rom for at vi tar ulike valg.</p>
@@ -89,3 +89,5 @@ Et godt svar viser at du kan bruke det du har lært om identitet og samfunn til 
 - Unibok 9, kapittel 3, s. 92–125
 
 Eksempelet er funnet på.
+- [Hijab](https://snl.no/hijab), Store norske leksikon
+- [Sure 24, vers 31](https://surahquran.com/surah-24-no.html), Koranen på norsk

@@ -21,7 +21,7 @@ Mange hinduer tror på **samsara**, ringen av fødsel, død og gjenfødelse, og 
 
 ## Mange guder, mange måter
 
-Hinduismen rommer et stort mangfold av guder og fortellinger. Noen tilber guden Shiva, andre foretrekker Vishnu, og mange tilber gudinner som Lakshmi.
+Hinduismen rommer et stort mangfold av guder og fortellinger. Noen tilber guden Shiva, andre foretrekker Vishnu, og mange tilber gudinner som Lakshmi. Mange føler seg ekstra nær én gud, ofte den som familien har bedt til i generasjoner. Det finnes ingen øverste leder som sier at alle skal gjøre det likt.
 
 Hvordan du feirer, kommer an på lokale tradisjoner og hvilken gud du har et spesielt forhold til. En familie i en storby i India kan markere en høytid på en annen måte enn en familie i en liten landsby.
 
@@ -49,7 +49,7 @@ Divali er en lysfest i oktober og november som varer i flere dager. Folk vasker 
 
 For mange er divali også knyttet til fortellingen om kongssønnen Rama og hans kone Sita. Sita ble røvet av demonkongen Ravana, men med hjelp fra apeguden Hanuman vant Rama kampen. Fortellingen står i eposet **Ramayana**. Da de kom hjem til byen Ayodhya, tente folket lys for å vise at lyset og det gode hadde seiret over mørket.
 
-Også sikher og jainaer feirer divali med sine egne fortellinger.
+Også sikher og jainaer feirer divali med sine egne fortellinger. Sikhene minnes at lederen deres, Guru Hargobind, slapp ut av fengsel. Jainaene minnes at læreren Mahavira ble fri fra gjenfødelsen.
 
 <a class="dypere" href="rama-og-sita.html">Les hele fortellingen om Rama og Sita</a>
 
@@ -83,3 +83,4 @@ Et godt svar må forklare hva divali og holi handler om, hvordan hinduer feirer 
 - [Ramayana](https://snl.no/Ramayana), Store norske leksikon
 - [Ganges](https://snl.no/Ganges), Store norske leksikon
 - [Varanasi](https://snl.no/Varanasi), Store norske leksikon
+- [Hinduisme](https://snl.no/hinduisme), Store norske leksikon

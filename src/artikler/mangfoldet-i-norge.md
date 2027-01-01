@@ -33,7 +33,7 @@ Norge er hjemsted for flere folkegrupper med lang historie her i landet. Samene 
 - Romani eller tatere
 - Skogfinner
 
-Staten drev lenge med en politikk som ble kalt **fornorsking**. Dette var en hard politikk der samer og kvener ble tvunget til å gi slipp på språk og kultur for å bli «norske». Mange mistet språket sitt, og sårene merkes fortsatt.
+Staten drev lenge med en politikk som ble kalt **fornorsking**. Dette var en hard politikk der samer og kvener ble tvunget til å gi slipp på språk og kultur for å bli «norske». Norge var et ungt land, og mange politikere ville ha ett folk med ett språk. De så ned på samisk og kvensk kultur, og var redde for at kvenene, som hadde røtter i Finland, kunne være en fare for landet. Mange mistet språket sitt, og sårene merkes fortsatt.
 
 <details><summary>Tenk først: Hva er hovedforskjellen på et urfolk og en nasjonal minoritet?</summary>
 
@@ -60,7 +60,7 @@ Mange mennesker i Norge er også uten medlemskap i noe trossamfunn. At vi har s�
 
 ## Når verdier møtes
 
-Det er lett å dele mat, men det kan være vanskeligere å diskutere verdier. Et eksempel er spørsmålet om hvem som skal ta vare på de eldre. I noen kulturer er det en selvfølge at familien har ansvaret, mens i andre er det kommunen som skal tilby hjelp. Begge disse svarene bygger på et ønske om god omsorg, selv om metodene er ulike. Når verdier møtes, handler det ofte om å finne måter å forstå hverandre på uten å dømme.
+Det er lett å dele mat, men det kan være vanskeligere å diskutere verdier. Et eksempel er spørsmålet om hvem som skal ta vare på de eldre. Mange steder i verden er det en selvfølge at familien har ansvaret. Der er det ofte få sykehjem, og både [Bibelen](https://bibel.no/nettbibelen/les/nb-2024/EXO/EXO.20) og [Koranen](https://surahquran.com/surah-17-no.html) sier at barn skal hedre og hjelpe foreldrene sine. I Norge har kommunen plikt til å hjelpe, og de fleste voksne er på jobb om dagen. Begge disse svarene bygger på et ønske om god omsorg, selv om metodene er ulike. Når verdier møtes, handler det ofte om å finne måter å forstå hverandre på uten å dømme.
 
 <p class="viktig">Mangfold i Norge betyr at vi lever sammen med ulike tradisjoner, språk og tro, noe som krever at vi viser respekt for hverandres bakgrunn.</p>
 
@@ -86,3 +86,4 @@ Et godt svar forklarer forskjellen på urfolk og nasjonale minoriteter, nevner h
 - [Kvener](https://snl.no/kvener), Store norske leksikon
 - [Religion i Norge](https://snl.no/Religion_i_Norge), Store norske leksikon
 - [Den norske kirke](https://snl.no/Den_norske_kirke), Store norske leksikon
+- [Fornorsking](https://snl.no/fornorsking), Store norske leksikon

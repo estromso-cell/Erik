@@ -29,7 +29,11 @@ Mange hinduer tenker at det finnes noe hellig i alt levende. Humanismen legger v
 
 Etter andre verdenskrig ville mange land ha felles regler for hvordan mennesker skulle behandles. FN vedtok verdenserklæringen om menneskerettigheter 10. desember 1948.
 
-48 land stemte for erklæringen. Ingen stemte imot, men åtte land avsto.
+48 land stemte for erklæringen. Ingen stemte imot, men åtte land lot være å stemme:
+
+- **Sovjetunionen og fem andre kommunistiske land.** De syntes at teksten ikke tok tydelig nok avstand fra nazismen. De mente også at den sa for lite om retten til arbeid og trygghet.
+- **Saudi-Arabia.** Landet var mot retten til å bytte religion og mot like rettigheter i ekteskapet.
+- **Sør-Afrika.** Der skilte myndighetene mellom folk etter hudfarge, og de ville fortsette med det.
 
 Erklæringen slår fast noen av de viktigste rettighetene vi har. Her er noen eksempler:
 
@@ -61,7 +65,7 @@ For å leve sammen i et samfunn med store ulikheter trenger vi tre ting. **Toler
 ## Snakk sammen
 
 1. På hvilke måter kan skillet mellom pris og verdi merkes i hverdagen vår?
-2. Hvorfor tror du noen land avsto fra å stemme da FNs verdenserklæring ble vedtatt i 1948?
+2. Åtte land lot være å stemme i 1948. Velg en av grunnene deres. Hva ville du svart dem?
 3. Hva er forskjellen på å tolerere noe og å anerkjenne det?
 
 ## Kan du dette nå?
@@ -79,3 +83,4 @@ Et godt svar må forklare hva menneskeverd er, gi to eksempler på hvordan ulike
 - [Verdenserklæringen om menneskerettigheter](https://snl.no/Verdenserkl%C3%A6ringen_om_menneskerettigheter), Store norske leksikon
 - [Likeverd](https://snl.no/likeverd), Store norske leksikon
 - [Avstemningen om verdenserklæringen](https://digitallibrary.un.org/record/670964), FNs digitale bibliotek (engelsk)
+- [Hva skjedde i FN i 1948](https://ccnmtl.columbia.edu/projects/mmt/udhr/udhr_general/drafting_history_10.html), Columbia University (på engelsk)

@@ -53,12 +53,12 @@ I 2012 ble denne ordningen endret. Den norske kirke er ikke lenger en statskirke
 
 ## Bør det være sånn?
 
-Noen mener at lovene våre bør bevare kristne tradisjoner, mens andre ønsker et helt nøytralt regelverk.
+Noen mener at lovene våre bør bevare kristne tradisjoner, fordi kristendommen har preget Norge i tusen år. Andre ønsker et helt nøytralt regelverk, fordi folk i Norge i dag har mange ulike livssyn.
 
 Regelen om kongens tro i Grunnloven § 4 skaper ofte debatt:
 
-- Mange mener at paragrafen bør bevares fordi den viser til tradisjon og knytter kongehuset til Norges historie.
-- Noen mener at regelen er feil fordi kongen da ikke har samme rett til egen tro som resten av befolkningen.
+- Flertallet på Stortinget har hittil beholdt paragrafen. De som er for den, sier at den viser til tradisjon og knytter kongehuset til Norges historie.
+- Politikere fra blant andre SV og Venstre har foreslått å fjerne den. De mener at staten ikke skal holde med én religion, og at kongen bør ha samme rett til egen tro som alle andre.
 
 Hva synes du veier tyngst?
 
@@ -84,3 +84,5 @@ Et godt svar må forklare hvordan helgenøksen i riksvåpenet viser til Olav den
 - [Norges riksvåpen](https://snl.no/Norges_riksv%C3%A5pen), Store norske leksikon
 - [Grunnlova](https://snl.no/Grunnlova), Store norske leksikon
 - [Den norske kirke](https://snl.no/Den_norske_kirke), Store norske leksikon
+- [Forslag om å fjerne § 4 i Grunnloven, 2024](https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Grunnlovsforslag/2023-2024/dok12-202324-034/), Stortinget
+- [Statskirke](https://snl.no/statskirke), Store norske leksikon

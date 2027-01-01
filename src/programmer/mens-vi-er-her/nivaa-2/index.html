@@ -38,7 +38,8 @@ lagSpill({ nokkel: "eng2", bilde: "eng", mal: "Jeg kan forklare tre hovedsyn på
     { t: "En evig sjel går fra kropp til kropp.", rett: "h", valg: REL, hint: "Den andre religionen sier at det ikke finnes en fast sjel." },
     { t: "Det finnes ingen fast sjel som flytter.", rett: "b", valg: REL, hint: "Den andre religionen har en evig sjel." }], ros: "For begge er det et mål å bli <b>fri fra sirkelen</b> av gjenfødelser." },
   { type: "sp", h: "Evig liv og dom", t: "Kristendom, islam og jødedom har en tanke om at de døde skal stå opp.", sp: "Hva kalles det?", rett: "o", valg: [["o", "Oppstandelse"], ["r", "Reinkarnasjon"], ["k", "Karma"]],
-    hint: "Ordet ligner på det du gjør om morgenen.", ros: "I islam er <b>dommedag</b> viktig. Mange jøder er mest opptatt av hvordan vi lever her og nå." },
+    hint: "Ordet ligner på det du gjør om morgenen.", mer: [["Hvorfor er dommedag viktig?", "Koranen sier at Gud skal veie det hvert menneske har gjort, både det gode og det onde. Da har alt du gjør, betydning."], ["Hvorfor livet nå?", "Jødedommen tror også på noe etter døden. Men den legger mest vekt på budene om hvordan mennesker skal leve sammen her på jorda."]],
+      ros: "I islam er <b>dommedag</b> viktig. Mange jøder er mest opptatt av hvordan vi lever her og nå." },
   { type: "prove", h: "Hvem snakker?", p: "Hvilket syn hører du?", linjer: [
     { t: "«Hun lever videre hos Gud.»", rett: "e", valg: SYN, hint: "Hvor er hun nå?" },
     { t: "«Hun lever videre i minnene våre, ikke noe annet sted.»", rett: "s", valg: SYN, hint: "Er det et liv etter døden her?" },
@@ -58,7 +59,7 @@ lagSpill({ nokkel: "eng2", bilde: "eng", mal: "Jeg kan forklare tre hovedsyn på
     ["Evig liv og dom", "De døde skal stå opp og leve hos Gud.", () => "Himmelen på bildet."],
     ["Livet nå", "Synet på døden kan gi trøst og gjøre dagene dyrebare.", (s) => (s.nu > 2 ? "Du var enig i at synet på døden påvirker hva du gjør." : s.nu < 2 ? "Du var uenig i at synet på døden påvirker hva du gjør." : "Du satte deg midt på skalaen.")]],
     kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si de tre hovedsynene med egne ord.", ja: "Test deg selv: Forklar hva eskatologi betyr, og gi et eksempel." },
-    kilder: [["Læreboka", "Unibok 10, kapittel 3, s. 80–82"], ["Død i religionene", "Store norske leksikon", "https://snl.no/d%C3%B8d_-_religion"], ["Sjelevandring", "Store norske leksikon", "https://snl.no/sjelevandring"], ["Oppstandelse", "Store norske leksikon", "https://snl.no/oppstandelse"], ["Dommedag", "Store norske leksikon", "https://snl.no/dommedag"], ["Lillebror og utsagnene", "funnet på til spillet"]] },
+    kilder: [["Læreboka", "Unibok 10, kapittel 3, s. 80–82"], ["Død i religionene", "Store norske leksikon", "https://snl.no/d%C3%B8d_-_religion"], ["Sjelevandring", "Store norske leksikon", "https://snl.no/sjelevandring"], ["Oppstandelse", "Store norske leksikon", "https://snl.no/oppstandelse"], ["Dommedag", "Store norske leksikon", "https://snl.no/dommedag"], ["Jødedom", "Store norske leksikon", "https://snl.no/j%C3%B8dedom"], ["Sure 99, om dommens dag", "Koranen på norsk", "https://surahquran.com/surah-99-no.html"], ["Lillebror og utsagnene", "funnet på til spillet"]] },
 ] });
 </script>
 </body>

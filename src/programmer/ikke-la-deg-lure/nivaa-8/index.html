@@ -89,6 +89,8 @@ const KILDER = [
   ["Ytringsfrihet", "Store norske leksikon", "https://snl.no/ytringsfrihet"],
   ["Religionsfrihet", "Store norske leksikon", "https://snl.no/religionsfrihet"],
   ["Brenning av hellige bøker, og dommen fra 2020", "politiet", "https://www.politiet.no/en/aktuelt-tall-og-fakta/aktuelt/news/2022/07/07/brenning-av-pride-og-koran/"],
+  ["Jødeparagrafen", "Store norske leksikon", "https://snl.no/J%C3%B8deparagrafen"],
+  ["Forbudet i Danmark", "Altinget", "https://www.altinget.no/lovebakken/artikkel/danske-eksperter-om-det-nye-koran-lovforslaget-paa-ett-punkt-kunne-man-godt-ha-vaert-litt-tydeligere"],
   ["Wergeland og jødeparagrafen", "Stortinget", "https://stortinget.no/no/Stortinget-og-demokratiet/Grunnloven/grunnloven-18142014/wergeland-og-stortinget/wergeland-og-jodeparagrafen/"],
   ["Kommentarene", "funnet på til spillet. En domstol ser alltid på hele saken før den avgjør hva som er straffbart"],
 ];
@@ -124,7 +126,7 @@ bygg: ({ s, vis, til, humor, stein, nederst, kort, knapper, velg, sporsmal, prov
   },
   sorter: () => sporsmal(SORTER[s.i], "Kritikk eller hets?", TYPER, () => (s.i === SORTER.length - 1 ? til("wergeland") : til("sorter", s.i + 1))),
   wergeland() {
-    vis(`<h1>Dikteren som ikke ga seg</h1><p class="stor">I 1814 sto det i Grunnloven at jøder ikke fikk komme inn i Norge. Henrik Wergeland skrev dikt og artikler for å få det bort. Stortinget sa nei i 1842. Han døde i 1845, og samme år sa Stortinget nei igjen.</p><p class="stor"><b>Var det bortkastet å skrive?</b></p>${knapper([["ja", "Ja"], ["nei", "Nei"]])}`);
+    vis(`<h1>Dikteren som ikke ga seg</h1><p class="stor">I 1814 sto det i Grunnloven at jøder ikke fikk komme inn i Norge. Mange på Eidsvoll mente at jøder aldri ville være trofaste mot landet. Det var en vanlig fordom. Henrik Wergeland skrev dikt og artikler for å få det bort. I 1842 ville de fleste på Stortinget ta det bort. Men for å endre Grunnloven må to av tre si ja, og det var for få. Han døde i 1845, og samme år falt forslaget igjen.</p><p class="stor"><b>Var det bortkastet å skrive?</b></p>${knapper([["ja", "Ja"], ["nei", "Nei"]])}`);
     velg((v) => { s.verdt = v; stein(); til("seks"); });
   },
   seks() {
@@ -139,7 +141,7 @@ bygg: ({ s, vis, til, humor, stein, nederst, kort, knapper, velg, sporsmal, prov
   },
   mot() {
     const [h, t] = STANDPUNKT[s.mener];
-    vis(`<h1>${h}</h1><p class="stor">${t}</p><p class="stor"><b>Hva svarer du på det?</b> Tenk ut én setning før du går videre.</p>`);
+    vis(`<h1>${h}</h1><p class="stor">${t}</p><div class="hvorfor"><p><b>De som vil tillate det</b> sier at det er en ytring, og at trusler ikke skal få bestemme hva som er lov.</p><p><b>De som vil forby det</b> sier at det skaper hat mot en gruppe og kan føre til uro. Danmark gjorde det forbudt i 2023, blant annet fordi det satte landet i fare.</p></div><p class="stor"><b>Hva svarer du?</b> Tenk ut én setning før du går videre.</p>`);
     nederst("Jeg har et svar", () => til("prove"));
   },
   prove: () => prove({ tittel: "Nå må du klare deg selv", tekst: "Kommentarfeltet koker. Hva skal stå, og hva må bort?", linjer: LINJER,

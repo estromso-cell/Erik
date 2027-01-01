@@ -25,7 +25,8 @@ lagSpill({ nokkel: "gjort6", bilde: "bro", mal: "Jeg kan forklare hva konsekvens
   { type: "sp", t: "Vennen din fikk hjelp fordi du sa fra.", sp: "Hva ville en konsekvensetiker sagt?", rett: "r", valg: [["r", "Det var rett, for det førte til noe godt"], ["g", "Det var galt, for et løfte er et løfte"], ["m", "Det var rett, for du er modig"]],
     hint: "Hør på navnet: konsekvens.", ros: "I <b>konsekvensetikken</b> er det <b>resultatet</b> som avgjør om handlingen er god." },
   { type: "sp", h: "John Stuart Mill", fra: "Engelsk filosof, 1806–1873", t: "Vi må tenke på flertallet, men også forsvare mindretallet.", sp: "Hva kjempet han for?", rett: "k", valg: [["k", "At kvinner skulle få stemme"], ["s", "At bare de rike skulle stemme"], ["f", "At flertallet alltid har rett"]],
-    hint: "Hvem hadde lite makt på hans tid?", ros: "<b>Mill</b> mente at mennesker skal være frie til å forme sine egne liv, også når flertallet mener noe annet." },
+    hint: "Hvem hadde lite makt på hans tid?", mer: [["Hvorfor?", "Flertallet kan ta feil. Mill mente at samfunnet blir klokere når folk får prøve ulike måter å leve på. Grensen går når noen skader andre."]],
+      ros: "<b>Mill</b> mente at mennesker skal være frie til å forme sine egne liv, også når flertallet mener noe annet." },
   { type: "sp", h: "Klassefesten", t: "20 vil ha pizza. 5 vil ha suppe. Ingen er allergiske.", sp: "Hva gir størst mulig lykke for flest mulig?", rett: "p", valg: [["p", "Pizza"], ["s", "Suppe"], ["i", "Ingen mat, så er alt likt"]],
     hint: "Tell hvor mange som blir glade.", ros: "Det heter <b>utilitarisme</b>: Velg det som gir <b>størst mulig lykke for flest mulig</b>. Alle teller likt." },
   { type: "finn", h: "Hvis du bare teller hoder", p: "Hvilken vektskål veier tyngst?", bilde: "vekt", ros: "Tre mot én. Men se på den som sitter alene i den andre skåla. Hva om det er noe viktig for hen?", steder: [
@@ -35,7 +36,8 @@ lagSpill({ nokkel: "gjort6", bilde: "bro", mal: "Jeg kan forklare hva konsekvens
   { type: "flere", husk: "teller", antall: 3, h: "Hvem teller med?", p: "Kommunen vil lage en stor badeplass. Du må tenke på alle som blir berørt, men får bare spørre tre.", valg: [["barn", "Barna i bygda"], ["naboer", "Naboene"], ["dyr", "De som kjenner dyrene i vannet"], ["turister", "Turistene"], ["framtid", "De som tenker på framtida"], ["betaler", "De som betaler"]],
     etter: (s) => { const t = s.teller ?? []; return (!t.includes("dyr") && !t.includes("framtid") ? "Du spurte mennesker som lever nå. Teller dyrene og de som ikke er født ennå?" : "Du tenkte lenger enn til dem som roper høyest.") + " Svaret i konsekvensetikken avhenger av <b>hvem du tar med</b>."; } },
   { type: "sp", h: "En vellykket tur?", t: "24 elever hadde det kjempegøy på tur. Én ble mobbet hele dagen.", sp: "Flertallet var glade. Hva får ikke regnestykket med?", rett: "h", valg: [["h", "Hvor vondt det var for den ene"], ["a", "Hvor mye bussen kostet"], ["v", "At været var bra"]],
-    hint: "Tenk på skåla der det bare satt én.", ros: "Når vi bare teller, kan <b>ett menneske bli ofret</b> for de mange. Det er noe av det folk kritiserer mest." },
+    hint: "Tenk på skåla der det bare satt én.", mer: [["Hvem kritiserer det?", "De som følger Kant. De sier at du aldri må bruke et menneske bare som et middel for andre."], ["Hva svarer de andre?", "Noen som er for å telle, svarer at et samfunn der hvem som helst kan bli ofret, gjør alle utrygge. Da blir følgene dårlige likevel."]],
+      ros: "Når vi bare teller, kan <b>ett menneske bli ofret</b> for de mange. Det er noe av det folk kritiserer mest." },
   { type: "prove", h: "Kan du spå?", p: "Du vil arrangere en konsert på skolen. Hva kan du vite på forhånd?", linjer: [
     { t: "Hvor mange stoler det er i salen", rett: "v", valg: VET, hint: "Kan du telle dem i dag?" },
     { t: "Om folk kommer til å kose seg", rett: "g", valg: VET, hint: "Har det skjedd ennå?" },
@@ -58,7 +60,7 @@ lagSpill({ nokkel: "gjort6", bilde: "bro", mal: "Jeg kan forklare hva konsekvens
     ["Styrke", "Tar alvorlig hva valgene våre fører til.", () => "Hvem som blir berørt av badeplassen."],
     ["Svakhet", "Vi kan ikke spå, og noen få kan bli ofret.", (s) => ({ n: "Du sa nei til isen.", j: "Du ble med på å gi navnet for å få is.", u: "Du sa fra om planen til klassen." }[s.is] ?? "Den ene på turen.")]],
     kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si én styrke og én svakhet ved konsekvensetikken.", ja: "Test deg selv: Bruk konsekvensetikken på om skolen skal ha mobilforbud." },
-    kilder: [["Læreboka", "Unibok 8, kapittel 3, s. 132–134"], ["Konsekvensetikk", "Store norske leksikon", "https://snl.no/konsekvensetikk"], ["Utilitarisme", "Store norske leksikon", "https://snl.no/utilitarisme"], ["John Stuart Mill", "Store norske leksikon", "https://snl.no/John_Stuart_Mill"], ["Trenger du noen å snakke med?", "Alarmtelefonen for barn og unge, 116 111", "https://www.116111.no/"], ["Løftet, turen og isen", "funnet på til spillet"]] },
+    kilder: [["Læreboka", "Unibok 8, kapittel 3, s. 132–134"], ["Konsekvensetikk", "Store norske leksikon", "https://snl.no/konsekvensetikk"], ["Utilitarisme", "Store norske leksikon", "https://snl.no/utilitarisme"], ["John Stuart Mill", "Store norske leksikon", "https://snl.no/John_Stuart_Mill"], ["Trenger du noen å snakke med?", "Alarmtelefonen for barn og unge, 116 111", "https://www.116111.no/"], ["Det kategoriske imperativ", "Store norske leksikon", "https://snl.no/det_kategoriske_imperativ"], ["Løftet, turen og isen", "funnet på til spillet"]] },
 ] });
 </script>
 </body>

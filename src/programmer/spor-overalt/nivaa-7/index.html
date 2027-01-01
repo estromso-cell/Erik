@@ -45,7 +45,8 @@ lagSpill({ nokkel: "spor7", bilde: "kirke", mal: "Jeg kan forklare hvor vi finne
     { t: "«Kongen skal være konge for alle, også dem med en annen tro.»", rett: "m", valg: SIDE, hint: "Er dette fornøyd med regelen?" },
     { t: "«En tradisjon samler folk, også dem som ikke tror.»", rett: "f", valg: SIDE, hint: "Hva synes denne personen om tradisjoner?" }], ros: "Begge sider har <b>gode</b> argumenter. Nå er det din tur." },
   { type: "velg", husk: "stem", h: "Du sitter på Stortinget", kort: { fra: "Avstemning", t: "Skal vi fjerne regelen om at kongen må være evangelisk-luthersk?" }, p: "Hva stemmer du?", valg: [["j", "Ja, fjern den"], ["n", "Nei, behold den"]],
-    etter: { j: "Den andre siden sier: «Da mister vi et bånd til historien.» Hva svarer du?", n: "Den andre siden sier: «Kongen er den eneste i landet uten full trosfrihet.» Hva svarer du?" } },
+    mer: [["Hvem vil fjerne regelen?", "Politikere fra blant andre SV og Venstre har foreslått det. De mener at staten ikke skal holde med én religion, og at kongen også skal ha trosfrihet."], ["Hvem vil beholde den?", "Hittil har flertallet på Stortinget gjort det. Da kirken skulle skilles fra staten, ble partiene i 2008 enige om å la regelen stå."]],
+      etter: { j: "Den andre siden sier: «Da mister vi et bånd til historien.» Hva svarer du?", n: "Den andre siden sier: «Kongen er den eneste i landet uten full trosfrihet.» Hva svarer du?" } },
   { type: "forklar", svar: [
     { t: "I riksvåpenet er det en løve med øks. I Grunnloven står det noe om kristendom. Det bør fjernes.", hint: "Hvorfor er øksen et kristent spor? Og hva sier de som er uenige?" },
     { t: "Øksen i riksvåpenet tilhørte Olav den hellige. Grunnloven nevner kristen og humanistisk arv, og sier at kongen må være luthersk.", hint: "Du har funnet sporene. Men målet sier også «drøfte»." },
@@ -58,7 +59,7 @@ lagSpill({ nokkel: "spor7", bilde: "kirke", mal: "Jeg kan forklare hvor vi finne
     ["Grunnloven § 16", "Alle har religionsfrihet, og alle livssyn støttes på lik linje.", () => "Moskeen, kirken og forbundet."],
     ["Å drøfte", "Vis begge sider før du sier hva du mener.", () => "Fire argumenter om kongen."]],
     kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si ett argument for og ett mot regelen om kongen.", ja: "Test deg selv: Bør øksen bli i våpenet? Gi et argument til hver side." },
-    kilder: [["Læreboka", "Unibok 8, kapittel 1, s. 32–33"], ["Norges riksvåpen", "Store norske leksikon", "https://snl.no/Norges_riksv%C3%A5pen"], ["Grunnloven", "Lovdata", "https://lovdata.no/dokument/NL/lov/1814-05-17"], ["Den norske kirke", "Store norske leksikon", "https://snl.no/Den_norske_kirke"], ["Avstemningen og argumentene", "funnet på til spillet"]] },
+    kilder: [["Læreboka", "Unibok 8, kapittel 1, s. 32–33"], ["Norges riksvåpen", "Store norske leksikon", "https://snl.no/Norges_riksv%C3%A5pen"], ["Grunnloven", "Lovdata", "https://lovdata.no/dokument/NL/lov/1814-05-17"], ["Den norske kirke", "Store norske leksikon", "https://snl.no/Den_norske_kirke"], ["Forslag om å fjerne § 4 i Grunnloven, 2024", "Stortinget", "https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Grunnlovsforslag/2023-2024/dok12-202324-034/"], ["Statskirke", "Store norske leksikon", "https://snl.no/statskirke"], ["Avstemningen og argumentene", "funnet på til spillet"]] },
 ] });
 </script>
 </body>

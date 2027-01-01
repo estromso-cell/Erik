@@ -33,7 +33,8 @@ lagSpill({ nokkel: "plass5", bilde: "bygd", mal: "Jeg kan sammenligne fortelling
   { type: "prove", h: "To slags spørsmål", p: "Spør personen <b>hvordan</b> det skjedde, eller <b>hvorfor</b> vi er her?", linjer: [
     { t: "«Hvor gammel er steinen?»", rett: "h", valg: SLAG, hint: "Kan det måles?" },
     { t: "«Har livet en mening?»", rett: "m", valg: SLAG, hint: "Kan det måles?" },
-    { t: "«Hvilke dyr stammer hvalen fra?»", rett: "h", valg: SLAG, hint: "Hva kan fossiler fortelle?" }], ros: "Mange troende godtar begge deler: Vitenskapen svarer på <b>hvordan</b>, og troen på <b>hvorfor</b>. Andre mener at de ikke går sammen." },
+    { t: "«Hvilke dyr stammer hvalen fra?»", rett: "h", valg: SLAG, hint: "Hva kan fossiler fortelle?" }], mer: [["Hvem godtar begge?", "De fleste kristne i Norden, den katolske kirken og mange muslimer og jøder. For dem er fortellingen om skapelsen ikke en lærebok i biologi."], ["Hvem sier at det ikke går?", "Noen kristne, særlig i USA, og noen muslimer leser fortellingen bokstavelig. Da kan ikke livet ha utviklet seg over millioner av år. Biologen Richard Dawkins sier det motsatte: Vitenskapen gjør at vi ikke trenger Gud."]],
+      ros: "Mange troende godtar begge deler: Vitenskapen svarer på <b>hvordan</b>, og troen på <b>hvorfor</b>. Andre mener at de ikke går sammen." },
   { type: "sp", h: "Hvem skal vaske opp?", t: "Vi skal dekke behovene våre i dag, uten å ødelegge for dem som kommer etter oss.", sp: "Hva heter det?", rett: "b", valg: [["b", "Bærekraftig utvikling"], ["e", "Evolusjon"], ["s", "Skapelse"]],
     hint: "Jorda må tåle å bære det.", ros: "<b>Bærekraftig utvikling</b> er å bruke kjøkkenet og forlate det slik at neste også kan lage mat." },
   { type: "prove", h: "Tre deler", p: "Bærekraft har tre deler. Hvor hører dette til?", linjer: [
@@ -57,7 +58,7 @@ lagSpill({ nokkel: "plass5", bilde: "bygd", mal: "Jeg kan sammenligne fortelling
     ["Bærekraftig utvikling", "Å dekke behovene i dag uten å ødelegge for dem som kommer etter oss.", (s) => ({ v: "Du tok oppvasken selv.", m: "Du kalte inn til husmøte.", i: "Du vasket bare din egen kopp." }[s.oppvask] ?? "Oppvasken.")],
     ["Tre deler", "Miljø, økonomi og sosiale forhold. Gode mål kan krasje.", () => "Elbilen og gruva."]],
     kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar bærekraft med oppvasken som eksempel.", ja: "Test deg selv: Finn et nytt eksempel på at to gode mål krasjer." },
-    kilder: [["Læreboka", "Unibok 9, kapittel 1, s. 22–24"], ["Skapelsesmyter", "Store norske leksikon", "https://snl.no/skapelsesmyter"], ["Bærekraftig utvikling", "Store norske leksikon", "https://snl.no/b%C3%A6rekraftig_utvikling"], ["FNs bærekraftsmål", "Store norske leksikon", "https://snl.no/FNs_b%C3%A6rekraftsm%C3%A5l"], ["Huset, byen og landsbyen", "funnet på til spillet"]] },
+    kilder: [["Læreboka", "Unibok 9, kapittel 1, s. 22–24"], ["Skapelsesmyter", "Store norske leksikon", "https://snl.no/skapelsesmyter"], ["Bærekraftig utvikling", "Store norske leksikon", "https://snl.no/b%C3%A6rekraftig_utvikling"], ["FNs bærekraftsmål", "Store norske leksikon", "https://snl.no/FNs_b%C3%A6rekraftsm%C3%A5l"], ["Kreasjonisme", "Store norske leksikon", "https://snl.no/kreasjonisme"], ["Huset, byen og landsbyen", "funnet på til spillet"]] },
 ] });
 </script>
 </body>

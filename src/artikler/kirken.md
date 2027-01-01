@@ -27,7 +27,7 @@ I nærheten av alteret står ofte en **prekestol**. Den brukes når presten skal
 
 ## Protestantisk
 
-I protestantiske kirker er ofte ordet og prekenen det viktigste. Derfor har prekestolen gjerne en veldig synlig plassering i rommet. Mange av disse kirkene er enkle inni. Tanken er at ingenting skal ta oppmerksomheten bort fra det som blir sagt og lest fra Bibelen.
+I protestantiske kirker er ofte ordet og prekenen det viktigste. Derfor har prekestolen gjerne en veldig synlig plassering i rommet. Mange av disse kirkene er enkle inni. Tanken er at ingenting skal ta oppmerksomheten bort fra det som blir sagt og lest fra Bibelen. Noen av dem som brøt med paven på 1500-tallet, var også redde for at folk ba til bildene i stedet for til Gud.
 
 <details><summary>Tenk først: Hva er felles for nesten alle kirker?</summary>
 
@@ -45,7 +45,7 @@ Noen steder finnes det også store **megakirker**. Dette er moderne bygninger so
 
 Den katolske kirke er verdens største kirkesamfunn, og paven i Roma er den øverste lederen (siden 2025 Leo 14.). Peterskirken i Vatikanstaten er en av de mest kjente katolske kirkene i verden. I en katolsk kirke finner du ofte et **tabernakel**. Dette er et lite skap der nattverdbrødet oppbevares.
 
-Mange katolske kirker har et eget alter for jomfru Maria og statuer av ulike helgener. En helgen er et menneske som kirken mener har levd i særlig nærhet til Gud. Noen katolikker ber helgener om å be til Gud for seg. I rommet kan du også finne **relikvier**, som er rester etter hellige personer, og **korsveien**. Korsveien er en serie bilder eller figurer som viser historien om da Jesus ble korsfestet.
+Mange katolske kirker har et eget alter for jomfru Maria og statuer av ulike helgener. En helgen er et menneske som kirken mener har levd i særlig nærhet til Gud. Noen katolikker ber helgener om å be til Gud for seg, litt som du kan be en venn om å be for deg. Det er bare Gud de tilber. Protestanter mener at alle kan gå rett til Gud, og ber derfor ikke til helgener. I rommet kan du også finne **relikvier**, som er rester etter hellige personer, og **korsveien**. Korsveien er en serie bilder eller figurer som viser historien om da Jesus ble korsfestet.
 
 ## Ortodoks
 
@@ -78,3 +78,5 @@ Et godt svar må beskrive hva alter, døpefont og prekestol brukes til, og forkl
 - [Den katolske kirke](https://snl.no/Den_katolske_kirke), Store norske leksikon
 - [Ikonostas](https://snl.no/ikonostas), Store norske leksikon
 - [Peterskirken](https://snl.no/Peterskirken), Store norske leksikon
+- [Helgen](https://snl.no/helgen), Store norske leksikon
+- [Reformasjonen](https://snl.no/reformasjonen), Store norske leksikon

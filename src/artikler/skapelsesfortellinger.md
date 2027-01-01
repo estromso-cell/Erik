@@ -17,7 +17,7 @@ I begynnelsen er det mørke og vann. Så sier Gud: «Det skal bli lys!» Og det 
 
 Den ble trolig skrevet ned da mange jøder levde i Babylon. Der fortalte man at verden ble til i en kamp mellom guder. Her er det ingen kamp. Og sola er ikke en gud, bare en lampe.
 
-*Mennesket:* får ansvar for å råde over jorda. Hva det betyr, er folk uenige om.
+*Mennesket:* får ansvar for å råde over jorda. Noen har lest det som en rett til å bruke naturen, andre som en plikt til å passe på den.
 
 ## 2. Kjempens kropp: Norrøn tro
 

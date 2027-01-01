@@ -40,7 +40,8 @@ lagSpill({ nokkel: "gjest2", bilde: "vindu", mal: "Jeg kan beskrive en kirke og 
   { type: "sp", t: "En ny kirke er ferdig bygd. Før den tas i bruk, blir rommet gjort hellig med spesielle ritualer.", sp: "Hva heter det?", rett: "v", valg: [["v", "Å vigsle kirken"], ["s", "Å selge kirken"], ["d", "Å døpe kirken"]],
     hint: "Et litt annet ord brukes når to gifter seg: vielse.", ros: "Når kirken er <b>vigslet</b>, er rommet satt til side for noe annet enn hverdagen." },
   { type: "sp", h: "Den første døra", t: "Hvite vegger, lite pynt og en prekestol som er lett å se. Dette er en protestantisk kirke.", sp: "Hvorfor er det så enkelt her?", rett: "o", valg: [["o", "Ordene skal få oppmerksomheten"], ["r", "De hadde ikke råd til maling"], ["f", "De er ikke ferdige"]],
-    hint: "Hva ser du best i rommet?", ros: "I mange <b>protestantiske</b> kirker er ordet og prekenen det viktigste. Da skal ingenting forstyrre." },
+    hint: "Hva ser du best i rommet?", mer: [["Hvorfor?", "Martin Luther og andre som brøt med paven på 1500-tallet, mente at folk finner Gud gjennom Bibelen. Noen av dem var redde for at folk ba til bildene i stedet for til Gud."]],
+      ros: "I mange <b>protestantiske</b> kirker er ordet og prekenen det viktigste. Da skal ingenting forstyrre." },
   { type: "prove", h: "Kristne hus uten spir", p: "Bedehus eller megakirke?", linjer: [
     { t: "Band, storskjerm og lyskastere", rett: "m", valg: HUS, hint: "Hvilket hus kan minne om en konsertsal?" },
     { t: "Et enkelt hus som ble vanlig i Norge på 1800-tallet", rett: "b", valg: HUS, hint: "Fantes det storskjermer da?" },
@@ -50,7 +51,8 @@ lagSpill({ nokkel: "gjest2", bilde: "vindu", mal: "Jeg kan beskrive en kirke og 
   { type: "prove", h: "Mer i den katolske kirken", p: "Hva er hva?", linjer: [
     { t: "Bilder som viser veien mot korsfestelsen", rett: "k", valg: KAT, hint: "Hvilket ord har «vei» i seg?" },
     { t: "Et menneske som kirken mener har levd nær Gud", rett: "h", valg: KAT, hint: "Hvem er det ofte statuer av?" },
-    { t: "En rest etter en hellig person", rett: "r", valg: KAT, hint: "Det ordet som står igjen." }], ros: "Noen katolikker ber en <b>helgen</b> om å be til Gud for seg." },
+    { t: "En rest etter en hellig person", rett: "r", valg: KAT, hint: "Det ordet som står igjen." }], mer: [["Hvorfor gjør de det?", "De tror at helgenene er nær Gud, og ser på dem som forbilder. Det er litt som å be en venn om å be for deg. Det er bare Gud de tilber."], ["Hvorfor gjør ikke protestanter det?", "Luther og de andre reformatorene mente at alle kan gå rett til Gud, og at det ble for mye overtro rundt helgenene."]],
+      ros: "Noen katolikker ber en <b>helgen</b> om å be til Gud for seg." },
   { type: "sp", h: "Den tredje døra", t: "Røkelse, sterke farger og gull. En hel vegg av bilder skiller alteret fra resten av rommet.", sp: "Hva heter veggen?", rett: "i", valg: [["i", "Ikonostas"], ["t", "Tapet"], ["p", "Prekestol"]],
     hint: "Bildene på veggen heter ikoner.", ros: "<b>Ikoner</b> er hellige bilder, og <b>ikonostasen</b> er veggen av dem. Presten går gjennom porter i den. Dette er en <b>ortodoks</b> kirke, og mange steder står folk under hele gudstjenesten." },
   { type: "prove", h: "Tre dører", p: "Hvilken kirke er du i?", linjer: [
@@ -71,7 +73,7 @@ lagSpill({ nokkel: "gjest2", bilde: "vindu", mal: "Jeg kan beskrive en kirke og 
     ["Ortodoks", "Ikoner, røkelse og ikonostas.", () => "Den tredje døra."],
     ["Hvorfor ulikt?", "Rommet viser hva retningen legger mest vekt på.", (s) => ({ p: "Du ville sitte i det enkle, hvite rommet.", k: "Du ville sitte i rommet med statuer og lys.", o: "Du ville sitte i rommet med ikoner og gull." }[s.dor] ?? "Ti minutter i et rom du valgte.")]],
     kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si ett kjennetegn på hver av de tre kirkene.", ja: "Test deg selv: Tegn et kirkerom og sett navn på fire ting." },
-    kilder: [["Læreboka", "Unibok 8, kapittel 2, s. 41–54"], ["Kirke", "Store norske leksikon", "https://snl.no/kirke"], ["Den katolske kirke", "Store norske leksikon", "https://snl.no/Den_katolske_kirke"], ["Ikonostas", "Store norske leksikon", "https://snl.no/ikonostas"], ["Dåpen og de tre dørene", "funnet på til spillet"]] },
+    kilder: [["Læreboka", "Unibok 8, kapittel 2, s. 41–54"], ["Kirke", "Store norske leksikon", "https://snl.no/kirke"], ["Den katolske kirke", "Store norske leksikon", "https://snl.no/Den_katolske_kirke"], ["Ikonostas", "Store norske leksikon", "https://snl.no/ikonostas"], ["Helgen", "Store norske leksikon", "https://snl.no/helgen"], ["Reformasjonen", "Store norske leksikon", "https://snl.no/reformasjonen"], ["Dåpen og de tre dørene", "funnet på til spillet"]] },
 ] });
 </script>
 </body>

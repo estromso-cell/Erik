@@ -45,7 +45,7 @@ Toleranse er nødvendig fordi vi alle tenker forskjellig. **Ved å tåle andres 
 
 Etikk handler også om hvordan vi behandler verden og de som kommer etter oss. **Bærekraftig utvikling** er en måte å tenke på som går ut på at vi skal dekke våre behov i dag uten å ødelegge for framtidige generasjoner.
 
-Dette er vanskelig fordi de som slipper ut mest klimagasser, ofte ikke er de som rammes hardest av klimaendringene. I tillegg kan ikke de som ennå ikke er født, være med på å stemme eller bestemme hva vi skal gjøre. Vi har derfor et ansvar for mennesker som ikke kan si fra selv.
+Dette er vanskelig fordi de som slipper ut mest klimagasser, ofte ikke er de som rammes hardest av klimaendringene. Rike land har sluppet ut mest. Fattige land og små øyer rammes ofte hardest, og har minst penger til å verne seg. I tillegg kan ikke de som ennå ikke er født, være med på å stemme eller bestemme hva vi skal gjøre. Vi har derfor et ansvar for mennesker som ikke kan si fra selv.
 
 ## Hans Jonas
 

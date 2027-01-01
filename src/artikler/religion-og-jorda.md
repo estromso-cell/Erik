@@ -21,15 +21,15 @@ Kan en tro virkelig bidra til å redde en regnskog, eller handler vern av nature
 
 ## Makt til å samle
 
-Religiøse ledere har stor innflytelse over millioner av mennesker. Når disse lederne snakker om klima og naturvern, lytter mange tilhengere. I dag finnes det samarbeid der religiøse ledere og urfolk jobber sammen for å beskytte skoger mot ødeleggelse.
+Religiøse ledere har stor innflytelse over millioner av mennesker. Når disse lederne snakker om klima og naturvern, lytter mange tilhengere. I 2017 møttes kristne, muslimske, jødiske, buddhistiske og hinduistiske ledere i Oslo sammen med urfolk fra regnskogen, for å beskytte den. De religiøse lederne når mange mennesker. Urfolkene kjenner skogen og lever av den.
 
-Noen moskeer har satt opp solceller for å bruke grønn energi og vise et miljøansvar i praksis.
+Mange moskeer har satt opp solceller for å bruke grønn energi og vise et miljøansvar i praksis. I Jordan gjaldt det rundt 500 moskeer i 2019, og Marokko har et eget program for grønne moskeer.
 
 ## Forvalteransvar i kristendom og jødedom
 
 I både kristendom og jødedom står tanken om **forvalteransvar** sterkt. Dette betyr at jorda tilhører Gud, og at mennesket er satt til å være en forvalter som skal passe på den.
 
-I Første Mosebok i Bibelen står det at mennesket skal [dyrke og passe hagen](https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.2), men teksten sier også at mennesket skal [råde over jorden](https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.1). Det har vært uenighet om hva det betyr å råde over naturen. Noen mener det gir rett til å bruke naturen slik vi vil, mens andre mener det betyr å ta vare på den på en ansvarlig måte.
+I Første Mosebok i Bibelen står det at mennesket skal [dyrke og passe hagen](https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.2), men teksten sier også at mennesket skal [råde over jorden](https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.1). Det har vært uenighet om hva det betyr å råde over naturen. I 1967 skrev historikeren Lynn White at mange kristne hadde lest det som en rett til å bruke naturen slik de ville. Mange teologer svarte at ordet betyr det motsatte: Den som får råde over noe, skal passe på det for Gud.
 
 I 2015 skrev pave Frans et kjent brev, *Laudato si’*, om klima og omsorg for det han kalte vårt felles hjem. Frans døde i 2025, og Leo 14. er pave etter ham.
 
@@ -55,7 +55,7 @@ Prinsippet om **ahimsa**, som betyr ikke-vold eller ikke-beskadigelse, står sen
 
 ## Uenighet innenfra
 
-Troende mennesker er ofte uenige med hverandre, selv om de tilhører samme religion. Noen mener at det haster med å legge om til grønn energi, mens andre er mer opptatt av økonomisk vekst og arbeidsplasser.
+Troende mennesker er ofte uenige med hverandre, selv om de tilhører samme religion. I USA finnes det to grupper av kristne som begge sier at de vil hjelpe de fattige. Den ene mener at fattige trenger billig energi, også fra olje og kull, og er mot strenge klimaregler. Den andre mener at klimaendringene rammer de fattigste hardest, og vil bytte til ren energi.
 
 Man trenger heller ikke å ha en religion for å bry seg om naturen. Både religiøse og ikke-religiøse mennesker kjemper for en mer bærekraftig framtid. Ulike livssyn kan likevel gi ekstra motivasjon til å ta vare på jorda.
 
@@ -82,3 +82,8 @@ Et godt svar forklarer begrepet forvalteransvar, gir eksempler på hvordan to re
 - [Leo 14.](https://snl.no/Leo_14.), Store norske leksikon
 - [Ahimsa](https://snl.no/ahimsa), Store norske leksikon
 - [Islam](https://snl.no/islam), Store norske leksikon
+- [Religiøse ledere og urfolk møtes i Oslo](https://www.regnskog.no/en/news/interfaith-rainforest-initiative), Regnskogfondet (på engelsk)
+- [Grønne moskeer](https://www.aramcoworld.com/articles/2020/green-mosques-generate-positive-energy), AramcoWorld (på engelsk)
+- [Artikkelen til Lynn White](https://uvm.edu/~gflomenh/courses/ENV-NGO-PA395/articles/Lynn-White.pdf), University of Vermont (på engelsk)
+- [Cornwall Alliance](https://en.wikipedia.org/wiki/Cornwall_Alliance), Wikipedia (på engelsk)
+- [Kristne som arbeider for miljøet](https://en.wikipedia.org/wiki/Evangelical_environmentalism), Wikipedia (på engelsk)

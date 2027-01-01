@@ -39,7 +39,7 @@ Se på **sammenhengen**. Hakekorset til nazistene er som regel svart, står på 
 
 For jøder, romfolk og mange andre er tegnet knyttet til drap på millioner av mennesker. Å se det kan gjøre vondt langt inn i kroppen. For over en milliard hinduer og buddhister er det hellig.
 
-Noen hinduer i Europa og USA lar være å vise det ute, av hensyn til andre. Andre sier: Vi vil ikke la nazistene beholde det. Jødiske og hinduiske ledere har møttes for å snakke om det og har sagt klart at de to ikke er det samme.
+Noen hinduer i Europa og USA lar være å vise det ute, av hensyn til andre. Andre sier: Tegnet var vårt lenge før nazistene tok det, og vi vil ikke la dem beholde det. Jødiske og hinduiske ledere har møttes for å snakke om det og har sagt klart at de to ikke er det samme.
 
 I Norge kan bruk av hakekorset være straffbart når det brukes til hets. En svastika i et tempel er noe helt annet.
 

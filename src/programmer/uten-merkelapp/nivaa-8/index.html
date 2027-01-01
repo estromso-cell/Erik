@@ -34,7 +34,8 @@ lagSpill({ nokkel: "lapp8", bilde: "teppe", mal: "Jeg kan forklare toleranse, re
   { type: "sp", h: "Toleranse", t: "Du og en venn er enige om alt.", sp: "Trenger dere toleranse?", rett: "n", valg: [["n", "Nei, det trenger vi først når vi er uenige"], ["j", "Ja, hele tiden"], ["a", "Bare på skolen"]],
     hint: "Ordet betyr å tåle. Hva er det å tåle her?", ros: "<b>Toleranse</b> er å la andre ha en mening eller tro som du er uenig i." },
   { type: "velg", husk: "hand", h: "Hånden i lufta", kort: { t: "Du strekker fram hånden. Den andre smiler, legger hånden på hjertet og sier: «Jeg håndhilser ikke, av religiøse grunner. Men hyggelig å møte deg!»" }, p: "Hva gjør du?", valg: [["h", "Legger også hånden på hjertet"], ["s", "Sier at det er greit"], ["r", "Synes det er vanskelig"]],
-    etter: { h: "Da fant dere en hilsen som passer for begge. Hva gjorde den andre for å vise respekt for deg?", s: "Det er toleranse. Hva ville vært et steg videre?", r: "Det er lov å synes det. Kan du si det på en måte som viser respekt?" } },
+    mer: [["Hvem gjør dette, og hvorfor?", "Noen muslimer og noen ortodokse jøder tar ikke på noen av det andre kjønnet, bortsett fra ektefelle og nær familie. De mener at berøring hører til der."], ["Er alle enige?", "Nei. Mange muslimer og jøder håndhilser på alle. Også lærde er uenige om et vanlig håndtrykk er noe problem."]],
+      etter: { h: "Da fant dere en hilsen som passer for begge. Hva gjorde den andre for å vise respekt for deg?", s: "Det er toleranse. Hva ville vært et steg videre?", r: "Det er lov å synes det. Kan du si det på en måte som viser respekt?" } },
   { type: "prove", h: "Toleranse eller respekt?", p: "<b>Respekt</b> er å møte den andre som like mye verdt, også når du er uenig.", linjer: [
     { t: "«Jeg er uenig, men jeg lar deg være i fred.»", rett: "t", valg: TOR, hint: "Her blir meningen tålt." },
     { t: "«Jeg er uenig. Fortell meg hvorfor dette er viktig for deg.»", rett: "r", valg: TOR, hint: "Her er personen interessert i den andre." },
@@ -50,7 +51,8 @@ lagSpill({ nokkel: "lapp8", bilde: "teppe", mal: "Jeg kan forklare toleranse, re
     { t: "«Kommer du hit igjen, får du svi.»", rett: "o", valg: GRENSE, hint: "Hva slags setning er dette?" },
     { t: "Å lage en gruppe for å henge ut en medelev på grunn av troen", rett: "o", valg: GRENSE, hint: "Hvem blir skadet?" }], ros: "<b>Trusler og hets</b> er ikke meninger vi må tåle. Ser du det, så si fra til en trygg voksen." },
   { type: "sp", t: "En tegning gjør narr av noe som er hellig for mange. Den truer ingen.", sp: "Hva er det mest presise å si?", rett: "l", valg: [["l", "Den kan være lovlig, og den kan likevel såre"], ["f", "Alt som sårer, er forbudt"], ["i", "Hvis den er lovlig, må alle like den"]],
-    hint: "Er «lov» og «klokt» det samme?", ros: "Her er folk <b>uenige</b>. Du må skille mellom hva som er lov, og hva du synes er rett." },
+    hint: "Er «lov» og «klokt» det samme?", mer: [["Et eksempel", "I 2005 trykket en dansk avis tolv tegninger under tittelen «Muhammeds ansikt»."], ["Avisen mente", "at tegnere ikke skal la være å tegne av frykt. Det må gå an å spøke med alt."], ["Mange muslimer mente", "at profeten ikke skal tegnes. De ble også såret av en tegning der han hadde en bombe i turbanen, for de følte at alle muslimer ble kalt terrorister."]],
+      ros: "Her er folk <b>uenige</b>. Du må skille mellom hva som er lov, og hva du synes er rett." },
   { type: "forklar", svar: [
     { t: "Toleranse, respekt og frihet betyr at alle får gjøre det de vil.", hint: "Også hvis det skader andre?" },
     { t: "Toleranse er å tåle at noen er uenig, respekt er å møte dem som like mye verdt, og frihet er å kunne velge selv.", hint: "Gode forklaringer. Men hvor går grensene?" },
@@ -63,7 +65,7 @@ lagSpill({ nokkel: "lapp8", bilde: "teppe", mal: "Jeg kan forklare toleranse, re
     ["Frihet", "Retten til å velge selv og til å slippe tvang. Du kan tro, la være å tro og bytte tro.", () => "Artikkel 18."],
     ["Grenser", "Grensen går der friheten skader andre, som ved trusler og hets.", () => "Karl Popper og paradokset hans."]],
     kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar forskjellen på toleranse og respekt med et eksempel.", ja: "Test deg selv: Forklar toleransens paradoks til en som er yngre enn deg." },
-    kilder: [["Læreboka", "Unibok 9, kapittel 3, s. 122–124"], ["Stereotypi", "Store norske leksikon", "https://snl.no/stereotypi"], ["Fordom", "Store norske leksikon", "https://snl.no/fordom"], ["Religionsfrihet", "Store norske leksikon", "https://snl.no/religionsfrihet"], ["Karl Popper", "Store norske leksikon", "https://snl.no/Karl_Popper"], ["Personene og situasjonene", "funnet på til spillet"]] },
+    kilder: [["Læreboka", "Unibok 9, kapittel 3, s. 122–124"], ["Stereotypi", "Store norske leksikon", "https://snl.no/stereotypi"], ["Fordom", "Store norske leksikon", "https://snl.no/fordom"], ["Religionsfrihet", "Store norske leksikon", "https://snl.no/religionsfrihet"], ["Karl Popper", "Store norske leksikon", "https://snl.no/Karl_Popper"], ["Å ikke ta på det andre kjønnet", "My Jewish Learning (på engelsk)", "https://www.myjewishlearning.com/article/shomer-negiah/"], ["Håndtrykk i islam", "Dar al-Ifta, Egypt (på engelsk)", "https://dar-alifta.org/en/fatwa/details/6709/shaking-hands-between-the-sexes"], ["Karikaturstriden", "Store norske leksikon", "https://snl.no/karikaturstriden"], ["Bildeforbud i islam", "Store norske leksikon", "https://snl.no/bildeforbud_-_islam"], ["Personene og situasjonene", "funnet på til spillet"]] },
 ] });
 </script>
 </body>

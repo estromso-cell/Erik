@@ -27,7 +27,7 @@ Det som regnes som typisk for gutter eller jenter, endrer seg også med tid og s
 
 **Kjønnsroller** er summen av forventninger til hvordan man skal være som gutt eller jente. Disse rollene påvirker hvordan vi snakker, hvilke følelser vi viser, og hvilke valg vi tar.
 
-Forventningene kan ofte oppleves begrensende. En gutt kan få høre at han må være tøff og ikke vise sårbarhet, mens en jente kan møte forventninger om å være omsorgsfull og rolig. Når samfunnet legger slike føringer, kan det bli vanskelig å være seg selv hvis man ikke passer inn i den tradisjonelle malen. De fleste forskere i dag mener at både biologi og kultur spiller inn. Folk er uenige om hvor mye hver av dem betyr.
+Forventningene kan ofte oppleves begrensende. En gutt kan få høre at han må være tøff og ikke vise sårbarhet, mens en jente kan møte forventninger om å være omsorgsfull og rolig. Når samfunnet legger slike føringer, kan det bli vanskelig å være seg selv hvis man ikke passer inn i den tradisjonelle malen. De fleste forskere i dag mener at både biologi og kultur spiller inn. Folk er uenige om hvor mye hver av dem betyr. Noen viser til at gener og hormoner påvirker oss allerede før vi blir født. Andre viser til at det som regnes som typisk for jenter og gutter, skifter fra land til land og fra tid til tid.
 
 ## Simone de Beauvoir
 
@@ -53,7 +53,9 @@ Dette gjelder ikke bare gutter og jenter. Noen opplever at de ikke passer inn i 
 
 Synet på kjønnsroller varierer mye, også innenfor religioner og livssyn. Noen miljøer er tradisjonelle, mens andre har endret seg mye over tid.
 
-Et eksempel er spørsmålet om kvinner kan være prester. I Den norske kirke var dette lenge et tema for debatt. Den første kvinnelige presten i Norge, Ingrid Bjerkås, ble ordinert i 1961. Det førte til sterke reaksjoner fra dem som mente at kvinner ikke kunne ha slike roller. I dag er det stor variasjon i hvordan ulike trossamfunn ser på dette, og mange steder er det nå vanlig at kvinner har lederstillinger.
+Et eksempel er spørsmålet om kvinner kan være prester. I Den norske kirke var dette lenge et tema for debatt. Den første kvinnelige presten i Norge, Ingrid Bjerkås, ble ordinert i 1961. Det førte til sterke reaksjoner. Seks av landets ni biskoper var imot. De viste til Bibelen, og til at Jesus valgte tolv menn som apostler.
+
+I dag har mange protestantiske kirker kvinnelige prester. De legger vekt på at kvinner og menn har samme verdi for Gud. Den katolske og den ortodokse kirken har fortsatt bare menn, fordi de vil holde fast ved tradisjonen fra apostlene.
 
 <p class="viktig">Kjønnsroller er forventninger som et samfunn skaper, og de endrer seg. Derfor kan de også diskuteres.</p>
 
@@ -80,3 +82,4 @@ Et godt svar forklarer at kjønnsroller er forventninger samfunnet har til oss, 
 - [Kjønnsrolle](https://snl.no/kj%C3%B8nnsrolle), Store norske leksikon
 - [Likestilling](https://snl.no/likestilling), Store norske leksikon
 - [Ingrid Bjerkås](https://snl.no/Ingrid_Bjerk%C3%A5s), Store norske leksikon
+- [Prest](https://snl.no/prest), Store norske leksikon

@@ -39,11 +39,13 @@ lagSpill({ nokkel: "eng7", bilde: "eng", mal: "Jeg kan forklare hva aktiv dødsh
   { type: "prove", h: "Argumenter mot", p: "Finn de to argumentene mot.", linjer: [
     { t: "«Legens oppgave er å hjelpe og lindre, ikke å ta liv.»", rett: "m", valg: SIDE, hint: "Hva skal legen være?" },
     { t: "«Med god hjelp kan et ønske om å dø forandre seg.»", rett: "m", valg: SIDE, hint: "Hva bør vi gjøre først, da?" },
-    { t: "«Den syke kjenner selv best hva som er verdig.»", rett: "f", valg: SIDE, hint: "Hvem får bestemme her?" }], ros: "Mange mener at samfunnet heller må gi <b>bedre pleie</b> ved slutten av livet." },
+    { t: "«Den syke kjenner selv best hva som er verdig.»", rett: "f", valg: SIDE, hint: "Hvem får bestemme her?" }], mer: [["Hvem er mot?", "Reglene til Legeforeningen sier at leger ikke skal utføre dødshjelp. Organisasjonen Menneskeverd sier også nei. Motstanderne er redde for at syke skal føle at de er til bry."], ["Hvem er for?", "Foreningen Retten til en verdig død, og Fremskrittspartiet, vil åpne for det. De mener at den som er døende, selv må få bestemme."]],
+      ros: "Mange mener at samfunnet heller må gi <b>bedre pleie</b> ved slutten av livet." },
   { type: "prove", h: "Tre etiske briller", p: "Hvilken brille har personen på?", linjer: [
     { t: "«Livet er ukrenkelig. Det er en regel uten unntak.»", rett: "p", valg: BRILLE, hint: "Legg merke til ordet «regel»." },
     { t: "«Hva skjer med andre syke hvis dette blir lov?»", rett: "k", valg: BRILLE, hint: "Personen ser på følgene." },
-    { t: "«Hva ville et klokt og omsorgsfullt menneske gjort her?»", rett: "d", valg: BRILLE, hint: "Personen spør om karakter." }], ros: "Mange religiøse tenker at livet er en <b>gave fra Gud</b>, som vi ikke skal råde over." },
+    { t: "«Hva ville et klokt og omsorgsfullt menneske gjort her?»", rett: "d", valg: BRILLE, hint: "Personen spør om karakter." }], mer: [["Hvem mener det?", "Ledere i den katolske kirken, i Det Mosaiske Trossamfund og i islam har sagt nei til aktiv dødshjelp. De mener at bare Gud skal råde over liv og død."], ["Må livet forlenges for enhver pris?", "Nei, det mener de fleste av dem ikke. Leger kan stoppe en behandling som ikke lenger hjelper. Da lar man livet få ta slutt."]],
+      ros: "Mange religiøse tenker at livet er en <b>gave fra Gud</b>, som vi ikke skal råde over." },
   { type: "vekt", husk: "vekt", h: "Vei argumentene", p: "Hvor tungt veier hvert argument? Svaret er bare ditt.", skaal: ["Mot", "For"], grunner: [
     [1, "Retten til å bestemme selv."], [0, "Livet er ukrenkelig."], [1, "Ingen bør tvinges til å lide."], [0, "Noen kan føle seg presset."]],
     etter: ["Vekta tipper mot nei. Hvilket argument for forstår du best?", "Vekta står i ro. Hva måtte du visst mer om?", "Vekta tipper mot ja. Hvilket argument mot forstår du best?"] },
@@ -64,7 +66,7 @@ lagSpill({ nokkel: "eng7", bilde: "eng", mal: "Jeg kan forklare hva aktiv dødsh
     ["Tre briller", "Plikt spør om regelen, konsekvens om følgene, dyd om hva et klokt menneske gjør.", () => "Hvilken brille personen hadde på."],
     ["Omtanke", "To som er uenige, kan være like glade i den samme personen.", (s) => ({ v: "Du sa at søsknene verdsetter ulike ting.", f: "Du sa at søsknene er redde for ulike ting.", b: "Du sa at søsknene både verdsetter og er redde for ulike ting." }[s.sosken] ?? "De to søsknene.")]],
     kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si to argumenter for og to mot.", ja: "Test deg selv: Forklar forskjellen på aktiv dødshjelp og lindrende behandling." },
-    kilder: [["Læreboka", "Unibok 10, kapittel 3, s. 110–114"], ["Sandsdalen-saken", "Store norske leksikon", "https://snl.no/Sandsdalen-saken"], ["Norsk Palliativ Forening", "Store norske leksikon", "https://snl.no/Norsk_Palliativ_Forening"], ["Hjelpetelefoner", "Alarmtelefonen for barn og unge, 116 111", "https://www.116111.no/"], ["Søsknene og utsagnene", "funnet på til spillet"]] },
+    kilder: [["Læreboka", "Unibok 10, kapittel 3, s. 110–114"], ["Sandsdalen-saken", "Store norske leksikon", "https://snl.no/Sandsdalen-saken"], ["Norsk Palliativ Forening", "Store norske leksikon", "https://snl.no/Norsk_Palliativ_Forening"], ["Hjelpetelefoner", "Alarmtelefonen for barn og unge, 116 111", "https://www.116111.no/"], ["Aktiv dødshjelp", "Wikipedia", "https://no.wikipedia.org/wiki/Aktiv_d%C3%B8dshjelp"], ["Holdninger til dødshjelp blant leger i Norge", "Tidsskrift for Den norske legeforening", "https://tidsskriftet.no/2025/05/originalartikkel/holdninger-til-dodshjelp-blant-leger-i-norge"], ["Søsknene og utsagnene", "funnet på til spillet"]] },
 ] });
 </script>
 </body>

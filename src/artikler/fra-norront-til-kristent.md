@@ -34,7 +34,7 @@ Religiøse handlinger ble ofte utført ute i naturen, som ved hellige lunder, st
 
 Overgangen fra norrøn tro til kristendom skjedde ikke over natten. Det var en prosess som tok et par hundre år.
 
-Gjennom vikingtog og handel fikk folk i Norge kontakt med det kristne Europa. Misjonærer fra blant annet England og Tyskland kom også til Norge. I tillegg brukte flere norske konger makt og tvang for å innføre troen. Konger som Håkon Adalsteinsfostre, Olav Tryggvason og Olav Haraldsson spilte viktige roller i dette arbeidet.
+Gjennom vikingtog og handel fikk folk i Norge kontakt med det kristne Europa. Misjonærer fra blant annet England og Tyskland kom også til Norge. I tillegg brukte flere norske konger makt og tvang for å innføre troen. De var selv kristne, og de ville styre et sterkt, samlet rike slik kongene ellers i Europa gjorde. Konger som Håkon Adalsteinsfostre, Olav Tryggvason og Olav Haraldsson spilte viktige roller i dette arbeidet.
 
 I 1020-årene ble det avholdt et tingmøte på Moster. Der fikk kong Olav Haraldsson og biskop Grimkjell utarbeidet en **kristenrett**, som var lover for kirken og kristen oppførsel. Med dette ble kristendommen innført som riksreligion i Norge.
 
@@ -86,3 +86,4 @@ Et godt svar viser hvordan synet på mennesket, lovene og samfunnet endret seg d
 - [Norrøn religion](https://snl.no/norr%C3%B8n_religion), Store norske leksikon
 - [Kristendommens historie i Norge](https://snl.no/Kristendommens_historie_i_Norge), Store norske leksikon
 - [Mostertinget](https://snl.no/Mostertinget), Store norske leksikon
+- [Slaget på Stiklestad](https://snl.no/Slaget_p%C3%A5_Stiklestad), Store norske leksikon

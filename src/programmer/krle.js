@@ -1,6 +1,8 @@
 // Felles spillregler for KRLE-spillene («Ikke la deg lure», «På jakt etter svar», «Spor overalt», «En god gjest», «Hva ville du gjort?», «Plass til alle», «Lys i mørket», «Uten merkelapp» og «Mens vi er her»).
 // Et nivå kaller lagSpill({...}) med sitt eget innhold: enten med bygg (egne steg), eller med lop (en liste med steg, se nederst). Hvert nivå har sitt eget navn på lagringen,
 // og leser aldri noe fra et annet nivå. Svarene ligger bare i fanen og forsvinner når den lukkes.
+// mer = [overskrift, tekst]: hvem som mener hva, og hvorfor. Vises under svaret.
+let mer;
 const lagSpill = ({ nokkel, ny, lop, mal, forste = lop && "n0", bygg = stegFra(lop, mal), bilde = "mur" }) => {
 const $ = (e) => document.querySelector(e);
 const scene = $("#scene"), mur = $("#mur");
@@ -145,7 +147,7 @@ const knapp = (tekst, gjor) => {
 };
 const nederst = (tekst, gjor) => scene.firstChild.append(knapp(tekst, gjor));
 const etter = (svar, tekst, gjor) => {
-  svar.innerHTML = `<p>${tekst}</p>`;
+  svar.innerHTML = `<p>${tekst}</p>${mer ? `<div class="hvorfor">${mer.map(([b, t]) => `<p><b>${b}</b> ${t}</p>`).join("")}</div>` : ""}`;
   const v = knapp("Videre", gjor);
   svar.append(v); v.focus({ preventScroll: true }); v.scrollIntoView({ block: "nearest" });
 };
@@ -168,6 +170,7 @@ const sporsmal = (p, sporsmalet, valg, videre, foran = kort(p)) => {
     }
     alle.forEach((x) => (x.disabled = true));
     b.classList.add("rett");
+    mer = p.mer;
     etter(svar, p.ros, videre);
     stein();
   };
@@ -283,6 +286,7 @@ const bordting = (navn) => `<svg viewBox="0 0 100 100" aria-hidden="true">${BORD
    lapper  { h, p, lapper, ros }               snu alle merkelappene. lapper = [det andre sier, det som står på baksiden]
    vekt    { h, p, skaal, grunner, husk, etter } eleven bestemmer hvor tungt hvert argument veier. skaal = [venstre, høyre], grunner = [0 eller 1, tekst],
              etter = [tipper til venstre, i ro, tipper til høyre]. Alle svar er gode
+   Alle steg med et svar kan også ha mer: [[overskrift, tekst], …]. Der står hvem som mener noe, og hvorfor. Bruk det hver gang teksten sier at «noen» mener noe.
    egen    { vis(api, videre) }                egne små eksperimenter
    forklar { svar }, snakk { h, p, verktoy }, slutt { laert, kan, kilder } */
 const stegFra = (lop, mal) => (api) => {
@@ -441,5 +445,5 @@ const stegFra = (lop, mal) => (api) => {
     },
     slutt(q) { while (s.stein < 14) stein(); api.slutt({ mal, ...q }); }, // bildet er fullt når nivået er ferdig
   };
-  return Object.fromEntries(lop.map((q, n) => [navn(n), () => TYPE[q.type](q, () => til(navn(n + 1)))]));
+  return Object.fromEntries(lop.map((q, n) => [navn(n), () => { mer = q.mer; TYPE[q.type](q, () => til(navn(n + 1))); }]));
 };

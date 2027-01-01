@@ -57,7 +57,7 @@ De blandes ofte, men de sier ikke det samme.
 
 I 1543 kom det ut en bok som skulle endre verden. Nicolaus Copernicus skrev at det er sola, og ikke jorda, som står i midten. Det gikk imot det nesten alle trodde, også kirken.
 
-Copernicus arbeidet selv for kirken, og han sluttet ikke å tro. Læreboka bruker ham derfor som eksempel på kritikk innenfra. Boka ble senere forbudt av kirken. **Den som stiller spørsmål, kan altså godt være en som tror.**
+Copernicus arbeidet selv for kirken, og han sluttet ikke å tro. Læreboka bruker ham derfor som eksempel på kritikk innenfra. I 1616, over 70 år etter at den kom ut, stoppet kirken boka til den var rettet. Kirken mente at en jord som beveger seg, var i strid med Bibelen. **Den som stiller spørsmål, kan altså godt være en som tror.**
 
 <a class="dypere" href="kopernikus-og-galilei.html">Kopernikus og Galilei: var det tro mot vitenskap?</a>
 
@@ -81,3 +81,4 @@ Et godt svar forklarer hva religionskritikk er, og viser forskjellen på innenfr
 - [Ateisme](https://snl.no/ateisme), Store norske leksikon
 - [Agnostiker](https://snl.no/agnostiker), Store norske leksikon
 - [Nicolaus Copernicus](https://snl.no/Nicolaus_Copernicus), Store norske leksikon
+- [Da kirken stoppet boka til Copernicus](https://early-astronomy.web.itd.umich.edu/western_copernicus_canceled.php), University of Michigan (på engelsk)

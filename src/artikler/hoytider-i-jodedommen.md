@@ -47,7 +47,7 @@ Sabbat er den ukentlige hviledagen som varer fra fredag kveld til lørdag kveld.
 
 Sabbaten innledes med at det tennes lys, og familien samles til et roligt måltid.
 
-For mange betyr sabbaten at man skrur av telefoner og lar være å bruke moderne teknologi, mens andre markerer dagen med god mat og samvær uten å følge alle de strengeste reglene.
+Mange ortodokse jøder skrur av telefonen og lar bilen stå. Toraen forbyr arbeid på sabbaten, også å tenne ild, og rabbinere har laget en liste med 39 slags arbeid. Mange mener at den også gjelder det som går på strøm. Reformjøder mener at slike regler må kunne endres med tiden, og at hver enkelt velger selv. Mange av dem markerer dagen med god mat og samvær.
 
 ## Å huske sammen
 
@@ -81,3 +81,4 @@ Et godt svar må forklare at pesach minner om utgangen av Egypt med sedermåltid
 - [Hanukka](https://snl.no/hanukka), Store norske leksikon
 - [Sabbat](https://snl.no/sabbat), Store norske leksikon
 - [Jom kippur](https://snl.no/jom_kippur), Store norske leksikon
+- [Reformjødedom](https://snl.no/reformj%C3%B8dedom), Store norske leksikon

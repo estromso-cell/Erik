@@ -56,7 +56,7 @@ Noen sier ja: Mens du finner indre ro, er verden fortsatt urettferdig. Andre sie
 
 - **Det koster.** Når tro selges, kan noen tjene penger på folk som har det vanskelig.
 - **Skylda blir din.** Hører du at du skaper ditt eget liv med tankene dine, kan du tro at det er din feil når du blir syk. Det er det ikke.
-- **Lånt uten å spørre.** Mange urfolk reagerer på at seremoniene deres selges på kurs av folk utenfra.
+- **Lånt uten å spørre.** Mange urfolk reagerer på at seremoniene deres selges på kurs av folk utenfra. For dem er seremoniene hellige og hører til folket og stedet, og pengene går til andre.
 
 Samtidig forteller mange at de fant noe viktig her: et språk for det åndelige, da kirken ikke ga dem det.
 

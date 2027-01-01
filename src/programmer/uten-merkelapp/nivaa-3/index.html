@@ -32,7 +32,8 @@ lagSpill({ nokkel: "lapp3", bilde: "teppe", mal: "Jeg kan forklare hva kjønnsro
     { t: "«Noen gutter liker å danse.»", rett: "k", valg: TYPE3, hint: "Kan du finne noen som gjør det?" },
     { t: "«Jenter må være rolige.»", rett: "f", valg: TYPE3, hint: "Legg merke til ordet «må»." }], ros: "Ord som <b>må</b>, <b>skal</b> og <b>alle</b> avslører ofte en forventning." },
   { type: "sp", t: "Er vi født slik, eller lærer vi det?", sp: "Hva mener de fleste forskere i dag?", rett: "b", valg: [["b", "Både biologi og kultur spiller inn"], ["f", "Alt er medfødt"], ["l", "Alt er lært"]],
-    hint: "Må det være enten eller?", ros: "De er fortsatt <b>uenige om hvor mye</b> hver av dem betyr." },
+    hint: "Må det være enten eller?", mer: [["De som peker på biologi", "sier at gener og hormoner påvirker oss allerede før vi blir født."], ["De som peker på kultur", "sier at det som regnes som typisk for jenter og gutter, skifter fra land til land og fra tid til tid."]],
+      ros: "De er fortsatt <b>uenige om hvor mye</b> hver av dem betyr." },
   { type: "sp", h: "Simone de Beauvoir", fra: "Det annet kjønn, 1949", t: "Man er ikke født som kvinne, man blir det.", sp: "Hva mente hun med det?", rett: "s", valg: [["s", "Samfunnet former oss gjennom forventninger"], ["v", "Man må vente til man er voksen"], ["k", "Kropp finnes ikke"]],
     hint: "Tenk på lappene i lekebutikken.", ros: "Hun var en fransk <b>filosof</b> (1908–1986), og boka er fortsatt mye lest." },
   { type: "prove", h: "Hva mente hun?", p: "Sjekk om du har forstått henne.", linjer: [
@@ -46,7 +47,8 @@ lagSpill({ nokkel: "lapp3", bilde: "teppe", mal: "Jeg kan forklare hva kjønnsro
   { type: "sp", h: "Likestilling", t: "To elever vil bli elektriker og sykepleier. De får høre at de har byttet om.", sp: "Hva er likestilling her?", rett: "m", valg: [["m", "At begge har de samme mulighetene"], ["l", "At begge må velge det samme"], ["b", "At de bytter yrke"]],
     hint: "Handler det om å være lik eller om å kunne velge?", ros: "<b>Likestilling</b> betyr like muligheter, ikke at alle skal bli like." },
   { type: "sp", h: "Kjønn og religion", t: "I 1961 ble Ingrid Bjerkås den første kvinnelige presten i Norge.", sp: "Hva skjedde?", rett: "r", valg: [["r", "Det kom sterke reaksjoner"], ["i", "Ingen la merke til det"], ["a", "Alle prester sluttet"]],
-    hint: "Hva pleier å skje når noen bryter en gammel forventning?", ros: "I dag er kvinnelige prester <b>vanlig</b> i Den norske kirke. Andre trossamfunn ser ulikt på det." },
+    hint: "Hva pleier å skje når noen bryter en gammel forventning?", mer: [["Hvem sier nei, og hvorfor?", "Den katolske og den ortodokse kirken har bare mannlige prester. De viser til at Jesus valgte tolv menn som apostler, og vil holde fast ved den tradisjonen."], ["Hvem sier ja, og hvorfor?", "Mange protestantiske kirker. De mener at kvinner og menn har samme verdi for Gud, og at en prest først og fremst skal forkynne. Det kan begge gjøre."]],
+      ros: "I dag er kvinnelige prester <b>vanlig</b> i Den norske kirke. Andre trossamfunn ser ulikt på det." },
   { type: "skala", husk: "pavirk", h: "Hvor sterke er lappene?", kort: { t: "Folk velger klær, fritid og utdanning." }, p: "Hvor mye tror du at andres forventninger betyr?", fra: "Nesten ingenting", til: "Nesten alt", trinn: ["Hvorfor er da så mange valg så like?", "Hva betyr mest, tror du?", "Midt på. Når betyr de mest?", "Hvem er det som sender de sterkeste signalene?", "Hvordan kan noen likevel velge annerledes?"] },
   { type: "forklar", svar: [
     { t: "Kjønnsroller er at gutter og jenter er født ulike.", hint: "Hva med lappene? Hvem satte dem på?" },
@@ -60,7 +62,7 @@ lagSpill({ nokkel: "lapp3", bilde: "teppe", mal: "Jeg kan forklare hva kjønnsro
     ["Trangt for alle", "Forventninger kan begrense både gutter, jenter og dem som bruker hen.", () => "Jonas, Sara og Alex."],
     ["Likestilling", "Like muligheter for alle.", () => "Elektrikeren og sykepleieren."]],
     kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Gi ett eksempel på en forventning til gutter og én til jenter.", ja: "Test deg selv: Forklar setningen til Simone de Beauvoir til en som aldri har hørt den." },
-    kilder: [["Læreboka", "Unibok 9, kapittel 3, s. 104–106"], ["Simone de Beauvoir", "Store norske leksikon", "https://snl.no/Simone_de_Beauvoir"], ["Kjønnsrolle", "Store norske leksikon", "https://snl.no/kj%C3%B8nnsrolle"], ["Likestilling", "Store norske leksikon", "https://snl.no/likestilling"], ["Ingrid Bjerkås", "Store norske leksikon", "https://snl.no/Ingrid_Bjerk%C3%A5s"], ["Ungdommene og lekene", "funnet på til spillet"]] },
+    kilder: [["Læreboka", "Unibok 9, kapittel 3, s. 104–106"], ["Simone de Beauvoir", "Store norske leksikon", "https://snl.no/Simone_de_Beauvoir"], ["Kjønnsrolle", "Store norske leksikon", "https://snl.no/kj%C3%B8nnsrolle"], ["Likestilling", "Store norske leksikon", "https://snl.no/likestilling"], ["Ingrid Bjerkås", "Store norske leksikon", "https://snl.no/Ingrid_Bjerk%C3%A5s"], ["Prest", "Store norske leksikon", "https://snl.no/prest"], ["Ungdommene og lekene", "funnet på til spillet"]] },
 ] });
 </script>
 </body>

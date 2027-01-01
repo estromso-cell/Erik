@@ -45,7 +45,8 @@ lagSpill({ nokkel: "gjest3", bilde: "vindu", mal: "Jeg kan beskrive en moské og
     ["Månen", 205, 115, 46, false, "Litt for høyt."],
     ["Ugla", 300, 315, 36, false, "Her er ugla. Hun venter ute."]] },
   { type: "sp", t: "Veggene er fulle av blomster, stjernemønstre og vakker skrift.", sp: "Hva pleier du ikke å finne?", rett: "d", valg: [["d", "Bilder av dyr og mennesker"], ["f", "Farger"], ["b", "Bokstaver"]],
-    hint: "Hvem måtte vente ute?", ros: "Den vakre skriften kalles <b>kalligrafi</b>. Sammen med mønstrene gjør den rommet vakkert uten bilder av levende vesener." },
+    hint: "Hvem måtte vente ute?", mer: [["Hvorfor ikke bilder?", "I hadith fortelles det at Muhammad var imot bilder av levende vesener. Bare Gud skal skape liv, og ingen skal komme til å tilbe et bilde."], ["Er alle enige?", "Nei. Koranen har ikke noe tydelig forbud. Blant sjiamuslimer, for eksempel i Iran, er det vanligere med bilder av hellige personer. Men ikke der de ber."]],
+      ros: "Den vakre skriften kalles <b>kalligrafi</b>. Sammen med mønstrene gjør den rommet vakkert uten bilder av levende vesener." },
   { type: "sp", h: "En adresse i Norge", t: "Du leter etter moskeen, men finner bare et helt vanlig kontorbygg.", sp: "Er du på feil sted?", rett: "n", valg: [["n", "Ikke nødvendigvis"], ["j", "Ja, moskeer må ha kuppel"], ["k", "Ja, moskeer må ha tårn"]],
     hint: "Hva er det som gjør et rom til en moské?", ros: "Mange moskeer i Norge holder til i vanlige bygg. <b>Det som gjør et rom til en moské, er at det brukes til bønn</b>, og at det viser retningen mot Mekka." },
   { type: "sp", h: "Punktet alle peker mot", t: "Midt i den store moskeen i Mekka står en bygning som er formet som en terning.", sp: "Hva heter den?", rett: "k", valg: [["k", "Kaba"], ["m", "Minaret"], ["h", "Hajj"]],
@@ -68,7 +69,7 @@ lagSpill({ nokkel: "gjest3", bilde: "vindu", mal: "Jeg kan beskrive en moské og
     ["Kaba", "Bygningen i Mekka som muslimer vender seg mot når de ber til Gud.", () => "Terningen midt i moskeen."],
     ["Hajj", "Pilegrimsreisen til Mekka, minst én gang i livet for voksne som har mulighet.", (s) => ({ f: "Et sted for bønn kan også være lite: Du fant et rolig sted til vennen din.", v: "Bønn trenger ikke store reiser: Du ga vennen din fred på klasseturen.", s: "Bønn trenger ikke store reiser: Du spurte hva vennen din trengte på klasseturen." }[s.tur] ?? "Sju ganger rundt Kaba.")]],
     kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar forskjellen på mihrab, minbar og minaret.", ja: "Test deg selv: Forklar hvorfor det er feil å si at muslimer ber til Kaba." },
-    kilder: [["Læreboka", "Unibok 8, kapittel 2, s. 56–59"], ["Moské", "Store norske leksikon", "https://snl.no/mosk%C3%A9"], ["Mihrab", "Store norske leksikon", "https://snl.no/mihrab"], ["Kaba", "Store norske leksikon", "https://snl.no/Kaba"], ["Hajj", "Store norske leksikon", "https://snl.no/hajj"], ["Klasseturen og kontorbygget", "funnet på til spillet"]] },
+    kilder: [["Læreboka", "Unibok 8, kapittel 2, s. 56–59"], ["Moské", "Store norske leksikon", "https://snl.no/mosk%C3%A9"], ["Mihrab", "Store norske leksikon", "https://snl.no/mihrab"], ["Kaba", "Store norske leksikon", "https://snl.no/Kaba"], ["Hajj", "Store norske leksikon", "https://snl.no/hajj"], ["Bildeforbud i islam", "Store norske leksikon", "https://snl.no/bildeforbud_-_islam"], ["Klasseturen og kontorbygget", "funnet på til spillet"]] },
 ] });
 </script>
 </body>

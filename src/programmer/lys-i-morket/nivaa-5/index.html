@@ -23,7 +23,8 @@ lagSpill({ nokkel: "lys5", bilde: "lykter", mal: "Jeg kan forklare hva divali og
     etter: { v: "Da kan andre se at noen er hjemme. Hvem håper du ser det?", d: "Da føler gjester seg velkomne. Hvem venter du på?", g: "Da lyser den for alle som går forbi. Hva om alle gjorde det samme?" } },
   { type: "tekst", bilde: "divali", h: "Så tenner naboene sine", p: ["Snart lyser hele byen. Det er divali.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva divali og holi er, og hvorfor hinduer feirer så ulikt."], knapp: "Hvorfor så ulikt?" },
   { type: "sp", h: "Mange guder, mange måter", t: "To hinduiske familier feirer den samme festen helt ulikt.", sp: "Hvorfor er det slik?", rett: "i", valg: [["i", "Det finnes ingen felles leder eller én bok alle følger"], ["f", "Den ene familien gjør feil"], ["g", "De har glemt reglene"]],
-    hint: "Hvem kunne bestemt at alle skal gjøre det likt?", ros: "Noen ber til <b>Shiva</b>, andre til <b>Vishnu</b> eller <b>Lakshmi</b>. Familien og stedet betyr også mye." },
+    hint: "Hvem kunne bestemt at alle skal gjøre det likt?", mer: [["Hvorfor velge én gud?", "Mange hinduer føler seg ekstra nær én gud eller gudinne. Ofte er det den som familien har bedt til i generasjoner. De kan likevel gå i templene til andre guder også."]],
+      ros: "Noen ber til <b>Shiva</b>, andre til <b>Vishnu</b> eller <b>Lakshmi</b>. Familien og stedet betyr også mye." },
   { type: "dekk", h: "Hjemme", p: "Mange har et lite alter hjemme. Stunden med bønn og gaver til gudene heter <b>puja</b>. Gjør klart.", ting: [
     ["Røkelse", "rokelse", true, "Røkelse gir en god lukt i rommet."],
     ["Blomster", "blomster", true, "Blomster er en vanlig gave."],
@@ -60,7 +61,7 @@ lagSpill({ nokkel: "lys5", bilde: "lykter", mal: "Jeg kan forklare hva divali og
     ["Divali", "Lysfest om høsten. Lyset seirer over mørket.", (s) => ({ v: "Du satte lampen i vinduet.", d: "Du satte lampen ved døra.", g: "Du satte lampen ute på gata." }[s.lampe] ?? "Den lille oljelampen.")],
     ["Ganges", "Hellig elv der pilegrimer bader for å bli renset.", () => "Trappene i Varanasi."]],
     kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Fortell historien om Rama og Sita med fire setninger.", ja: "Test deg selv: Gi to ulike grunner til at noen tenner lys i divali." },
-    kilder: [["Læreboka", "Unibok 9, kapittel 2, s. 68–76"], ["Divali", "Store norske leksikon", "https://snl.no/divali"], ["Holi", "Store norske leksikon", "https://snl.no/Holi"], ["Ramayana", "Store norske leksikon", "https://snl.no/Ramayana"], ["Ganges", "Store norske leksikon", "https://snl.no/Ganges"], ["Varanasi", "Store norske leksikon", "https://snl.no/Varanasi"], ["Gata og familiene", "funnet på til spillet"]] },
+    kilder: [["Læreboka", "Unibok 9, kapittel 2, s. 68–76"], ["Divali", "Store norske leksikon", "https://snl.no/divali"], ["Holi", "Store norske leksikon", "https://snl.no/Holi"], ["Ramayana", "Store norske leksikon", "https://snl.no/Ramayana"], ["Ganges", "Store norske leksikon", "https://snl.no/Ganges"], ["Varanasi", "Store norske leksikon", "https://snl.no/Varanasi"], ["Hinduisme", "Store norske leksikon", "https://snl.no/hinduisme"], ["Gata og familiene", "funnet på til spillet"]] },
 ] });
 </script>
 </body>

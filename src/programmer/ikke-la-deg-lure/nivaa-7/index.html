@@ -71,7 +71,7 @@ const SVARER = [
 
 const FORSVAR = {
   v: ["Voltaire", "En som tror, kan være helt enig med ham. Mange religiøse har også kjempet for at folk skal få velge tro selv."],
-  k: ["Kant", "Noen som tror, er enige. Andre mener at de kan kjenne Gud på andre måter enn med fornuften."],
+  k: ["Kant", "Noen som tror, er enige. Andre mener at de kan kjenne Gud på andre måter enn med fornuften, for eksempel gjennom bønn eller noe de har opplevd."],
   f: ["Feuerbach", "En som tror, kan svare: «At vi lager oss bilder av Gud, beviser ikke at Gud er funnet på.»"],
   m: ["Marx", "En som tror, kan svare: «Troen har også fått folk til å kjempe mot urett. Martin Luther King var prest.»"],
   s: ["Freud", "En som tror, kan svare: «At jeg ønsker meg trygghet, betyr ikke at det jeg tror på, er feil.»"],
@@ -91,7 +91,7 @@ const LAERT = [
   ["Før kritikken ble fri", "Det kunne være farlig å gå imot kirken. Det var dette opplysningstiden tok et oppgjør med.", () => "La Barre ble dømt til døden i 1766."],
   ["Opplysningstiden", "På 1700-tallet handlet det mest om fornuft, frihet og makta til kirken.", () => "Voltaire ville at folk skulle få velge tro selv. Kant viste hvor fornuften stopper."],
   ["1800- og 1900-tallet", "Nå ble spørsmålet: Hvorfor tror folk, og hva gjør religionen med dem?", () => "Feuerbach: et ønskebilde. Marx: smertestillende. Freud: trygghet."],
-  ["I dag", "Mye handler om religion og vitenskap. Noen mener at de er i konflikt, og andre at de svarer på ulike spørsmål.", () => "Dawkins spør: Hvor er bevisene?"],
+  ["I dag", "Mye handler om religion og vitenskap. Dawkins mener at de er i konflikt. Genforskeren Francis Collins er kristen og mener at de svarer på ulike spørsmål.", () => "Dawkins spør: Hvor er bevisene?"],
   ["Kritikken kan også vurderes", "En tenker er ikke riktig bare fordi hen er kjent. Spør hva en som tror, ville svart.", (s) => s.best ? `Du valgte ${FORSVAR[s.best][0]}, og fikk høre et motargument.` : "Hver av dem fikk et motargument."],
 ];
 

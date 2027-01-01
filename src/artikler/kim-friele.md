@@ -45,7 +45,7 @@ Nei. En lov kan endres på en dag. Holdninger bruker lang tid. Mange unge synes 
 
 ## Uenighet
 
-I mange religioner og familier er det fortsatt ulike syn på dette. Noen mener at ekteskapet er for mann og kvinne. Andre troende mener at kjærlighet mellom to av samme kjønn er like god. I et demokrati går det an å være uenig om hva man tror på, og samtidig være enig om at ingen skal trues eller hetses.
+I mange religioner og familier er det fortsatt ulike syn på dette. Den katolske kirken og mange muslimske ledere mener at ekteskapet er for mann og kvinne, fordi Gud skapte dem for hverandre. Den norske kirke og mange reformjøder vier også par av samme kjønn. De mener at kjærligheten deres er like god. I et demokrati går det an å være uenig om hva man tror på, og samtidig være enig om at ingen skal trues eller hetses.
 
 Da Kim Friele døde i 2021, betalte staten begravelsen. Det gjør den bare for noen få. Staten som en gang kalte kjærligheten ulovlig, tok farvel med æresvakt og blomster.
 

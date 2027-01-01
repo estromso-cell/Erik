@@ -44,14 +44,16 @@ lagSpill({ nokkel: "plass2", bilde: "bygd", mal: "Jeg kan gjøre rede for urfolk
   { type: "velg", husk: "sprak", h: "Et tankeeksperiment", kort: { t: "Fra i morgen er det forbudt å snakke språket ditt på skolen." }, p: "Hva ville du savnet mest?", valg: [["v", "Å tulle med venner"], ["f", "Å si det jeg føler"], ["n", "Navnet mitt, sagt riktig"]],
     etter: { v: "Mye av humoren sitter i språket. For mange samer og kvener var dette ikke et eksperiment.", f: "Det vanskelige er lettest å si på sitt eget språk. For mange samer og kvener var dette ikke et eksperiment.", n: "Navnet er en del av hvem du er. For mange samer og kvener var dette ikke et eksperiment." } },
   { type: "sp", t: "Staten presset lenge samer og kvener til å gi slipp på språket og kulturen sin.", sp: "Hva kalles denne politikken?", rett: "f", valg: [["f", "Fornorsking"], ["m", "Mangfold"], ["t", "Trosfrihet"]],
-    hint: "De skulle bli «norske».", ros: "<b>Fornorskingen</b> førte til at mange mistet språket sitt. Sårene merkes fortsatt." },
+    hint: "De skulle bli «norske».", mer: [["Hvorfor gjorde staten dette?", "Norge var et ungt land, og mange politikere ville ha ett folk med ett språk. De så ned på samisk og kvensk kultur. Kvenene hadde røtter i Finland, og noen var redde for at de kunne være en fare for landet."]],
+      ros: "<b>Fornorskingen</b> førte til at mange mistet språket sitt. Sårene merkes fortsatt." },
   { type: "prove", h: "Tro og livssyn i Norge", p: "Stemmer det?", linjer: [
     { t: "Den norske kirke er det største trossamfunnet.", rett: "j", valg: SANT, hint: "Omtrent 62 av 100 er medlemmer." },
     { t: "Alle i Norge må være medlem av et trossamfunn.", rett: "n", valg: SANT, hint: "Norge har trosfrihet." },
     { t: "Det bor hinduer, sikher, buddhister og muslimer i Norge.", rett: "j", valg: SANT, hint: "Det religiøse landskapet er mangfoldig." }], ros: "Her er også katolikker, pinsevenner, jøder og humanister, og mange som ikke er medlem noe sted. Det er <b>religiøst mangfold</b>." },
   { type: "bytt", h: "Når verdier møtes", p: "Hvem skal ta seg av bestemor når hun blir gammel? Hør på begge.", bilde: "familie", par: [
     ["Naboen til venstre", "#c04400", "«Hun skal bo hos oss. Hun tok seg av meg da jeg var liten.»"],
-    ["Naboen til høyre", "#2f5f8a", "«Hun skal få en god plass på sykehjemmet. Der er det folk som kan dette.»"]], ros: "Svarene er ulike, men begge vil det samme: <b>at bestemor skal ha det godt</b>." },
+    ["Naboen til høyre", "#2f5f8a", "«Hun skal få en god plass på sykehjemmet. Der er det folk som kan dette.»"]], mer: [["Hvorfor familien?", "Mange steder er det få sykehjem. Både Bibelen og Koranen sier også at barn skal hedre og hjelpe foreldrene sine."], ["Hvorfor kommunen?", "I Norge har kommunen plikt til å hjelpe gamle og syke. De fleste voksne er på jobb om dagen, og på sykehjemmet finnes det fagfolk."]],
+      ros: "Svarene er ulike, men begge vil det samme: <b>at bestemor skal ha det godt</b>." },
   { type: "forklar", svar: [
     { t: "I Norge bor det samer og mange fra andre land, og de har ulike religioner.", hint: "Hva er samene? Og hvem er de nasjonale minoritetene?" },
     { t: "Samene er urfolk. Jøder, kvener, rom, romani og skogfinner er nasjonale minoriteter.", hint: "Riktig, men hva er forskjellen? Og hva med religionene?" },
@@ -64,7 +66,7 @@ lagSpill({ nokkel: "plass2", bilde: "bygd", mal: "Jeg kan gjøre rede for urfolk
     ["Fornorsking", "Politikken som presset samer og kvener til å gi slipp på språk og kultur.", (s) => ({ v: "Du ville savnet å tulle med venner på språket ditt.", f: "Du ville savnet å si det du føler på språket ditt.", n: "Du ville savnet navnet ditt, sagt riktig." }[s.sprak] ?? "Språket som ble forbudt.")],
     ["Religiøst mangfold", "Mange religioner og livssyn side om side, og trosfrihet.", () => "Omtrent 62 av 100 er med i Den norske kirke."]],
     kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si forskjellen på urfolk og nasjonal minoritet.", ja: "Test deg selv: Si alle de fem nasjonale minoritetene uten å se." },
-    kilder: [["Læreboka", "Unibok 9, kapittel 1, s. 12–16"], ["Kultur", "Store norske leksikon", "https://snl.no/kultur"], ["Samer", "Store norske leksikon", "https://snl.no/samer"], ["Kvener", "Store norske leksikon", "https://snl.no/kvener"], ["Religion i Norge", "Store norske leksikon", "https://snl.no/Religion_i_Norge"], ["Den norske kirke", "Store norske leksikon", "https://snl.no/Den_norske_kirke"], ["Turisten, naboene og tankeeksperimentet", "funnet på til spillet"]] },
+    kilder: [["Læreboka", "Unibok 9, kapittel 1, s. 12–16"], ["Kultur", "Store norske leksikon", "https://snl.no/kultur"], ["Samer", "Store norske leksikon", "https://snl.no/samer"], ["Kvener", "Store norske leksikon", "https://snl.no/kvener"], ["Religion i Norge", "Store norske leksikon", "https://snl.no/Religion_i_Norge"], ["Den norske kirke", "Store norske leksikon", "https://snl.no/Den_norske_kirke"], ["Fornorsking", "Store norske leksikon", "https://snl.no/fornorsking"], ["De ti bud: Du skal hedre din far og din mor", "2. Mosebok 20", "https://bibel.no/nettbibelen/les/nb-2024/EXO/EXO.20"], ["Sure 17, vers 23, om foreldrene", "Koranen på norsk", "https://surahquran.com/surah-17-no.html"], ["Turisten, naboene og tankeeksperimentet", "funnet på til spillet"]] },
 ] });
 </script>
 </body>

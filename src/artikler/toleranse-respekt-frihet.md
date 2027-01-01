@@ -31,7 +31,7 @@ En **fordom** er en mening du har uten at den er basert på kunnskap om den konk
 
 **Toleranse** betyr å la noen ha en mening eller tro som du selv misliker eller er uenig i. Du trenger ikke toleranse for det du allerede er enig i. Det er først når du møter en mening du synes er feil, at toleransen settes på prøve.
 
-Hvis en klassekamerat for eksempel ikke vil håndhilse av religiøse grunner, kan toleranse være å la være å presse. Hva ville respekt vært her, fra begge sider? Filosofen Karl Popper advarte om toleransens paradoks: Hvis et samfunn tåler alt, kan de som er intolerante til slutt ødelegge toleransen for alle andre.
+Hvis en klassekamerat for eksempel ikke vil håndhilse av religiøse grunner, kan toleranse være å la være å presse. Noen muslimer og noen ortodokse jøder tar ikke på noen av det andre kjønnet, bortsett fra ektefelle og nær familie, fordi de mener at berøring hører til der. Mange andre muslimer og jøder håndhilser på alle. Hva ville respekt vært her, fra begge sider? Filosofen Karl Popper advarte om toleransens paradoks: Hvis et samfunn tåler alt, kan de som er intolerante til slutt ødelegge toleransen for alle andre.
 
 <details><summary>Tenk først: Hvorfor er toleranse viktig i et samfunn?</summary>
 
@@ -76,3 +76,5 @@ Et godt svar forklarer forskjellen på toleranse og respekt, beskriver hva relig
 - [Fordom](https://snl.no/fordom), Store norske leksikon
 - [Religionsfrihet](https://snl.no/religionsfrihet), Store norske leksikon
 - [Karl Popper](https://snl.no/Karl_Popper), Store norske leksikon
+- [Å ikke ta på det andre kjønnet](https://www.myjewishlearning.com/article/shomer-negiah/), My Jewish Learning (på engelsk)
+- [Håndtrykk i islam](https://dar-alifta.org/en/fatwa/details/6709/shaking-hands-between-the-sexes), Dar al-Ifta, Egypt (på engelsk)

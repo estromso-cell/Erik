@@ -28,7 +28,8 @@ lagSpill({ nokkel: "gjest4", bilde: "vindu", mal: "Jeg kan beskrive en synagoge 
   { type: "sp", t: "I skapet ligger ruller av pergament, som er dyrehud. Teksten er de fem Mosebøkene.", sp: "Hva kalles de?", rett: "t", valg: [["t", "Tora-rullene"], ["k", "Koranen"], ["e", "Evangeliene"]],
     hinter: { k: "Koranen er den hellige boka i islam.", e: "Evangeliene er kristne tekster om Jesus." }, hint: "Tenk en gang til.", ros: "<b>Tora-rullene</b> er det helligste i synagogen. Skapet heter <b>aron ha-kodesh</b>." },
   { type: "sp", h: "Hvem mangler?", t: "Det er ortodoks gudstjeneste. Åtte voksne menn har kommet, men de kan ikke begynne ennå.", sp: "Hvor mange må de vente på?", rett: "2", valg: [["2", "To til"], ["4", "Fire til"], ["12", "Tolv til"]],
-    hint: "De må være minst ti.", ros: "Minst ti må være til stede. Det kalles <b>minyan</b>. Synagoge betyr <b>samling</b>, og her holdes også kurs og andre møter." },
+    hint: "De må være minst ti.", mer: [["Hvem teller med?", "I ortodokse synagoger, som den i Oslo, teller voksne menn. Slik har de lest loven i svært lang tid. I reformsynagoger teller også kvinner, fordi kvinner og menn der har de samme pliktene og rettighetene."]],
+      ros: "Minst ti må være til stede. Det kalles <b>minyan</b>. Synagoge betyr <b>samling</b>, og her holdes også kurs og andre møter." },
   { type: "finn", h: "Nå skal det leses høyt", p: "Rullen er tatt ut av skapet. Hvor legges den når teksten skal leses?", bilde: "rom-synagoge", ros: "Det heter <b>bima</b>.", steder: [
     ["Bordet med rullen", 210, 262, 92, true, "Ja, på lesebordet!"],
     ["Skapet", 450, 220, 84, false, "Der ligger den når den ikke er i bruk."],
@@ -37,7 +38,8 @@ lagSpill({ nokkel: "gjest4", bilde: "vindu", mal: "Jeg kan beskrive en synagoge 
   { type: "prove", h: "Tre symboler", p: "Hva er hva?", linjer: [
     { t: "Sjuarmet lysestake som minner om den i tempelet", rett: "m", valg: SYMBOL, hint: "Den sto til høyre i rommet." },
     { t: "Liten lue som noen jødiske menn bruker for å vise respekt for Gud", rett: "k", valg: SYMBOL, hint: "Hvilket av ordene er noe man kan ha på seg?" },
-    { t: "Stjerne med seks takker", rett: "d", valg: SYMBOL, hint: "Ordet røper det nesten." }], ros: "Legg merke til <b>«noen»</b>. Ikke alle jødiske menn bruker kippa." },
+    { t: "Stjerne med seks takker", rett: "d", valg: SYMBOL, hint: "Ordet røper det nesten." }], mer: [["Hvem gjør hva?", "Mange ortodokse menn bruker kippa hele dagen, for å vise respekt for Gud. Andre tar den bare på når de ber. I noen synagoger bruker også kvinner kippa."]],
+      ros: "Legg merke til <b>«noen»</b>. Ikke alle jødiske menn bruker kippa." },
   { type: "sp", h: "Tempelet i Jerusalem", t: "I oldtiden var ett stort tempel sentrum for jødisk tro. I år 70 ble det ødelagt.", sp: "Hvem ødela det?", rett: "r", valg: [["r", "Romerne"], ["v", "Vikingene"], ["g", "Egypterne"]],
     hint: "Hvem styrte området rundt Middelhavet på den tiden?", ros: "Tempelet er ikke bygd opp igjen. Derfor er synagoger over hele verden ofte vendt mot <b>Jerusalem</b>." },
   { type: "rekke", h: "Fra tempel til mur", p: "Trykk på kortene i riktig rekkefølge.", hint: "Først må det finnes noe som kan ødelegges.", ledd: ["Tempelet er sentrum for jødisk tro", "Romerne ødelegger tempelet i år 70", "En rest av støttemuren blir et sted for bønn"], ros: "Tempelet er borte, men en del av muren rundt plassen står fortsatt." },
@@ -45,7 +47,7 @@ lagSpill({ nokkel: "gjest4", bilde: "vindu", mal: "Jeg kan beskrive en synagoge 
     hint: "Hva kommer folk dit for å gjøre?", ros: "<b>Vestmuren</b> er det helligste stedet jøder kan be ved i dag, fordi den er en rest av muren rundt tempelplassen." },
   { type: "sp", h: "Synagogene i Norge", t: "Det finnes synagoger i Oslo og i en by til. Den er en av verdens nordligste.", sp: "Hvilken by?", rett: "t", valg: [["t", "Trondheim"], ["b", "Bergen"], ["s", "Stavanger"]],
     hint: "Hvilken av byene ligger lengst nord?", ros: "Jødene er en <b>nasjonal minoritet</b>. De har en lang historie i Norge." },
-  { type: "tekst", h: "Et alvorlig kapittel", p: ["Under andre verdenskrig ble jøder i Norge arrestert og sendt til nazistenes leirer. De fleste av dem ble drept.", "Fortsatt finnes det trusler mot jøder. Derfor kan synagogene ha vakter."], knapp: "Videre" },
+  { type: "tekst", h: "Et alvorlig kapittel", p: ["Under andre verdenskrig ble jøder i Norge arrestert og sendt til nazistenes leirer. De fleste av dem ble drept.", "Fortsatt finnes det trusler mot jøder. I 2006 ble det skutt mot synagogen i Oslo. Ingen ble skadet, men derfor kan synagogene ha vakter."], knapp: "Videre" },
   { type: "velg", husk: "vakt", h: "Vakten ved døra", kort: { t: "Klassen skal på besøk i synagogen. En vakt sjekker sekkene. Noen i klassen klager på køen." }, p: "Hva sier du?", valg: [["f", "Jeg forklarer hvorfor vakten er der"], ["v", "Jeg venter rolig"], ["t", "Jeg sier at det er trist at det trengs"]],
     etter: { f: "Når flere vet hvorfor, blir køen lettere å stå i.", v: "Det er også å være en god gjest. Hva ville du svart hvis noen spurte hvorfor?", t: "Det er mange enige i. Hva kan gjøre at det trengs mindre?" } },
   { type: "forklar", svar: [
@@ -61,7 +63,7 @@ lagSpill({ nokkel: "gjest4", bilde: "vindu", mal: "Jeg kan beskrive en synagoge 
     ["Vestmuren", "Rest av støttemuren rundt tempelplassen. Det helligste stedet jøder kan be ved i dag.", () => "Lappene mellom steinene."],
     ["Synagogene i Norge", "I Oslo og Trondheim. Jødene er en nasjonal minoritet med en lang og alvorlig historie.", (s) => ({ f: "Du forklarte hvorfor vakten sto ved døra.", v: "Du ventet rolig ved vakten.", t: "Du sa at det er trist at det trengs en vakt." }[s.vakt] ?? "Vakten ved døra.")]],
     kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si tre ting du finner i en synagoge, og hva de betyr.", ja: "Test deg selv: Forklar sammenhengen mellom det evige lyset og Vestmuren." },
-    kilder: [["Læreboka", "Unibok 8, kapittel 2, s. 60–66"], ["Synagoge", "Store norske leksikon", "https://snl.no/synagoge"], ["Vestmuren", "Store norske leksikon", "https://snl.no/Vestmuren"], ["Toraen", "Store norske leksikon", "https://snl.no/Toraen"], ["Davidsstjerne", "Store norske leksikon", "https://snl.no/davidsstjerne"], ["Klassebesøket", "funnet på til spillet"]] },
+    kilder: [["Læreboka", "Unibok 8, kapittel 2, s. 60–66"], ["Synagoge", "Store norske leksikon", "https://snl.no/synagoge"], ["Vestmuren", "Store norske leksikon", "https://snl.no/Vestmuren"], ["Toraen", "Store norske leksikon", "https://snl.no/Toraen"], ["Davidsstjerne", "Store norske leksikon", "https://snl.no/davidsstjerne"], ["Jødedom", "Store norske leksikon", "https://snl.no/j%C3%B8dedom"], ["Jødenes historie i Norge", "Store norske leksikon", "https://snl.no/J%C3%B8denes_historie_i_Norge"], ["Klassebesøket", "funnet på til spillet"]] },
 ] });
 </script>
 </body>

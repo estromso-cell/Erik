@@ -54,7 +54,7 @@ Nirvana er målet i buddhismen og betyr **lidelsens endelige opphør** og frigj�
 
 ## Vesak
 
-Den aller viktigste høytiden i buddhismen heter vesak. Denne feires på fullmånedagen i april eller mai, og er en minnedag for Buddhas fødsel, oppvåkning og død.
+Den aller viktigste høytiden i buddhismen heter vesak. Denne feires på fullmånedagen i april eller mai, og er en minnedag for Buddhas fødsel, oppvåkning og død. I theravada-buddhismen, som er vanlig på Sri Lanka og i Thailand og Myanmar, lærer de at alt skjedde på samme dato. Andre buddhistiske land feirer de tre hendelsene på hver sin dag.
 
 Feiringen foregår på ulike måter rundt om i verden. I mange theravada-land samles folk i templene. Der vasker de en liten figur av Buddha med vann, tenner lykter og gir mat og gaver til trengende og til munkene. Feiringen varierer mye fra land til land, men felles for alle er at de minnes Buddhas liv og lære.
 
@@ -87,3 +87,4 @@ Et godt svar forklarer at vesak er en feiring av Buddhas fødsel, oppvåkning og
 - [Buddha](https://snl.no/Buddha), Store norske leksikon
 - [Bodh Gaya](https://snl.no/Bodh_Gaya), Store norske leksikon
 - [Nirvana](https://snl.no/nirvana), Store norske leksikon
+- [Theravada](https://snl.no/theravada), Store norske leksikon

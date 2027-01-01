@@ -25,7 +25,8 @@ lagSpill({ nokkel: "gjort4", bilde: "bro", mal: "Jeg kan forklare hva dydsetikk 
   { type: "tekst", h: "Kan man øve på å bli god?", p: ["Ikke god i fotball, men et godt menneske. En gresk filosof mente at det er akkurat på samme måte.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva dydsetikk er, og bruke den på en situasjon."], knapp: "Hvem var han?" },
   { type: "rekke", h: "Tre berømte grekere", p: "Hvem var lærer for hvem? Begynn med den eldste.", hint: "Han som spurte på torget, var først. Aristoteles var elev av Platon.", ledd: ["Sokrates", "Platon", "Aristoteles"], ros: "Det var <b>Aristoteles</b> som mente at vi blir gode mennesker ved å øve." },
   { type: "sp", t: "Aristoteles mente også at kvinner og slaver sto lavere enn frie menn.", sp: "Hva gjør vi med det?", rett: "s", valg: [["s", "Lærer av ham, men sier at dette var galt"], ["k", "Kaster alt han skrev"], ["g", "Godtar det, for han var klok"]],
-    hint: "Kan noen ha rett i én ting og ta feil i en annen?", ros: "Også store tenkere kan ta feil. Derfor må du alltid <b>tenke selv</b>." },
+    hint: "Kan noen ha rett i én ting og ta feil i en annen?", mer: [["Hvorfor trodde han det?", "Han mente at noen er født til å bestemme og andre til å adlyde. I Athen var det bare frie menn som fikk være med og styre, så det så naturlig ut for ham."], ["Hva er galt med det?", "Kvinner og slaver fikk sjelden lære det samme som frie menn. Da kan man ikke si at de er født til å kunne mindre."]],
+      ros: "Også store tenkere kan ta feil. Derfor må du alltid <b>tenke selv</b>." },
   { type: "prove", h: "Hva er en dyd?", p: "En dyd er en god egenskap du kan øve opp. Hva er en dyd?", linjer: [
     { t: "Raushet", rett: "j", valg: DYD, hint: "Kan du øve på å dele?" },
     { t: "Å være høy", rett: "n", valg: DYD, hint: "Kan du øve på det?" },
@@ -62,7 +63,7 @@ lagSpill({ nokkel: "gjort4", bilde: "bro", mal: "Jeg kan forklare hva dydsetikk 
     ["Den gylne middelvei", "Balansen mellom for lite og for mye.", () => "Mellom feig og dumdristig."],
     ["Styrke og svakhet", "Ser hele mennesket, men gir ikke alltid et klart svar.", () => "To gode mennesker som er uenige."]],
     kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar den gylne middelvei med mot som eksempel.", ja: "Test deg selv: Finn for lite, passe og for mye av ærlighet." },
-    kilder: [["Læreboka", "Unibok 8, kapittel 3, s. 124–128"], ["Dydsetikk", "Store norske leksikon", "https://snl.no/dydsetikk"], ["Dyd", "Store norske leksikon", "https://snl.no/dyd"], ["Aristoteles", "Store norske leksikon", "https://snl.no/Aristoteles"], ["Platon", "Store norske leksikon", "https://snl.no/Platon"], ["Situasjonene", "funnet på til spillet"]] },
+    kilder: [["Læreboka", "Unibok 8, kapittel 3, s. 124–128"], ["Dydsetikk", "Store norske leksikon", "https://snl.no/dydsetikk"], ["Dyd", "Store norske leksikon", "https://snl.no/dyd"], ["Aristoteles", "Store norske leksikon", "https://snl.no/Aristoteles"], ["Platon", "Store norske leksikon", "https://snl.no/Platon"], ["Antikkens filosofi", "Store norske leksikon", "https://snl.no/antikkens_filosofi"], ["Situasjonene", "funnet på til spillet"]] },
 ] });
 </script>
 </body>

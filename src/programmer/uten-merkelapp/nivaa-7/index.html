@@ -45,7 +45,8 @@ lagSpill({ nokkel: "lapp7", bilde: "teppe", mal: "Jeg kan forklare bokstavelig, 
     { t: "«Det finnes eldre fortellinger om en stor flom i Mesopotamia. Har de sammenheng?»", rett: "h", valg: MAATE, hint: "Her sammenlignes kilder." },
     { t: "«La oss lete etter restene av båten.»", rett: "b", valg: MAATE, hint: "Hva må du tro for å lete?" }], ros: "Samme fortelling og <b>tre ulike svar</b>. Hva du spør om, avgjør hva du finner." },
   { type: "sp", h: "Hvem får tolke?", t: "I mange trossamfunn forklarer en prest, imam eller rabbiner hva teksten betyr.", sp: "Hva kalles makten til å bestemme hva noe betyr?", rett: "d", valg: [["d", "Definisjonsmakt"], ["h", "Hestekraft"], ["s", "Stemmerett"]],
-    hint: "Å definere er å si hva noe er.", ros: "Den som har <b>definisjonsmakt</b>, kan påvirke hva mange andre tror og gjør." },
+    hint: "Å definere er å si hva noe er.", mer: [["Én har siste ord", "I den katolske kirken er det paven som til slutt avgjør hva kirken lærer."], ["Ingen har siste ord", "Protestanter mener at alle kan lese Bibelen selv. Jøder og sunnimuslimer har ingen felles øverste leder. Derfor kan rabbinere og imamer gi ulike svar på det samme spørsmålet."]],
+      ros: "Den som har <b>definisjonsmakt</b>, kan påvirke hva mange andre tror og gjør." },
   { type: "skala", husk: "makt", h: "Hvem bør bestemme?", kort: { t: "To i samme trossamfunn er uenige om hva en tekst betyr." }, p: "Hvem bør ha det siste ordet?", fra: "Lederen", til: "Hver enkelt", trinn: ["Hva gjør du hvis lederen tar feil?", "Når er det greit å være uenig med lederen?", "Midt på. Hva kan de lære av hverandre?", "Hva kan en som har studert teksten hele livet, bidra med?", "Hva holder gruppen sammen hvis alle mener noe ulikt?"] },
   { type: "forklar", svar: [
     { t: "Bokstavelig er riktig, og symbolsk er feil.", hint: "Hva med «jeg dør av sult»?" },
@@ -59,7 +60,7 @@ lagSpill({ nokkel: "lapp7", bilde: "teppe", mal: "Jeg kan forklare bokstavelig, 
     ["Samme tekst", "Ulike lesemåter kan gi ulike svar.", () => "De seks dagene og den store floden."],
     ["Definisjonsmakt", "Makten til å bestemme hva noe betyr.", (s) => (s.makt > 2 ? "Du mente at hver enkelt bør ha mest å si." : s.makt < 2 ? "Du mente at lederen bør ha mest å si." : "Du satte deg midt mellom lederen og den enkelte.")]],
     kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Bruk de tre lesemåtene på «jeg dør av sult».", ja: "Test deg selv: Forklar hva definisjonsmakt er, med et eksempel fra hverdagen." },
-    kilder: [["Læreboka", "Unibok 9, kapittel 3, s. 118–120"], ["Hermeneutikk", "Store norske leksikon", "https://snl.no/hermeneutikk"], ["Metafor", "Store norske leksikon", "https://snl.no/metafor"], ["Fundamentalisme", "Store norske leksikon", "https://snl.no/fundamentalisme"], ["Skapelsen", "Første Mosebok, kapittel 1", "https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.1"], ["Floden", "Første Mosebok, kapittel 6–9", "https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.6"], ["Meldingen og leserne", "funnet på til spillet"]] },
+    kilder: [["Læreboka", "Unibok 9, kapittel 3, s. 118–120"], ["Hermeneutikk", "Store norske leksikon", "https://snl.no/hermeneutikk"], ["Metafor", "Store norske leksikon", "https://snl.no/metafor"], ["Fundamentalisme", "Store norske leksikon", "https://snl.no/fundamentalisme"], ["Skapelsen", "Første Mosebok, kapittel 1", "https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.1"], ["Floden", "Første Mosebok, kapittel 6–9", "https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.6"], ["Pave", "Store norske leksikon", "https://snl.no/pave"], ["Meldingen og leserne", "funnet på til spillet"]] },
 ] });
 </script>
 </body>

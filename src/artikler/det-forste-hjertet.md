@@ -31,7 +31,7 @@ Etter **18 dager** døde han av lungebetennelse. Medisinene som skulle hindre kr
 
 **Hvor sitter et menneske?** Mange spurte kona til Louis om han fortsatt var glad i henne, med et fremmed hjerte. Det var han.
 
-**Hvem får prøve?** Barnard sa til Louis at sjansen var 80 prosent. Mange har senere kritisert det. Var det ærlig?
+**Hvem får prøve?** Barnard sa til Louis at sjansen var 80 prosent. Mange har senere kritisert det, for ingen hadde gjort dette før, og da kunne ingen vite det. Var det ærlig?
 
 <details><summary>Tenk først: Sør-Afrika hadde apartheid, raseskille ved lov. Hva hadde det å si?</summary>
 
@@ -41,7 +41,7 @@ Legene lot være å bruke en svart giver først, fordi de var redde for å bli b
 
 ## Religionene svarer
 
-Mange var usikre. Bryter man noe når man åpner en død kropp? Etter hvert sa ledere i de fleste religioner at å gi et organ kan være en gave til et annet menneske. Noen er fortsatt uenige, særlig om når døden inntreffer. I alle tradisjoner er det viktig at det skjer frivillig og med respekt.
+Mange var usikre. Bryter man noe når man åpner en død kropp? Etter hvert sa ledere i de fleste religioner at å gi et organ kan være en gave til et annet menneske. Noen er fortsatt uenige, særlig om når døden inntreffer. Noen rabbinere og islamske lærde mener at et menneske først er dødt når hjertet har stoppet. I alle tradisjoner er det viktig at det skjer frivillig og med respekt.
 
 ## Norge
 
@@ -63,3 +63,4 @@ Du kan også ringe gratis til [Alarmtelefonen for barn og unge](https://www.1161
 
 - [Christiaan Barnard, Store norske leksikon](https://snl.no/Christiaan_Barnard)
 - [Christiaan Barnard, engelsk Wikipedia](https://en.wikipedia.org/wiki/Christiaan_Barnard)
+- [Religiøse syn på organdonasjon](https://en.wikipedia.org/wiki/Religious_views_on_organ_donation), Wikipedia (på engelsk)

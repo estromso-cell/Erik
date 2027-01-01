@@ -42,7 +42,8 @@ lagSpill({ nokkel: "gjest9", bilde: "vindu", mal: "Jeg kan bruke det jeg har læ
   { type: "sp", h: "Sammenlign", t: "Noen vil vende seg mot Mekka, andre mot Jerusalem.", sp: "Hvordan kan du hjelpe begge uten å velge én?", rett: "k", valg: [["k", "Et kompass i gulvet"], ["p", "En pil mot Mekka"], ["i", "Be dem gjette"]],
     hint: "Hva viser alle retninger på en gang?", ros: "En <b>kompassrose</b> viser alle himmelretningene. Den hjelper mange og velger ingen." },
   { type: "sp", h: "«Noen», ikke «alle»", t: "Noen vil gjerne ha en figur av Buddha. Mange muslimer vil helst ikke ha bilder av levende vesener der de ber.", sp: "Hva kan løse det?", rett: "s", valg: [["s", "Et skap med dører"], ["f", "Flertallet bestemmer"], ["d", "Den største figuren vinner"]],
-    hint: "Hva om tingene kan tas fram når noen trenger dem?", ros: "I et <b>skap</b> kan både figurer, bøker og bønnetepper ligge klare. Den som trenger noe, kan ta det fram." },
+    hint: "Hva om tingene kan tas fram når noen trenger dem?", mer: [["Hvorfor ikke bilder der de ber?", "I islam skal ingen komme til å be til noe annet enn Gud. Derfor vil mange ikke ha figurer foran seg."], ["Hvorfor en figur av Buddha?", "For mange buddhister minner figuren dem om læren til Buddha, og hjelper dem å samle tankene."]],
+      ros: "I et <b>skap</b> kan både figurer, bøker og bønnetepper ligge klare. Den som trenger noe, kan ta det fram." },
   { type: "flere", husk: "rom", antall: 4, h: "Innred rommet", p: "Pengene rekker til fire ting. Hva velger du?", valg: [["vask", "Vask"], ["kompass", "Kompassrose i gulvet"], ["skap", "Skap med hellige tekster"], ["stoler", "Gode stoler"], ["tepper", "Rene tepper"], ["kors", "Kors på veggen"], ["lampe", "Dempet lys"], ["skjerm", "Skjerm med musikk"]],
     etter: (s) => { const r = s.rom ?? []; return r.includes("kors") ? "Korset vil glede noen. Hva sier du til en som ikke kjenner seg velkommen under det?" : r.includes("skjerm") ? "Musikk kan gi ro. Men hva med en som trenger det helt stille?" : !r.includes("stoler") ? "Mye er på plass. Men hvor setter en syk pasient seg?" : !r.includes("vask") ? "Et godt rom å sitte i. Hva gjør en som må vaske seg før bønn?" : "Rommet passer for mange. Hvem mangler fortsatt noe?"; } },
   { type: "prove", h: "Se det fra flere sider", p: "To i utvalget er uenige. Hvem sier hva?", linjer: [
@@ -64,7 +65,7 @@ lagSpill({ nokkel: "gjest9", bilde: "vindu", mal: "Jeg kan bruke det jeg har læ
     ["Verktøyene", "Beskriv først. Spør hva det brukes til. Ikke ranger. Si «noen», ikke «alle».", () => "Det rare rommet som bare manglet en vask."],
     ["Å være en god vert", "Gi plass til det som er hellig for andre, også når det ikke er hellig for deg.", (s) => `${{ k: "Først tenkte du på et kors.", t: "Først tenkte du på et tomt rom.", a: "Først tenkte du på noe fra alle religionene." }[s.forst] ?? ""} ${{ n: "Til slutt ville du ikke ha symboler.", s: "Til slutt ville du ha symbolene i et skap.", j: "Til slutt ville du ha mange symboler framme." }[s.sist] ?? ""}`]],
     kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si de fire verktøyene, og bruk ett av dem på klasserommet.", ja: "Test deg selv: Gå til «Kan du dette, har du god kontroll» på siden til emnet. Hvor mange punkter kan du krysse av?" },
-    kilder: [["Læreboka", "Unibok 8, kapittel 2, s. 38–103"], ["Sykehuset, rommet og utsagnene", "funnet på til spillet"]] },
+    kilder: [["Læreboka", "Unibok 8, kapittel 2, s. 38–103"], ["Bildeforbud i islam", "Store norske leksikon", "https://snl.no/bildeforbud_-_islam"], ["Sykehuset, rommet og utsagnene", "funnet på til spillet"]] },
 ] });
 </script>
 </body>

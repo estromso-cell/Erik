@@ -42,7 +42,8 @@ lagSpill({ nokkel: "plass6", bilde: "bygd", mal: "Jeg kan forklare hva en verdik
   { type: "prove", h: "Hvem bestemmer?", p: "På hvilket nivå hører saken til?", linjer: [
     { t: "Kommunen bestemmer over en tomt.", rett: "l", valg: NIVA, hint: "Hvor langt unna er de som bestemmer?" },
     { t: "Staten lager en lov om vern av natur.", rett: "n", valg: NIVA, hint: "Hvem gjelder loven for?" },
-    { t: "Mange land blir enige om et fond for klimaskader i fattige land.", rett: "g", valg: NIVA, hint: "Hvor mange land er med?" }], ros: "Fondet ble landene enige om på klimatoppmøtet i Egypt i 2022. Hvem som skal betale, er de <b>fortsatt uenige om</b>." },
+    { t: "Mange land blir enige om et fond for klimaskader i fattige land.", rett: "g", valg: NIVA, hint: "Hvor mange land er med?" }], mer: [["Rike land", "som USA og landene i EU mener at også Kina bør betale, for Kina slipper ut mest i dag."], ["Kina og fattige land", "svarer at de rike landene har sluppet ut mest gjennom historien, og at de ble rike av det."]],
+      ros: "Fondet ble landene enige om på klimatoppmøtet i Egypt i 2022. Hvem som skal betale, er de <b>fortsatt uenige om</b>." },
   { type: "rekke", h: "Slik drøfter du", p: "Fire steg fra sak til mening. Trykk i riktig rekkefølge.", hint: "Du må forstå saken først. Din egen mening kommer til slutt.", ledd: ["Hvilke verdier står på spill?", "Hvem blir berørt?", "Hva taler for vern, og hva taler for bruk?", "Hva mener jeg, og hvorfor?"], ros: "Mange begynner med det siste. Da er det lett å <b>overse den andre siden</b>." },
   { type: "prove", h: "Sorter argumentene", p: "Du skal drøfte fabrikksaken. Hvor hører dette til?", linjer: [
     { t: "En gammel skog kan ikke plantes på nytt på noen få år.", rett: "v", valg: SIDE, hint: "Hva mister vi for lenge?" },
@@ -61,7 +62,7 @@ lagSpill({ nokkel: "plass6", bilde: "bygd", mal: "Jeg kan forklare hva en verdik
     ["Tre nivåer", "Lokalt, nasjonalt og globalt.", () => "Kommunen, staten og klimatoppmøtet."],
     ["Å drøfte", "Finn verdiene, hvem som blir berørt og argumentene. Ta så stilling.", (s) => { const M = ["helt for skogen", "mest for skogen", "midt på", "mest for fabrikken", "helt for fabrikken"]; return M[s.forst] && M[s.sist] ? (s.forst === s.sist ? `Du var ${M[s.sist]} både før og etter.` : `Først var du ${M[s.forst]}. Til slutt var du ${M[s.sist]}.`) : "Avstemningen i kommunestyret."; }]],
     kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar forskjellen på nytteverdi og egenverdi med ugla som eksempel.", ja: "Test deg selv: Drøft om det bør bygges hytter på fjellet. Bruk de fire stegene." },
-    kilder: [["Læreboka", "Unibok 9, kapittel 1, s. 26–29"], ["Naturvern", "Store norske leksikon", "https://snl.no/naturvern"], ["Regnskog", "Store norske leksikon", "https://snl.no/regnskog"], ["Klimaendringer", "Store norske leksikon", "https://snl.no/klimaendringer"], ["Fabrikken, skogen og folkene", "funnet på til spillet"]] },
+    kilder: [["Læreboka", "Unibok 9, kapittel 1, s. 26–29"], ["Naturvern", "Store norske leksikon", "https://snl.no/naturvern"], ["Regnskog", "Store norske leksikon", "https://snl.no/regnskog"], ["Klimaendringer", "Store norske leksikon", "https://snl.no/klimaendringer"], ["Hvem skal betale for klimaskadene?", "Al Jazeera (på engelsk)", "https://www.aljazeera.com/news/2022/11/20/cop27-un-who-will-pay-for-climate-loss-and-damage"], ["Fabrikken, skogen og folkene", "funnet på til spillet"]] },
 ] });
 </script>
 </body>

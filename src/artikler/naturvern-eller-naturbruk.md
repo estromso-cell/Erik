@@ -35,7 +35,7 @@ Spørsmålet om vern og bruk handler om tre ulike nivåer. På det lokale nivåe
 
 På det nasjonale nivået lager staten lover for hele landet, for eksempel regler om vern av natur. På det globale nivået handler det om hele planeten.
 
-Hvem som har sluppet ut mest klimagasser, og hvem som skal betale for skadene, er vanskelige spørsmål mellom landene. På klimatoppmøtet i Egypt i 2022 ble landene enige om å lage et fond for tap og skade i fattige land.
+Hvem som har sluppet ut mest klimagasser, og hvem som skal betale for skadene, er vanskelige spørsmål mellom landene. På klimatoppmøtet i Egypt i 2022 ble landene enige om å lage et fond for tap og skade i fattige land. USA og EU mener at også Kina bør betale, for Kina slipper ut mest i dag. Kina og mange fattige land svarer at de rike landene har sluppet ut mest gjennom historien, og at de ble rike av det.
 
 <details><summary>Tenk først: Hva er forskjellen på nytteverdi og egenverdi?</summary>
 
@@ -77,3 +77,4 @@ Et godt svar må forklare forskjellen på nytteverdi og egenverdi, gi et konkret
 - [Naturvern](https://snl.no/naturvern), Store norske leksikon
 - [Regnskog](https://snl.no/regnskog), Store norske leksikon
 - [Klimaendringer](https://snl.no/klimaendringer), Store norske leksikon
+- [Hvem skal betale for klimaskadene?](https://www.aljazeera.com/news/2022/11/20/cop27-un-who-will-pay-for-climate-loss-and-damage), Al Jazeera (på engelsk)

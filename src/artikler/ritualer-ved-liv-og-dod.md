@@ -29,15 +29,15 @@ Ritualer gir trygghet fordi de forteller oss hva vi skal gjøre i situasjoner so
 
 ## Hinduisme og buddhisme
 
-I hinduismen finnes det mange ritualer som følger et menneske fra før fødselen til etter døden. Ved døden er det vanlig med **kremasjon**, som betyr at den døde kroppen brennes. Hinduer kaller dødsritualet for det siste offeret. Etterpå blir asken ofte spredt i rennende vann, gjerne i den hellige elven Ganges.
+I hinduismen finnes det mange ritualer som følger et menneske fra før fødselen til etter døden. Ved døden er det vanlig med **kremasjon**, som betyr at den døde kroppen brennes. Tanken er at sjelen da blir fri fra kroppen og kan gå videre til et nytt liv. Hinduer kaller dødsritualet for det siste offeret. Etterpå blir asken ofte spredt i rennende vann, gjerne i den hellige elven Ganges.
 
-Mange buddhister velger også kremasjon. Under seremonien er det vanlig at munker framsier hellige tekster. Ritualene kan variere mye fra land til land, men målet er ofte å hjelpe den døde videre.
+Mange buddhister velger også kremasjon. Det fortelles at Buddha selv ble kremert. Under seremonien er det vanlig at munker framsier hellige tekster. Ritualene kan variere mye fra land til land, men målet er ofte å hjelpe den døde videre.
 
 ## Jødedom
 
 Jødiske tradisjoner markerer barnets første tid med en navnefest. For gutter er det vanlig med omskjæring når de er åtte dager gamle. Senere i ungdomstiden feirer de **bar mitzva** for gutter når de er 13 år, og **bat mitzva** for jenter når de er 12. Dette viser at de nå er religiøst myndige og en fullverdig del av fellesskapet.
 
-En jødisk begravelse skal skje så raskt som mulig. Familien bruker en enkel kiste for å vise at det ikke skal være forskjell på rik og fattig. Det er også vanlig å tenne et minnelys for den som er borte.
+En jødisk begravelse skal skje så raskt som mulig. Ortodokse jøder kremerer ikke. De tenker at mennesket er skapt i Guds bilde, og at kroppen skal tilbake til jorda slik den kom. Familien bruker en enkel kiste for å vise at det ikke skal være forskjell på rik og fattig. Det er også vanlig å tenne et minnelys for den som er borte.
 
 <details><summary>Tenk først: Hvorfor er ritualer viktige ved sorg?</summary>
 
@@ -97,3 +97,5 @@ Noe av dette kan være tungt å tenke på. Snakk med en voksen du stoler på, el
 - [Kremasjon](https://snl.no/kremasjon), Store norske leksikon
 - [Bar mitzva](https://snl.no/bar_mitzva), Store norske leksikon
 - [Dåp](https://snl.no/d%C3%A5p), Store norske leksikon
+- [Begravelse i islam](https://snl.no/begravelse_-_islam), Store norske leksikon
+- [Dødsritualer i hinduismen](https://snl.no/d%C3%B8dsritualer_-_hinduismen), Store norske leksikon

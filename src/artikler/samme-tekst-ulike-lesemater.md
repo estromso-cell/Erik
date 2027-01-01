@@ -45,7 +45,7 @@ Når forskere leser tekster historisk-kritisk, prøver de å finne ut hva som fo
 
 ## Hvem får tolke?
 
-Dette handler om **definisjonsmakt**, altså hvem som har autoritet til å bestemme hva som er rett tolkning. I mange trossamfunn er det religiøse ledere som prester, imamer eller rabbinere som forklarer tekstene. Samtidig er det mange som mener at du selv har rett til å lese og forstå teksten. Hvem skal vi stole på når ulike folk tolker den samme boken på helt forskjellige måter?
+Dette handler om **definisjonsmakt**, altså hvem som har autoritet til å bestemme hva som er rett tolkning. I den katolske kirken er det paven som til slutt avgjør hva kirken lærer. Jøder og sunnimuslimer har ingen felles øverste leder. Derfor kan rabbinere og imamer gi ulike svar på det samme spørsmålet. Protestanter mener at alle har rett til å lese og forstå Bibelen selv, slik Martin Luther sa. Hvem skal vi stole på når ulike folk tolker den samme boken på helt forskjellige måter?
 
 <p class="viktig">Tekster kan forstås bokstavelig, symbolsk eller historisk-kritisk, og hvem som har definisjonsmakt er et spørsmål om hvem vi velger å lytte til.</p>
 
@@ -69,3 +69,4 @@ Et godt svar forklarer forskjellen på bokstavelig, symbolsk og historisk-kritis
 - [Hermeneutikk](https://snl.no/hermeneutikk), Store norske leksikon
 - [Metafor](https://snl.no/metafor), Store norske leksikon
 - [Fundamentalisme](https://snl.no/fundamentalisme), Store norske leksikon
+- [Pave](https://snl.no/pave), Store norske leksikon

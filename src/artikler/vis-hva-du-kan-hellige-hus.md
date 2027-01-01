@@ -42,7 +42,7 @@ Dette er kjernen i hele emnet:
 - **Beskriv først og vurder etterpå:** I rommet kan det være nøytrale benker, vasker og kanskje noen hyller. Ved å se på de fysiske tingene først kan vi finne ut hva som er praktisk for flest mulig brukere.
 - **Spør hva tingen brukes til:** En muslim trenger kanskje vann for å vaske seg før bønn, mens en kristen vil sitte på en benk. Ved å vite dette kan man legge til rette for både vaskemuligheter og sitteplasser.
 - **Sammenlign uten å rangere:** Både jøder og muslimer har en retning de vender seg mot når de ber, mot Mekka og mot Jerusalem. Ved å markere himmelretningene i rommet kan man hjelpe mange ulike grupper samtidig uten å velge én tro over en annen.
-- **Si «mange» eller «noen», ikke «alle»:** Noen buddhister vil kanskje ha en figur av Buddha, mens mange muslimer ikke ønsker bilder av levende vesener i et bønnerom. Da kan man vurdere om religiøse figurer bør stå i et skap i stedet for fremme på veggen.
+- **Si «mange» eller «noen», ikke «alle»:** Noen buddhister vil kanskje ha en figur av Buddha, fordi den hjelper dem å samle tankene. Mange muslimer ønsker ikke bilder av levende vesener i et bønnerom, for ingen skal komme til å be til noe annet enn Gud. Da kan man vurdere om religiøse figurer bør stå i et skap i stedet for fremme på veggen.
 
 <p class="viktig">Respekt handler om å gi plass til det som er hellig for andre, selv om det ikke er hellig for deg selv.</p>
 
@@ -89,3 +89,4 @@ Et godt svar viser at du kan bruke kunnskap om hellige hus og tekster til å for
 - Unibok 8, kapittel 2, s. 38–103
 
 Eksempelet er funnet på.
+- [Bildeforbud i islam](https://snl.no/bildeforbud_-_islam), Store norske leksikon

@@ -39,13 +39,13 @@ Ja, det er lovlig å avslutte behandling når den ikke lenger gjør pasienten fr
 
 ## Argumenter for
 
-De som mener aktiv dødshjelp bør være lov, snakker ofte om selvbestemmelse. Det betyr at hvert enkelt menneske bør ha rett til å bestemme over sin egen kropp og sin egen død.
+De som mener aktiv dødshjelp bør være lov, snakker ofte om selvbestemmelse. Det betyr at hvert enkelt menneske bør ha rett til å bestemme over sin egen kropp og sin egen død. I Norge mener foreningen Retten til en verdig død dette. Fremskrittspartiet vil også åpne for det.
 
 Et annet argument handler om barmhjertighet og verdighet. Noen mener det er feil at pasienter må lide seg gjennom den siste tiden når de selv ønsker å slippe.
 
 ## Argumenter mot
 
-Mange er redde for at lovlig dødshjelp kan føre til et press på de gamle og syke. Hvis det blir et vanlig tilbud, kan noen føle at de er til bry for familien sin. Da er ikke valget helt fritt.
+Reglene til Legeforeningen sier at leger ikke skal utføre dødshjelp, og organisasjonen Menneskeverd arbeider mot at det blir lov. Mange motstandere er redde for at lovlig dødshjelp kan føre til et press på de gamle og syke. Hvis det blir et vanlig tilbud, kan noen føle at de er til bry for familien sin. Da er ikke valget helt fritt.
 
 Noen peker også på at legens rolle skal være å hjelpe og trøste, ikke å ta liv. Et annet poeng er at et ønske om å dø kan endre seg. Hvis man får bedre smertelindring eller mer omsorg, vil kanskje pasienten leve likevel. Mange mener derfor at samfunnet heller bør satse på bedre pleie ved livets slutt.
 
@@ -63,7 +63,7 @@ Når vi tenker over dette temaet, kan vi se saken gjennom ulike etiske retninger
 
 Det er viktig å huske at denne debatten handler om mennesker som er alvorlig syke ved livets slutt. Det handler ikke om å ha det vanskelig som ung. Den som har det vondt i ungdomstiden, skal alltid få hjelp av samfunnet til å leve videre.
 
-Mange religiøse ledere avviser aktiv dødshjelp, men de er ofte enige i at man kan la være å forlenge livet kunstig med maskiner når det ikke lenger hjelper. De skiller mellom å ta liv og å la livet få ta slutt.
+Ledere i den katolske kirken, i Det Mosaiske Trossamfund og i islam har sagt nei til aktiv dødshjelp. De mener at livet er en gave fra Gud, og at bare Gud skal råde over det. Men de er ofte enige i at man kan la være å forlenge livet kunstig med maskiner når det ikke lenger hjelper. De skiller mellom å ta liv og å la livet få ta slutt.
 
 <p class="viktig">Aktiv dødshjelp er et vanskelig etisk spørsmål der man må veie hensynet til selvbestemmelse mot hensynet til at alt liv er ukrenkelig.</p>
 
@@ -90,3 +90,5 @@ Noe av dette kan være tungt å tenke på. Snakk med en voksen du stoler på, el
 - Unibok 10, kapittel 3, s. 110–114
 - [Sandsdalen-saken](https://snl.no/Sandsdalen-saken), Store norske leksikon
 - [Norsk Palliativ Forening](https://snl.no/Norsk_Palliativ_Forening), Store norske leksikon
+- [Aktiv dødshjelp](https://no.wikipedia.org/wiki/Aktiv_d%C3%B8dshjelp), Wikipedia
+- [Holdninger til dødshjelp blant leger i Norge](https://tidsskriftet.no/2025/05/originalartikkel/holdninger-til-dodshjelp-blant-leger-i-norge), Tidsskrift for Den norske legeforening

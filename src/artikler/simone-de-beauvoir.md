@@ -31,7 +31,7 @@ Da Beauvoir satte seg for å skrive om seg selv, oppdaget hun at hun først måt
 
 <details><summary>Tenk først: Hva mente hun med det?</summary>
 
-Hun mente ikke at kropper ikke finnes. Hun mente at det å være født med en kvinnekropp ikke i seg selv gjør deg stille, omsorgsfull eller dårlig i matte. **Det er noe du lærer,** gjennom leker, ros, kjeft og historier. Noen er uenige og sier at naturen betyr mer enn hun trodde. Det er fortsatt en diskusjon.
+Hun mente ikke at kropper ikke finnes. Hun mente at det å være født med en kvinnekropp ikke i seg selv gjør deg stille, omsorgsfull eller dårlig i matte. **Det er noe du lærer,** gjennom leker, ros, kjeft og historier. Noen er uenige og sier at naturen betyr mer enn hun trodde. De viser for eksempel til at hormoner påvirker oss allerede før vi blir født. Det er fortsatt en diskusjon.
 
 </details>
 

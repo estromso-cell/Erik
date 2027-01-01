@@ -36,7 +36,8 @@ lagSpill({ nokkel: "eng1", bilde: "eng", mal: "Jeg kan forklare hva organdonasjo
   { type: "prove", h: "Hvem spør om dette?", p: "Koble spørsmålet til den som er mest opptatt av det.", linjer: [
     { t: "«Blir den døde behandlet med verdighet?»", rett: "r", valg: HVEM, hint: "Hvem snakket om respekt?" },
     { t: "«Passer blodtypen?»", rett: "l", valg: HVEM, hint: "Hvem ser på kroppen?" },
-    { t: "«Hvordan takker man for noe slikt?»", rett: "m", valg: HVEM, hint: "Hvem har fått noe?" }], ros: "Mange religiøse ledere i Norge støtter donasjon. <b>Noen troende er likevel skeptiske</b>." },
+    { t: "«Hvordan takker man for noe slikt?»", rett: "m", valg: HVEM, hint: "Hvem har fått noe?" }], mer: [["Hvorfor si ja?", "Mange prester, imamer og rabbinere mener at det å redde et liv er noe av det viktigste et menneske kan gjøre."], ["Hvorfor være skeptisk?", "Noen muslimer og jøder mener at den døde kroppen ikke skal røres, og at den bør begraves raskt. Noen lærde er også uenige med legene om når et menneske er dødt: når hjernen har sluttet å virke, eller først når hjertet har stoppet."]],
+      ros: "Mange religiøse ledere i Norge støtter donasjon. <b>Noen troende er likevel skeptiske</b>." },
   { type: "skala", husk: "kropp", h: "Hva er et menneske?", kort: { t: "«Er jeg kroppen min, eller har jeg en kropp?»" }, p: "Hva tenker du i dag?", fra: "Jeg er kroppen", til: "Jeg har en kropp", trinn: ["Da er du biologi, tvers igjennom. Hvor er minnene dine?", "Mest kropp. Hva er resten?", "Midt på. Kan begge deler være sant?", "Mest noe annet. Hva kaller du det?", "Hva er da «jeg»? Mange bruker ordet sjel."] },
   { type: "sp", t: "«Kroppen må være hel for å møte det som kommer etter døden.»", sp: "Hvordan kan en som tenker slik, se på donasjon?", rett: "v", valg: [["v", "Som et vanskeligere valg"], ["l", "Som et lett valg"], ["i", "Som noe helt likegyldig"]],
     hint: "Hva skjer med kroppen ved donasjon?", ros: "Synet på <b>mennesket</b> påvirker synet på <b>saken</b>." },
@@ -57,7 +58,7 @@ lagSpill({ nokkel: "eng1", bilde: "eng", mal: "Jeg kan forklare hva organdonasjo
     ["Et vanskelig valg", "Familien må svare mens de sørger.", (s) => ({ "-1": "Vekta di tippet mot nei.", 0: "Vekta di sto i ro.", 1: "Vekta di tippet mot ja." }[s.vekt] ?? "Argumentene du veide.")],
     ["De nærmeste", "Legene spør dem hva den døde ønsket.", () => "Det som gjør spørsmålet lettere."]],
     kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar hva som er vanskelig for familien.", ja: "Test deg selv: Forklar hvordan en lege og en religiøs leder kan se på den samme saken." },
-    kilder: [["Læreboka", "Unibok 10, kapittel 3, s. 75–79"], ["Samtykke", "Helsedirektoratet", "https://www.helsedirektoratet.no/rundskriv/donasjon-av-organer-celler-og-vev-fra-dod-donor/samtykke-fra-avdode-og-naermeste-parorende"], ["Stiftelsen Organdonasjon", "Store norske leksikon", "https://snl.no/Stiftelsen_Organdonasjon"], ["Jonas og stemmene", "funnet på til spillet"]] },
+    kilder: [["Læreboka", "Unibok 10, kapittel 3, s. 75–79"], ["Samtykke", "Helsedirektoratet", "https://www.helsedirektoratet.no/rundskriv/donasjon-av-organer-celler-og-vev-fra-dod-donor/samtykke-fra-avdode-og-naermeste-parorende"], ["Stiftelsen Organdonasjon", "Store norske leksikon", "https://snl.no/Stiftelsen_Organdonasjon"], ["Religion, etikk og holdninger", "Stiftelsen Organdonasjon", "https://organdonasjon.no/faq-kategori/9-religion-etikk/"], ["Religiøse syn på organdonasjon", "Wikipedia (på engelsk)", "https://en.wikipedia.org/wiki/Religious_views_on_organ_donation"], ["Jonas og stemmene", "funnet på til spillet"]] },
 ] });
 </script>
 </body>

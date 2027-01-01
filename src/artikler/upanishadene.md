@@ -75,7 +75,7 @@ På sanskrit heter det *tat tvam asi*, «det er du». Det er en av de mest kjent
 
 <details><summary>Tenk først: Hva mener faren?</summary>
 
-Saltet er overalt i vannet selv om du ikke ser det. Slik finnes det noe i alt som lever, mener han. Det kalles **brahman**. Og det innerste i deg, **atman**, er det samme. Hinduer er uenige om hvordan dette skal forstås. Noen sier at atman og brahman er helt det samme. Andre sier at de hører sammen, men likevel er to.
+Saltet er overalt i vannet selv om du ikke ser det. Slik finnes det noe i alt som lever, mener han. Det kalles **brahman**. Og det innerste i deg, **atman**, er det samme. Hinduer er uenige om hvordan dette skal forstås. Filosofen Shankara mente at atman og brahman er helt det samme. Ramanuja mente at de hører sammen, men at sjelen aldri blir det samme som Gud. Da blir det mulig å elske Gud og be til ham.
 
 </details>
 
@@ -108,3 +108,5 @@ Sammenlign gjerne med [Sokrates](sokrates.html), som også lærte bort med spør
 - [Chandogya-upanishaden, bok 6, på sanskrit, Wikisource](https://sa.wikisource.org/wiki/छान्दोग्योपनिषद्/अध्यायः_६)
 - [Pavamana Mantra (fra mørke til lys), engelsk Wikipedia](https://en.wikipedia.org/wiki/Pavamana_Mantra)
 - [Upanishader, Store norske leksikon](https://snl.no/upanishader)
+- [Shankara](https://snl.no/Shankara), Store norske leksikon
+- [Ramanuja](https://snl.no/Ramanuja), Store norske leksikon

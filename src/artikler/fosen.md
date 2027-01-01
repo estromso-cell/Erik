@@ -53,7 +53,7 @@ Saken om vindmøllene på Fosen havnet etter hvert i landets høyeste domstol. H
 
 Retten slo fast at tillatelsene til vindkraftverkene var ugyldige. Begrunnelsen var at utbyggingen krenket reindriftssamenes rett til å utøve kulturen sin, noe som bryter med FNs konvensjon om sivile og politiske rettigheter.
 
-Vindmøllene ble likevel stående etter dommen, og situasjonen førte til store demonstrasjoner i Oslo i 2023 der unge samer og miljøvernere protesterte. Høyesterett hadde ikke sagt hva som skulle skje med dem. Etter mekling kom partene fram til avtaler, for Sør-Fosen i desember 2023 og for Nord-Fosen i mars 2024.
+Vindmøllene ble likevel stående etter dommen, og situasjonen førte til store demonstrasjoner i Oslo i 2023 der unge samer og miljøvernere protesterte. Høyesterett hadde sagt at tillatelsen var ugyldig, men ikke hva som skulle skje med møllene. Staten sa at den ville følge dommen, men at den trengte tid til å finne en løsning der både strømmen og reindriften fikk plass. De som protesterte, syntes at 500 dager var altfor lenge å vente. Etter mekling kom partene fram til avtaler, for Sør-Fosen i desember 2023 og for Nord-Fosen i mars 2024. Reineierne får penger og nye vinterbeiter. På Sør-Fosen kan de også si nei til nye vindmøller når tillatelsen går ut etter 25 år.
 
 ## Flertall og mindretall
 

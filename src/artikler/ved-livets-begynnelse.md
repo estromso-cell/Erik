@@ -13,9 +13,13 @@ ingress: "Når blir et liv et menneske?"
 
 <div class="tegning">{% include "tegning-spire.svg" %}</div>
 
-Noen mener at et menneske begynner ved befruktningen. Andre mener at det skjer når hjertet begynner å slå, eller når barnet kan overleve utenfor magen.
+Folk svarer ulikt, og de har ulike grunner:
 
-Noen mener man først er et menneske ved fødselen. Det finnes ikke ett svar som alle er enige om. Spørsmålet er vanskelig fordi det handler om liv og død.
+- **Ved befruktningen.** Da er arvestoffet på plass, og et nytt liv er i gang.
+- **Underveis.** Noen sier når hjertet begynner å slå. Andre sier når barnet kan overleve utenfor magen, for da er det ikke lenger helt avhengig av den gravide.
+- **Ved fødselen.** Da puster barnet selv og er en egen kropp.
+
+Det finnes ikke ett svar som alle er enige om. Spørsmålet er vanskelig fordi det handler om liv og død.
 
 **Abort** betyr at et svangerskap avbrytes. En **spontanabort** er noe som skjer av seg selv, og det er ganske vanlig. En provosert abort er et valg man tar for å avslutte svangerskapet.
 
@@ -61,7 +65,11 @@ Mennesker med Downs syndrom har akkurat det samme menneskeverdet som alle andre.
 
 ## Ulike syn
 
-Det finnes mange ulike religiøse og etiske syn på abort. Den katolske kirke er imot abort fordi de mener livet er hellig fra befruktningen. Blant mange protestanter, muslimer og jøder finnes det ulike tolkninger. Noen legger stor vekt på å redde morens liv og helse hvis det oppstår komplikasjoner.
+Det finnes mange ulike religiøse og etiske syn på abort. Den katolske kirke er imot abort fordi de mener livet er hellig fra befruktningen. I de andre religionene finnes det flere syn:
+
+- **Protestanter.** Noen kirker sier nei, akkurat som den katolske. Biskopene i Den norske kirke sier at fosteret har krav på vern, men at et samfunn med lovlig abort er bedre enn et uten.
+- **Jøder.** I jødisk lov går livet til moren foran hvis det er i fare. Hvor mye mer som skal til, er rabbinerne uenige om.
+- **Muslimer.** Mange lærde mener at abort kan være tillatt tidlig, før fosteret får sjel. Ofte regner de med 120 dager. Andre er strengere.
 
 <p class="viktig">Abort er et komplisert etisk spørsmål der kvinnens rett til å bestemme over egen kropp står mot hensynet til fosteret.</p>
 
@@ -92,3 +100,5 @@ Noe av dette kan være tungt å tenke på. Snakk med en voksen du stoler på, el
 - [Abortkampen](https://snl.no/abortkampen), Store norske leksikon
 - [Katti Anker Møller](https://snl.no/Katti_Anker_M%C3%B8ller), Store norske leksikon
 - [Spørsmål og svar om ny abortlov](https://www.regjeringen.no/no/tema/helse-og-omsorg/innsikt/abortlova/id3050997/), Regjeringen
+- [Høringssvar om ny abortlov, 2024](https://kirken.no/globalassets/kirken.no/aktuelt/filer%202024/hoeringssvar-om-ny-abortlov-bispemotet-feb2024.pdf), Bispemøtet i Den norske kirke
+- [Religion og abort](https://en.wikipedia.org/wiki/Religion_and_abortion), Wikipedia (på engelsk)

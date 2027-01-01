@@ -30,7 +30,8 @@ lagSpill({ nokkel: "lys3", bilde: "lykter", mal: "Jeg kan forklare hva ramadan, 
   { type: "prove", h: "Ramadan", p: "Ifølge troen begynte Koranen å bli åpenbart i denne måneden. Stemmer dette om fasten?", linjer: [
     { t: "Den varer fra daggry til solnedgang.", rett: "j", valg: SANT, hint: "Når ble daddelen spist?" },
     { t: "Man kan drikke vann om dagen.", rett: "n", valg: SANT, hint: "Fasten gjelder både mat og drikke." },
-    { t: "Barn og syke må også faste.", rett: "n", valg: SANT, hint: "Skal fasten skade noen?" }], ros: "Barn, gravide, syke, eldre og reisende er <b>fritatt</b>." },
+    { t: "Barn og syke må også faste.", rett: "n", valg: SANT, hint: "Skal fasten skade noen?" }], mer: [["Hvorfor?", "Koranen sier at Gud vil gjøre det lett for menneskene, ikke vanskelig. Den som er syk eller på reise, kan faste andre dager i stedet."]],
+      ros: "Barn, gravide, syke, eldre og reisende er <b>fritatt</b>." },
   { type: "dekk", h: "Sola er nede", p: "Måltidet som bryter fasten, heter <b>iftar</b>. Dekk bordet.", ting: [
     ["Dadler", "daddel", true, "Mange begynner med en daddel."],
     ["Vann", "vann", true, "Endelig! Det første glasset på hele dagen."],
@@ -64,7 +65,7 @@ lagSpill({ nokkel: "lys3", bilde: "lykter", mal: "Jeg kan forklare hva ramadan, 
     ["Id al-adha", "Offerfesten, som henger sammen med pilegrimsreisen.", () => "Kjøttet som ble delt."],
     ["Månekalenderen", "Måneåret er kortere enn solåret, så datoene flytter seg omtrent elleve dager.", () => "Ramadan som kom tidligere enn i fjor."]],
     kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar forskjellen på de to id-festene.", ja: "Test deg selv: Forklar hvorfor sult kan oppleves som en gave." },
-    kilder: [["Læreboka", "Unibok 9, kapittel 2, s. 54–58"], ["Ramadan", "Store norske leksikon", "https://snl.no/ramadan"], ["Id al-fitr", "Store norske leksikon", "https://snl.no/id_al-fitr"], ["Id al-adha", "Store norske leksikon", "https://snl.no/id_al-adha"], ["Hajj", "Store norske leksikon", "https://snl.no/hajj"], ["Familiene", "funnet på til spillet"]] },
+    kilder: [["Læreboka", "Unibok 9, kapittel 2, s. 54–58"], ["Ramadan", "Store norske leksikon", "https://snl.no/ramadan"], ["Id al-fitr", "Store norske leksikon", "https://snl.no/id_al-fitr"], ["Id al-adha", "Store norske leksikon", "https://snl.no/id_al-adha"], ["Hajj", "Store norske leksikon", "https://snl.no/hajj"], ["Sure 2, vers 185", "Koranen på norsk", "https://surahquran.com/surah-2-no.html"], ["Familiene", "funnet på til spillet"]] },
 ] });
 </script>
 </body>

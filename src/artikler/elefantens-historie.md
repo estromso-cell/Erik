@@ -39,7 +39,7 @@ På 1800-tallet skrev amerikaneren John Godfrey Saxe et morsomt dikt om «seks m
 
 <details><summary>Tenk først: Hvem ser hele elefanten i fortellingen?</summary>
 
-Kongen og den som forteller. De vet hvordan en elefant ser ut. Derfor har noen kritisert fortellingen: Den som sier «alle religioner har bare en bit», sier samtidig «jeg ser hele». **Hvordan vet fortelleren det?**
+Kongen og den som forteller. De vet hvordan en elefant ser ut. Derfor har noen kritisert fortellingen, blant dem den britiske misjonæren Lesslie Newbigin, som bodde mange år i India: Den som sier «alle religioner har bare en bit», sier samtidig «jeg ser hele». **Hvordan vet fortelleren det?**
 
 </details>
 
@@ -59,3 +59,4 @@ Og én ting til: Blinde mennesker er ikke dummere enn andre. I virkeligheten vil
 
 - [Udana 6.4, SuttaCentral (engelsk)](https://suttacentral.net/ud6.4)
 - [Blind men and an elephant, engelsk Wikipedia](https://en.wikipedia.org/wiki/Blind_men_and_an_elephant)
+- [Tre innvendinger mot fortellingen om elefanten](https://www.thegospelcoalition.org/blogs/trevin-wax/3-ways-the-blind-men-and-the-elephant-story-backfires/), The Gospel Coalition, en kristen organisasjon (på engelsk)

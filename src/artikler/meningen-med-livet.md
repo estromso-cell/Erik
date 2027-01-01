@@ -29,7 +29,7 @@ For andre er den samme stjernehimmelen fin og beroligende. Den minner oss om at 
 
 Gjennom historien har det vært to hovedmåter å tenke på mening på. Den ene tanken er at meningen med livet allerede finnes. Mange religiøse tenker slik. De tror at Gud har en plan, og at vi skal finne vår plass i denne planen. Da er meningen noe som er gitt til oss på forhånd.
 
-Den andre tanken er at livet ikke har noen ferdig mening. Filosofer som Jean-Paul Sartre mente at vi mennesker blir født uten en ferdig plan. Derfor må vi skape meningen selv gjennom valgene vi tar. Det betyr at du selv har ansvaret for å fylle livet ditt med innhold som føles viktig for deg.
+Den andre tanken er at livet ikke har noen ferdig mening. Filosofen Jean-Paul Sartre trodde ikke på Gud. Da er det ingen som har laget en plan for oss, mente han. Derfor må vi skape meningen selv gjennom valgene vi tar. Det betyr at du selv har ansvaret for å fylle livet ditt med innhold som føles viktig for deg.
 
 <details><summary>Tenk først: Hva er forskjellen på å finne og å skape mening?</summary>
 

@@ -45,7 +45,7 @@ Norsk lov ligner på dette. Du kan si svært mye, også ting som gjør andre sin
 
 ## Kritikk
 
-Noen historikere mener at Popper var urettferdig mot [Platon](aristoteles.html) og [Marx](marx.html), som han ga mye av skylden. Og folk som kjente ham, fortalte at filosofen som hyllet kritikk, kunne være dårlig til å tåle den selv.
+Noen historikere mener at Popper var urettferdig mot [Platon](aristoteles.html) og [Marx](marx.html), som han ga mye av skylden for tankene bak diktaturene. Og folk som kjente ham, fortalte at filosofen som hyllet kritikk, kunne være dårlig til å tåle den selv.
 
 ## Snakk sammen
 

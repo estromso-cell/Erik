@@ -15,7 +15,7 @@ ingress: "Han sa at han ikke visste noe. Derfor ble han husket i over 2400 år."
 
 En mann gikk rundt på torget i Athen for over to tusen år siden. Han het Sokrates. Han spurte folk om hva de mente var rett og galt, eller hva det vil si å være en god venn. Mange av dem han snakket med var skråsikre, men da de prøvde å forklare seg, oppdaget de at de egentlig ikke visste så mye likevel.
 
-Sokrates skrev aldri ned noe selv. Han mente at den ekte samtalen foregikk mellom mennesker som lyttet til hverandre. Til slutt ble han dømt til døden, blant annet fordi han stilte spørsmål som utfordret de mektige i byen. Hvorfor er det ofte vanskeligere å stille gode spørsmål enn å bare gi et svar?
+Sokrates skrev aldri ned noe selv. Han mente at den ekte samtalen foregikk mellom mennesker som lyttet til hverandre. Til slutt ble han dømt til døden. Han ble anklaget for å ikke tro på gudene i byen, og for å ødelegge ungdommen. Mange unge likte å se at han avslørte mektige folk som trodde at de visste mer enn de gjorde, og det gjorde noen sinte. Hvorfor er det ofte vanskeligere å stille gode spørsmål enn å bare gi et svar?
 
 ## Sokrates
 

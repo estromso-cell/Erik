@@ -45,7 +45,7 @@ Mange var redde for at landet skulle falle fra hverandre uten en felles tro. And
 
 Grunnloven sier fortsatt at verdigrunnlaget er «vår kristne og humanistiske arv». Den norske kirke er fortsatt «Norges folkekirke». Kongen må høre til den, men det er etter ønske fra kong Harald selv.
 
-Noen mener at skillet bør bli helt. Andre synes at ordningen er god, fordi den tar vare på noe som har betydd mye, og fordi andre trossamfunn får støtte på lik linje.
+Politikere fra blant andre SV og Venstre vil ha et helt skille. De mener at staten ikke skal løfte fram én kirke. Andre synes at ordningen er god, fordi den tar vare på noe som har betydd mye, og fordi andre trossamfunn får støtte på lik linje.
 
 ## Snakk sammen
 
@@ -58,3 +58,4 @@ Noen mener at skillet bør bli helt. Andre synes at ordningen er god, fordi den 
 - [Kongeloven, Store norske leksikon](https://snl.no/Kongeloven)
 - [Statskirke, Store norske leksikon](https://snl.no/statskirke)
 - [Grunnloven, Lovdata](https://lovdata.no/dokument/NL/lov/1814-05-17)
+- [Forslag om å fjerne § 4 i Grunnloven, 2024](https://www.stortinget.no/no/Saker-og-publikasjoner/Publikasjoner/Grunnlovsforslag/2023-2024/dok12-202324-034/), Stortinget

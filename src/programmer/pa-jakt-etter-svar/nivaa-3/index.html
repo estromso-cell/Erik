@@ -20,14 +20,15 @@ const HVEM = [["h", "Hindu"], ["n", "Nyreligiøs"], ["k", "Kristen"]];
 
 lagSpill({ nokkel: "nyrel3", bilde: "tre", mal: "Jeg kan beskrive gudsbilder og åndelige vesener i nyreligiøsiteten, og forklare hvordan sjelevandring og karma forstås på ulike måter.", lop: [
   { type: "velg", husk: "konge", kort: { fra: "En gjest på festen", t: "Du var nok en konge i et tidligere liv!" }, p: "Hva svarer du?", valg: [["kult", "Kult!"], ["tull", "Det tror jeg ikke på"], ["hva", "Hva mener du?"]] },
-  { type: "tekst", h: "Ett liv eller mange?", p: (s) => [{ kult: "Det høres jo fint ut. Men ikke alle synes det er en gave å bli født igjen.", tull: "Det er mange enige med deg i. Og mange er uenige.", hva: "Godt spurt. Svaret kommer an på hvem du spør." }[s.konge], "<b>Målet på dette nivået:</b> Du skal kunne beskrive gudsbilder og åndelige vesener i nyreligiøsiteten, og forklare hvordan sjelevandring og karma forstås på ulike måter."], knapp: "Begynn med gudene" },
+  { type: "tekst", h: "Ett liv eller mange?", p: (s) => [{ kult: "Det høres jo fint ut. Men ikke alle synes det er en gave å bli født igjen.", tull: "Det er mange enige med deg i, for ingen har klart å bevise et tidligere liv. Men hinduer, buddhister og mange nyreligiøse tror på gjenfødelse.", hva: "Godt spurt. Svaret kommer an på hvem du spør." }[s.konge], "<b>Målet på dette nivået:</b> Du skal kunne beskrive gudsbilder og åndelige vesener i nyreligiøsiteten, og forklare hvordan sjelevandring og karma forstås på ulike måter."], knapp: "Begynn med gudene" },
   { type: "prove", h: "Hvor er det guddommelige?", p: "Er det over verden, eller i verden?", linjer: [
     { t: "«Gud har skapt alt og står over alt.»", rett: "over", valg: HVOR, hint: "Den som har laget noe, er ikke det samme som det." },
     { t: "«Skogen er hellig. Der møter jeg gudinnen.»", rett: "i", valg: HVOR, hint: "Hvor møter hen gudinnen?" },
     { t: "«Det guddommelige bor i meg.»", rett: "i", valg: HVOR, hint: "Er du en del av verden?" }],
     ros: "I kristendom, islam og jødedom er Gud skaperen, som står over verden. Mange kjenner likevel at Gud er nær. I nyreligiøsiteten er det guddommelige ofte <b>i</b> verden." },
   { type: "sp", fra: "1970-tallet", t: "Hvorfor er Gud alltid en «han»?", sp: "Hvilken bevegelse vokste fram av dette spørsmålet?", rett: "g", valg: [["g", "Gudinnebevegelsen"], ["t", "Teosofien"], ["d", "Darwinismen"]],
-    hint: "Hva er det motsatte av en mannlig gud?", ros: "<b>Gudinnebevegelsen</b> kom samtidig med kvinnekampen. Mange i den dyrker Moder Jord." },
+    hint: "Hva er det motsatte av en mannlig gud?", mer: [["Hvorfor en gudinne?", "Mange kvinner opplever at det styrker dem å se noe guddommelig som ligner dem selv."], ["Hva sier kritikerne?", "Noen i bevegelsen sier at kvinner styrte samfunnet i oldtiden. Forskere har ikke funnet bevis for det."]],
+      ros: "<b>Gudinnebevegelsen</b> kom samtidig med kvinnekampen. Mange i den dyrker Moder Jord." },
   { type: "sp", t: "«Jeg må finne …»", sp: "Hvilket ord hører du oftest i nyreligiøse miljøer?", rett: "b", valg: [["b", "Balanse"], ["s", "Synd"], ["d", "Dom"]],
     hint: "Hvis det guddommelige er i deg, er det da en dommer du trenger?", ros: "Synd og dom hører til der Gud er dommer. I nyreligiøsiteten er ordene heller <b>balanse, vekst og energi</b>." },
   { type: "prove", h: "Hvem er på besøk?", p: "Mange tror på vesener uten kropp. Hvem beskrives her?", linjer: [

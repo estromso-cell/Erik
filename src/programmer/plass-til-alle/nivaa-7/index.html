@@ -30,14 +30,16 @@ lagSpill({ nokkel: "plass7", bilde: "bygd", mal: "Jeg kan forklare hvordan ulike
     ["Treet", 450, 160, 105, false, "Treet står i midten for alle. Se rundt det."],
     ["Ugla", 562, 312, 42, false, "Ugla følger med."]] },
   { type: "sp", h: "Makt til å samle", t: "En religiøs leder snakker om klima, og millioner lytter. Noen moskeer har satt solceller på taket.", sp: "Hva viser det?", rett: "t", valg: [["t", "Tro kan få mange til å handle"], ["b", "Bare troende bryr seg om naturen"], ["i", "Religion og natur har ikke noe med hverandre å gjøre"]],
-    hint: "Hva skjer når mange gjør det samme?", ros: "Noen steder arbeider religiøse ledere og <b>urfolk</b> sammen for å verne skoger." },
+    hint: "Hva skjer når mange gjør det samme?", mer: [["Hvem, og hvorfor?", "I 2017 møttes kristne, muslimske, jødiske, buddhistiske og hinduistiske ledere i Oslo sammen med urfolk fra regnskogen. De religiøse lederne når millioner av mennesker. Urfolkene kjenner skogen og lever av den."]],
+      ros: "Noen steder arbeider religiøse ledere og <b>urfolk</b> sammen for å verne skoger." },
   { type: "prove", h: "Eier eller forvalter?", p: "En <b>forvalter</b> passer på noe som tilhører en annen. Hvem snakker slik?", linjer: [
     { t: "«Jeg gjør hva jeg vil med den.»", rett: "e", valg: EIER, hint: "Må denne personen svare for det til noen?" },
     { t: "«Den skal være like fin når jeg gir den fra meg.»", rett: "f", valg: EIER, hint: "Tenk på sykkelen." },
     { t: "«Jeg må svare for hvordan det går.»", rett: "f", valg: EIER, hint: "Hvem må svare for noe?" }], ros: "I kristendom og jødedom er tanken at jorda tilhører Gud. Mennesket har et <b>forvalteransvar</b>." },
   { type: "bytt", h: "Ett ord, to måter å lese på", p: "I Første Mosebok står det at mennesket skal dyrke og passe hagen, men også råde over jorda. Hva betyr «råde»?", bilde: "skaperverk", par: [
     ["Noen leser", "#c04400", "«Vi har fått jorda så vi kan bruke den slik vi vil.»"],
-    ["Andre leser", "#2f8a86", "«Den som rår over noe, har ansvar for å ta vare på det.»"]], ros: "Også innenfor <b>samme religion</b> kan folk være uenige. I 2015 skrev pave Frans et kjent brev om omsorg for det han kalte vårt <b>felles hjem</b>." },
+    ["Andre leser", "#2f8a86", "«Den som rår over noe, har ansvar for å ta vare på det.»"]], mer: [["Et eksempel fra USA", "To kristne grupper leser den samme Bibelen og vil hjelpe de samme fattige. De er likevel uenige."], ["Den ene gruppen", "mener at fattige først og fremst trenger billig energi, også fra olje og kull. Derfor er den mot strenge klimaregler."], ["Den andre gruppen", "mener at klimaendringene rammer de fattigste hardest. Derfor vil den bytte til ren energi."]],
+      ros: "Også innenfor <b>samme religion</b> kan folk være uenige. I 2015 skrev pave Frans et kjent brev om omsorg for det han kalte vårt <b>felles hjem</b>." },
   { type: "sp", h: "Islam", t: "Mennesket er Guds <i>kalif</i> på jorda.", sp: "Hva betyr kalif her?", rett: "f", valg: [["f", "Forvalter eller stedfortreder"], ["e", "Eier"], ["g", "Gjest på ferie"]],
     hint: "Skaperverket tilhører Gud. Hva er da mennesket?", ros: "Mennesket har fått <b>tillit</b> til å ta vare på skaperverket. For mange muslimer er det derfor en plikt å ikke sløse." },
   { type: "sp", h: "Hinduisme og buddhisme", t: "Ahimsa", sp: "Ordet er viktig i begge religionene. Hva tror du det betyr?", rett: "i", valg: [["i", "Å ikke skade"], ["s", "Å samle rikdom"], ["r", "Å rydde i skogen"]],
@@ -62,7 +64,7 @@ lagSpill({ nokkel: "plass7", bilde: "bygd", mal: "Jeg kan forklare hvordan ulike
     ["Makt til å samle", "Religiøse ledere kan få mange til å handle.", () => "Solceller på taket av moskeen."],
     ["Uenighet innenfra", "Troende i samme religion kan mene ulike ting.", () => "To måter å lese ordet «råde» på."]],
     kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar forvalteransvar med sykkelen som eksempel.", ja: "Test deg selv: Sammenlign kalif og ahimsa. Hva er likt, og hva er ulikt?" },
-    kilder: [["Læreboka", "Unibok 9, kapittel 1, s. 30–32"], ["Pave Frans", "Store norske leksikon", "https://snl.no/pave_Frans"], ["Ahimsa", "Store norske leksikon", "https://snl.no/ahimsa"], ["Islam", "Store norske leksikon", "https://snl.no/islam"], ["Dyrke og passe hagen", "1. Mosebok 2,15, Bibelselskapet", "https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.2"], ["Råde over jorda", "1. Mosebok 1,28, Bibelselskapet", "https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.1"], ["Sykkelen og utsagnene", "funnet på til spillet"]] },
+    kilder: [["Læreboka", "Unibok 9, kapittel 1, s. 30–32"], ["Pave Frans", "Store norske leksikon", "https://snl.no/pave_Frans"], ["Ahimsa", "Store norske leksikon", "https://snl.no/ahimsa"], ["Islam", "Store norske leksikon", "https://snl.no/islam"], ["Dyrke og passe hagen", "1. Mosebok 2,15, Bibelselskapet", "https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.2"], ["Råde over jorda", "1. Mosebok 1,28, Bibelselskapet", "https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.1"], ["Religiøse ledere og urfolk møtes i Oslo", "Regnskogfondet (på engelsk)", "https://www.regnskog.no/en/news/interfaith-rainforest-initiative"], ["Cornwall Alliance", "Wikipedia (på engelsk)", "https://en.wikipedia.org/wiki/Cornwall_Alliance"], ["Kristne som arbeider for miljøet", "Wikipedia (på engelsk)", "https://en.wikipedia.org/wiki/Evangelical_environmentalism"], ["Sykkelen og utsagnene", "funnet på til spillet"]] },
 ] });
 </script>
 </body>

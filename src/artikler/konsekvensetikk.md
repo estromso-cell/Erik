@@ -23,7 +23,7 @@ I konsekvensetikken ser man ikke på selve løftet som det viktigste. Det er kon
 
 ## Mill
 
-John Stuart Mill (1806–1873) var en engelsk filosof som arbeidet mye med konsekvensetikk. Han var opptatt av at vi mennesker skal være frie til å forme våre egne liv. Selv om han mente at vi bør tenke på flertallet, var han også en tydelig forsvarer for mindretallet. Han kjempet blant annet for kvinners rett til å stemme, selv om mange på hans tid mente noe annet.
+John Stuart Mill (1806–1873) var en engelsk filosof som arbeidet mye med konsekvensetikk. Han var opptatt av at vi mennesker skal være frie til å forme våre egne liv. Selv om han mente at vi bør tenke på flertallet, var han også en tydelig forsvarer for mindretallet. Han kjempet blant annet for kvinners rett til å stemme, selv om de fleste politikerne den gangen mente at politikk var for menn.
 
 <a class="dypere" href="mill-og-bentham.html">Bentham og Mill: kan lykke regnes ut?</a>
 
@@ -39,7 +39,7 @@ Hovedtanken er at vi skal velge den handlingen som skaper **mest mulig nytte og 
 
 ## Hvem teller med
 
-Når vi bruker konsekvensetikk, må vi bestemme oss for hvem vi skal ta hensyn til. Skal vi bare tenke på familien vår, eller skal vi inkludere folk som bor langt unna? Noen mener også at vi må ta med framtidige generasjoner og dyr i regnestykket. Hvis vi skal velge det som er best for flest mulig, kan det bety at vi må ofre noe vi selv ønsker for at andre skal få det bedre.
+Når vi bruker konsekvensetikk, må vi bestemme oss for hvem vi skal ta hensyn til. Skal vi bare tenke på familien vår, eller skal vi inkludere folk som bor langt unna? Filosofen Peter Singer mener at vi også må ta med dyr i regnestykket, fordi dyr kan ha det vondt akkurat som oss. Andre vil ha med dem som ikke er født ennå, fordi de må leve med det vi gjør nå. Hvis vi skal velge det som er best for flest mulig, kan det bety at vi må ofre noe vi selv ønsker for at andre skal få det bedre.
 
 ## Styrke og svakhet
 
@@ -71,3 +71,4 @@ Noe av dette kan være tungt å tenke på. Snakk med en voksen du stoler på, el
 - [Konsekvensetikk](https://snl.no/konsekvensetikk), Store norske leksikon
 - [Utilitarisme](https://snl.no/utilitarisme), Store norske leksikon
 - [John Stuart Mill](https://snl.no/John_Stuart_Mill), Store norske leksikon
+- [Dyreetikk](https://snl.no/dyreetikk), Store norske leksikon

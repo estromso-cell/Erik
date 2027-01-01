@@ -46,7 +46,7 @@ Saunders var kristen og klart imot. Hun mente at de fleste som ba om å få dø,
 
 ## I Norge
 
-Arbeidet ble til det som heter **lindrende behandling**. I Norge finnes det egne avdelinger på sykehus og sykehjem og team som kommer hjem til folk. Det er også mulig å få hjelp til å dø hjemme. Mange mener at det fortsatt er for få slike plasser.
+Arbeidet ble til det som heter **lindrende behandling**. I Norge finnes det egne avdelinger på sykehus og sykehjem og team som kommer hjem til folk. Det er også mulig å få hjelp til å dø hjemme. Men en undersøkelse fra 2022 viste at tilbudet i kommunene ikke er like godt overalt i landet.
 
 ## Snakk sammen
 
@@ -63,3 +63,4 @@ Du kan også ringe gratis til [Alarmtelefonen for barn og unge](https://www.1161
 ## Kilder
 
 - [Cicely Saunders, engelsk Wikipedia](https://en.wikipedia.org/wiki/Cicely_Saunders)
+- [Palliative enheter i kommunene, 2022](https://doaj.org/article/ad2aa7cb04f448d79813d5fc5f5fe22f), Tidsskrift for omsorgsforskning

@@ -27,7 +27,7 @@ Olav var også voldelig i sin kristning av landet. Sagaene forteller at han bruk
 
 ## Stiklestad 1030
 
-Den 29. juli 1030 møtte Olav motstanderne sine i slaget på Stiklestad. Historikere mener at kampen først og fremst handlet om kongemakt, og at det var kristne på begge sider i slaget.
+Den 29. juli 1030 møtte Olav motstanderne sine i slaget på Stiklestad. Historikere mener at kampen først og fremst handlet om kongemakt, og at det var kristne på begge sider i slaget. Olav hadde tatt gårder fra folk og ville bestemme mer enn kongene før ham. Mektige menn som Tore Hund og Hårek fra Tjøtta samlet en hær mot ham. De fikk støtte fra kong Knut, som styrte Danmark og England og ville ha Norge også.
 
 Olav tapte slaget og ble drept. Det var likevel etter hans død at den største forandringen skjedde.
 
@@ -84,3 +84,4 @@ Et godt svar viser hvem Olav den hellige var, forklarer hva som skjedde på Stik
 - [Nidarosdomen](https://snl.no/Nidarosdomen), Store norske leksikon
 - [Helgen](https://snl.no/helgen), Store norske leksikon
 - [Pilegrim](https://snl.no/pilegrim), Store norske leksikon
+- [Slaget på Stiklestad](https://snl.no/Slaget_p%C3%A5_Stiklestad), Store norske leksikon

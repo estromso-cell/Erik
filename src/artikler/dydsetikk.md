@@ -19,7 +19,7 @@ Den greske filosofen Aristoteles mente at det er på samme måte med å bli et g
 
 ## Platon og Aristoteles
 
-Platon og Aristoteles var opptatt av hva det vil si å leve et godt liv. De mente at et menneske som fungerer godt, er et menneske som har utviklet sine beste sider. Aristoteles mente at mennesket er skapt for å leve sammen med andre. Samtidig mente han at kvinner og slaver sto lavere enn frie menn. Også store tenkere kan ta feil.
+Platon og Aristoteles var opptatt av hva det vil si å leve et godt liv. De mente at et menneske som fungerer godt, er et menneske som har utviklet sine beste sider. Aristoteles mente at mennesket er skapt for å leve sammen med andre. Samtidig mente han at kvinner og slaver sto lavere enn frie menn. Han trodde at noen er født til å bestemme og andre til å adlyde. Men kvinner og slaver fikk sjelden lære det samme som frie menn. Da kan man ikke si at de er født til å kunne mindre. Også store tenkere kan ta feil.
 
 <a class="dypere" href="aristoteles.html">Hvem var Aristoteles, og hvem gjaldt det gode livet for?</a>
 

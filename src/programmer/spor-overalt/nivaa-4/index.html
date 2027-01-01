@@ -25,7 +25,8 @@ lagSpill({ nokkel: "spor4", bilde: "kirke", mal: "Jeg kan forklare hvem Olav den
   { type: "sp", t: "Sagaene forteller hva som kunne skje med dem som ikke ville bli kristne.", sp: "Hva tror du de forteller?", rett: "s", valg: [["s", "De ble straffet hardt"], ["g", "De fikk gå i fred"], ["b", "De fikk penger for å bli døpt"]],
     hint: "Hvordan fikk en konge viljen sin i vikingtiden?", ros: "Olav brukte <b>tvang og harde straffer</b>. Det hører også med til historien om en helgen." },
   { type: "sp", h: "Stiklestad", t: "Det var kristne på begge sider i slaget.", sp: "Hva handlet det da mest om?", rett: "m", valg: [["m", "Hvem som skulle ha makten"], ["t", "Kristne mot hedninger"], ["l", "Hvem som eide gården Stiklestad"]],
-    hint: "Hvis begge sider har kristne, kan det være troen de slåss om?", ros: "Historikere mener at slaget først og fremst handlet om <b>kongemakt</b>." },
+    hint: "Hvis begge sider har kristne, kan det være troen de slåss om?", mer: [["Hvem var mot Olav?", "Mektige menn som Tore Hund og Hårek fra Tjøtta, og mange bønder. Olav hadde tatt gårder fra folk og ville bestemme mer enn kongene før ham."], ["Hvem støttet dem?", "Kong Knut, som styrte Danmark og England. Han ville styre Norge også."]],
+      ros: "Historikere mener at slaget først og fremst handlet om <b>kongemakt</b>." },
   { type: "sp", h: "Etter slaget", t: "Folk sier at de er blitt friske ved graven til Olav!", sp: "Hva gjør kirken med ham?", rett: "h", valg: [["h", "Erklærer ham hellig"], ["k", "Gjør ham til konge igjen"], ["g", "Forbyr folk å gå dit"]],
     hint: "Hva kaller den katolske kirken en person som har stått Gud nær?", ros: "Olav ble en <b>helgen</b>. Mange så ham også som en <b>martyr</b>, en som dør for troen sin. Det var døden og undrene, ikke livet, som gjorde ham hellig." },
   { type: "rekke", h: "Fra viking til helgen", p: "Trykk på kortene i riktig rekkefølge.", hint: "Følg livet hans, og så det som skjedde etterpå.", ledd: ["Olav er på vikingtokt i Europa", "Han blir konge i Norge", "Han dør på Stiklestad", "Kirken erklærer ham hellig", "En stor kirke blir bygd over graven"], ros: "Den kirken ble til <b>Nidarosdomen</b> i Trondheim. Byen het Nidaros den gangen." },
@@ -54,7 +55,7 @@ lagSpill({ nokkel: "spor4", bilde: "kirke", mal: "Jeg kan forklare hvem Olav den
     ["Nidarosdomen", "Bygd over graven til Olav.", () => "Den siste brikken i rekken."],
     ["Pilegrim", "En som reiser til et hellig sted på grunn av troen sin.", () => "Hun som gikk for datteren sin."]],
     kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Fortell historien om Olav i fem setninger, fra viking til helgen.", ja: "Test deg selv: Forklar hvordan en konge som tapte, kunne bli viktigere enn dem som vant." },
-    kilder: [["Læreboka", "Unibok 8, kapittel 1, s. 20–22"], ["Olav den hellige", "Store norske leksikon", "https://snl.no/Olav_den_hellige"], ["Nidarosdomen", "Store norske leksikon", "https://snl.no/Nidarosdomen"], ["Helgen", "Store norske leksikon", "https://snl.no/helgen"], ["Pilegrim", "Store norske leksikon", "https://snl.no/pilegrim"], ["Pilegrimene og sitatene", "funnet på til spillet"]] },
+    kilder: [["Læreboka", "Unibok 8, kapittel 1, s. 20–22"], ["Olav den hellige", "Store norske leksikon", "https://snl.no/Olav_den_hellige"], ["Nidarosdomen", "Store norske leksikon", "https://snl.no/Nidarosdomen"], ["Helgen", "Store norske leksikon", "https://snl.no/helgen"], ["Pilegrim", "Store norske leksikon", "https://snl.no/pilegrim"], ["Slaget på Stiklestad", "Store norske leksikon", "https://snl.no/Slaget_p%C3%A5_Stiklestad"], ["Pilegrimene og sitatene", "funnet på til spillet"]] },
 ] });
 </script>
 </body>

@@ -48,7 +48,12 @@ I en vanskelig situasjon er det de nærmeste pårørende som blir spurt om hva d
 
 Mennesker ser ulikt på hva som skjer når vi dør. En lege ser særlig på kroppen: Hvilke organer virker, og hvem kan de hjelpe?
 
-En religiøs leder, som en prest eller en imam, er ofte opptatt av sjelens hvile og respekt for den døde. Mange ledere i de store religionene i Norge støtter donasjon. De ser på det som en god gjerning og en gave til et medmenneske. Noen religiøse enkeltpersoner kan likevel være skeptiske fordi de mener kroppen skal være urørt etter døden.
+En religiøs leder, som en prest eller en imam, er ofte opptatt av sjelens hvile og respekt for den døde. Mange ledere i de store religionene i Norge støtter donasjon. De mener at det å redde et liv er noe av det viktigste et menneske kan gjøre, og ser på donasjon som en gave til et medmenneske.
+
+Noen troende er likevel skeptiske. Det er særlig to grunner til det:
+
+- **Kroppen.** Noen muslimer og jøder mener at den døde kroppen ikke skal røres, og at den bør begraves raskt.
+- **Dødsøyeblikket.** Legene regner et menneske som dødt når hjernen har sluttet å virke. Noen islamske og jødiske lærde mener at et menneske først er dødt når hjertet har stoppet.
 
 Den som mottar organet, ser på saken med takknemlighet. For denne personen er det nye organet en mulighet til å planlegge en framtid som før så mørk ut.
 
@@ -92,3 +97,5 @@ Noe av dette kan være tungt å tenke på. Snakk med en voksen du stoler på, el
 - [Stiftelsen Organdonasjon](https://snl.no/Stiftelsen_Organdonasjon), Store norske leksikon
 - [Død – religion](https://snl.no/d%C3%B8d_-_religion), Store norske leksikon
 - [Samtykke fra avdøde og nærmeste pårørende](https://www.helsedirektoratet.no/rundskriv/donasjon-av-organer-celler-og-vev-fra-dod-donor/samtykke-fra-avdode-og-naermeste-parorende), Helsedirektoratet
+- [Religion, etikk og holdninger](https://organdonasjon.no/faq-kategori/9-religion-etikk/), Stiftelsen Organdonasjon
+- [Religiøse syn på organdonasjon](https://en.wikipedia.org/wiki/Religious_views_on_organ_donation), Wikipedia (på engelsk)
