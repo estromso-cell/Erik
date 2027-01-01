@@ -19,7 +19,7 @@ body.app{--fag:#ffc917;--paa:#14161a;--morkt:#3a3a3f;--riktig:#1fd35f;display:fl
 #melding{margin-bottom:14px;padding:14px 22px;border-radius:18px;background:#ffd9d1;font-weight:600}
 
 /* Velg quiz */
-.helt{display:flex;justify-content:space-between;gap:16px;min-height:clamp(200px,30vw,330px);padding:clamp(22px,3.4vw,44px);border-radius:28px 28px 0 0;background:var(--morkt);color:#fff;clip-path:polygon(0 0,100% 0,100% 100%,0 80%);overflow:hidden}
+.helt{display:flex;justify-content:space-between;gap:16px;min-height:clamp(200px,30vw,350px);padding:clamp(22px,3.4vw,44px) clamp(22px,3.4vw,44px) clamp(56px,7vw,92px);border-radius:28px 28px 0 0;background:var(--morkt);color:#fff;clip-path:polygon(0 0,100% 0,100% 100%,0 80%);overflow:hidden}
 .helt h1{font-size:clamp(38px,6vw,76px)}
 .helt p{max-width:16em;margin-top:8px;font-size:clamp(17px,1.9vw,22px);line-height:1.4}
 .helt>div{position:relative;z-index:1}
@@ -68,15 +68,33 @@ body.app{--fag:#ffc917;--paa:#14161a;--morkt:#3a3a3f;--riktig:#1fd35f;display:fl
 @media(hover:hover){.landkart #land .med:hover{fill-opacity:.8}}
 #elver path{fill:none;stroke:#2560d8;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 #elver .ja{stroke:#0c8a3c}#elver .vist{stroke:#c8321f}
-/* Religiøs geografi: ett lyst land, og ruter med utsnitt der stedene ligger tett */
-.stedskart #resten{fill:#e6dcc8}
-#sted path{fill:none}
-#sted .grense{stroke:#b0a58f;stroke-width:.8}
-#sted .vann,#sted rect{fill:#3a3a3f}
-#sted .elv{stroke:#2560d8;stroke-width:2.5;stroke-linejoin:round}
-#sted .flate{fill:#f6eedd}#sted .plassen{fill:#cbb989}
+/* Religiøs geografi: terreng med fjell og daler, og ruter med utsnitt der stedene ligger tett */
+.stedskart{background:#2b4459}
+.stedskart #resten{fill:none;stroke:#3c4a4d;stroke-width:.9}
+#sted path{fill:none;stroke-linejoin:round}
+#sted .grense{stroke:#5d4a36;stroke-width:.9;stroke-opacity:.75;stroke-dasharray:4 2}
+#sted .vann{fill:#54798d;stroke:#3c4a4d;stroke-width:.6}
+#sted .elv{stroke:#2560d8;stroke-width:2.5}
+#sted .stor{stroke:#4a7fae;stroke-width:1.2}
+#sted .kyst{stroke:#3c4a4d;stroke-width:1.2}
+#sted .bunn{fill:#d9cca9}
+#sted .kvartal{fill-opacity:.55}
+#sted .k0{fill:#e9b872}#sted .k1{fill:#a9c98b}#sted .k2{fill:#d9a3a0}#sted .k3{fill:#9fc0d8}
+#sted .plassen{fill:#efe6cc;stroke:#8d7a52;stroke-width:1.5}
+#sted .gate{stroke:#fffaf0;stroke-width:2.5}
+#sted .mur{stroke:#6b5637;stroke-width:4}
+#sted .hus{fill:#8f8370;stroke:#4f452f;stroke-width:1}#sted .gull{fill:#f0b92e}
 #sted .strek,#sted .kant{fill:none;stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
 #sted .strek{stroke:#14161a;stroke-dasharray:5 4}
+/* Navnene på kartet */
+#navnene{pointer-events:none}
+#navnene text{fill:#2c261b;stroke:#f6f0dfd9;stroke-width:3;paint-order:stroke;stroke-linejoin:round;font-weight:600}
+#navnene .land text{font-size:13px;letter-spacing:.02em}
+#navnene .hav text{font-size:14px;fill:#dcebf5;stroke:#2b4459b3;font-style:italic;font-weight:500;letter-spacing:.06em}
+#navnene .vann text,#navnene .elv text{font-size:11px;fill:#1b479c;font-style:italic}
+#navnene .fjell text{font-size:12px;fill:#6b4423;font-style:italic}
+#navnene .by text{font-size:11px;font-weight:500}
+#navnene rect{fill:#2c261b;stroke:#fff;stroke-width:1}
 #titler text{fill:#14161a;stroke:#fffffff2;stroke-width:4;paint-order:stroke;stroke-linejoin:round;font-weight:650;pointer-events:none}
 #merker{pointer-events:none}
 #merker g{outline:none}

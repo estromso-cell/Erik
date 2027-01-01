@@ -1,4 +1,4 @@
-import { readFile, readdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import side from "./src/_data/side.js";
@@ -24,6 +24,19 @@ async function fagIProgrammer(ut) {
       await writeFile(fil, ny);
     }
   }
+}
+
+// «Religiøs geografi» ligger i Kartquiz, men har egen side under KRLE med KRLE-meny og KRLE-farge. Den lages av Kartquiz her.
+async function religiosGeografi(ut) {
+  const krle = side.fag.find((f) => f.navn === "KRLE");
+  const html = (await readFile(`${ut}/programmer/kartquiz/index.html`, "utf8"))
+    .replace(/(href|src)="(kartquiz\.css|innhold\.js|steder\.js|kartquiz\.js)"/g, '$1="../kartquiz/$2"')
+    .replace('<body class="app">', `<body class="app" data-tema="religios-geografi" style="--fag:${krle.farge};--paa:${krle.paa}">`)
+    .replace('data-lys="Samfunnsfag" class="paa" style="--lys:#ffc917"', `data-lys="KRLE" class="paa" style="--lys:${krle.farge}"`)
+    .replace("apper/kartquiz.html", "apper/religios-geografi.html").replace("<b>Kartquiz</b>", "<b>Religiøs geografi</b>")
+    .replace("<title>Kartquiz</title>", "<title>Religiøs geografi</title>");
+  await mkdir(`${ut}/programmer/religios-geografi`, { recursive: true });
+  await writeFile(`${ut}/programmer/religios-geografi/index.html`, html);
 }
 
 // KRLE-spillene bruker de samme tegningene som artiklene. De ligger bare i src/_includes og legges inn her.
@@ -78,6 +91,7 @@ export default function (cfg) {
   });
   cfg.on("eleventy.after", async ({ directories }) => {
     await tegningerIProgrammer(directories.output);
+    await religiosGeografi(directories.output);
     await fagIProgrammer(directories.output);
     await merkFiler(directories.output);
   });
