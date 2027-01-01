@@ -1,0 +1,7 @@
+Kart (land, grenser, elver og innsjøer): Natural Earth, fritt å bruke. naturalearthdata.com
+Terreng (*.webp) er laget av «Terrain Tiles» fra Mapzen/Tilezen på AWS Open Data, med høyder fra blant annet
+SRTM og GMTED2010 (U.S. Geological Survey), ETOPO1 (U.S. National Oceanic and Atmospheric Administration),
+EU-DEM (produced using Copernicus data and information funded by the European Union),
+Kartverket (Digital terrain data © Kartverket) og ArcticDEM (Polar Geospatial Center).
+Full liste: github.com/tilezen/joerd/blob/master/docs/attribution.md
+Gamlebyen i Jerusalem er tegnet forenklet for denne siden.
