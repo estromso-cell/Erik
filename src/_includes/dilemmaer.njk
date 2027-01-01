@@ -5,11 +5,11 @@ layout: base.njk
 {% from "biter.njk" import farge, flis, knagger, fakta, ovelse %}
 {% set r = page.url | rot %}
 <article style="{{ farge(fag, side.fag) }}">
-<header class="sidehode">{{ flis({ikon: ikon, title: title}) }}<div><h1>{{ title }}</h1><p class="ingress">{{ ingress }}</p><p class="dus">Hører til <a class="til" href="{{ under }}.html">Etiske dilemmaer</a> og <a class="til" href="tema/filosofi-og-etikk.html#filosofene">Filosofene</a></p>{{ knagger({ fag: fag, emneord: emneord }, side.fag) }}</div></header>
+<header class="sidehode">{{ flis({ikon: ikon, title: title}) }}<div><h1>{{ title }}</h1><p class="ingress">{{ ingress }}</p><p class="dus">Hører til <a class="til" href="../fag/mot-filosofene.html">Møt filosofene</a></p>{{ knagger({ fag: fag, emneord: emneord }, side.fag) }}</div></header>
 {{ fakta([["hender", "1. Velg", "Si høyt hvorfor, gjerne til en du sitter ved siden av."], ["samtale", "2. Hør på filosofen", "Er du enig, eller har du et bedre svar?"], ["speil", "3. Tenk om igjen", "Én ting forandres. Holder du fast på valget?"]]) }}
 <div class="dilemmaer">{% for f in filosofer %}<details class="kort dilemma" id="{{ f.fil }}"{% if loop.first %} open{% endif %}>
 <summary>{% if f.portrett %}<img src="{{ r }}{{ f.portrett }}" alt="" width="640" height="640" loading="lazy">{% endif %}<span><b>{{ f.dilemma.tittel }}</b><small>{{ f.navn }}</small></span></summary>
 {{ ovelse(f, r, true) }}</details>{% endfor %}</div>
 <p class="dus">Alle personene i dilemmaene er oppdiktet. Det filosofene «ville ha sagt», er vår tolkning av tankene deres. Bildene er laget med KI.</p>
-<p class="tilbake"><a class="apne" href="{{ under }}.html">Tilbake til Etiske dilemmaer</a></p>
+<p class="tilbake"><a class="apne" href="../fag/mot-filosofene.html">Tilbake til Møt filosofene</a></p>
 </article>

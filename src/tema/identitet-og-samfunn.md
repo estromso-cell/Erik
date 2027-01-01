@@ -5,6 +5,7 @@ ikon: gruppe
 date: 2026-12-31
 erTema: true
 rekke: 8
+trinn: 9
 kontroll:
   - del: 1
     kan:

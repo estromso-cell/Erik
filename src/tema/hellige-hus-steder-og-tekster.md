@@ -5,6 +5,7 @@ ikon: kirke
 date: 2026-12-31
 erTema: true
 rekke: 4
+trinn: 8
 kontroll:
   - del: 1
     kan:

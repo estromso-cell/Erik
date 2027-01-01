@@ -1,6 +1,6 @@
 import { existsSync } from "node:fs";
 
-// Filosofene under hovedemnet «Filosofi og etikk», i rekkefølgen de kommer i stegene.
+// Filosofene på siden «Møt filosofene», i rekkefølgen de kommer i stegene i «Filosofi og etikk».
 // fil: artikkelen i src/artikler. Portrettet ligger i src/bilder/filosofer og bildet til dilemmaet i src/bilder/dilemmaer, med samme navn.
 // dilemma: sak og spørsmål, to valg (a og b), syn (slik filosofen trolig ville tenkt), vri (én ting forandres, med a2 og b2 hvis valgene må hete noe annet da) og etter (spørsmål til slutt).
 // Alle personene i dilemmaene er oppdiktet.

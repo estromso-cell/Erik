@@ -10,7 +10,7 @@
 8. **Identitet og samfunn**: hovedemnet, artiklene og spillet «Uten merkelapp» er bygget. Presentasjonen gjenstår.
 9. **Liv og død**: hovedemnet, artiklene og spillet «Mens vi er her» er bygget. Presentasjonen gjenstår.
 
-Alle er egne hovedemner under KRLE og følger samme grunnprinsipp og designlest.
+Alle er egne hovedemner under KRLE og følger samme grunnprinsipp og designlest. På fagsiden er de samlet etter trinn: 3, 4 og 5 på 8. trinn, 6, 7 og 8 på 9. trinn, 1, 2 og 9 på 10. trinn.
 
 # Hovedemne 1: Kritisk tenkning
 
@@ -187,7 +187,7 @@ Bygger på Unibok 8, kapittel 3. Hovedemnet, artiklene og spillet «Hva ville du
 
 Kontrollpunktene står i `src/tema/filosofi-og-etikk.md`.
 
-**Filosofene:** Siden til hovedemnet samler 16 filosofer med portrett, i samme rekkefølge som stegene: Epikur (1) → Kierkegaard, Sartre, Beauvoir (2) → Sokrates, Arendt (3) → Platon, Aristoteles, Konfutse (4) → Kant (5) → Mill og Bentham (6) → Foot, Hume (7) → Rawls, Næss, Jonas (8). Hver har et dilemma som øvelse, og alle dilemmaene ligger samlet på «Øv på dilemmaer».
+**Filosofene:** Den egne samlingen «Møt filosofene» har 16 filosofer med portrett, i samme rekkefølge som stegene: Epikur (1) → Kierkegaard, Sartre, Beauvoir (2) → Sokrates, Arendt (3) → Platon, Aristoteles, Konfutse (4) → Kant (5) → Mill og Bentham (6) → Foot, Hume (7) → Rawls, Næss, Jonas (8). Hver har et dilemma som øvelse, og alle dilemmaene ligger samlet på «Øv på dilemmaer».
 
 # Hovedemne 6: Mangfold og bærekraft
 

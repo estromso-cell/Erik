@@ -1,0 +1,1 @@
+{ "layout": "samling.njk", "permalink": "fag/{{ page.fileSlug }}.html", "fag": "KRLE" }

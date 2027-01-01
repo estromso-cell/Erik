@@ -5,6 +5,7 @@ ikon: kors
 date: 2026-12-31
 erTema: true
 rekke: 3
+trinn: 8
 kontroll:
   - del: 1
     kan:

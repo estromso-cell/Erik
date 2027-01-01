@@ -5,6 +5,7 @@ ikon: stjerne
 date: 2026-12-31
 erTema: true
 rekke: 2
+trinn: 10
 kontroll:
   - del: 1
     kan:

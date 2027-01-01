@@ -9,7 +9,7 @@ layout: base.njk
 {% endif %}{{ content | safe }}</div>
 {% if filosof %}<section class="tekst" id="ovelse"><h2>Dilemma: {{ filosof.dilemma.tittel }}</h2>{{ ovelse(filosof, r) }}<p><a href="ov-pa-dilemmaer.html">Øv på alle dilemmaene</a></p><p class="dus">Personene er oppdiktet, og bildene er laget med KI.</p></section>{% endif %}
 {% for a in collections.artikler | iTema(tema) %}{% if a.data.del == del + 1 %}<h2 class="neste">Neste artikkel</h2><ul class="rader">{{ knapp(a, page.url | rot, side.fag, a.data.del) }}</ul>{% endif %}{% endfor %}
-{% if under %}{% for a in collections.artikler %}{% if a.fileSlug == under %}<p class="tilbake"><a class="apne" href="{{ under }}.html">Tilbake til {{ a.data.title }}</a></p>{% endif %}{% endfor %}{% if filosof %}<p class="tilbake"><a class="apne lys-knapp" href="tema/filosofi-og-etikk.html#filosofene">Alle filosofene</a></p>{% endif %}
+{% if under %}{% for a in collections.artikler %}{% if a.fileSlug == under %}<p class="tilbake"><a class="apne" href="{{ under }}.html">Tilbake til {{ a.data.title }}</a></p>{% endif %}{% endfor %}{% if filosof %}<p class="tilbake"><a class="apne lys-knapp" href="../fag/mot-filosofene.html#filosofene">Alle filosofene</a></p>{% endif %}
 {% set nesteFilosof = filosofer[filosof.nr] if filosof else false %}
 {% for a in collections.artikler | dybde(under) %}{% if a.data.nr == nr + 1 and a.fileSlug != nesteFilosof.fil %}<h2 class="neste">Neste dybdeartikkel</h2><ul class="rader">{{ knapp(a, r, side.fag) }}</ul>{% endif %}{% endfor %}
 {% if nesteFilosof %}{% for a in collections.artikler %}{% if a.fileSlug == nesteFilosof.fil %}<h2 class="neste">Neste filosof</h2><ul class="rader">{{ knapp(a, r, side.fag) }}</ul>{% endif %}{% endfor %}{% endif %}{% endif %}

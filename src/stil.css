@@ -275,8 +275,8 @@ box-shadow:inset 0 1.5px 1px #ffffffd9,inset 0 -2px 3px #0003,0 1px 2px #0003,0 
 .teller.alt{background:var(--fag);color:var(--paa)}
 @media(max-width:760px){.kontroll{grid-template-columns:1fr}}
 
-/* Filosofene: portretter på hovedemnet og øverst i artikkelen */
-#filosofene,#ovelse,#stegene{scroll-margin-top:90px}
+/* Filosofene: portretter på «Møt filosofene» og øverst i artikkelen */
+#filosofene,#ovelse{scroll-margin-top:90px}
 .portretter{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,20px);margin-top:18px}
 .portretter .kort{display:flex;flex-direction:column}
 .portretter img,.portrett,.ovelse img,.dilemma summary img{display:block;max-width:100%;height:auto}

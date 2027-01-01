@@ -5,6 +5,7 @@ ikon: tanke
 date: 2026-12-30
 erTema: true
 rekke: 1
+trinn: 10
 kontroll:
   - del: 1
     kan:

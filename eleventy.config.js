@@ -115,6 +115,9 @@ export default function (cfg) {
     return c.getFilteredByGlob("src/tema/*.md").filter((t) => tema.includes(t.data.title)).sort((a, b) => (a.data.rekke ?? 99) - (b.data.rekke ?? 99));
   });
   cfg.addCollection("emner", (c) => c.getFilteredByGlob("src/tema/*.md").sort((a, b) => (a.data.rekke ?? 99) - (b.data.rekke ?? 99)));
+  // Samlinger på fagsiden: trinnene og filosofene i KRLE
+  cfg.addCollection("samlinger", (c) => c.getFilteredByGlob("src/samling/*.md").sort((a, b) => a.data.rekke - b.data.rekke));
+  cfg.addFilter("utenTrinn", (liste) => liste.filter((t) => !t.data.trinn));
   cfg.addCollection("andreApper", (c) => {
     const emner = c.getFilteredByGlob("src/tema/*.md").map((t) => t.data.title);
     return c.getFilteredByGlob("src/apper/*.md").filter((a) => !emner.includes(a.data.tema)).sort((a, b) => (a.data.rekke ?? 99) - (b.data.rekke ?? 99) || a.data.title.localeCompare(b.data.title, "nb"));

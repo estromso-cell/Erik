@@ -3,9 +3,9 @@ layout: base.njk
 permalink: sok.html
 title: Søk
 ---
-{% from "biter.njk" import emne, knapp %}
+{% from "biter.njk" import emne, samling, knapp %}
 <h1><label for="sokefelt">Søk i apper og artikler</label></h1>
 <input id="sokefelt" type="search" autocomplete="off">
 <div class="fagvalg" role="group" aria-label="Velg fag"><button type="button" data-fag="" aria-pressed="true">Alle fag</button>{% for f in side.fag %}<button type="button" data-fag="{{ f.navn }}" aria-pressed="false">{{ f.navn }}</button>{% endfor %}</div>
-<ul class="rader" id="treff">{% for t in collections.emner %}{{ emne(t, collections.apper, "", side.fag) }}{% endfor %}{% for a in collections.andreApper %}{{ knapp(a, "", side.fag) }}{% endfor %}{% for a in collections.hylla %}{% if not a.data.erTema %}{{ knapp(a, "", side.fag) }}{% endif %}{% endfor %}{% for a in collections.artikler %}{% if a.data.tema or a.data.under %}{{ knapp(a, "", side.fag) }}{% endif %}{% endfor %}</ul>
+<ul class="rader" id="treff">{% for s in collections.samlinger %}{{ samling(s, "", side.fag, true) }}{% endfor %}{% for t in collections.emner %}{{ emne(t, collections.apper, "", side.fag) }}{% endfor %}{% for a in collections.andreApper %}{{ knapp(a, "", side.fag) }}{% endfor %}{% for a in collections.hylla %}{% if not a.data.erTema %}{{ knapp(a, "", side.fag) }}{% endif %}{% endfor %}{% for a in collections.artikler %}{% if a.data.tema or a.data.under %}{{ knapp(a, "", side.fag) }}{% endif %}{% endfor %}</ul>
 <p id="tomt" role="status" hidden>Ingen treff. Prøv et annet ord eller velg «Alle fag».</p>
