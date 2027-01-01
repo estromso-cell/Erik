@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Plass til alle. Nivå 4: Menneskeverd og menneskerettigheter</title>
+<meta name="description" content="Et spill om mangfold og bærekraft. Nivå 4: Menneskeverd og menneskerettigheter.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 4: Menneskeverd og menneskerettigheter</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Bygda din"></svg></footer>
+<template data-tegning="verd"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const PV = [["p", "Pris"], ["v", "Verdi"]];
+const RETT = [["b", "Brudd"], ["i", "Ikke brudd"]];
+const TRA = [["t", "Toleranse"], ["r", "Respekt"], ["a", "Anerkjennelse"]];
+const HVEM = [["j", "Jødedom og kristendom"], ["i", "Islam"], ["h", "Humanisme"]];
+
+lagSpill({ nokkel: "plass4", bilde: "bygd", mal: "Jeg kan forklare hva menneskeverd er, og hvordan religioner og livssyn begrunner det.", lop: [
+  { type: "velg", husk: "salg", h: "Til salgs", kort: { t: "En fotballspiller blir solgt for en milliard kroner." }, p: "Hva er du verdt?", valg: [["m", "Mindre enn det"], ["l", "Like mye"], ["u", "Det går ikke an å si"]],
+    etter: { m: "I kroner, kanskje. Men var det kroner jeg spurte om?", l: "Selv om ingen klubb har ringt? Hvordan begrunner du det?", u: "Hvorfor ikke? Hva er det tallet ikke får med seg?" } },
+  { type: "tekst", h: "Et vanskelig regnestykke", p: ["Hvis et menneske ikke kan måles i penger, hva er det da som gjør oss verdifulle?", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva menneskeverd er, og hvordan religioner og livssyn begrunner det."], knapp: "Pris eller verdi?" },
+  { type: "prove", h: "Pris eller verdi?", p: "Hva handler det om?", linjer: [
+    { t: "Hva klubben betaler for spilleren", rett: "p", valg: PV, hint: "Kan det måles i kroner?" },
+    { t: "Hva spilleren betyr for søsteren sin", rett: "v", valg: PV, hint: "Kan det måles i kroner?" },
+    { t: "Hva et nyfødt barn er verdt", rett: "v", valg: PV, hint: "Har barnet gjort noe for å fortjene det?" }], ros: "En <b>pris</b> kan gå opp og ned. Verdien til et menneske gjør ikke det." },
+  { type: "sp", bilde: "verd", h: "Hvem har den fineste krona?", t: "Se på de fem.", sp: "Hva er svaret?", rett: "i", valg: [["i", "Ingen, de er helt like"], ["f", "Den første"], ["s", "Den siste"]],
+    hint: "Sammenlign kronene nøye.", ros: "<b>Menneskeverd</b> betyr at alle har den samme verdien, bare fordi de er mennesker. Ingen må gjøre seg fortjent til den." },
+  { type: "prove", h: "Hvorfor er vi like mye verdt?", p: "Mange er enige om menneskeverdet, men begrunner det ulikt. Hvem sier hva?", linjer: [
+    { t: "«Mennesket er skapt i Guds bilde.»", rett: "j", valg: HVEM, hint: "Tanken står i skapelsesfortellingen i Bibelen." },
+    { t: "«Gud har skapt mennesket og gitt det et særskilt ansvar på jorda.»", rett: "i", valg: HVEM, hint: "Ansvar er nøkkelordet her." },
+    { t: "«Mennesket har fornuft, frihet og evne til medfølelse.»", rett: "h", valg: HVEM, hint: "Hvem begrunner det uten Gud?" }], ros: "<b>Ulike begrunnelser, samme verdi.</b> Mange hinduer tenker dessuten at det finnes noe hellig i alt levende." },
+  { type: "sp", h: "Året er 1948", t: "Andre verdenskrig er over. Verden har sett hva som kan skje når noen blir regnet som mindre verdt.", sp: "Hva gjorde FN?", rett: "e", valg: [["e", "Vedtok felles rettigheter for alle mennesker"], ["k", "Solgte alle våpnene"], ["l", "Slo sammen alle land"]],
+    hint: "Hva kunne hindre at det skjedde igjen?", ros: "FN vedtok <b>Verdenserklæringen om menneskerettigheter</b> 10. desember 1948. 48 land stemte for, ingen imot, og åtte lot være å stemme." },
+  { type: "flere", husk: "retter", antall: 2, h: "Hva ville du savnet mest?", p: "Tenk deg at to av disse ble borte i dag. Hvilke to ville du ha tilbake først?", valg: [["liv", "Retten til liv og sikkerhet"], ["ytring", "Ytringsfrihet"], ["tro", "Religionsfrihet"], ["skole", "Rett til utdanning"]],
+    etter: () => "Vanskelig å velge? Tenk over hva som skjer med de andre når én blir borte. Alle fire står i <b>erklæringen</b>." },
+  { type: "prove", h: "Når rettigheter brytes", p: "Er dette et brudd på menneskerettighetene?", linjer: [
+    { t: "En journalist blir fengslet for å ha kritisert presidenten.", rett: "b", valg: RETT, hint: "Hva med ytringsfriheten?" },
+    { t: "Du får ikke den telefonen du ønsker deg.", rett: "i", valg: RETT, hint: "Er det noe alle har rett til?" },
+    { t: "Noen barn får ikke gå på skolen.", rett: "b", valg: RETT, hint: "Hva med retten til utdanning?" }], ros: "Du kjente igjen bruddene fordi vi har noe felles å <b>måle med</b>." },
+  { type: "sp", fra: "En som er skeptisk", t: "Rettighetene blir jo brutt hele tiden. Da er de verdiløse!", sp: "Hva er et godt svar?", rett: "f", valg: [["f", "Fordi vi har en felles standard, kan vi si at det er galt"], ["e", "Ja, da kan vi droppe dem"], ["n", "Nei, de blir aldri brutt"]],
+    hint: "Hva ville skjedd med fartsgrensen hvis vi fjernet den fordi noen kjører for fort?", ros: "En regel blir ikke <b>feil</b> av at noen bryter den." },
+  { type: "prove", h: "Tre trinn", p: "<b>Toleranse:</b> å tåle at andre tenker annerledes. <b>Respekt:</b> å se at de er like mye verdt. <b>Anerkjennelse:</b> å vise at de hører til og har noe å bidra med.", linjer: [
+    { t: "«Jeg er uenig, men greit nok.»", rett: "t", valg: TRA, hint: "Hva er det minste du kan gjøre?" },
+    { t: "«Vi trenger deg. Hva tenker du?»", rett: "a", valg: TRA, hint: "Får personen bidra?" },
+    { t: "«Du er like mye verdt som meg.»", rett: "r", valg: TRA, hint: "Hva handler det om?" }], ros: "Hvilket av de tre ville du helst fått fra klassen din?" },
+  { type: "forklar", svar: [
+    { t: "Menneskeverd er at mennesker har rettigheter, og at man ikke skal være slem.", hint: "Hvem har denne verdien, og hvorfor?" },
+    { t: "Menneskeverd betyr at alle har samme verdi bare fordi de er mennesker.", hint: "Presist! Men hvordan begrunner religioner og livssyn det?" },
+    { t: "Menneskeverd betyr at alle har samme verdi bare fordi de er mennesker. I kristendom og jødedom er grunnen at mennesket er skapt i Guds bilde. Humanismen peker på fornuft, frihet og medfølelse. Etter andre verdenskrig ble det også grunnlag for menneskerettighetene.", rett: true, ros: "Du <b>forklarer</b> begrepet og har <b>to ulike begrunnelser</b>." }] },
+  { type: "snakk", h: "Uten å si «fin»", verktoy: [["Si til den andre", "én ting hen bidrar med, i klassen eller et annet sted."], ["Regelen", "Det kan ikke handle om utseende eller karakterer."]], p: "Hva er forskjellen på dette og bare å tåle hverandre?" },
+  { type: "slutt", laert: [
+    ["Menneskeverd", "Alle har samme verdi, bare fordi de er mennesker.", (s) => ({ m: "Først sa du at du var verdt mindre enn fotballspilleren. I kroner, kanskje.", l: "Du sa at du er like mye verdt som fotballspilleren.", u: "Du sa at det ikke går an å si." }[s.salg] ?? "Fotballspilleren til en milliard.")],
+    ["Pris og verdi", "En pris kan endre seg. Menneskeverdet gjør ikke det.", () => "Det nyfødte barnet."],
+    ["Ulike begrunnelser", "Skapt i Guds bilde, et særskilt ansvar fra Gud, eller fornuft, frihet og medfølelse.", () => "Tre utsagn om det samme."],
+    ["Verdenserklæringen", "Vedtatt av FN 10. desember 1948, etter andre verdenskrig.", () => "48 land stemte for, og ingen imot."],
+    ["Tre trinn", "Toleranse, respekt og anerkjennelse.", () => "«Vi trenger deg. Hva tenker du?»"]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si to ulike begrunnelser for menneskeverdet.", ja: "Test deg selv: Forklar forskjellen på toleranse og anerkjennelse med et eksempel fra skolen." },
+    kilder: [["Læreboka", "Unibok 9, kapittel 1, s. 20–21"], ["Menneskerettigheter", "Store norske leksikon", "https://snl.no/menneskerettigheter"], ["Verdenserklæringen om menneskerettigheter", "Store norske leksikon", "https://snl.no/Verdenserkl%C3%A6ringen_om_menneskerettigheter"], ["Likeverd", "Store norske leksikon", "https://snl.no/likeverd"], ["Avstemningen", "FNs digitale bibliotek (engelsk)", "https://digitallibrary.un.org/record/670964"], ["Fotballspilleren og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Mangfold og bærekraft
 del: 2
 tegning: bunader
+nivaa: programmer/plass-til-alle/nivaa-2/index.html
 mal: "Jeg kan gjøre rede for urfolk, nasjonale minoriteter og religiøst mangfold i Norge."
 ingress: "Hva er egentlig «norsk»?"
 ---
@@ -72,6 +73,8 @@ Det er lett å dele mat, men det kan være vanskeligere å diskutere verdier. Et
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer forskjellen på urfolk og nasjonale minoriteter, nevner hvilke grupper som finnes i Norge, og gir eksempler på hvordan religiøst mangfold ser ut i praksis.
+
+<a class="apne" href="../programmer/plass-til-alle/nivaa-2/index.html">Spill nivå 2: Mangfoldet i Norge</a>
 
 ## Kilder
 

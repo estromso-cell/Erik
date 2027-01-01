@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Mangfold og bærekraft
 del: 1
 tegning: mangebriller
+nivaa: programmer/plass-til-alle/nivaa-1/index.html
 mal: "Jeg kan forklare hva mangfold og perspektiv er, og hvorfor ulike blikk kan gi bedre løsninger."
 ingress: "Tre venner ser den samme skogen. De ser tre helt ulike ting."
 ---
@@ -55,6 +56,8 @@ En god øvelse for å forstå andre er å prøve å bytte briller. Dette handler
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar må forklare at perspektiv er måten vi ser verden på ut fra vår erfaring, at mangfold er stor variasjon, og at ulike blikk hjelper oss å se løsninger vi ellers ville oversett.
+
+<a class="apne" href="../programmer/plass-til-alle/nivaa-1/index.html">Spill nivå 1: Samme verden, ulike briller</a>
 
 ## Kilder
 

@@ -5,7 +5,7 @@
 3. **Kristendom og kulturarv**: hovedemnet, artiklene og spillet «Spor overalt» er bygget. Presentasjonen gjenstår.
 4. **Hellige hus, steder og tekster**: hovedemnet, artiklene og spillet «En god gjest» er bygget. Presentasjonen gjenstår.
 5. **Filosofi og etikk**: hovedemnet, artiklene og spillet «Hva ville du gjort?» er bygget. Presentasjonen gjenstår.
-6. **Mangfold og bærekraft**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+6. **Mangfold og bærekraft**: hovedemnet, artiklene og spillet «Plass til alle» er bygget. Presentasjonen gjenstår.
 7. **Høytider og tradisjoner**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
 8. **Identitet og samfunn**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
 9. **Liv og død**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
@@ -181,7 +181,7 @@ Kontrollpunktene står i `src/tema/filosofi-og-etikk.md`.
 
 # Hovedemne 6: Mangfold og bærekraft
 
-Bygger på Unibok 9, kapittel 1. Hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+Bygger på Unibok 9, kapittel 1. Hovedemnet, artiklene og spillet «Plass til alle» er bygget med de samme ni stegene. Presentasjonen gjenstår.
 
 **Den røde tråden:** Hvordan kan mennesker som er uenige, ta vare på det samme hjemmet?
 

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Plass til alle. Nivå 7: Religion og ansvar for jorda</title>
+<meta name="description" content="Et spill om mangfold og bærekraft. Nivå 7: Religion og ansvar for jorda.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 7: Religion og ansvar for jorda</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Bygda din"></svg></footer>
+<template data-tegning="skaperverk"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const EIER = [["f", "Forvalter"], ["e", "Eier"]];
+const HVEM = [["k", "Kristendom og jødedom"], ["i", "Islam"], ["h", "Hinduisme og buddhisme"]];
+const SANT = [["j", "Stemmer"], ["n", "Stemmer ikke"]];
+
+lagSpill({ nokkel: "plass7", bilde: "bygd", mal: "Jeg kan forklare hvordan ulike religioner begrunner at vi skal ta vare på naturen.", lop: [
+  { type: "velg", husk: "sykkel", h: "En lånt sykkel", kort: { fra: "En venn", t: "Du kan låne sykkelen min i sommer." }, p: "Hvordan behandler du den?", valg: [["s", "Som min egen"], ["b", "Bedre enn min egen"], ["l", "Det er jo bare et lån"]],
+    etter: { s: "Og hvordan ser din egen sykkel ut akkurat nå?", b: "Hvorfor passer vi ofte ekstra på det vi låner?", l: "Hva sier vennen din når sommeren er over?" } },
+  { type: "tekst", h: "Tenk om jorda er et lån", p: ["Mange religioner sier noe slikt. De fleste mennesker i verden hører til en religion, så da kan det få mye å si.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hvordan ulike religioner begrunner at vi skal ta vare på naturen."], knapp: "Hvem kan samle folk?" },
+  { type: "finn", h: "Rundt det samme treet", p: "Finn to hellige hus og en blomst som er et viktig tegn i Asia.", bilde: "skaperverk", ros: "<b>Lotusen</b> er et viktig symbol i hinduisme og buddhisme.", steder: [
+    ["Moskeen", 172, 270, 74, true, "Ja, en moské."],
+    ["Kirken", 752, 260, 72, true, "Ja, en kirke."],
+    ["Lotusblomsten", 330, 340, 40, true, "Ja, en lotus."],
+    ["Treet", 450, 160, 105, false, "Treet står i midten for alle. Se rundt det."],
+    ["Ugla", 562, 312, 42, false, "Ugla følger med."]] },
+  { type: "sp", h: "Makt til å samle", t: "En religiøs leder snakker om klima, og millioner lytter. Noen moskeer har satt solceller på taket.", sp: "Hva viser det?", rett: "t", valg: [["t", "Tro kan få mange til å handle"], ["b", "Bare troende bryr seg om naturen"], ["i", "Religion og natur har ikke noe med hverandre å gjøre"]],
+    hint: "Hva skjer når mange gjør det samme?", ros: "Noen steder arbeider religiøse ledere og <b>urfolk</b> sammen for å verne skoger." },
+  { type: "prove", h: "Eier eller forvalter?", p: "En <b>forvalter</b> passer på noe som tilhører en annen. Hvem snakker slik?", linjer: [
+    { t: "«Jeg gjør hva jeg vil med den.»", rett: "e", valg: EIER, hint: "Må denne personen svare for det til noen?" },
+    { t: "«Den skal være like fin når jeg gir den fra meg.»", rett: "f", valg: EIER, hint: "Tenk på sykkelen." },
+    { t: "«Jeg må svare for hvordan det går.»", rett: "f", valg: EIER, hint: "Hvem må svare for noe?" }], ros: "I kristendom og jødedom er tanken at jorda tilhører Gud. Mennesket har et <b>forvalteransvar</b>." },
+  { type: "bytt", h: "Ett ord, to måter å lese på", p: "I Første Mosebok står det at mennesket skal dyrke og passe hagen, men også råde over jorda. Hva betyr «råde»?", bilde: "skaperverk", par: [
+    ["Noen leser", "#c04400", "«Vi har fått jorda så vi kan bruke den slik vi vil.»"],
+    ["Andre leser", "#2f8a86", "«Den som rår over noe, har ansvar for å ta vare på det.»"]], ros: "Også innenfor <b>samme religion</b> kan folk være uenige. I 2015 skrev pave Frans et kjent brev om omsorg for det han kalte vårt <b>felles hjem</b>." },
+  { type: "sp", h: "Islam", t: "Mennesket er Guds <i>kalif</i> på jorda.", sp: "Hva betyr kalif her?", rett: "f", valg: [["f", "Forvalter eller stedfortreder"], ["e", "Eier"], ["g", "Gjest på ferie"]],
+    hint: "Skaperverket tilhører Gud. Hva er da mennesket?", ros: "Mennesket har fått <b>tillit</b> til å ta vare på skaperverket. For mange muslimer er det derfor en plikt å ikke sløse." },
+  { type: "sp", h: "Hinduisme og buddhisme", t: "Ahimsa", sp: "Ordet er viktig i begge religionene. Hva tror du det betyr?", rett: "i", valg: [["i", "Å ikke skade"], ["s", "Å samle rikdom"], ["r", "Å rydde i skogen"]],
+    hint: "Mange velger å være vegetarianere på grunn av det.", ros: "<b>Ahimsa</b> er ikke-vold mot alt levende. Mange buddhister sier at alt henger sammen, og mange hinduer ser noe guddommelig i alt som lever." },
+  { type: "prove", h: "Hvem begrunner det slik?", p: "Alle tre sier: Ta vare på naturen. Men hvorfor?", linjer: [
+    { t: "«Jorda er Guds, og vi skal dyrke og passe hagen.»", rett: "k", valg: HVEM, hint: "Hagen står i Første Mosebok." },
+    { t: "«Vi er Guds kalif på jorda og må ikke sløse.»", rett: "i", valg: HVEM, hint: "Hvor møtte du ordet kalif?" },
+    { t: "«Vi skal skade alt levende så lite som mulig.»", rett: "h", valg: HVEM, hint: "Hvilket ord betyr å ikke skade?" }], ros: "<b>Samme mål, ulike grunner.</b>" },
+  { type: "prove", h: "Uenighet innenfra", p: "Stemmer det?", linjer: [
+    { t: "Alle i samme religion mener det samme om klima.", rett: "n", valg: SANT, hint: "Tenk på ordet «alle»." },
+    { t: "Noen troende er mest opptatt av arbeidsplasser og vekst.", rett: "j", valg: SANT, hint: "Kan troende være uenige om hva som haster mest?" },
+    { t: "Du må være religiøs for å bry deg om naturen.", rett: "n", valg: SANT, hint: "Kjenner du noen som bryr seg uten å tro?" }], ros: "Både religiøse og ikke-religiøse kjemper for naturen. Livssynet kan gi en <b>ekstra grunn</b>." },
+  { type: "forklar", svar: [
+    { t: "Alle religioner sier at man skal ta vare på naturen, så alle troende er enige.", hint: "Er de det? Og hvordan begrunner de det?" },
+    { t: "I kristendommen er mennesket forvalter. Det betyr at jorda er Guds, og at vi skal passe på den.", hint: "God forklaring av én. Målet sier «ulike religioner»." },
+    { t: "I kristendom og jødedom har mennesket et forvalteransvar, fordi jorda tilhører Gud. I islam er mennesket Guds kalif og skal ikke sløse. I hinduisme og buddhisme er ahimsa viktig: å skade alt levende så lite som mulig. Troende i samme religion kan likevel være uenige.", rett: true, ros: "Du har med <b>flere begrunnelser</b> og vet at det finnes <b>uenighet innenfra</b>." }] },
+  { type: "snakk", h: "Lånekontrakten", verktoy: [["Jorda er lånt", "av dem som kommer etter oss."], ["Skriv kontrakten", "Bli enige om tre regler for lånet."]], p: "Hvilken regel er vanskeligst å holde?" },
+  { type: "slutt", laert: [
+    ["Forvalteransvar", "Å passe på noe som tilhører en annen. I kristendom og jødedom tilhører jorda Gud.", (s) => ({ s: "Du ville behandle den lånte sykkelen som din egen.", b: "Du ville behandle den lånte sykkelen bedre enn din egen.", l: "Du sa at sykkelen bare var et lån." }[s.sykkel] ?? "Den lånte sykkelen.")],
+    ["Kalif", "Guds forvalter eller stedfortreder på jorda, i islam.", () => "«Vi må ikke sløse.»"],
+    ["Ahimsa", "Å ikke skade noe levende, i hinduisme og buddhisme.", () => "Grunnen til at mange er vegetarianere."],
+    ["Makt til å samle", "Religiøse ledere kan få mange til å handle.", () => "Solceller på taket av moskeen."],
+    ["Uenighet innenfra", "Troende i samme religion kan mene ulike ting.", () => "To måter å lese ordet «råde» på."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar forvalteransvar med sykkelen som eksempel.", ja: "Test deg selv: Sammenlign kalif og ahimsa. Hva er likt, og hva er ulikt?" },
+    kilder: [["Læreboka", "Unibok 9, kapittel 1, s. 30–32"], ["Pave Frans", "Store norske leksikon", "https://snl.no/pave_Frans"], ["Ahimsa", "Store norske leksikon", "https://snl.no/ahimsa"], ["Islam", "Store norske leksikon", "https://snl.no/islam"], ["Sykkelen og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

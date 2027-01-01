@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Plass til alle. Nivå 2: Mangfoldet i Norge</title>
+<meta name="description" content="Et spill om mangfold og bærekraft. Nivå 2: Mangfoldet i Norge.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 2: Mangfoldet i Norge</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Bygda din"></svg></footer>
+<template data-tegning="bunader"></template>
+<template data-tegning="familie"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const GRUPPE = [["u", "Urfolk"], ["m", "Nasjonal minoritet"]];
+const SANT = [["j", "Stemmer"], ["n", "Stemmer ikke"]];
+
+lagSpill({ nokkel: "plass2", bilde: "bygd", mal: "Jeg kan gjøre rede for urfolk, nasjonale minoriteter og religiøst mangfold i Norge.", lop: [
+  { type: "velg", husk: "mat", h: "Hva er norsk mat?", p: "En turist vil smake noe ekte norsk. Hva serverer du?", valg: [["k", "Kjøttkaker med poteter"], ["t", "Fredagstaco"], ["v", "Vafler og kaffe"]],
+    etter: { k: "Poteten kom opprinnelig fra Sør-Amerika. Er det fortsatt norsk?", t: "Taco er ikke fra Norge, men spør noen hva de spiser på fredag. Er det blitt norsk?", v: "Kaffen kom opprinnelig fra Afrika. Er det fortsatt norsk?" } },
+  { type: "tekst", h: "Mye «norsk» har reist langt", p: ["Hvem har egentlig bodd her lenge, og hvem har kommet til?", "<b>Målet på dette nivået:</b> Du skal kunne gjøre rede for urfolk, nasjonale minoriteter og religiøst mangfold i Norge."], knapp: "Hva er kultur?" },
+  { type: "sp", t: "Hvordan vi hilser. Hva vi feirer. Hva vi synes er viktig.", sp: "Hva er dette til sammen?", rett: "k", valg: [["k", "Kultur"], ["l", "Lover"], ["n", "Natur"]],
+    hint: "Det handler om måter å leve på.", ros: "<b>Kultur</b> er måter å leve på: verdier, skikker og språk. Den <b>endrer seg</b> når mennesker møtes." },
+  { type: "finn", h: "Hvem av disse kan være norske?", p: "Trykk på alle du mener.", bilde: "bunader", ros: "<b>Alle fem.</b> Du kan ikke se på noen om de er norske.", steder: [
+    ["Den første personen", 120, 285, 48, true, "Ja, det kan hen være."],
+    ["Den andre personen", 220, 285, 48, true, "Ja, det kan hen være."],
+    ["Den tredje personen", 320, 285, 48, true, "Ja, det kan hen være."],
+    ["Den fjerde personen", 420, 285, 48, true, "Ja, det kan hen være."],
+    ["Den femte personen", 520, 285, 48, true, "Ja, det kan hen være."],
+    ["Ugla", 630, 312, 42, false, "Ugla bor her, men har aldri fått pass."]] },
+  { type: "sp", h: "Her før grensene", t: "Samene bodde i områdene sine lenge før Norge fikk de grensene vi har i dag.", sp: "Hva er samene da?", rett: "u", valg: [["u", "Et urfolk"], ["n", "En nasjonal minoritet"], ["i", "Innvandrere"]],
+    hint: "Hvem var først, folket eller grensene?", ros: "Et <b>urfolk</b> bodde i et område før staten ble til, og har beholdt sin egen kultur." },
+  { type: "sp", t: "Norge har fem grupper som har hørt til her i lang tid, men som ikke er urfolk.", sp: "Hva kalles de?", rett: "n", valg: [["n", "Nasjonale minoriteter"], ["t", "Trossamfunn"], ["f", "Fylker"]],
+    hint: "Minoritet betyr mindretall.", ros: "De fem er <b>jøder, kvener eller norskfinner, rom, romani eller tatere, og skogfinner</b>." },
+  { type: "prove", h: "Urfolk eller nasjonal minoritet?", p: "Tenk på forskjellen.", linjer: [
+    { t: "Kvener", rett: "m", valg: GRUPPE, hint: "Bare ett folk i Norge er urfolk." },
+    { t: "Samer", rett: "u", valg: GRUPPE, hint: "Hvem var her før grensene?" },
+    { t: "Skogfinner", rett: "m", valg: GRUPPE, hint: "Bare ett folk i Norge er urfolk." },
+    { t: "Jøder", rett: "m", valg: GRUPPE, hint: "Bare ett folk i Norge er urfolk." }], ros: "Norge har <b>ett urfolk</b> og <b>fem nasjonale minoriteter</b>." },
+  { type: "velg", husk: "sprak", h: "Et tankeeksperiment", kort: { t: "Fra i morgen er det forbudt å snakke språket ditt på skolen." }, p: "Hva ville du savnet mest?", valg: [["v", "Å tulle med venner"], ["f", "Å si det jeg føler"], ["n", "Navnet mitt, sagt riktig"]],
+    etter: { v: "Mye av humoren sitter i språket. For mange samer og kvener var dette ikke et eksperiment.", f: "Det vanskelige er lettest å si på sitt eget språk. For mange samer og kvener var dette ikke et eksperiment.", n: "Navnet er en del av hvem du er. For mange samer og kvener var dette ikke et eksperiment." } },
+  { type: "sp", t: "Staten presset lenge samer og kvener til å gi slipp på språket og kulturen sin.", sp: "Hva kalles denne politikken?", rett: "f", valg: [["f", "Fornorsking"], ["m", "Mangfold"], ["t", "Trosfrihet"]],
+    hint: "De skulle bli «norske».", ros: "<b>Fornorskingen</b> førte til at mange mistet språket sitt. Sårene merkes fortsatt." },
+  { type: "prove", h: "Tro og livssyn i Norge", p: "Stemmer det?", linjer: [
+    { t: "Den norske kirke er det største trossamfunnet.", rett: "j", valg: SANT, hint: "Omtrent 62 av 100 er medlemmer." },
+    { t: "Alle i Norge må være medlem av et trossamfunn.", rett: "n", valg: SANT, hint: "Norge har trosfrihet." },
+    { t: "Det bor hinduer, sikher, buddhister og muslimer i Norge.", rett: "j", valg: SANT, hint: "Det religiøse landskapet er mangfoldig." }], ros: "Her er også katolikker, pinsevenner, jøder og humanister, og mange som ikke er medlem noe sted. Det er <b>religiøst mangfold</b>." },
+  { type: "bytt", h: "Når verdier møtes", p: "Hvem skal ta seg av bestemor når hun blir gammel? Hør på begge.", bilde: "familie", par: [
+    ["Naboen til venstre", "#c04400", "«Hun skal bo hos oss. Hun tok seg av meg da jeg var liten.»"],
+    ["Naboen til høyre", "#2f5f8a", "«Hun skal få en god plass på sykehjemmet. Der er det folk som kan dette.»"]], ros: "Svarene er ulike, men begge vil det samme: <b>at bestemor skal ha det godt</b>." },
+  { type: "forklar", svar: [
+    { t: "I Norge bor det samer og mange fra andre land, og de har ulike religioner.", hint: "Hva er samene? Og hvem er de nasjonale minoritetene?" },
+    { t: "Samene er urfolk. Jøder, kvener, rom, romani og skogfinner er nasjonale minoriteter.", hint: "Riktig, men hva er forskjellen? Og hva med religionene?" },
+    { t: "Samene er urfolk, for de bodde her før grensene ble trukket. De fem nasjonale minoritetene, for eksempel kvener og jøder, har lang tilknytning til landet uten å være urfolk. Den norske kirke er størst, men her er også muslimer, hinduer, humanister og mange uten medlemskap.", rett: true, ros: "Du forklarer <b>forskjellen</b>, gir eksempler og har med <b>religiøst mangfold</b>." }] },
+  { type: "snakk", h: "Det norske rommet", verktoy: [["Finn fem ting", "i klasserommet, i sekken eller i matboksen."], ["Gjett", "hvor hver av dem kommer fra."]], p: "Hvor mange av dem var helt norske?" },
+  { type: "slutt", laert: [
+    ["Kultur", "Måter å leve på. Kulturen endrer seg når mennesker møtes.", (s) => ({ k: "Du serverte kjøttkaker med poteter.", t: "Du serverte fredagstaco.", v: "Du serverte vafler og kaffe." }[s.mat] ?? "Maten til turisten.")],
+    ["Urfolk", "Et folk som bodde i området før staten ble til. I Norge er det samene.", () => "Folket som var her før grensene."],
+    ["Nasjonale minoriteter", "Jøder, kvener eller norskfinner, rom, romani eller tatere, og skogfinner.", () => "Gruppene du sorterte."],
+    ["Fornorsking", "Politikken som presset samer og kvener til å gi slipp på språk og kultur.", (s) => ({ v: "Du ville savnet å tulle med venner på språket ditt.", f: "Du ville savnet å si det du føler på språket ditt.", n: "Du ville savnet navnet ditt, sagt riktig." }[s.sprak] ?? "Språket som ble forbudt.")],
+    ["Religiøst mangfold", "Mange religioner og livssyn side om side, og trosfrihet.", () => "Omtrent 62 av 100 er med i Den norske kirke."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si forskjellen på urfolk og nasjonal minoritet.", ja: "Test deg selv: Si alle de fem nasjonale minoritetene uten å se." },
+    kilder: [["Læreboka", "Unibok 9, kapittel 1, s. 12–16"], ["Kultur", "Store norske leksikon", "https://snl.no/kultur"], ["Samer", "Store norske leksikon", "https://snl.no/samer"], ["Kvener", "Store norske leksikon", "https://snl.no/kvener"], ["Religion i Norge", "Store norske leksikon", "https://snl.no/Religion_i_Norge"], ["Den norske kirke", "Store norske leksikon", "https://snl.no/Den_norske_kirke"], ["Turisten, naboene og tankeeksperimentet", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>
