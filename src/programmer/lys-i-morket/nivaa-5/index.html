@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Lys i mørket. Nivå 5: Høytider i hinduismen</title>
+<meta name="description" content="Et spill om høytider og tradisjoner. Nivå 5: Høytider i hinduismen.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 5: Høytider i hinduismen</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Lyktene dine"></svg></footer>
+<template data-tegning="divali"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const STED = [["h", "Hjemme"], ["t", "Ved tempelet"]];
+const FEST = [["h", "Holi"], ["d", "Divali"]];
+
+lagSpill({ nokkel: "lys5", bilde: "lykter", mal: "Jeg kan forklare hva divali og holi er, og hvorfor hinduer feirer så ulikt.", lop: [
+  { type: "velg", husk: "lampe", h: "Gata er helt mørk", kort: { t: "Du har én liten oljelampe." }, p: "Hvor setter du den?", valg: [["v", "I vinduet"], ["d", "Ved døra"], ["g", "Ute på gata"]],
+    etter: { v: "Da kan andre se at noen er hjemme. Hvem håper du ser det?", d: "Da føler gjester seg velkomne. Hvem venter du på?", g: "Da lyser den for alle som går forbi. Hva om alle gjorde det samme?" } },
+  { type: "tekst", bilde: "divali", h: "Så tenner naboene sine", p: ["Snart lyser hele byen. Det er divali.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva divali og holi er, og hvorfor hinduer feirer så ulikt."], knapp: "Hvorfor så ulikt?" },
+  { type: "sp", h: "Mange guder, mange måter", t: "To hinduiske familier feirer den samme festen helt ulikt.", sp: "Hvorfor er det slik?", rett: "i", valg: [["i", "Det finnes ingen felles leder eller én bok alle følger"], ["f", "Den ene familien gjør feil"], ["g", "De har glemt reglene"]],
+    hint: "Hvem kunne bestemt at alle skal gjøre det likt?", ros: "Noen ber til <b>Shiva</b>, andre til <b>Vishnu</b> eller <b>Lakshmi</b>. Familien og stedet betyr også mye." },
+  { type: "dekk", h: "Hjemme", p: "Mange har et lite alter hjemme. Stunden med bønn og gaver til gudene heter <b>puja</b>. Gjør klart.", ting: [
+    ["Røkelse", "rokelse", true, "Røkelse gir en god lukt i rommet."],
+    ["Blomster", "blomster", true, "Blomster er en vanlig gave."],
+    ["Oljelampe", "lampe", true, "En liten flamme lyser opp."],
+    ["Mobil", "mobil", false, "Den får vente utenfor. Her er det ro."]], ros: "Familien viser <b>respekt</b> for gudebildet med lukt, lys og gaver." },
+  { type: "prove", h: "Hjemme eller ved tempelet?", p: "Hvor skjer dette oftest?", linjer: [
+    { t: "Familien ber ved et lite alter", rett: "h", valg: STED, hint: "Hvor stort er alteret?" },
+    { t: "Gudebilder bæres i prosesjon gjennom gatene", rett: "t", valg: STED, hint: "Får det plass i stua?" },
+    { t: "Musikere spiller for en stor folkemengde", rett: "t", valg: STED, hint: "Hvor samles flest?" }], ros: "<b>Begge deler</b> er viktig for mange." },
+  { type: "velg", husk: "farge", h: "Plask!", kort: { t: "Noen har nettopp kastet rosa pulver på deg. Alle ler." }, p: "Hva gjør du?", valg: [["k", "Kaster tilbake"], ["l", "Ler"], ["s", "Løper og skifter"]],
+    etter: { k: "Nå er du med! I dag blir alle like fargerike.", l: "Det er lov å bare stå der og være rosa.", s: "Det hjelper ikke lenge. Det er holi i dag." } },
+  { type: "sp", h: "Holi", t: "Fargene minner mange om guden Krishna, som lekte med Radha og gjeterjentene.", sp: "Hva feirer man i holi?", rett: "v", valg: [["v", "Våren, fargene og kjærligheten"], ["n", "Det nye skoleåret"], ["s", "At det første snøfallet kommer"]],
+    hint: "Når får naturen farger?", ros: "Kvelden før tennes store <b>bål</b>, som minner om at det onde tapte." },
+  { type: "rekke", h: "Rama og Sita", p: "Fortellingen står i eposet <b>Ramayana</b>. Sett den i rekkefølge.", hint: "Noen blir borte, og noen kommer hjem.", ledd: ["Demonkongen Ravana røver Sita", "Apeguden Hanuman hjelper Rama", "Rama vinner kampen", "Folket tenner lys når de kommer hjem"], ros: "Lysene viser at <b>lyset seiret over mørket</b>, og det gode over det onde." },
+  { type: "bytt", h: "Divali", p: "Tre familier i samme gate tenner lamper. Spør hvorfor.", bilde: "divali", par: [
+    ["Familie 1", "#c04400", "«Vi tenker på Rama og Sita, som kom hjem.»"],
+    ["Familie 2", "#2f8a86", "«Vi har vasket hele huset. Nå ønsker vi Lakshmi velkommen, gudinnen for lykke og velstand.»"],
+    ["Familie 3", "#2f5f8a", "«For oss er det mest familie, søtsaker og fyrverkeri.»"]], ros: "<b>Samme lys, ulike grunner.</b> Også sikher og jainaer feirer divali, med sine egne fortellinger." },
+  { type: "prove", h: "Divali eller holi?", p: "Hvilken fest er det?", linjer: [
+    { t: "En vårfest med fargepulver", rett: "h", valg: FEST, hint: "Hva ble kastet på deg?" },
+    { t: "En fest om høsten med små lamper", rett: "d", valg: FEST, hint: "Hvilken fest begynte i en mørk gate?" },
+    { t: "Noen vasker huset for Lakshmi", rett: "d", valg: FEST, hint: "Lakshmi skal finne veien inn." }], ros: "Divali kommer i <b>oktober eller november</b> og varer i flere dager." },
+  { type: "sp", h: "Ganges", t: "Ved byen Varanasi går det trapper ned til elven. Mange hinduer reiser langt for å bade der.", sp: "Hvorfor?", rett: "r", valg: [["r", "Elven er hellig, og badet renser dem"], ["v", "Vannet er varmt"], ["s", "Det er en svømmekonkurranse"]],
+    hint: "De er pilegrimer, ikke turister.", ros: "Mange hinduer tror på <b>samsara</b>, ringen av fødsel, død og gjenfødelse. Målet er å bli fri. Det kalles <b>moksha</b>." },
+  { type: "forklar", svar: [
+    { t: "Divali og holi er det samme, bare på ulike steder i India.", hint: "Den ene har lamper. Hva har den andre?" },
+    { t: "Divali er en lysfest om høsten, og holi er en vårfest med farger.", hint: "Riktig. Men målet spør også hvorfor hinduer feirer så ulikt." },
+    { t: "Divali er en lysfest om høsten. Mange feirer at Rama og Sita kom hjem, andre ønsker Lakshmi velkommen. Holi er en vårfest med farger. Hinduer feirer ulikt fordi det ikke finnes én leder eller én bok som alle følger, og fordi familier har ulike guder og tradisjoner.", rett: true, ros: "Du forklarer <b>begge festene</b> og <b>hvorfor</b> det gjøres ulikt." }] },
+  { type: "snakk", h: "Samme dag, ulike hjem", verktoy: [["Velg en dag", "som begge feirer, for eksempel 17. mai eller en bursdag."], ["Sammenlign", "Finn tre ting dere gjør ulikt hjemme."]], p: "Er det fortsatt den samme dagen? Hva er det som gjør den til det?" },
+  { type: "slutt", laert: [
+    ["Mange måter", "Hinduismen har ingen felles leder eller én bok som alle følger.", () => "To familier og samme fest."],
+    ["Puja", "En stund med bønn og gaver til gudene, hjemme eller i tempelet.", () => "Røkelse, blomster og oljelampe."],
+    ["Holi", "Vårfest med farger.", (s) => ({ k: "Du kastet fargepulver tilbake.", l: "Du lo da du ble rosa.", s: "Du prøvde å løpe og skifte." }[s.farge] ?? "Det rosa pulveret.")],
+    ["Divali", "Lysfest om høsten. Lyset seirer over mørket.", (s) => ({ v: "Du satte lampen i vinduet.", d: "Du satte lampen ved døra.", g: "Du satte lampen ute på gata." }[s.lampe] ?? "Den lille oljelampen.")],
+    ["Ganges", "Hellig elv der pilegrimer bader for å bli renset.", () => "Trappene i Varanasi."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Fortell historien om Rama og Sita med fire setninger.", ja: "Test deg selv: Gi to ulike grunner til at noen tenner lys i divali." },
+    kilder: [["Læreboka", "Unibok 9, kapittel 2, s. 68–76"], ["Divali", "Store norske leksikon", "https://snl.no/divali"], ["Holi", "Store norske leksikon", "https://snl.no/Holi"], ["Ramayana", "Store norske leksikon", "https://snl.no/Ramayana"], ["Ganges", "Store norske leksikon", "https://snl.no/Ganges"], ["Varanasi", "Store norske leksikon", "https://snl.no/Varanasi"], ["Gata og familiene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

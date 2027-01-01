@@ -12,7 +12,7 @@ ingress: "Kirken er nesten tom på søndag, men full på julaften. Hvorfor?"
 
 <div class="tegning">{% include "tegning-kirke-by.svg" %}</div>
 
-Kirken er ofte nesten tom på en vanlig søndag, men helt full på julaften. Kanskje har du selv opplevd at familien samles i kirken for å høre juleevangeliet, selv om dere sjelden går dit resten av året. Hvorfor føles det naturlig å besøke kirken akkurat da, mens andre deler av livet vårt virker helt løsrevet fra religion?
+Kirken er ofte nesten tom på en vanlig søndag, men helt full på julaften. Kanskje har du selv opplevd at familien samles i kirken for å høre [juleevangeliet](https://bibel.no/nettbibelen/les/nb-2024/LUK/LUK.2), selv om dere sjelden går dit resten av året. Hvorfor føles det naturlig å besøke kirken akkurat da, mens andre deler av livet vårt virker helt løsrevet fra religion?
 
 Dette er en del av det vi kaller sekularisering. Det handler om at religionen ikke lenger styrer samfunnet vårt på samme måte som før. Hva betyr egentlig dette for deg og din hverdag?
 

@@ -21,13 +21,13 @@ Er dette en regel som virkelig kan fungere i alle situasjoner?
 
 ## Én regel
 
-Den gylne regel finnes i mange ulike religioner og livssyn. Du finner den i kristendommen, jødedommen, islam, hinduismen, buddhismen og innenfor humanismen. Ordene varierer, men tanken ligner. Når mennesker fra ulike kulturer møtes, kan denne regelen fungere som et felles utgangspunkt for hvordan vi skal være mot hverandre.
+Den gylne regel finnes i mange ulike religioner og livssyn. Du finner den i kristendommen, jødedommen, islam, hinduismen, [buddhismen](https://suttacentral.net/dhp129-145/no/lie) og innenfor humanismen. Ordene varierer, men tanken ligner. Når mennesker fra ulike kulturer møtes, kan denne regelen fungere som et felles utgangspunkt for hvordan vi skal være mot hverandre.
 
 ## Fire versjoner
 
 Regelen kan uttrykkes på flere måter. Noen bruker en positiv form, mens andre bruker en negativ form:
 
-- Kristendommen, i Jesu bergpreken: Alt du vil at andre skal gjøre mot deg, skal også du gjøre mot dem.
+- Kristendommen, i Jesu bergpreken ([Matteus 7](https://bibel.no/nettbibelen/les/nb-2024/MAT/MAT.7)): Alt du vil at andre skal gjøre mot deg, skal også du gjøre mot dem.
 - Jødedommen, slik rabbineren Hillel sa det: Det du ikke vil at andre skal gjøre mot deg, skal du heller ikke gjøre mot andre.
 - Konfutse i Kina: Gjør aldri noe mot andre som du ikke ønsker for deg selv.
 - Zarathustras religion i det gamle Persia: Du skal ikke gjøre mot andre det du ikke vil at andre skal gjøre mot deg selv.

@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Høytider og tradisjoner
 del: 8
 tegning: humanist
+nivaa: programmer/lys-i-morket/nivaa-8/index.html
 mal: "Jeg kan forklare hvordan livssynshumanister markerer høytider og overganger, og begrunner dem."
 ingress: "Kan man ha høytid uten en gud?"
 ---
@@ -70,6 +71,8 @@ Dagen brukes ofte til å lære om globale utfordringer og hvordan vi kan bidra t
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer at livssynshumanisme bygger på menneskelige verdier og fornuft, beskriver de humanistiske seremoniene, og viser hvordan høytider kan feires med fokus på fellesskap i stedet for tro.
+
+<a class="apne" href="../programmer/lys-i-morket/nivaa-8/index.html">Spill nivå 8: Humanistiske tradisjoner</a>
 
 ## Kilder
 

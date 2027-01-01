@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Høytider og tradisjoner
 del: 3
 tegning: id
+nivaa: programmer/lys-i-morket/nivaa-3/index.html
 mal: "Jeg kan forklare hva ramadan, id al-fitr og id al-adha er, og hvilke verdier de handler om."
 ingress: "Hvordan kan sult være en gave?"
 ---
@@ -30,7 +31,7 @@ Islam har fem grunnleggende plikter som kalles for de **fem søylene**. Disse ha
 
 ## Ramadan
 
-Fasten foregår i måneden som heter **ramadan**. Ifølge troen begynte Koranen å bli åpenbart på denne tiden.
+Fasten foregår i måneden som heter **ramadan**. Ifølge troen begynte Koranen å bli åpenbart på denne tiden ([sure 2](https://surahquran.com/surah-2-no.html), vers 185).
 
 I løpet av denne måneden skal man avstå fra mat og drikke fra daggry til solnedgang. Måltidet om kvelden kalles **iftar**, og mange spiser det sammen med familie og venner. For mange handler fasten om selvkontroll, takknemlighet og å huske dem som har lite. Barn, gravide, syke, reisende og eldre er fritatt fra å faste.
 
@@ -79,6 +80,8 @@ Derfor kan feiringen av høytider se ulik ut fra en familie til en annen.
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer at ramadan er en måned med faste på dagtid, at id al-fitr markerer slutten på fasten med gaver og mat, at id al-adha er offerfesten knyttet til pilegrimsreisen, og at månekalenderen gjør at datoene flytter seg hvert år.
+
+<a class="apne" href="../programmer/lys-i-morket/nivaa-3/index.html">Spill nivå 3: Høytider i islam</a>
 
 ## Kilder
 

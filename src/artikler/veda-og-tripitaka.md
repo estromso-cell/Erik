@@ -56,7 +56,7 @@ Krishna forklarer Arjuna hva **dharma** er, altså plikten man har ut fra sin pl
 Buddhismen har heller ikke én enkelt bok som alle er enige om. Den mest kjente samlingen kalles Tripitaka, som betyr tre kurver. Navnet kommer av at tekstene opprinnelig ble oppbevart i kurver. De tre delene inneholder:
 
 - Regler for hvordan munker og nonner skal leve.
-- Buddhas taler og dialoger.
+- Buddhas taler og dialoger. [Den første talen](https://suttacentral.net/sn56.11/no/lie) kan du lese på norsk.
 - Forklaringer og systematisering av Buddhas lære.
 
 <p class="viktig">Hinduismen og buddhismen har mange hellige tekster som er blitt bevart muntlig i lange perioder, men ingen av dem har én enkelt bok som alle troende følger.</p>
@@ -82,3 +82,4 @@ Et godt svar inneholder forklaringer på hva Veda, Bhagavadgita og Tripitaka er,
 - [Upanishader](https://snl.no/upanishader), Store norske leksikon
 - [Bhagavadgita](https://snl.no/Bhagavadgita), Store norske leksikon
 - [Tripitaka](https://snl.no/Tripitaka), Store norske leksikon
+- [Buddhas første tale](https://suttacentral.net/sn56.11/no/lie) og [vers fra Dhammapada](https://suttacentral.net/dhp1-20/no/lie), oversatt av Kåre A. Lie, SuttaCentral

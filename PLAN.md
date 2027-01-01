@@ -6,7 +6,7 @@
 4. **Hellige hus, steder og tekster**: hovedemnet, artiklene og spillet «En god gjest» er bygget. Presentasjonen gjenstår.
 5. **Filosofi og etikk**: hovedemnet, artiklene og spillet «Hva ville du gjort?» er bygget. Presentasjonen gjenstår.
 6. **Mangfold og bærekraft**: hovedemnet, artiklene og spillet «Plass til alle» er bygget. Presentasjonen gjenstår.
-7. **Høytider og tradisjoner**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+7. **Høytider og tradisjoner**: hovedemnet, artiklene og spillet «Lys i mørket» er bygget. Presentasjonen gjenstår.
 8. **Identitet og samfunn**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
 9. **Liv og død**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
 
@@ -50,6 +50,10 @@ I Kritisk tenkning bygger lista på Eriks tolv punkter «Til vurdering» fra Goo
 
 Én per tema i `src/artikler/`, med fag KRLE. Hver artikkel virker alene, starter med noe å lure på og slutter med læringsmålet.
 
+## Dybdeartikler
+
+Under steg 7, Seks tenkere: Opplysningstiden → Voltaire → Kant → Feuerbach → Marx → Freud → Dawkins. Skrevet 1. januar 2027.
+
 ## Presentasjonen
 
 En side på nettsiden til å vise på tavla, delt i de samme temaene, så læreren kan åpne bare den delen som trengs. Én tanke per bilde, med spørsmål til klassen.
@@ -75,6 +79,14 @@ Rød tråd: Hva gjør mennesker når de gamle svarene ikke lenger holder?
 | Hele emnet | 9 | Vis hva du kan | s. 42–73 | de fire innsiktene → de fire verktøyene → undersøke et eksempel → ta stilling |
 
 **Øverland-diktet:** Skal være med i presentasjonen Erik viser i klassen (bestemt 31. desember 2026). Teksten skal ikke ligge på den åpne nettsiden.
+
+## Dybdeartikler
+
+Skrevet 1. januar 2027.
+
+- Steg 1, Hva er nyreligiøsitet?: Teosofi → Antroposofi → New Age → Så løsnet det fra religionen. Lenker også til Darwin.
+- Steg 3, Guder, vesener og sjelen: Engler → Ånder → Naturånder.
+- Steg 8, Darwin, evolusjon og ordet «teori»: Darwin.
 
 ## De fire innsiktene
 
@@ -205,7 +217,7 @@ Kontrollpunktene står i `src/tema/mangfold-og-baerekraft.md`.
 
 # Hovedemne 7: Høytider og tradisjoner
 
-Bygger på Unibok 9, kapittel 2. Hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+Bygger på Unibok 9, kapittel 2. Hovedemnet, artiklene og spillet «Lys i mørket» er bygget med de samme ni stegene. Presentasjonen gjenstår.
 
 **Den røde tråden:** Hva er det mennesker egentlig feirer, og hvorfor gjør de det sammen, år etter år?
 

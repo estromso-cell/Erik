@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Høytider og tradisjoner
 del: 5
 tegning: divali
+nivaa: programmer/lys-i-morket/nivaa-5/index.html
 mal: "Jeg kan forklare hva divali og holi er, og hvorfor hinduer feirer så ulikt."
 ingress: "Tusenvis av små lamper viser veien hjem."
 ---
@@ -69,6 +70,8 @@ Varanasi har trappene kalt **ghat** ned mot elvebredden der folk samler seg om m
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar må forklare hva divali og holi handler om, hvordan hinduer feirer hjemme og i tempelet, og hvorfor elven Ganges er så hellig.
+
+<a class="apne" href="../programmer/lys-i-morket/nivaa-5/index.html">Spill nivå 5: Høytider i hinduismen</a>
 
 ## Kilder
 

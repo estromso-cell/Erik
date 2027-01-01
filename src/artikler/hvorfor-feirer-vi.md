@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Høytider og tradisjoner
 del: 1
 tegning: fest
+nivaa: programmer/lys-i-morket/nivaa-1/index.html
 mal: "Jeg kan forklare hva høytid, tradisjon og ritual er, og hvorfor mennesker feirer."
 ingress: "Hva mister vi hvis alle dager er like?"
 ---
@@ -76,6 +77,8 @@ Når vi møter nye tradisjoner og høytider, enten de er religiøse eller ikke, 
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar må forklare at høytid er annerledes tid, at tradisjon er kultur som gis videre og endres, og at ritualer og overgangsritualer er faste handlinger som markerer viktige hendelser og faser i livet.
+
+<a class="apne" href="../programmer/lys-i-morket/nivaa-1/index.html">Spill nivå 1: Hvorfor feirer vi?</a>
 
 ## Kilder
 

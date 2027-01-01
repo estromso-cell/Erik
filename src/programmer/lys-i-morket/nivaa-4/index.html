@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Lys i mørket. Nivå 4: Høytider i jødedommen</title>
+<meta name="description" content="Et spill om høytider og tradisjoner. Nivå 4: Høytider i jødedommen.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 4: Høytider i jødedommen</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Lyktene dine"></svg></footer>
+<template data-tegning="hanukka"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const MINNE = [["h", "Hastverk"], ["s", "Slaveri"], ["t", "Tårer"]];
+const SANT = [["j", "Stemmer"], ["n", "Stemmer ikke"]];
+const HVA = [["p", "Pesach"], ["h", "Hanukka"], ["s", "Sabbat"]];
+
+lagSpill({ nokkel: "lys4", bilde: "lykter", mal: "Jeg kan forklare hva pesach, hanukka og sabbat er, og hvordan jøder minnes historien sin.", lop: [
+  { type: "velg", husk: "smak", h: "Hvordan smaker frihet?", p: "Velg det du tenker på først.", valg: [["s", "Søtt"], ["t", "Salt"], ["b", "Som brød"]],
+    etter: { s: "Kanskje. Men hva om du vil huske hvordan det var før du ble fri?", t: "Salt som tårer? Du er på sporet av noe.", b: "Vanlig brød? Eller brød laget i all hast?" } },
+  { type: "tekst", h: "Historie på en tallerken", p: ["Ved noen bord kan man smake på historien.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva pesach, hanukka og sabbat er, og hvordan jøder minnes historien sin."], knapp: "Sett deg ved bordet" },
+  { type: "sp", h: "Pesach", fra: "Den yngste ved bordet", t: "Hvorfor er denne kvelden annerledes enn alle andre kvelder?", sp: "Hva er svaret?", rett: "f", valg: [["f", "Vi minnes at israelittene ble fri fra slaveriet i Egypt"], ["b", "Det er noen som har bursdag"], ["h", "Det er siste kveld før ferien"]],
+    hint: "Fortellingen handler om Moses og en flukt.", ros: "Barna spør, og de voksne forteller. Slik blir historien <b>gitt videre</b>." },
+  { type: "dekk", h: "Sedermåltidet", p: "Dekk bordet til pesach. Alt skal minne om flukten.", ting: [
+    ["Matza", "matza", true, "Flatt brød uten gjær. De hadde ikke tid til å la deigen heve."],
+    ["Bitre urter", "urter", true, "De smaker bittert, slik slaveriet var."],
+    ["Saltvann", "saltvann", true, "Det er salt som tårer."],
+    ["Luftig loff", "loff", false, "Dette brødet har fått god tid til å heve. Hadde de det?"]], ros: "Hver ting på bordet <b>forteller en del av historien</b>." },
+  { type: "prove", h: "Hva minner maten om?", p: "Husker du det?", linjer: [
+    { t: "Matza", rett: "h", valg: MINNE, hint: "Hvorfor er brødet flatt?" },
+    { t: "Saltvann", rett: "t", valg: MINNE, hint: "Hva annet smaker salt?" },
+    { t: "Bitre urter", rett: "s", valg: MINNE, hint: "Hva var bittert i Egypt?" }], ros: "Det er lettere å huske noe du har <b>smakt</b>." },
+  { type: "rekke", h: "Frihet på bordet", p: "Sett fortellingen i riktig rekkefølge.", hint: "Den begynner i Egypt og slutter rundt et bord i dag.", ledd: ["Israelittene er slaver i Egypt", "Moses leder dem, og de må skynde seg av sted", "De er fri", "Familier forteller om det hvert år"], ros: "Det siste steget skjer <b>fortsatt</b>." },
+  { type: "finn", h: "Hanukka", p: "Hanukkastaken har åtte lys og ett <b>tjenerlys</b> som tenner de andre. Finn tjenerlyset.", bilde: "hanukka", ros: "Festen minnes at tempelet i Jerusalem ble <b>innviet på nytt</b> for over 2000 år siden.", steder: [
+    ["Lyset i midten", 450, 125, 26, true, "Ja, det som står høyest."], ["Lysene til venstre", 375, 145, 52, false, "Fire av de åtte lysene. Tjenerlyset skiller seg ut."], ["Lysene til høyre", 525, 145, 52, false, "Fire av de åtte lysene. Tjenerlyset skiller seg ut."], ["Snurrebassen", 740, 305, 46, false, "Den leker barna med i hanukka. Se i vinduet."]] },
+  { type: "sp", t: "Ifølge fortellingen var det bare olje nok til én dag. Likevel brant lyset mye lenger.", sp: "Hvor mange dager varer hanukka?", rett: "8", valg: [["3", "Tre"], ["8", "Åtte"], ["12", "Tolv"]],
+    hint: "Tell lysene i staken, men ikke tjenerlyset.", ros: "Ett nytt lys tennes <b>hver kveld</b>, til alle åtte brenner. Mange spiser mat som er stekt i <b>olje</b>." },
+  { type: "prove", h: "Sabbat", p: "Stemmer det?", linjer: [
+    { t: "Sabbaten kommer hver uke.", rett: "j", valg: SANT, hint: "Det er en hviledag." },
+    { t: "Den begynner lørdag morgen.", rett: "n", valg: SANT, hint: "Den begynner med at noen tenner lys om kvelden." },
+    { t: "Alle jøder følger de samme strenge reglene.", rett: "n", valg: SANT, hint: "Kjenner du en gruppe der alle gjør alt likt?" }], ros: "Sabbaten varer fra <b>fredag kveld til lørdag kveld</b>. Noen skrur av telefonen, andre samles bare til god mat." },
+  { type: "skala", husk: "hvile", h: "Et døgn uten skjerm", kort: { t: "Ingen telefon, ingen lekser, ingen jobb. Bare hvile og folk du er glad i." }, p: "Hvordan høres det ut?", fra: "Et mareritt", til: "En drøm", trinn: ["Hva er det du er redd for å gå glipp av?", "Hva ville vært verst den første timen?", "Midt på. Hva ville avgjort det?", "Hva ville du gjort først?", "Hva hindrer deg i å gjøre det i helgen?"] },
+  { type: "prove", h: "Å huske sammen", p: "Hvilken høytid hører til?", linjer: [
+    { t: "Å smake på historien rundt et bord", rett: "p", valg: HVA, hint: "Hvor fantes det saltvann?" },
+    { t: "Ett lys til for hver kveld", rett: "h", valg: HVA, hint: "Den varer i åtte dager." },
+    { t: "Å la arbeidet ligge hver uke", rett: "s", valg: HVA, hint: "Det er en hviledag." }], ros: "<b>Smake, se og hvile.</b> Den helligste dagen i året er en annen: <b>jom kippur</b>, forsoningsdagen." },
+  { type: "forklar", svar: [
+    { t: "Pesach, hanukka og sabbat er tre jødiske bursdager.", hint: "Hva minnes de egentlig?" },
+    { t: "Pesach minnes flukten fra Egypt, og hanukka er en lysfest i åtte dager.", hint: "Bra! Men hva er sabbat, og hvordan husker de historien?" },
+    { t: "Pesach minnes at israelittene ble fri fra Egypt. Hanukka varer i åtte dager og minnes tempelet som ble innviet på nytt. Sabbat er hviledagen hver uke. Jøder minnes historien med mat, lys og fortellinger, som matza og saltvann ved sedermåltidet.", rett: true, ros: "Du forklarer <b>alle tre</b> og viser <b>hvordan</b> de husker." }] },
+  { type: "snakk", h: "Et måltid som husker", verktoy: [["Velg en hendelse", "som er viktig for klassen, familien eller Norge."], ["Lag tre retter", "Hver av dem skal fortelle en del av historien."]], p: "Hvorfor husker vi bedre når vi får smake?" },
+  { type: "slutt", laert: [
+    ["Pesach", "Fest til minne om at israelittene ble fri fra slaveriet i Egypt.", (s) => ({ s: "Du trodde at frihet smaker søtt.", t: "Du tenkte at frihet smaker salt.", b: "Du tenkte at frihet smaker som brød." }[s.smak] ?? "Spørsmålet fra den yngste.")],
+    ["Sedermåltidet", "Matza, bitre urter og saltvann forteller historien.", () => "Bordet du dekket."],
+    ["Hanukka", "Lysfest i åtte dager, til minne om tempelet.", () => "Tjenerlyset som står høyest."],
+    ["Sabbat", "Ukentlig hviledag fra fredag kveld til lørdag kveld.", () => "Et døgn uten skjerm."],
+    ["Å huske sammen", "Høytidene gjør historien til noe man kan smake, se og kjenne.", () => "Familier som forteller hvert år."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar hva de tre tingene på sederbordet betyr.", ja: "Test deg selv: Forklar hvorfor det er åtte lys og ett til." },
+    kilder: [["Læreboka", "Unibok 9, kapittel 2, s. 60–66"], ["Pesach", "Store norske leksikon", "https://snl.no/pesach"], ["Seder", "Store norske leksikon", "https://snl.no/seder"], ["Hanukka", "Store norske leksikon", "https://snl.no/hanukka"], ["Sabbat", "Store norske leksikon", "https://snl.no/sabbat"], ["Jom kippur", "Store norske leksikon", "https://snl.no/jom_kippur"]] },
+] });
+</script>
+</body>
+</html>

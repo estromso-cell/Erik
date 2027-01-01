@@ -12,7 +12,7 @@ tegning: texas-holdem
 # Hver linje: ikon, overskrift, tekst
 slik:
   - [brok, Regn på kortene, "Ni korte steg fra enkle brøker til forventet verdi."]
-  - [kortstokk, Gjett sjansen, "Hvor sannsynlig er det at du slår Ugla? Du får svaret med én gang."]
+  - [kortstokk, Spill mot Ugla, "Sett opp regnestykkene selv. Uten hint får du flest stjerner."]
   - [tanke, Ta et valg, "Bli med eller kast kortene. Et klokt valg teller mer enn flaks."]
 timen:
   - [gruppe, To og to, "Bli enige om et tall før dere trykker på svaret."]

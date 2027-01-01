@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Lys i mørket. Nivå 1: Hvorfor feirer vi?</title>
+<meta name="description" content="Et spill om høytider og tradisjoner. Nivå 1: Hvorfor feirer vi?">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 1: Hvorfor feirer vi?</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Lyktene dine"></svg></footer>
+<template data-tegning="fest"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const SANT = [["j", "Stemmer"], ["n", "Stemmer ikke"]];
+const RIT = [["r", "Ritual"], ["v", "Vane"]];
+const FEM = [["m", "Hva minnes de?"], ["g", "Hva gjør de?"], ["s", "Hvilke symboler?"]];
+
+lagSpill({ nokkel: "lys1", bilde: "lykter", mal: "Jeg kan forklare hva høytid, tradisjon og ritual er, og hvorfor mennesker feirer.", lop: [
+  { type: "dekk", h: "Gjestene kommer om ti minutter", p: "Det er bursdag. Sett tre ting på bordet.", ting: [
+    ["Kake", "kake", true, "Kake! Nå lukter det fest."],
+    ["Lys", "lys", true, "Lys. Noen skal få et ønske."],
+    ["Gave", "gave", true, "En gave. Noen har tenkt på deg."],
+    ["Lekser", "bok", false, "Lekser? I dag? Den må nok vente."]], ros: "Ingen trengte å forklare deg hva som hørte til. <b>Hvordan visste du det?</b>" },
+  { type: "tekst", h: "Så tar vi alt bort igjen", p: ["Ingen bursdag. Ingen jul, id eller 17. mai. Hver dag er helt lik den forrige.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva høytid, tradisjon og ritual er, og hvorfor mennesker feirer."], knapp: "Et år uten fest" },
+  { type: "velg", husk: "savn", h: "Et år uten fest", p: "Hva ville du savnet mest?", valg: [["m", "Maten"], ["f", "Folkene"], ["g", "Å ha noe å glede seg til"]],
+    etter: { m: "Kunne du spist den samme maten alene en tirsdag? Hva hadde manglet?", f: "Hvorfor trenger vi en egen dag for å samles?", g: "Da er festen viktig lenge før den begynner. Hva gjør ventingen med deg?" } },
+  { type: "finn", h: "Hvordan ser vi at dette er fest?", p: "Finn de tre lysene på bordet.", bilde: "fest", ros: "Høytid betyr tid som er <b>annerledes enn hverdagen</b>. Små tegn forteller oss at den har begynt.", steder: [
+    ["Lyset til venstre", 300, 205, 34, true, "Ja, ett lys."], ["Lyset i midten", 440, 195, 38, true, "Ja, det høyeste lyset."], ["Lyset til høyre", 580, 205, 34, true, "Ja, ett lys til."],
+    ["Ugla", 815, 310, 50, false, "Ugla er gjest. Se på bordet."]] },
+  { type: "skala", husk: "taco", h: "Taco på julaften", kort: { t: "Bestemor serverte ribbe. Mamma serverer taco, og det har hun gjort i ti år." }, p: "Er tacoen en tradisjon?", fra: "Nei", til: "Ja", trinn: ["Hvor mange år må det gå før du sier ja?", "Hva mangler for at det skal være en tradisjon?", "Midt på. Hva er det som avgjør?", "Hva ville du sagt til bestemor?", "Da kan en tradisjon være ganske ny. Hvem bestemmer når den begynner?"] },
+  { type: "prove", h: "Tradisjon", p: "En tradisjon blir gitt videre fra generasjon til generasjon. Stemmer det?", linjer: [
+    { t: "En tradisjon kan forandre seg.", rett: "j", valg: SANT, hint: "Tenk på ribba og tacoen." },
+    { t: "Alle tradisjoner er religiøse.", rett: "n", valg: SANT, hint: "Hva med kaken på bursdagen?" },
+    { t: "En tradisjon er noe flere deler.", rett: "j", valg: SANT, hint: "Kan du gi den videre helt alene?" }], ros: "En tradisjon <b>lever</b> fordi noen gjør den på nytt." },
+  { type: "prove", h: "Ritual eller vane?", p: "Et ritual gjentas etter et fast mønster og har en <b>spesiell mening</b>.", linjer: [
+    { t: "Å blåse ut lysene mens alle synger", rett: "r", valg: RIT, hint: "Ville det vært det samme uten sangen?" },
+    { t: "Å pusse tennene", rett: "v", valg: RIT, hint: "Gjør du det for meningen eller for tennene?" },
+    { t: "Å gi hverandre ringer i et bryllup", rett: "r", valg: RIT, hint: "Hva sier ringen uten ord?" }], ros: "Gjentar du noe, kan det være en vane. Betyr det noe mer enn selve handlingen, er det et <b>ritual</b>." },
+  { type: "rekke", h: "Livets overganger", p: "Sett ritualene i den rekkefølgen de ofte kommer i livet.", hint: "Begynn med den minste i familien.", ledd: ["Navnefest eller dåp", "Konfirmasjon", "Bryllup", "Begravelse"], ros: "Dette er <b>overgangsritualer</b>. De markerer at et menneske går fra én del av livet til en annen. Ikke alle har alle." },
+  { type: "sp", h: "Hvorfor gjør vi det sammen?", t: "Du kunne jo bare fått konfirmasjonen i posten.", sp: "Hva ville manglet?", rett: "f", valg: [["f", "Fellesskapet som ser at du er blitt eldre"], ["p", "Porto"], ["i", "Ingenting"]],
+    hint: "Hvem er til stede på en slik dag?", ros: "Mennesker feirer for å <b>huske</b>, <b>høre sammen</b>, <b>takke</b> og <b>markere at tiden går</b>." },
+  { type: "prove", h: "Spørsmål til enhver høytid", p: "Tenk på 17. mai. Hvilket spørsmål får dette svaret?", linjer: [
+    { t: "Grunnloven fra 1814", rett: "m", valg: FEM, hint: "Dette skjedde for lenge siden." },
+    { t: "De går i tog og synger", rett: "g", valg: FEM, hint: "Se etter det folk holder på med." },
+    { t: "Flagg og sløyfer", rett: "s", valg: FEM, hint: "Ting som står for noe mer." }], ros: "To spørsmål til: <b>Hva spiser de?</b> Og <b>hva betyr det for dem?</b> De fem virker på alle høytider." },
+  { type: "forklar", svar: [
+    { t: "Høytid er når man har fri. Tradisjon er noe gammelt.", hint: "Er det fest hver gang du har fri? Og hva med tacoen?" },
+    { t: "Høytid er en dag som er annerledes enn hverdagen, og en tradisjon er noe som blir gitt videre.", hint: "Godt! Men hva er et ritual, og hvorfor feirer vi?" },
+    { t: "Høytid er tid som er annerledes enn hverdagen. En tradisjon blir gitt videre og kan forandre seg. Et ritual er en fast handling med en spesiell mening. Vi feirer for å huske, høre sammen, takke og markere at tiden går.", rett: true, ros: "Du har med <b>alle tre ordene</b> og forklarer <b>hvorfor</b>." }] },
+  { type: "snakk", h: "Finn opp en høytid", verktoy: [["Lag en ny dag", "for klassen. Hva skal dere huske eller takke for?"], ["Gi den et ritual", "Noe dere kan gjøre på samme måte hvert år."]], p: "Ville den vart i hundre år? Hvorfor, eller hvorfor ikke?" },
+  { type: "slutt", laert: [
+    ["Høytid", "Tid som er annerledes enn hverdagen.", () => "Lysene på bordet."],
+    ["Tradisjon", "Noe som blir gitt videre, og som kan forandre seg.", (s) => (s.taco > 2 ? "Du mente at tacoen på julaften er en tradisjon." : s.taco < 2 ? "Du var i tvil om tacoen på julaften er en tradisjon." : "Tacoen på julaften.")],
+    ["Ritual", "En fast handling med en spesiell mening.", () => "Å blåse ut lysene mens alle synger."],
+    ["Overgangsritual", "Et ritual som markerer at livet går inn i en ny fase.", () => "Fra navnefest til begravelse."],
+    ["Hvorfor vi feirer", "For å huske, høre sammen, takke og markere at tiden går.", (s) => ({ m: "Du ville savnet maten mest.", f: "Du ville savnet folkene mest.", g: "Du ville savnet å ha noe å glede deg til." }[s.savn] ?? "Året uten fest.")]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar forskjellen på et ritual og en vane med egne eksempler.", ja: "Test deg selv: Velg en dag du feirer, og svar på de fem spørsmålene." },
+    kilder: [["Læreboka", "Unibok 9, kapittel 2, s. 38–40"], ["Ritual", "Store norske leksikon", "https://snl.no/ritual"], ["Overgangsriter", "Store norske leksikon", "https://snl.no/overgangsriter"], ["Tradisjon", "Store norske leksikon", "https://snl.no/tradisjon"], ["Bursdagen og familien med taco", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

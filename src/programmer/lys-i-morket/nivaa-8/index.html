@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Lys i mørket. Nivå 8: Humanistiske tradisjoner</title>
+<meta name="description" content="Et spill om høytider og tradisjoner. Nivå 8: Humanistiske tradisjoner.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 8: Humanistiske tradisjoner</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Lyktene dine"></svg></footer>
+<template data-tegning="humanist"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const KONF = [["k", "Kirken"], ["h", "Humanistisk"], ["b", "Begge"]];
+const SANT = [["j", "Stemmer"], ["n", "Stemmer ikke"]];
+const SER = [["n", "Navnefest"], ["v", "Vigsel"], ["g", "Gravferd"]];
+
+lagSpill({ nokkel: "lys8", bilde: "lykter", mal: "Jeg kan forklare hvordan livssynshumanister markerer høytider og overganger, og begrunner dem.", lop: [
+  { type: "velg", husk: "sal", h: "Salen blir helt stille", kort: { t: "Festklær, blomster og musikk. Ingen ber, og ingen nevner Gud. Likevel får du gåsehud." }, p: "Hva er det som gjør det høytidelig?", valg: [["m", "Musikken"], ["o", "Ordene"], ["f", "Folkene"]],
+    etter: { m: "Hadde den samme sangen virket like sterkt i bilen?", o: "Hva kan ord gjøre på en slik dag som de ikke gjør ellers?", f: "Hva betyr det at alle kom på grunn av ett menneske?" } },
+  { type: "tekst", bilde: "humanist", h: "Høytid uten en gud", p: ["<b>Målet på dette nivået:</b> Du skal kunne forklare hvordan livssynshumanister markerer høytider og overganger, og begrunner dem."], knapp: "Hva er det som feires?" },
+  { type: "prove", h: "En konfirmasjon uten kirke", p: "Hvor hører dette til?", linjer: [
+    { t: "Familien samles, og noen holder tale.", rett: "b", valg: KONF, hint: "Kan dette skje begge steder?" },
+    { t: "Presten ber for hver konfirmant.", rett: "k", valg: KONF, hint: "Hvem ber man til?" },
+    { t: "Kurs om etikk og kritisk tenkning, uten en gud.", rett: "h", valg: KONF, hint: "Hvilken konfirmasjon er ikke religiøs?" }], ros: "Formen er ganske lik. Det er <b>begrunnelsen</b> som er ulik. Den første borgerlige konfirmasjonen i Norge var i Oslo i <b>1951</b>." },
+  { type: "sp", h: "Livssynshumanisme", fra: "En humanist", t: "Jeg tror ikke på en gud. Likevel er det viktig for meg å gjøre det rette.", sp: "Hva bygger humanisten på?", rett: "f", valg: [["f", "Fornuft og medmenneskelighet"], ["b", "En hellig bok"], ["i", "Ingenting"]],
+    hint: "Hva har mennesker selv å bruke?", ros: "<b>Livssynshumanisme</b> er et livssyn uten religion, der mennesket står i sentrum." },
+  { type: "prove", h: "Hva mener de?", p: "Stemmer det om livssynshumanister?", linjer: [
+    { t: "Alle mennesker har samme verdi, uansett tro.", rett: "j", valg: SANT, hint: "Hva er menneskeverd?" },
+    { t: "De har ingen seremonier.", rett: "n", valg: SANT, hint: "Hva skjedde i salen?" },
+    { t: "Human-Etisk Forbund organiserer mange av dem i Norge.", rett: "j", valg: SANT, hint: "Forbundet ble stiftet i 1956." }], ros: "Man kan ha <b>ritualer</b> uten å være religiøs." },
+  { type: "prove", h: "Seremoniene", p: "Hvilken seremoni er dette?", linjer: [
+    { t: "«Velkommen til verden, lille venn.»", rett: "n", valg: SER, hint: "Hvem blir ønsket velkommen?" },
+    { t: "«Vi vil leve sammen.»", rett: "v", valg: SER, hint: "Hvor mange er det som lover noe?" },
+    { t: "«Vi minnes alt hun var for oss.»", rett: "g", valg: SER, hint: "Hvem er ikke der lenger?" }], ros: "Sammen med <b>konfirmasjonen</b> følger de mennesket gjennom livet." },
+  { type: "dekk", h: "Planlegg en navnefest", p: "Det er en humanistisk seremoni. Hva trenger dere?", ting: [
+    ["Et dikt", "bok", true, "Noen leser et dikt om å være ny i verden."],
+    ["Musikk", "note", true, "En sang som familien er glad i."],
+    ["Blomster", "blomster", true, "De gjør rommet til noe annet enn hverdag."],
+    ["Et kors", "kors", false, "Det er et kristent symbol og hører til i en dåp."]], ros: "Et barn kan bli ønsket velkommen på <b>mange måter</b>. Dåp er en av dem, navnefest en annen." },
+  { type: "skala", husk: "jul", h: "Jul uten Jesus?", kort: { t: "Mange humanister feirer jul med lys, familie og raushet." }, p: "Er det da fortsatt jul?", fra: "Nei", til: "Ja", trinn: ["Hva bør det hete i stedet?", "Hva er det som mangler?", "Midt på. Hvem bestemmer hva en høytid handler om?", "Hva er det viktigste som er igjen?", "Hva tror du en som feirer Jesu fødsel, ville svart?"] },
+  { type: "sp", t: "Lenge før kristendommen kom til Norge, feiret folk <i>jol</i>.", sp: "Når på året?", rett: "v", valg: [["s", "Midt på sommeren"], ["v", "Midt på vinteren"], ["h", "Under innhøstingen"]],
+    hint: "Når trenger vi lyset mest?", ros: "Historikere er <b>uenige</b> om hvor mye den kristne julen har hentet fra eldre vinterfester." },
+  { type: "sp", h: "FN-dagen", t: "24. oktober er en viktig dag for mange humanister.", sp: "Hvorfor passer den til livssynet deres?", rett: "m", valg: [["m", "FN arbeider for fred og menneskerettigheter"], ["f", "Det er fri fra skolen"], ["g", "FN ble startet av Human-Etisk Forbund"]],
+    hint: "Hva står i sentrum for en humanist?", ros: "<b>Menneskeverdet</b> ligger bak både FN-dagen og seremoniene." },
+  { type: "forklar", svar: [
+    { t: "Humanister feirer ikke noe, for de tror ikke på Gud.", hint: "Hva så du i salen?" },
+    { t: "Livssynshumanister har navnefest, konfirmasjon, vigsel og gravferd uten religion.", hint: "Ja! Men hvordan begrunner de det?" },
+    { t: "Livssynshumanister markerer livets overganger med navnefest, konfirmasjon, vigsel og gravferd. Seremoniene har musikk, dikt og taler, omtrent som religiøse seremonier. Men de begrunnes med menneskeverd, fornuft og fellesskap i stedet for tro på en gud.", rett: true, ros: "Du forklarer <b>hva</b> de gjør, og <b>begrunnelsen</b> bak." }] },
+  { type: "snakk", h: "Lag en seremoni", verktoy: [["Dere skal markere", "at tiende klasse er ferdig på skolen."], ["Alle skal kunne være med", "uansett hva de tror på."]], p: "Hva må være med for at det skal føles høytidelig?" },
+  { type: "slutt", laert: [
+    ["Livssynshumanisme", "Et livssyn uten religion, der mennesket, fornuft og medmenneskelighet står i sentrum.", () => "«Likevel er det viktig å gjøre det rette.»"],
+    ["Seremoniene", "Navnefest, konfirmasjon, vigsel og gravferd.", (s) => ({ m: "Du mente at musikken gjorde det høytidelig.", o: "Du mente at ordene gjorde det høytidelig.", f: "Du mente at folkene gjorde det høytidelig." }[s.sal] ?? "Salen som ble helt stille.")],
+    ["Likt og ulikt", "Formen ligner på religiøse seremonier. Begrunnelsen er en annen.", () => "To konfirmasjoner."],
+    ["Jul", "Mange humanister feirer lys, familie og raushet.", () => "«Er det da fortsatt jul?»"],
+    ["FN-dagen", "24. oktober, for fred og menneskerettigheter.", () => "Dagen som passer til livssynet."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Nevn de fire seremoniene og hva hver av dem markerer.", ja: "Test deg selv: Sammenlign dåp og navnefest. Hva er likt, og hva er ulikt?" },
+    kilder: [["Læreboka", "Unibok 9, kapittel 2, s. 88–90"], ["Livssynshumanisme", "Store norske leksikon", "https://snl.no/livssynshumanisme"], ["Human-Etisk Forbund", "Store norske leksikon", "https://snl.no/Human-Etisk_Forbund"], ["Navnefest", "Store norske leksikon", "https://snl.no/navnefest"], ["Konfirmasjon", "Store norske leksikon", "https://snl.no/konfirmasjon"], ["FN-dagen", "Store norske leksikon", "https://snl.no/FN-dagen"], ["Salen og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>
