@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Identitet og samfunn
 del: 9
 tegning: kasse-identitet-og-samfunn
+nivaa: programmer/uten-merkelapp/nivaa-9/index.html
 mal: "Jeg kan bruke det jeg har lært om identitet og samfunn til å analysere en sak, se den fra flere sider og begrunne hva jeg selv mener."
 ingress: "Hvem er hun egentlig? Kommentarfeltet er sikkert. Du er ikke det."
 ---
@@ -80,6 +81,8 @@ Hva har det sterke svaret som det greie mangler?
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar viser at du kan bruke det du har lært om identitet og samfunn til å analysere en sak, se den fra flere sider og begrunne hva du selv mener. Gå gjerne gjennom [«Kan du dette, har du god kontroll»](tema/identitet-og-samfunn.html#kontroll) til slutt.
+
+<a class="apne" href="../programmer/uten-merkelapp/nivaa-9/index.html">Spill nivå 9: Vis hva du kan</a>
 
 ## Kilder
 

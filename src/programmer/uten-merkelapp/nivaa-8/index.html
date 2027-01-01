@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Uten merkelapp. Nivå 8: Toleranse, respekt og frihet</title>
+<meta name="description" content="Et spill om identitet og samfunn. Nivå 8: Toleranse, respekt og frihet.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 8: Toleranse, respekt og frihet</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Lappeteppet ditt"></svg></footer>
+<template data-tegning="bro"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const FEIL = [["s", "Stereotypi"], ["g", "Generalisering"], ["f", "Fordom"]];
+const TOR = [["t", "Toleranse"], ["r", "Respekt"], ["i", "Ingen av dem"]];
+const FRI = [["j", "Ja, det er med"], ["n", "Nei"]];
+const GRENSE = [["i", "Innenfor"], ["o", "Over grensen"]];
+
+lagSpill({ nokkel: "lapp8", bilde: "teppe", mal: "Jeg kan forklare toleranse, respekt og frihet, og drøfte hvor grensene går.", lop: [
+  { type: "skala", husk: "venn", h: "Bestevennen din tar helt feil", kort: { t: "Dere er uenige om noe som er veldig viktig for deg." }, p: "Hvor mye tåler vennskapet?", fra: "Lite", til: "Alt", trinn: ["Hva er det som gjør det så vanskelig?", "Hva måtte vennen din si for at dere kunne gå videre?", "Midt på. Hva kommer det an på?", "Hvor går likevel grensen?", "Virkelig alt? Hva om det rammet noen du er glad i?"] },
+  { type: "tekst", bilde: "bro", h: "Uenige og fortsatt venner?", p: ["<b>Målet på dette nivået:</b> Du skal kunne forklare toleranse, respekt og frihet, og drøfte hvor grensene går."], knapp: "Begynn med merkelappene" },
+  { type: "lapper", h: "Fordommer", p: "Snu lappene og møt personen bak.", lapper: [
+    ["Gamere er late", "«Jeg trener fire ganger i uka. Og ja, jeg gamer.»"],
+    ["Gamle folk kan ikke data", "«Jeg programmerte før moren din ble født.»"],
+    ["Religiøse er strenge", "«Jeg er imam, og jeg elsker dårlige vitser.»"]], ros: "Lappen gjorde at du <b>så gruppen</b>, ikke personen." },
+  { type: "prove", h: "Tre feller", p: "<b>Stereotypi:</b> et forenklet bilde av en gruppe. <b>Generalisering:</b> å gå fra noen få til alle. <b>Fordom:</b> å mene noe om noen uten å vite.", linjer: [
+    { t: "«Jeg møtte to sure derfra. Alle der er sure.»", rett: "g", valg: FEIL, hint: "Hvor mange møtte personen?" },
+    { t: "I tegneserien har alle franskmenn alpelue og baguette.", rett: "s", valg: FEIL, hint: "Det er et fast, enkelt bilde." },
+    { t: "«Jeg har ikke snakket med henne, men jeg liker henne ikke.»", rett: "f", valg: FEIL, hint: "Hva vet personen om henne?" }], ros: "De tre henger ofte <b>sammen</b>. Det hjelper å spørre: «Hvordan vet jeg det?»" },
+  { type: "sp", h: "Toleranse", t: "Du og en venn er enige om alt.", sp: "Trenger dere toleranse?", rett: "n", valg: [["n", "Nei, det trenger vi først når vi er uenige"], ["j", "Ja, hele tiden"], ["a", "Bare på skolen"]],
+    hint: "Ordet betyr å tåle. Hva er det å tåle her?", ros: "<b>Toleranse</b> er å la andre ha en mening eller tro som du er uenig i." },
+  { type: "velg", husk: "hand", h: "Hånden i lufta", kort: { t: "Du strekker fram hånden. Den andre smiler, legger hånden på hjertet og sier: «Jeg håndhilser ikke, av religiøse grunner. Men hyggelig å møte deg!»" }, p: "Hva gjør du?", valg: [["h", "Legger også hånden på hjertet"], ["s", "Sier at det er greit"], ["r", "Synes det er vanskelig"]],
+    etter: { h: "Da fant dere en hilsen som passer for begge. Hva gjorde den andre for å vise respekt for deg?", s: "Det er toleranse. Hva ville vært et steg videre?", r: "Det er lov å synes det. Kan du si det på en måte som viser respekt?" } },
+  { type: "prove", h: "Toleranse eller respekt?", p: "<b>Respekt</b> er å møte den andre som like mye verdt, også når du er uenig.", linjer: [
+    { t: "«Jeg er uenig, men jeg lar deg være i fred.»", rett: "t", valg: TOR, hint: "Her blir meningen tålt." },
+    { t: "«Jeg er uenig. Fortell meg hvorfor dette er viktig for deg.»", rett: "r", valg: TOR, hint: "Her er personen interessert i den andre." },
+    { t: "«Du er dum som tror det.»", rett: "i", valg: TOR, hint: "Handler dette om meningen eller om personen?" }], ros: "Du kan kritisere en <b>mening</b> skarpt og fortsatt ha respekt for <b>mennesket</b>." },
+  { type: "prove", h: "Frihet", p: "Hva er med i religionsfriheten?", linjer: [
+    { t: "Å bytte tro", rett: "j", valg: FRI, hint: "Kan friheten slutte den dagen du har valgt?" },
+    { t: "Å la være å tro", rett: "j", valg: FRI, hint: "Må man ha en tro?" },
+    { t: "Å tvinge andre til å tro det samme", rett: "n", valg: FRI, hint: "Hva med friheten til den andre?" }], ros: "Det står i artikkel 18 i FNs <b>verdenserklæring om menneskerettigheter</b>." },
+  { type: "sp", h: "Toleransens paradoks", fra: "Filosofen Karl Popper", t: "Hvis vi tolererer absolutt alt, kan toleransen forsvinne.", sp: "Hvorfor det?", rett: "i", valg: [["i", "De intolerante kan ødelegge den for alle"], ["s", "Folk blir slitne av å være snille"], ["l", "Ingen kan være tolerante for lenge"]],
+    hint: "Hva skjer med en lek hvis noen får lov til å ødelegge den?", ros: "Derfor må også et tolerant samfunn ha <b>grenser</b>." },
+  { type: "prove", h: "Hvor går grensen?", p: "Grensen går der friheten skader andre.", linjer: [
+    { t: "«Jeg er sterkt uenig i det religionen din sier.»", rett: "i", valg: GRENSE, hint: "Er det lov å være uenig?" },
+    { t: "«Kommer du hit igjen, får du svi.»", rett: "o", valg: GRENSE, hint: "Hva slags setning er dette?" },
+    { t: "Å lage en gruppe for å henge ut en medelev på grunn av troen", rett: "o", valg: GRENSE, hint: "Hvem blir skadet?" }], ros: "<b>Trusler og hets</b> er ikke meninger vi må tåle. Ser du det, så si fra til en trygg voksen." },
+  { type: "sp", t: "En tegning gjør narr av noe som er hellig for mange. Den truer ingen.", sp: "Hva er det mest presise å si?", rett: "l", valg: [["l", "Den kan være lovlig, og den kan likevel såre"], ["f", "Alt som sårer, er forbudt"], ["i", "Hvis den er lovlig, må alle like den"]],
+    hint: "Er «lov» og «klokt» det samme?", ros: "Her er folk <b>uenige</b>. Du må skille mellom hva som er lov, og hva du synes er rett." },
+  { type: "forklar", svar: [
+    { t: "Toleranse, respekt og frihet betyr at alle får gjøre det de vil.", hint: "Også hvis det skader andre?" },
+    { t: "Toleranse er å tåle at noen er uenig, respekt er å møte dem som like mye verdt, og frihet er å kunne velge selv.", hint: "Gode forklaringer. Men hvor går grensene?" },
+    { t: "Toleranse er å tåle at noen er uenig, respekt er å møte dem som like mye verdt, og frihet er å kunne velge selv. Jeg må tåle sterk uenighet, men grensen går ved trusler og hets, fordi de skader andres frihet. Det er vanskeligere når noe er lov, men sårer.", rett: true, ros: "Du <b>forklarer</b> ordene og <b>drøfter</b> grensene." }] },
+  { type: "snakk", h: "Uenige med vilje", verktoy: [["Velg en sak", "dere er uenige om, for eksempel lekser eller kjøtt."], ["Første regel", "Du må gjenta hva den andre mener, før du svarer."]], p: "Endret det måten dere snakket på?" },
+  { type: "slutt", laert: [
+    ["Fordommer", "Å mene noe om noen uten å vite. Stereotypier og generalisering gjør det verre.", () => "Imamen som elsker dårlige vitser."],
+    ["Toleranse", "Å la andre ha en mening du er uenig i.", (s) => ["Du mente at vennskapet tåler lite uenighet.", "Du mente at vennskapet tåler noe uenighet.", "Du satte deg midt på da vennskapet ble prøvd.", "Du mente at vennskapet tåler mye uenighet.", "Du mente at vennskapet tåler alt."][s.venn] ?? "Bestevennen som tok feil."],
+    ["Respekt", "Å møte den andre som like mye verdt.", (s) => ({ h: "Du la også hånden på hjertet.", s: "Du sa at det var greit å ikke håndhilse.", r: "Du syntes det var vanskelig da den andre ikke håndhilste." }[s.hand] ?? "Hånden i lufta.")],
+    ["Frihet", "Retten til å velge selv og til å slippe tvang. Du kan tro, la være å tro og bytte tro.", () => "Artikkel 18."],
+    ["Grenser", "Grensen går der friheten skader andre, som ved trusler og hets.", () => "Karl Popper og paradokset hans."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar forskjellen på toleranse og respekt med et eksempel.", ja: "Test deg selv: Forklar toleransens paradoks til en som er yngre enn deg." },
+    kilder: [["Læreboka", "Unibok 9, kapittel 3, s. 122–124"], ["Stereotypi", "Store norske leksikon", "https://snl.no/stereotypi"], ["Fordom", "Store norske leksikon", "https://snl.no/fordom"], ["Religionsfrihet", "Store norske leksikon", "https://snl.no/religionsfrihet"], ["Karl Popper", "Store norske leksikon", "https://snl.no/Karl_Popper"], ["Personene og situasjonene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Uten merkelapp. Nivå 5: Religion før og nå</title>
+<meta name="description" content="Et spill om identitet og samfunn. Nivå 5: Religion før og nå.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 5: Religion før og nå</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Lappeteppet ditt"></svg></footer>
+<template data-tegning="skolebenk"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const PLIKT = [["j", "Stemmer"], ["n", "Stemmer ikke"]];
+const AAR = [["42", "1842"], ["45", "1845"], ["51", "1851"]];
+
+lagSpill({ nokkel: "lapp5", bilde: "teppe", mal: "Jeg kan gjøre rede for hvordan religionens plass i Norge har endret seg fra 1700-tallet til i dag.", lop: [
+  { type: "velg", husk: "fag", h: "Bare to fag", kort: { t: "Du får beholde to fag på timeplanen. Resten forsvinner." }, p: "Hva velger du?", valg: [["g", "Gym og mat og helse"], ["m", "Norsk og matte"], ["k", "Musikk og kunst og håndverk"]],
+    etter: { g: "Da blir du sterk og mett. Hva får du ikke vite?", m: "Nyttige fag. Hva mister du?", k: "En kreativ skole. Hva må du lære andre steder?" } },
+  { type: "tekst", bilde: "skolebenk", h: "I 1750 var valget tatt for deg", p: ["To fag: kristendom og lesing.", "<b>Målet på dette nivået:</b> Du skal kunne gjøre rede for hvordan religionens plass i Norge har endret seg fra 1700-tallet til i dag."], knapp: "Inn i klasserommet" },
+  { type: "finn", h: "Timeplanen i 1750", p: "Hvem skal sjekke at du har lært nok? Trykk på personen.", bilde: "skolebenk", ros: "<b>Presten</b> hadde mye å si for skolen. Stat og kirke hørte sammen.", steder: [
+    ["Mannen i svart", 660, 275, 78, true, "Ja, presten."], ["Eleven til venstre", 250, 260, 56, false, "Hun er like spent som deg."], ["Eleven til høyre", 440, 260, 56, false, "Han pugger fortsatt."], ["Ugla", 800, 312, 50, false, "Ugla har alt bestått."]] },
+  { type: "sp", t: "I 1739 kom en lov som sa at barn på landet skulle få gå på skole.", sp: "Hvorfor skulle bondebarn lære å lese?", rett: "k", valg: [["k", "For å forstå kristendommen"], ["a", "For å lese avisen"], ["r", "For å reise utenlands"]],
+    hint: "Hvilken bok lå på pulten?", ros: "Skolen skulle først og fremst gi barna <b>den riktige troen</b>, slik staten så det." },
+  { type: "prove", h: "Konfirmasjon som eksamen", p: "Konfirmasjonen ble innført i 1736. Stemmer dette om tiden etterpå?", linjer: [
+    { t: "Du måtte svare på spørsmål foran hele menigheten.", rett: "j", valg: PLIKT, hint: "Det var en slags eksamen." },
+    { t: "Det var frivillig.", rett: "n", valg: PLIKT, hint: "Det sto i loven." },
+    { t: "Uten konfirmasjon kunne du ikke gifte deg.", rett: "j", valg: PLIKT, hint: "Mye var stengt for den som ikke besto." }], ros: "Ordet <b>konfirmasjon</b> betyr å bekrefte." },
+  { type: "rekke", h: "Friheten kommer", p: "Sett endringene i riktig rekkefølge.", hint: "Det begynner med at Grunnloven stenger noen ute, og slutter med at de slipper inn.", ledd: ["Grunnloven nekter jøder å komme til Norge", "Folk får holde kristne møter uten presten", "Andre kristne kirker blir tillatt", "Jøder får komme til Norge"], ros: "Friheten kom <b>steg for steg</b> mellom 1814 og 1851." },
+  { type: "prove", h: "Hvem ble friere?", p: "Når skjedde det?", linjer: [
+    { t: "Forbudet mot møter uten presten ble opphevet", rett: "42", valg: AAR, hint: "Dette var det første av de tre." },
+    { t: "Andre kristne trossamfunn ble tillatt ved lov", rett: "45", valg: AAR, hint: "Det skjedde i midten." },
+    { t: "Jødeparagrafen ble fjernet", rett: "51", valg: AAR, hint: "De som var stengt ute av Grunnloven, måtte vente lengst." }], ros: "Lovene het <b>konventikkelplakaten</b> (forbudet) og <b>dissenterloven</b>. Forfatteren Henrik Wergeland kjempet for jødene, men døde før de fikk komme." },
+  { type: "sp", h: "Nye religioner", t: "Fra slutten av 1960-årene ble det flere religioner i Norge.", sp: "Hva var en viktig grunn?", rett: "f", valg: [["f", "Folk flyttet hit fra andre deler av verden"], ["l", "Staten bestemte det"], ["i", "Kirken ble forbudt"]],
+    hint: "Hva tar du med deg når du flytter?", ros: "<b>Religionsfriheten</b> kom inn i Grunnloven i 1964, 150 år etter at den ble skrevet." },
+  { type: "lapper", h: "Konfirmasjon tre ganger", p: "Snu lappene og hør tre ungdommer.", lapper: [
+    ["Året er 1750", "«Består jeg ikke, får jeg verken jobb eller lov til å gifte meg.»"],
+    ["Året er 1951", "«Vi er de første som gjør det uten kirken. Avisene skriver om oss.»"],
+    ["I dag", "«Jeg kan velge kirken, en annen markering eller ingenting.»"]], ros: "Fra <b>plikt</b> til <b>valg</b>, på litt over to hundre år." },
+  { type: "sp", h: "Mangfoldet i dag", t: "I 2017 skjedde det noe viktig med Den norske kirke.", sp: "Hva?", rett: "s", valg: [["s", "Den ble skilt fra staten"], ["l", "Den ble lagt ned"], ["p", "Alle måtte bli medlem"]],
+    hint: "I 1750 hørte stat og kirke sammen. Og nå?", ros: "Mange er fortsatt medlemmer, og det finnes <b>mange andre</b> tros- og livssynssamfunn." },
+  { type: "skala", husk: "selvfolge", h: "En selvfølge?", kort: { t: "Du kan tro, slutte å tro eller bytte tro." }, p: "Hvor trygg er denne friheten?", fra: "Den kan forsvinne", til: "Den varer alltid", trinn: ["Hva måtte skje for at den forsvant?", "Hva er det som bekymrer deg?", "Midt på. Hvem må passe på den?", "Hva er det som holder den på plass?", "Det var det nok noen som tenkte før også. Hva gjør deg så sikker?"] },
+  { type: "forklar", svar: [
+    { t: "Før var alle kristne, og nå er ingen det.", hint: "Er det riktig om i dag? Og hva skjedde imellom?" },
+    { t: "På 1700-tallet lærte barn å lese for å forstå kristendommen, og konfirmasjon var en plikt.", hint: "Godt om før. Hva skjedde på 1800-tallet og fram til i dag?" },
+    { t: "På 1700-tallet hørte stat og kirke sammen. Barn lærte å lese for å forstå kristendommen, og konfirmasjon var en plikt. Fra 1842 til 1851 kom flere lover som ga mer frihet. Religionsfrihet kom inn i Grunnloven i 1964. I dag er kirken skilt fra staten, og Norge har mange religioner og livssyn.", rett: true, ros: "Du viser <b>utviklingen</b> steg for steg." }] },
+  { type: "snakk", h: "Møte på tvers", verktoy: [["Den ene er fra 1750", "Den andre er fra i dag."], ["Dere er 14 år begge to", "Fortell hverandre om skolen, troen og hva dere får bestemme selv."]], p: "Hva er den største forskjellen? Er det noe som er likt?" },
+  { type: "slutt", laert: [
+    ["Skolen i 1750", "Barn lærte å lese for å forstå kristendommen.", (s) => ({ g: "Du ville beholdt gym og mat og helse. I 1750 fikk ingen velge.", m: "Du ville beholdt norsk og matte. I 1750 fikk ingen velge.", k: "Du ville beholdt musikk og kunst og håndverk. I 1750 fikk ingen velge." }[s.fag] ?? "Bare to fag på timeplanen.")],
+    ["Konfirmasjon", "En plikt fra 1736, omtrent som en eksamen.", () => "Tre ungdommer til ulike tider."],
+    ["Friheten kom", "1842, 1845 og 1851 ga flere lov til å tro på sin måte.", () => "Hvem som ble friere, og når."],
+    ["1964", "Religionsfriheten kom inn i Grunnloven.", () => "150 år etter 1814."],
+    ["I dag", "Kirken er skilt fra staten, og det finnes mange religioner og livssyn.", () => "Det som skjedde i 2017."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Nevn tre årstall som ga mer frihet, og hvem de gjaldt.", ja: "Test deg selv: Forklar hvorfor lesing og konfirmasjon hang sammen." },
+    kilder: [["Læreboka", "Unibok 9, kapittel 3, s. 114–115"], ["Konfirmasjon", "Store norske leksikon", "https://snl.no/konfirmasjon"], ["Jødeparagrafen", "Store norske leksikon", "https://snl.no/J%C3%B8deparagrafen"], ["Dissenterloven", "Store norske leksikon", "https://snl.no/dissenterloven"], ["Religion i Norge", "Store norske leksikon", "https://snl.no/Religion_i_Norge"], ["Ungdommene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

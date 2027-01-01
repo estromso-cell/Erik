@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Uten merkelapp. Nivå 1: Ulike og like på en gang</title>
+<meta name="description" content="Et spill om identitet og samfunn. Nivå 1: Ulike og like på en gang.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 1: Ulike og like på en gang</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Lappeteppet ditt"></svg></footer>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const FELLES = [["a", "Gjelder alle"], ["n", "Gjelder noen"]];
+const VALGT = [["j", "Valgt selv"], ["n", "Ikke valgt selv"]];
+const SLAG = [["p", "Personlig"], ["s", "Sosial"]];
+
+lagSpill({ nokkel: "lapp1", bilde: "teppe", mal: "Jeg kan forklare hva identitet er, og hvorfor mennesker både er like og ulike.", lop: [
+  { type: "lapper", h: "Den nye i klassen", p: "Andre har allerede satt tre merkelapper på Kim. Snu dem.", lapper: [
+    ["Den stille", "«Jeg synger i band. Jeg må bare bli kjent først.»"],
+    ["Fotballtypen", "«Jeg har på meg drakta til broren min.»"],
+    ["Ikke herfra", "«Jeg er født på sykehuset rett borti gata.»"]], ros: "Tre lapper, og <b>ingen av dem traff</b>. Hvem burde de ha spurt?" },
+  { type: "tekst", h: "Hvem er Kim, da?", p: ["Det er et vanskelig spørsmål, også for Kim.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva identitet er, og hvorfor mennesker både er like og ulike."], knapp: "Let etter likheter" },
+  { type: "prove", h: "Leken", p: "Tenk på alle i et klasserom. Hvem gjelder dette?", linjer: [
+    { t: "Trenger søvn", rett: "a", valg: FELLES, hint: "Finnes det noen som aldri sover?" },
+    { t: "Liker metal", rett: "n", valg: FELLES, hint: "Spør rundt deg." },
+    { t: "Vil bli sett og respektert", rett: "a", valg: FELLES, hint: "Hvordan er det å bli oversett?" }], ros: "Forskjellene ser vi <b>først</b>. Det vi har felles, må vi lete etter." },
+  { type: "sp", h: "Hva identitet er", t: "Navn, språk, interesser, familie, sted, tro eller livssyn.", sp: "Hvilket spørsmål svarer alt dette på?", rett: "h", valg: [["h", "Hvem er jeg?"], ["b", "Hvem er best?"], ["r", "Hvem har rett?"]],
+    hint: "Hva ville du sagt om deg selv til en ny klasse?", ros: "<b>Identitet</b> er satt sammen av mange biter, omtrent som et lappeteppe." },
+  { type: "prove", h: "Hvem valgte biten?", p: "Noen biter velger vi. Andre får vi.", linjer: [
+    { t: "Landet du ble født i", rett: "n", valg: VALGT, hint: "Hvem spurte deg?" },
+    { t: "Å begynne på tegnekurs", rett: "j", valg: VALGT, hint: "Hvem meldte seg på?" },
+    { t: "Det første språket du lærte", rett: "n", valg: VALGT, hint: "Hvor gammel var du da?" }], ros: "Det du ikke har valgt, kan du likevel <b>gjøre til ditt eget</b>." },
+  { type: "prove", h: "Jeg og vi", p: "<b>Personlig identitet</b> er egenskapene dine. <b>Sosial identitet</b> er gruppene du hører til.", linjer: [
+    { t: "«Jeg er tålmodig.»", rett: "p", valg: SLAG, hint: "Er det en gruppe eller en egenskap?" },
+    { t: "«Vi i korpset.»", rett: "s", valg: SLAG, hint: "Hvor mange er «vi»?" },
+    { t: "«Jeg er nordlending.»", rett: "s", valg: SLAG, hint: "Hvor mange andre kan si det samme?" }], ros: "De fleste av oss trenger <b>begge deler</b>." },
+  { type: "skala", husk: "sju", h: "Du som sjuåring", kort: { t: "Tenk på deg selv da du var sju år." }, p: "Hvor lik er du i dag?", fra: "Helt annerledes", til: "Helt lik", trinn: ["Hva er det som likevel gjør deg til den samme personen?", "Hva har forandret seg mest?", "Midt på. Hva er nytt, og hva har vart?", "Hva er den ene tingen som har forandret seg?", "Tror du at du sier det samme når du er tretti?"] },
+  { type: "sp", h: "Det vi har felles", t: "Kim tør å synge på øving, men ikke i klassen.", sp: "Hva kan forskjellen være?", rett: "t", valg: [["t", "Tryggheten"], ["s", "Stemmen"], ["l", "Lyset"]],
+    hint: "Når er det lettest å være deg selv?", ros: "Alle trenger <b>trygghet</b> og <b>tilhørighet</b>. Da er det lettere å være ulik de andre." },
+  { type: "sp", h: "Bandet", t: "Fem trommeslagere starter band. Alle er kjempeflinke.", sp: "Hva er problemet?", rett: "m", valg: [["m", "Ingen spiller melodien"], ["f", "De er for flinke"], ["n", "De trenger én trommeslager til"]],
+    hint: "Hva skal publikum nynne på etterpå?", ros: "<b>Mangfold</b> er stor variasjon. Når folk kan ulike ting, får de til mer sammen." },
+  { type: "velg", husk: "tur", h: "22 mot 3", kort: { t: "Klassen har stemt. 22 vil til klatreparken. Tre kan ikke være med på det." }, p: "Hva gjør du?", valg: [["f", "Flertallet har bestemt"], ["s", "Spør de tre hva som skal til"], ["n", "Finner på noe helt annet"]],
+    etter: { f: "Avstemningen er over. Men hva gjør de tre den dagen?", s: "Da kan turen kanskje bli for 25. Hva om svaret er vanskelig å få til?", n: "Da blir ingen stående igjen. Hva sier du til de 22?" } },
+  { type: "sp", t: "I et demokrati teller vi stemmer.", sp: "Hva må vi også gjøre?", rett: "l", valg: [["l", "Lytte til mindretallet"], ["t", "Telle to ganger"], ["s", "La den som roper høyest, bestemme"]],
+    hint: "Hva trengte de tre?", ros: "Å <b>telle</b> er ikke det samme som å <b>lytte</b>." },
+  { type: "forklar", svar: [
+    { t: "Identitet er det andre tenker om deg.", hint: "Husk lappene på Kim. Traff de?" },
+    { t: "Identitet er hvem du er: egenskapene dine og gruppene du hører til.", hint: "Godt forklart. Men hvorfor er vi både like og ulike?" },
+    { t: "Identitet er svaret på «hvem er jeg?». Den er satt sammen av egenskapene mine og gruppene jeg hører til, og den kan endre seg. Vi er ulike fordi bitene er ulike, men alle trenger trygghet, tilhørighet og å bli sett.", rett: true, ros: "Du forklarer <b>identitet</b> og både <b>likheter</b> og <b>ulikheter</b>." }] },
+  { type: "snakk", h: "Tre ting felles", verktoy: [["Snakk med en", "du ikke pleier å snakke så mye med."], ["Finn tre ting", "dere har felles. Det teller ikke at dere går i samme klasse."]], p: "Hvilken av de tre overrasket mest?" },
+  { type: "slutt", laert: [
+    ["Identitet", "Svaret på «hvem er jeg?». Satt sammen av mange biter.", () => "Lappene på Kim som ikke traff."],
+    ["Personlig og sosial", "Egenskapene dine og gruppene du hører til.", () => "«Jeg er tålmodig» og «vi i korpset»."],
+    ["Den kan endre seg", "Du er den samme, og likevel ikke helt.", (s) => (s.sju > 2 ? "Du mente at du er ganske lik deg selv som sjuåring." : s.sju < 2 ? "Du mente at du er ganske annerledes enn da du var sju." : "Du satte deg midt på skalaen da du tenkte på deg selv som sjuåring.")],
+    ["Felles behov", "Alle trenger trygghet, tilhørighet og å bli sett.", () => "Kim som bare sang på øving."],
+    ["Flertall og mindretall", "Å telle stemmer er ikke det samme som å lytte.", (s) => ({ f: "Du lot flertallet bestemme over turen.", s: "Du spurte de tre hva som skulle til.", n: "Du fant på noe helt annet." }[s.tur] ?? "22 mot 3.")]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Gi ett eksempel på personlig og ett på sosial identitet.", ja: "Test deg selv: Forklar hvorfor et band trenger folk som er ulike, og bruk det på en klasse." },
+    kilder: [["Læreboka", "Unibok 9, kapittel 3, s. 93–98"], ["Identitet", "Store norske leksikon", "https://snl.no/identitet"], ["Mangfold", "Store norske leksikon", "https://snl.no/mangfold"], ["Kim, bandet og klassen", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

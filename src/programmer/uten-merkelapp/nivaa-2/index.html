@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Uten merkelapp. Nivå 2: Felles verdier</title>
+<meta name="description" content="Et spill om identitet og samfunn. Nivå 2: Felles verdier.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 2: Felles verdier</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Lappeteppet ditt"></svg></footer>
+<template data-tegning="verdier"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const VERDIEN = [["a", "Ærlighet"], ["o", "Omsorg"], ["r", "Rettferdighet"]];
+const GRUNN = [["b", "Guds bud"], ["k", "Karma"], ["f", "Fornuft"]];
+const ER = [["v", "Verdi"], ["t", "Ting"]];
+
+lagSpill({ nokkel: "lapp2", bilde: "teppe", mal: "Jeg kan forklare hva en verdi er, og vise hvordan ulike religioner og livssyn deler tanken om gjensidighet.", lop: [
+  { type: "finn", h: "Ting på bordet", p: "Fire elever har tatt med noe som betyr mye hjemme. Trykk på alle fire.", bilde: "verdier", ros: "Fire ulike ting. Hva kan de fortelle om <b>eierne</b>?", steder: [
+    ["Bibelen", 220, 180, 60, true, "En gammel bibel."], ["Bønneteppet", 390, 212, 54, true, "Et bønneteppe, brettet sammen."], ["Lysestaken", 560, 180, 64, true, "En lysestake."], ["Bildet", 710, 188, 52, true, "Et bilde fra en navnefest."], ["Ugla", 450, 330, 34, false, "Ugla har ikke tatt med noe. Den er bare nysgjerrig."]] },
+  { type: "tekst", h: "De tror på helt ulike ting", p: ["Kan de likevel være enige om noe viktig?", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva en verdi er, og vise hvordan ulike religioner og livssyn deler tanken om gjensidighet."], knapp: "Hør hva eierne sier" },
+  { type: "lapper", h: "Bare en gammel ting?", p: "Snu lappene og hør hva tingen betyr for eieren.", lapper: [
+    ["En slitt bok", "«Oldemor leste i den når noe var vanskelig.»"],
+    ["Et lite teppe", "«På det finner jeg ro, også på dårlige dager.»"],
+    ["En lysestake", "«Når vi tenner den, er hele familien samlet.»"],
+    ["Et bilde", "«Den dagen lovet alle å passe på søsteren min.»"]], ros: "<b>Ro, samhold, omsorg.</b> Bak tingene ligger det noe du ikke kan ta på." },
+  { type: "prove", h: "Verdi eller ting?", p: "En <b>verdi</b> er noe du synes er så viktig at det styrer valgene dine.", linjer: [
+    { t: "Ærlighet", rett: "v", valg: ER, hint: "Kan du legge den på bordet?" },
+    { t: "En dyr klokke", rett: "t", valg: ER, hint: "Den er verdt mye, men styrer den valgene dine?" },
+    { t: "Frihet", rett: "v", valg: ER, hint: "Kan du legge den på bordet?" }], ros: "Tenk på verdier som et <b>usynlig kompass</b>." },
+  { type: "prove", h: "Kompasset i bruk", p: "Hvilken verdi styrer her?", linjer: [
+    { t: "«Jeg fikk for mye igjen i kassa, så jeg gikk tilbake.»", rett: "a", valg: VERDIEN, hint: "Ingen hadde oppdaget det." },
+    { t: "«Han satt alene, så jeg satte meg der.»", rett: "o", valg: VERDIEN, hint: "Hvem tenkte personen på?" },
+    { t: "«Alle må få like lang tid på prøven.»", rett: "r", valg: VERDIEN, hint: "Hva er målet med en slik regel?" }], ros: "Du ser verdiene i det folk <b>gjør</b>." },
+  { type: "sp", h: "Gjensidighet på tvers", t: "«Behandle andre slik du selv vil bli behandlet.» Tanken finnes i kristendom, jødedom, islam, hinduisme, buddhisme og humanisme.", sp: "Hva kalles den?", rett: "g", valg: [["g", "Den gylne regel"], ["s", "Den strenge regel"], ["f", "Førsteretten"]],
+    hint: "Den er verdt like mye som et edelt metall.", ros: "<b>Gjensidighet</b> betyr at det går begge veier." },
+  { type: "prove", h: "Samme verdi, ulik begrunnelse", p: "Alle tre vil være gode mot andre. Hvorfor?", linjer: [
+    { t: "«Det jeg gjør, får følger for meg selv senere.»", rett: "k", valg: GRUNN, hint: "Tanken er viktig i hinduisme og buddhisme." },
+    { t: "«Gud har sagt at vi skal elske vår neste.»", rett: "b", valg: GRUNN, hint: "Hvem har sagt det?" },
+    { t: "«Samfunnet fungerer best når vi følger felles regler.»", rett: "f", valg: GRUNN, hint: "Her tenker personen seg fram til det." }], ros: "<b>Verdien er den samme, veien dit er ulik.</b> Andre kjenner bare medfølelse." },
+  { type: "flere", husk: "topp", antall: 2, h: "Dine to viktigste", p: "Alle fire er gode. Hvilke to setter du øverst i dag?", valg: [["a", "Ærlighet"], ["o", "Omsorg"], ["f", "Frihet"], ["r", "Rettferdighet"]],
+    etter: () => "Hva gjør du når de to <b>krasjer</b> med hverandre?" },
+  { type: "skala", husk: "venn", h: "Verdier i praksis", kort: { t: "Gjengen vil ikke ha med vennen din lenger. Sier du fra, kan du bli den neste." }, p: "Hvor lett er det å si fra?", fra: "Nesten umulig", til: "Lett", trinn: ["Ærlig svar. Hva er det minste du likevel kunne gjort? Du kan også snakke med en voksen.", "Hvem kunne du fått med deg, så du ikke sto alene?", "Midt på. Hva ville avgjort det?", "Hva ville du sagt, helt konkret?", "Hva ville du gjort hvis de andre begynte å le?"] },
+  { type: "sp", t: "Det er gratis å si at vennskap er viktig.", sp: "Når viser det seg om du mener det?", rett: "k", valg: [["k", "Når det koster deg noe"], ["h", "Når alle hører på"], ["a", "Når alle er enige"]],
+    hint: "Tenk på vennen som ble stengt ute.", ros: "En verdi vises i <b>praksis</b>." },
+  { type: "forklar", svar: [
+    { t: "En verdi er noe som er verdt mye penger.", hint: "Det er en pris. Hva med ærlighet?" },
+    { t: "En verdi er noe som er så viktig at det styrer valgene dine, for eksempel ærlighet.", hint: "Bra! Men hva deler religioner og livssyn?" },
+    { t: "En verdi er noe som er så viktig at det styrer valgene dine. Mange religioner og livssyn deler tanken om gjensidighet: Behandle andre slik du selv vil bli behandlet. Noen begrunner det med Guds bud, noen med karma og andre med fornuft.", rett: true, ros: "Du forklarer <b>verdi</b> og viser <b>gjensidighet</b> med ulike begrunnelser." }] },
+  { type: "snakk", h: "Forsvar førsteplassen", verktoy: [["Ranger fem verdier", "vennskap, ærlighet, frihet, omsorg og rettferdighet."], ["Forsvar nummer én", "Den andre prøver å få deg til å bytte."]], p: "Klarte den andre det? Hva var det beste argumentet?" },
+  { type: "slutt", laert: [
+    ["Verdi", "Noe som er så viktig at det styrer valgene dine.", (s) => { const V = { a: "ærlighet", o: "omsorg", f: "frihet", r: "rettferdighet" }, t = (s.topp ?? []).map((x) => V[x]).filter(Boolean); return t.length === 2 ? `Du satte ${t[0]} og ${t[1]} øverst.` : "Det usynlige kompasset."; }],
+    ["Symboler", "En ting kan vise hva som er viktig for noen.", () => "De fire tingene på bordet."],
+    ["Gjensidighet", "Behandle andre slik du selv vil bli behandlet.", () => "Regelen som finnes på tvers."],
+    ["Ulik begrunnelse", "Guds bud, karma, medfølelse eller fornuft.", () => "Tre grunner til å være god."],
+    ["I praksis", "Verdier viser seg når det koster noe.", () => "Vennen som ble stengt ute."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar forskjellen på en verdi og noe som er dyrt.", ja: "Test deg selv: Velg en verdi, og gi den to ulike begrunnelser." },
+    kilder: [["Læreboka", "Unibok 9, kapittel 3, s. 100–102"], ["Den gylne regel", "Store norske leksikon", "https://snl.no/den_gylne_regel"], ["Etikk", "Store norske leksikon", "https://snl.no/etikk"], ["De fire elevene og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

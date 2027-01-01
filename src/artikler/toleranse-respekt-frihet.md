@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Identitet og samfunn
 del: 8
 tegning: bro
+nivaa: programmer/uten-merkelapp/nivaa-8/index.html
 mal: "Jeg kan forklare toleranse, respekt og frihet, og drøfte hvor grensene går."
 ingress: "Hvor mye uenighet tåler et vennskap?"
 ---
@@ -63,6 +64,8 @@ Det finnes likevel grenser for frihet. Grensen går der din frihet skader andre,
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer forskjellen på toleranse og respekt, beskriver hva religionsfrihet innebærer, og drøfter hvor grensen for frihet går når den påvirker andre mennesker.
+
+<a class="apne" href="../programmer/uten-merkelapp/nivaa-8/index.html">Spill nivå 8: Toleranse, respekt og frihet</a>
 
 ## Kilder
 

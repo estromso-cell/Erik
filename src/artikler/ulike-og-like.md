@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Identitet og samfunn
 del: 1
 tegning: fingeravtrykk
+nivaa: programmer/uten-merkelapp/nivaa-1/index.html
 mal: "Jeg kan forklare hva identitet er, og hvorfor mennesker både er like og ulike."
 ingress: "Finn én i klassen som er helt ulik deg. Finn så tre ting dere har felles."
 ---
@@ -62,6 +63,8 @@ I et demokrati stemmer vi ofte over ting, for eksempel hvor klassen skal dra på
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer at identitet består av både personlige egenskaper og sosiale tilhørigheter, og viser forståelse for at mangfold er en styrke som krever at vi inkluderer både flertallet og mindretallet.
+
+<a class="apne" href="../programmer/uten-merkelapp/nivaa-1/index.html">Spill nivå 1: Ulike og like på en gang</a>
 
 ## Kilder
 

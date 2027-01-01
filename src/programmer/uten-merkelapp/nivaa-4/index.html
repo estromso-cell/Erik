@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Uten merkelapp. Nivå 4: Familie og kjærlighet</title>
+<meta name="description" content="Et spill om identitet og samfunn. Nivå 4: Familie og kjærlighet.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 4: Familie og kjærlighet</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Lappeteppet ditt"></svg></footer>
+<template data-tegning="familie"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const FAM = [["k", "Kjernefamilie"], ["s", "Storfamilie"], ["b", "Bonusfamilie"]];
+const ORD = [["l", "Lesbisk"], ["b", "Bifil"], ["s", "Skeiv"]];
+const STEMMER = [["j", "Stemmer"], ["n", "Stemmer ikke"]];
+
+lagSpill({ nokkel: "lapp4", bilde: "teppe", mal: "Jeg kan forklare hvordan synet på familie og kjærlighet har endret seg, og gjøre rede for ulike syn.", lop: [
+  { type: "velg", husk: "serie", h: "Lag en tegneserie", kort: { t: "Serien skal handle om en familie. Du bestemmer alt." }, p: "Hvem må være med for at det skal være en familie?", valg: [["f", "Foreldre og barn"], ["h", "Alle i det samme huset"], ["o", "De som tar vare på hverandre"]],
+    etter: { f: "Hva med to som er gift, men ikke har barn?", h: "Hva med en far som bor i en annen by?", o: "Kan gode venner være en familie, da?" } },
+  { type: "tekst", h: "Det finnes ikke én tegning", p: ["Ordet familie har betydd ulike ting til ulike tider.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hvordan synet på familie og kjærlighet har endret seg, og gjøre rede for ulike syn."], knapp: "Se på tre familier" },
+  { type: "finn", h: "Tre hus", p: "I hvilket hus bor det én voksen og ett barn?", bilde: "familie", ros: "Alle tre husene har en <b>familie</b>. Hjertene er like store.", steder: [
+    ["Det oransje huset", 450, 300, 84, true, "Ja, to personer og én familie."], ["Det røde huset", 180, 300, 92, false, "Her bor det to voksne. Let videre."], ["Det blå huset", 735, 300, 84, false, "Her bor det to voksne. Let videre."], ["Ugla", 581, 325, 32, false, "Ugla er bare på besøk."]] },
+  { type: "prove", h: "Mange slags familier", p: "Hva kalles familien?", linjer: [
+    { t: "Besteforeldre, tanter og søskenbarn lever tett sammen", rett: "s", valg: FAM, hint: "Det er mange av dem." },
+    { t: "Foreldre og barn", rett: "k", valg: FAM, hint: "Den minste enheten, som i midten av et eple." },
+    { t: "Mor har fått ny kjæreste, og han har to barn", rett: "b", valg: FAM, hint: "Noen har fått flere å være glad i." }], ros: "Noen vokser opp med én forelder, to mødre, to fedre, fosterforeldre eller adoptivforeldre. <b>Alt dette er familier.</b>" },
+  { type: "sp", t: "Før tenkte man på familie som alle som bodde og arbeidet i det samme huset, også tjenestefolk.", sp: "Hva vil mange si at familie handler mest om i dag?", rett: "o", valg: [["o", "Omsorg"], ["a", "Adresse"], ["p", "Penger"]],
+    hint: "Kan noen være familien din selv om de bor langt unna?", ros: "Ordet er det samme, men <b>innholdet</b> har endret seg." },
+  { type: "prove", h: "Hvem man blir glad i", p: "<b>Seksuell orientering</b> handler om hvem man blir forelsket i. Hvilket ord passer best?", linjer: [
+    { t: "En jente som blir forelsket i jenter", rett: "l", valg: ORD, hint: "Om gutter som blir forelsket i gutter, sier vi homofil." },
+    { t: "En som kan bli forelsket i både gutter og jenter", rett: "b", valg: ORD, hint: "Forstavelsen bi- betyr to." },
+    { t: "Et samleord for alle som bryter med det man forventer", rett: "s", valg: ORD, hint: "Før var det et skjellsord. Nå bruker mange det med stolthet." }], ros: "Mange er heterofile. Ingen trenger å velge et ord, og <b>ingen trenger å fortelle det til andre</b>." },
+  { type: "rekke", h: "Loven før og nå", p: "Sett endringene i riktig rekkefølge.", hint: "Forbudet kom først. Kirken åpnet etter at loven var endret.", ledd: ["Forhold mellom menn er forbudt", "Forbudet blir fjernet", "Alle par kan gifte seg etter samme lov", "To av samme kjønn kan gifte seg i Den norske kirke"], ros: "Forbudet ble fjernet i <b>1972</b>. Den felles ekteskapsloven kom i <b>2009</b>, og kirken åpnet i <b>2017</b>." },
+  { type: "sp", t: "For litt over femti år siden kunne menn i Norge bli straffet for hvem de elsket.", sp: "Hva førte til at loven ble endret?", rett: "k", valg: [["k", "Noen kjempet for det over lang tid"], ["a", "Den gikk ut på dato"], ["t", "Det var en trykkfeil"]],
+    hint: "Endrer lover seg av seg selv?", ros: "I mange land er homofili <b>fortsatt forbudt</b>. Rettighetene er ikke en selvfølge." },
+  { type: "bytt", h: "Ulike syn i religionene", p: "To kristne og en muslim snakker om ekteskap.", bilde: "familie", par: [
+    ["Den første", "#2f5f8a", "«Jeg er kristen. For meg er ekteskapet mellom mann og kvinne.»"],
+    ["Den andre", "#c04400", "«Jeg er også kristen. For meg er det kjærligheten som er viktigst, ikke kjønnet.»"],
+    ["Den tredje", "#2f8a86", "«Jeg er muslim. De fleste rundt meg tenker tradisjonelt, men vi diskuterer det mer enn før.»"]], ros: "Det er uenighet <b>innenfor</b> den samme religionen. Norsk lov gir alle de samme rettighetene, uansett hva andre tror." },
+  { type: "velg", husk: "ord", h: "I gangen", kort: { t: "Noen roper «homo!» etter en elev. Et par stykker ler." }, p: "Hva gjør du?", valg: [["s", "Sier fra med en gang"], ["b", "Går bort til den som ble ropt etter"], ["v", "Sier fra til en voksen"]],
+    etter: { s: "Det krever mot. «Kutt ut» er nok. Si også fra til en voksen etterpå.", b: "Da er ikke eleven alene lenger. Gå gjerne sammen til en voksen.", v: "Godt valg. De voksne på skolen har plikt til å gjøre noe med det." } },
+  { type: "prove", h: "Har du kontroll?", p: "Stemmer det?", linjer: [
+    { t: "Alle i samme religion mener det samme om ekteskap.", rett: "n", valg: STEMMER, hint: "Husk de to kristne." },
+    { t: "Loven i Norge er den samme for alle par.", rett: "j", valg: STEMMER, hint: "Hva skjedde i 2009?" },
+    { t: "En familie må ha to foreldre.", rett: "n", valg: STEMMER, hint: "Husk det oransje huset." }], ros: "Lurer du på noe om deg selv, kan du snakke med <b>helsesykepleieren</b>. Det er ingen ting som er for rart å spørre om." },
+  { type: "forklar", svar: [
+    { t: "Før var det feil, og nå mener alle det samme.", hint: "Gjør de det? Og hva er «det»?" },
+    { t: "Før var forhold mellom menn forbudt i Norge. Siden 2009 kan alle par gifte seg etter samme lov.", hint: "Riktig om loven. Hva med familie og de ulike synene?" },
+    { t: "Familie kan se ut på mange måter, og i dag tenker mange mer på omsorg enn på hvem som bor sammen. Forhold mellom menn var forbudt til 1972, og siden 2009 kan alle par gifte seg etter samme lov. I religionene er det ulike syn: Noen mener at ekteskapet er for mann og kvinne, andre legger mest vekt på kjærligheten.", rett: true, ros: "Du forklarer <b>endringene</b> og gjør rede for <b>ulike syn</b>." }] },
+  { type: "snakk", h: "Familien på TV", verktoy: [["Tenk på en film eller serie", "som handler om en familie."], ["Sammenlign", "Hvordan tror dere familien hadde sett ut i 1950?"]], p: "Snakk om familiene på skjermen, ikke om deres egne. Hva gjør dem til en familie?" },
+  { type: "slutt", laert: [
+    ["Familie", "Mange ulike former. Mange mener det handler mer om omsorg enn om adresse.", (s) => ({ f: "I tegneserien din måtte foreldre og barn være med.", h: "I tegneserien din måtte alle i det samme huset være med.", o: "I tegneserien din var familien de som tar vare på hverandre." }[s.serie] ?? "Tegneserien om en familie.")],
+    ["Seksuell orientering", "Hvem man blir forelsket i.", () => "Ordene du plasserte."],
+    ["Loven før og nå", "Fra forbud til 1972 til felles ekteskapslov i 2009.", () => "De fire endringene."],
+    ["Ulike syn", "Det er uenighet både mellom religioner og innenfor samme religion.", () => "To kristne og en muslim."],
+    ["Si fra", "Ingen skal få slengt ord etter seg. De voksne på skolen skal hjelpe.", (s) => ({ s: "Du sa fra med en gang.", b: "Du gikk bort til den som ble ropt etter.", v: "Du sa fra til en voksen." }[s.ord] ?? "Det som skjedde i gangen.")]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Fortell hva som skjedde i 1972, 2009 og 2017.", ja: "Test deg selv: Forklar hvordan to i samme religion kan være uenige om ekteskap." },
+    kilder: [["Læreboka", "Unibok 9, kapittel 3, s. 108–112"], ["Familie", "Store norske leksikon", "https://snl.no/familie"], ["Seksuell orientering", "Store norske leksikon", "https://snl.no/seksuell_orientering"], ["Skeiv", "Store norske leksikon", "https://snl.no/skeiv"], ["Homofili", "Store norske leksikon", "https://snl.no/homofili"], ["Trenger du å snakke med noen?", "Alarmtelefonen for barn og unge, 116 111", "https://www.116111.no/"], ["De tre stemmene og hendelsen i gangen", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

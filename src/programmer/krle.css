@@ -163,3 +163,14 @@ footer svg{position:absolute;left:50%;bottom:0;width:900px;height:195px;margin-l
 .brett button:disabled{cursor:default;opacity:.45;box-shadow:none}
 @media(max-width:760px){.brett{grid-template-columns:repeat(2,1fr)}.brett button{font-size:16px;gap:8px;padding:8px}.brett svg{width:44px;height:44px}}
 @media(max-height:700px) and (min-width:601px){.bord{height:120px;background:linear-gradient(#0000 92px,#8a6236 92px,#6f4c28),#f0dcc4}.bord div,.bord svg{height:88px}.bord div{margin-bottom:22px}}
+/* Merkelapper som kan snus */
+.lapper{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.lapper button{position:relative;display:grid;align-content:center;gap:6px;min-height:132px;padding:18px 20px 18px 46px;border:0;border-radius:14px 24px 24px 14px;background:radial-gradient(circle at 23px 50%,#8a6236 7px,#0000 8px),#f0c14b;box-shadow:0 2px 3px #2a1f101f,0 10px 20px -12px #2a1f1080;text-align:left;font-weight:700;font-size:20px;line-height:1.25;transform:rotate(-1.500deg);transition:transform .15s}
+.lapper button:nth-child(even){transform:rotate(1.200deg)}
+.lapper small{font-weight:500;font-size:15px}
+.lapper button:active{transform:scale(.97)}
+.lapper .snudd,.lapper .snudd:nth-child(even){background-color:#fdfcfa;cursor:default;font-weight:550;font-size:18px;transform:none;animation:snu .3s ease-out}
+.lapper .snudd small{color:var(--dus);text-decoration:line-through}
+@keyframes snu{from{transform:scaleX(.1)}}
+@media(max-width:600px){.lapper{gap:10px}.lapper button{min-height:84px;padding-block:12px}.lapper .snudd{font-size:17px}}
+.skjult{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
