@@ -74,6 +74,21 @@ details.t-mer{border-radius:18px;background:#f3ede4;padding:0 18px}
 .t-mer>*:last-child{padding-bottom:16px}
 .t-mer p{font-size:17px}.t-mer p+p{margin-top:8px}
 
+/* Regnestykket eleven setter opp, hint og stjerner */
+.t-regn{flex-wrap:wrap;gap:14px 18px}
+.t-regn label{display:flex;align-items:center;gap:12px;font-size:16px;cursor:text}
+.t-regn label input{flex:none}.t-regn>div i{width:92px}
+.t-regn output{font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t-hint{padding:12px 18px;border-radius:18px;background:#f3ede4;font-size:17px}
+.t-belonning,.t-fasit{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.t-fasit{justify-content:flex-start;font-weight:600}.t-fasit>span:first-child{flex:0 0 100%}
+.t-stjerner{color:#8a5a00;font-size:22px;letter-spacing:.06em;line-height:1;white-space:nowrap}
+.t-belonning .t-stjerner{font-size:32px}
+.t-poeng{display:flex;align-items:center;gap:16px;margin-top:16px;padding:12px 18px;border-radius:18px;background:#fff0cc;border:1px solid #fffc;font-weight:600;line-height:1.3}
+.t-poeng b{flex:none;font-size:30px;font-weight:700;white-space:nowrap}.t-poeng small{display:block;font-weight:450}
+.t-mini:disabled{cursor:default}
+.t-panel h2:focus{outline:none}
+
 /* Gjetningen */
 .t-gjett output{display:block;font-size:46px;font-weight:700;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
 .t-gjett input{width:100%;height:46px;margin:0;accent-color:var(--fag)}
@@ -84,7 +99,7 @@ details.t-mer{border-radius:18px;background:#f3ede4;padding:0 18px}
 .t-maaler i{position:absolute;z-index:1;top:22px;width:5px;height:22px;margin-left:-2.500px;border-radius:3px;background:var(--blekk);box-shadow:0 0 0 2px var(--hvit)}
 .t-maaler small{position:absolute;white-space:nowrap;font-weight:600;color:var(--blekk);line-height:1.2}
 .t-maaler .o{top:0}.t-maaler .u{bottom:0}
-.t-tall{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.t-tall{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 .t-tall div{padding:12px 14px;border-radius:18px;background:#fdfcfacc;border:1px solid #fffc}
 .t-tall b{display:block;font-size:24px;line-height:1.2}.t-tall small{display:block;font-size:14px;line-height:1.3}
 
@@ -110,7 +125,7 @@ details.t-mer{border-radius:18px;background:#f3ede4;padding:0 18px}
 .t-graf td{white-space:nowrap}.t-graf table{width:100%;border-collapse:collapse;font-size:16px}.t-graf th,.t-graf td{text-align:right;padding:7px 4px;border-bottom:1px solid #ddd3c5}.t-graf th:first-child,.t-graf td:first-child{text-align:left}
 .t-graf details{margin-top:14px}
 
-@media(max-width:900px){.t-venstre{display:contents}.t-venstre .t-stokk{order:2;margin-top:0}
+@media(max-width:900px){.t-venstre{display:contents}.t-venstre .t-stokk{order:2;margin-top:0}.t-hoyre{display:contents}.t-hoyre>.t-panel{order:1}.t-hoyre>:not(.t-panel){order:3;margin-top:0!important}#v-spill{gap:12px}
 .t-todelt{grid-template-columns:minmax(0,1fr)}
 .t-hender li{grid-template-columns:30px minmax(0,1fr) minmax(0,1fr)}.t-hender .fem{grid-column:2/-1;max-width:260px;order:3}.t-hender .tekst-{order:1}.t-soyle{order:2}}
 @media(max-width:560px){.faner a{padding:0 6px;font-size:15px}.t-bord{border-width:7px;border-radius:26px;padding:12px}.t-stokk{padding:9px;margin-top:12px}.t-mini{border-radius:5px}
