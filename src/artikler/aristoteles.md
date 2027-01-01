@@ -4,7 +4,7 @@ fag: KRLE
 ikon: bok
 date: 2027-01-01
 under: dydsetikk
-nr: 1
+nr: 2
 tegning: regel
 ingress: "Han undersøkte blekkspruter, diktning og statsstyre. Så spurte han: Hva er et godt liv?"
 ---

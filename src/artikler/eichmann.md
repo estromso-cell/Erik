@@ -4,7 +4,7 @@ fag: KRLE
 ikon: vekt
 date: 2027-01-01
 under: pliktetikk
-nr: 1
+nr: 2
 tegning: filter
 ingress: "En mann som hadde sendt millioner i døden, sa at han hadde fulgt Kant. Hva hadde han misforstått?"
 ---

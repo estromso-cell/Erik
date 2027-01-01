@@ -34,6 +34,7 @@ Teoriene fokuserer på ulike ting: resultatet, reglene eller personen. **Det vik
 </details>
 
 <a class="dypere" href="ferga-hydro.html">Ferga «Hydro»: et dilemma fra virkeligheten</a>
+<a class="dypere" href="philippa-foot.html">Philippa Foot og den løpske sporvogna</a>
 
 ## Slik går du fram
 
@@ -48,6 +49,9 @@ For å finne ut hva du skal gjøre, kan du bruke en enkel fremgangsmåte i fem s
 ## Du må velge
 
 Når du har gått gjennom disse punktene, står du fortsatt igjen med valget selv. Filosofien gir deg ikke et fasitsvar som fjerner den dårlige følelsen i magen. Du må kunne stå for det og si grunnen høyt. Gjelder det mobbing, trenger du ikke å stå alene: Gå til en voksen du stoler på.
+
+<a class="dypere" href="hume.html">David Hume: er det følelsen i magen som avgjør?</a>
+<a class="dypere" href="ov-pa-dilemmaer.html">Øv på 16 dilemmaer, ett fra hver filosof</a>
 
 <p class="viktig">Et etisk dilemma tvinger deg til å velge mellom to vanskelige alternativer, men ved å bruke etiske teorier kan du begrunne valget ditt bedre.</p>
 

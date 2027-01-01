@@ -96,6 +96,35 @@ if (kontroll) {
   tell();
 }
 
+// Dilemmaene: velg først, hør på filosofen, og velg igjen når én ting er forandret. Ingenting lagres.
+for (const o of document.querySelectorAll(".ovelse")) {
+  const [forste, andre] = o.querySelectorAll(".valg");
+  const trinn2 = o.querySelector(".trinn2");
+  const trinn3 = o.querySelector(".trinn3");
+  const utfall = o.querySelector(".utfall");
+  const igjen = o.querySelector(".igjen");
+  const grupper = [forste, andre].map((g) => [...g.children]);
+  const valgt = (g) => g.findIndex((k) => k.getAttribute("aria-pressed") === "true");
+  const vis = () => {
+    const [en, to] = grupper.map(valgt);
+    trinn2.hidden = igjen.hidden = en < 0;
+    trinn3.hidden = to < 0;
+    utfall.textContent = to < 0 ? "" : en === to ? "Du holdt fast på valget ditt. Hva var den viktigste grunnen?" : "Du skiftet mening. Hva var det som avgjorde?";
+  };
+  for (const g of grupper) for (const k of g) k.addEventListener("click", () => {
+    const ny = trinn2.hidden;
+    for (const x of g) x.setAttribute("aria-pressed", x === k);
+    vis();
+    if (ny) trinn2.focus({ preventScroll: true });
+  });
+  igjen.addEventListener("click", () => {
+    for (const k of grupper.flat()) k.setAttribute("aria-pressed", false);
+    vis();
+    grupper[0][0].focus();
+  });
+  vis();
+}
+
 // Søk
 const felt = document.getElementById("sokefelt");
 if (felt) {
