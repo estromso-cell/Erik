@@ -71,7 +71,7 @@ Arbeidet stoppet. De snakket sammen, og planene ble endret så et stykke av sump
 
 **Den hellige lunden i Osogbo, sørvest i Nigeria.**
 
-Hos **yorubafolket** er Osun gudinnen for elva, for kjærlighet og for barn. Fortellingen sier at en gruppe mennesker var på flukt fra tørke. En jeger fulgte et dyr gjennom skogen og kom til elva. Der møtte han gudinnen. Hun lovte å beskytte folket hvis de bosatte seg der og æret henne hvert år.
+Hos **yorubafolket** er Osun gudinnen for elva, for kjærlighet og for barn. Fortellingen sier at en gruppe mennesker var på flukt fra sult. Lederen deres var en stor jeger. Da de slo seg ned ved elva, steg gudinnen opp av vannet foran ham. Hun lovte å beskytte folket hvis de bosatte seg der hun viste dem, og æret henne hvert år.
 
 Slik ble byen Osogbo til. Skogen ved elva er fortsatt hellig, og hvert år i august kommer store folkemengder til festivalen. Siden 2005 har lunden stått på UNESCOs verdensarvliste.
 

@@ -46,7 +46,7 @@ Steiner satte også i gang **biodynamisk** jordbruk, der bonden ikke bruker kuns
 ## Kritikken
 
 - **Kan det testes?** I vitenskapen må andre kunne undersøke det du har funnet. Det Steiner sa at han så i den åndelige verden, kan ikke kontrolleres slik. De fleste forskere sier derfor at det ikke er vitenskap.
-- **Synet på raser.** Steiner mente at folkeslag sto på ulike trinn, og satte hvite europeere øverst. Det er rasisme. Mange antroposofer tar i dag avstand fra det.
+- **Synet på raser.** Steiner mente at raser sto på ulike trinn, og flere steder satte han hvite europeere øverst. Det er rasisme. Mange antroposofer tar i dag avstand fra det.
 
 <details><summary>Tenk først: Kan en skole være god selv om du er uenig i tankene bak?</summary>
 
