@@ -53,7 +53,7 @@ Mange i dag mener at vi trenger begge. Følelsen sier at noe er galt. Fornuften 
 
 Hume er selv et bevis på det. I en fotnote skrev han at han trodde svarte mennesker var underlegne hvite. Det var galt, og det var folk som sa det til ham også den gangen. Mannen som skrev så klokt om sympati, lot den ikke gjelde alle.
 
-I 2020 tok universitetet i Edinburgh navnet hans bort fra et stort bygg. Noen syntes at det var på tide. Andre mente at man heller burde fortelle om begge sidene.
+I 2020 tok universitetet i Edinburgh navnet hans bort fra et stort bygg. Universitetet viste til at det han skrev om svarte mennesker, sårer folk i dag. Andre mente at man heller burde fortelle om begge sidene.
 
 ## Snakk sammen
 
@@ -67,3 +67,4 @@ I 2020 tok universitetet i Edinburgh navnet hans bort fra et stort bygg. Noen sy
 - [Kilder til etisk kunnskap, NDLA](https://ndla.no/r/religion-og-etikk/kilder-til-etisk-kunnskap/18a899f2b7)
 - [Hume's Moral Philosophy](https://plato.stanford.edu/entries/hume-moral/), Stanford Encyclopedia of Philosophy (engelsk)
 - [David Hume, engelsk Wikipedia](https://en.wikipedia.org/wiki/David_Hume)
+- [40 George Square](https://en.wikipedia.org/wiki/40_George_Square), Wikipedia (på engelsk)
