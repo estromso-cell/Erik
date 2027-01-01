@@ -21,7 +21,7 @@ Er dette en regel som virkelig kan fungere i alle situasjoner?
 
 ## Én regel
 
-Den gylne regel finnes i mange ulike religioner og livssyn. Du finner den i kristendommen, jødedommen, islam, hinduismen, buddhismen og innenfor humanismen. Ordene varierer, men tanken ligner. Når mennesker fra ulike kulturer møtes, kan denne regelen fungere som et felles utgangspunkt for hvordan vi skal være mot hverandre.
+Den gylne regel finnes i mange ulike religioner og livssyn. Du finner den i kristendommen, jødedommen, islam, hinduismen, [buddhismen](https://suttacentral.net/dhp129-145/no/lie) og innenfor humanismen. Ordene varierer, men tanken ligner. Når mennesker fra ulike kulturer møtes, kan denne regelen fungere som et felles utgangspunkt for hvordan vi skal være mot hverandre.
 
 ## Fire versjoner
 

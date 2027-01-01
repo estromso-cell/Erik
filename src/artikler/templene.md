@@ -41,7 +41,7 @@ Mange buddhistiske steder har egne byggverk for relikvier, som er gjenstander kn
 
 ## Symbolene
 
-I templene møter du ofte symboler som forteller en historie. Hjulet med åtte eiker minner de troende om den åttedelte veien, som er Buddhas lære om hvordan man skal leve. Lotusblomsten er også vanlig, og den symboliserer renhet fordi den vokser opp av sølen uten å bli skitten.
+I templene møter du ofte symboler som forteller en historie. Hjulet med åtte eiker minner de troende om [den åttedelte veien](https://suttacentral.net/sn56.11/no/lie), som er Buddhas lære om hvordan man skal leve. Lotusblomsten er også vanlig, og den symboliserer renhet fordi den vokser opp av sølen uten å bli skitten.
 
 Du vil også se et gammelt symbol som heter **svastika**. I India har dette vært et lykkesymbol i tusenvis av år. Dessverre tok nazistene symbolet og gjorde det til et hatsymbol i Europa. Mange opplever derfor svastikaen som noe vondt og skremmende. Derfor må vi skille mellom den gamle, religiøse bruken og nazistenes misbruk, og samtidig forstå at tegnet fortsatt gjør vondt.
 

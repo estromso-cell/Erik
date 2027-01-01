@@ -40,7 +40,7 @@ Når religionen ikke lenger holdt alt sammen, kunne delene gå hver sin vei.
 
 **Yoga** var i India en vei til å bli fri fra kretsløpet av fødsel og død. Rundt 1900 begynte indiske lærere å vise den fram i Vesten. Gjennom 1900-tallet ble kroppsøvelsene stadig viktigere. I dag tenker mange på yoga som trening.
 
-**Mindfulness** har røtter i buddhismen, der oppmerksomhet er en del av veien ut av lidelsen. I 1979 laget amerikaneren Jon Kabat-Zinn et kurs for pasienter med smerter og stress. Han tok med øvelsene, men lot religionen ligge. Derfor kunne det brukes på sykehus, og siden på skoler og jobber.
+**Mindfulness** har røtter i buddhismen, der [oppmerksomhet](https://suttacentral.net/mn10/no/lie) er en del av veien ut av lidelsen. I 1979 laget amerikaneren Jon Kabat-Zinn et kurs for pasienter med smerter og stress. Han tok med øvelsene, men lot religionen ligge. Derfor kunne det brukes på sykehus, og siden på skoler og jobber.
 
 **Krystaller** ble i New Age brukt til healing. I dag ligger de i interiørbutikken, mellom duftlys og puter.
 

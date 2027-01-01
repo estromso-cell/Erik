@@ -17,7 +17,7 @@ Ordet kommer av gresk *angelos*, som betyr **sendebud**. En engel er altså før
 
 ## 1. Tre fremmede i varmen
 
-**Jødedom, kristendom og islam.** *Fra [1. Mosebok 18](https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.18), og også i Koranen.*
+**Jødedom, kristendom og islam.** *Fra [1. Mosebok 18](https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.18), og også i Koranen, [sure 11](https://surahquran.com/surah-11-no.html) og [51](https://surahquran.com/surah-51-no.html).*
 
 Abraham sitter utenfor teltet sitt midt på den varmeste tiden av dagen. Plutselig står det tre menn der. Han vet ikke hvem de er, men han løper mot dem, gir dem vann og skynder seg å lage mat.
 
@@ -37,7 +37,7 @@ Jakob våkner og sier: Gud er på dette stedet, og jeg visste det ikke.
 
 ## 3. Gabriel og Maria
 
-**Kristendom og islam.** *Fra [Lukas 1](https://bibel.no/nettbibelen/les/nb-2024/LUK/LUK.1), og i Koranen, sure 3 og 19.*
+**Kristendom og islam.** *Fra [Lukas 1](https://bibel.no/nettbibelen/les/nb-2024/LUK/LUK.1), og i Koranen, [sure 3](https://surahquran.com/surah-3-no.html) og [19](https://surahquran.com/surah-19-no.html).*
 
 Engelen Gabriel kommer til en ung jente i Nasaret. Han sier at hun skal få en sønn, og at han skal hete Jesus. Maria blir redd og spør hvordan det kan skje. Hun har jo ikke vært sammen med noen mann. I Bibelen svarer hun til slutt: La det skje som du har sagt.
 
@@ -47,11 +47,13 @@ Koranen forteller også om sendebudet som kom til Maria. Men religionene forstå
 
 ## 4. «Les!»
 
-**Islam.** *Om det første som ble åpenbart av Koranen, sure 96.*
+**Islam.** *Om det første som ble åpenbart av Koranen, [sure 96](https://surahquran.com/surah-96-no.html).*
 
 Rundt år 610 har Muhammad trukket seg tilbake til en hule i fjellet Hira utenfor Mekka for å tenke og be. Da kommer engelen Jibril, som er det arabiske navnet på Gabriel. «Les!» sier han. Muhammad svarer at han ikke kan lese. Engelen holder ham fast og gjentar det, og så kommer de første ordene i det som skal bli Koranen.
 
 Muhammad skynder seg hjem, skjelvende. Kona hans, Khadija, legger et teppe om ham og trøster ham. Hun er den første som tror på ham.
+
+*I noen norske oversettelser står det «Forkynn!» i stedet for «Les!». Det arabiske ordet kan bety begge deler.*
 
 *Muslimer tegner vanligvis ikke profeten, og derfor viser vi heller ikke noe bilde av ham.*
 
@@ -96,7 +98,7 @@ I **nyreligiøsiteten** er engler ofte personlige hjelpere. Du kan be dem om rå
 ## Kilder
 
 - Bibelen: [1. Mosebok 18](https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.18), [1. Mosebok 28](https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.28), [Lukas 1](https://bibel.no/nettbibelen/les/nb-2024/LUK/LUK.1) og [Tobit 5](https://bibel.no/nettbibelen/les/nb-2024/TOB/TOB.5), Bibelselskapet
-- Koranen: sure 3, 11, 19, 51 og 96
+- Koranen: [sure 3](https://surahquran.com/surah-3-no.html), [11](https://surahquran.com/surah-11-no.html), [19](https://surahquran.com/surah-19-no.html), [51](https://surahquran.com/surah-51-no.html) og [96](https://surahquran.com/surah-96-no.html), norsk oversettelse på surahquran.com
 - [Engel](https://snl.no/engel), Store norske leksikon
 - [Erkeengelen Gabriel](https://snl.no/Gabriel_-_erkeengel), Store norske leksikon
 - [The Angels of Mons](https://www.gutenberg.org/ebooks/14044), Arthur Machen forteller selv, 1915 (engelsk)
