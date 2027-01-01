@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Liv og død
 del: 3
 tegning: filosofer
+nivaa: programmer/mens-vi-er-her/nivaa-3/index.html
 mal: "Jeg kan gjøre rede for hva Sokrates, Epikur og Kierkegaard tenkte om døden, og vurdere hvem jeg er mest enig med."
 ingress: "«Når døden er her, er ikke jeg.» Trøster det deg?"
 ---
@@ -69,6 +70,8 @@ Styrken til Epikur er logikken hans: Hvis vi ikke kan føle noe, kan det ikke gj
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar må forklare at Sokrates trodde på en udødelig sjel, at Epikur mente døden er et fravær av opplevelse, og at Kierkegaard mente døden gir livet alvor og gjør valgene våre viktige.
+
+<a class="apne" href="../programmer/mens-vi-er-her/nivaa-3/index.html">Spill nivå 3: Filosofene og døden</a>
 
 ## Trenger du å snakke med noen?
 

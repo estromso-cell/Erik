@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Liv og død
 del: 6
 tegning: overgang
+nivaa: programmer/mens-vi-er-her/nivaa-6/index.html
 mal: "Jeg kan sammenligne ritualer ved fødsel og død i ulike religioner og livssyn, og forklare symbolene."
 ingress: "Hvorfor synger vi når noen er borte?"
 ---
@@ -79,6 +80,8 @@ Selv om ritualene ser forskjellige ut, bruker de ofte de samme symbolene for å 
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar må forklare hvordan ritualer som dåp, bønnerop og gravferd markerer overganger i livet, og vise hvordan symboler som vann, jord og lys gir mening til både fødsel og død i ulike religioner.
+
+<a class="apne" href="../programmer/mens-vi-er-her/nivaa-6/index.html">Spill nivå 6: Ritualer ved liv og død</a>
 
 ## Trenger du å snakke med noen?
 

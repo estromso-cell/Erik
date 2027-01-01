@@ -174,3 +174,14 @@ footer svg{position:absolute;left:50%;bottom:0;width:900px;height:195px;margin-l
 @keyframes snu{from{transform:scaleX(.1)}}
 @media(max-width:600px){.lapper{gap:10px}.lapper button{min-height:84px;padding-block:12px}.lapper .snudd{font-size:17px}}
 .skjult{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* Vekta: eleven bestemmer hvor tungt hvert argument veier */
+.vekt svg{display:block;width:100%;max-width:520px;margin:0 auto}
+.vekt>div{display:flex;justify-content:space-between;gap:16px;max-width:520px;margin:0 auto 12px}
+.vekt>div b{flex:1;text-align:center}
+.vekt .arm,.vekt .skaal{transition:transform .4s}
+.vekt .arm{transform-origin:300px 42px}
+.vekt~.innlegg p small{display:block;color:var(--dus);font-weight:500;font-size:15px}
+/* Hjelpen nederst på hvert steg i «Mens vi er her» */
+.hjelp{width:min(820px,100% - 32px);margin:0 auto 12px;font-size:17px}
+.hjelp summary{width:fit-content;padding:10px 0;cursor:pointer;color:var(--dus);text-decoration:underline;text-underline-offset:4px}
+.hjelp p{margin:0 0 12px;max-width:60ch}

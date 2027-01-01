@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Mens vi er her. Nivå 8: Ulike tanker om liv og død</title>
+<meta name="description" content="Et spill om liv og død. Nivå 8: Ulike tanker om liv og død.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 8: Ulike tanker om liv og død</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<details class="hjelp"><summary>Trenger du å snakke med noen?</summary><p>Snakk med en voksen du stoler på, eller med helsesykepleieren. Du kan også ringe <a href="https://www.116111.no/" target="_blank" rel="noopener">Alarmtelefonen for barn og unge</a> på <a href="tel:116111">116 111</a> eller Mental Helse på <a href="tel:116123">116 123</a>. Begge svarer hele døgnet.</p></details>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Blomsterenga di"></svg></footer>
+<template data-tegning="samtalebord"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const REL = [["r", "Religiøst"], ["i", "Ikke-religiøst"]];
+const SAK = [["a", "Abort"], ["d", "Dødshjelp"]];
+const SI = [["g", "God trøst"], ["u", "La være"]];
+
+lagSpill({ nokkel: "eng8", bilde: "eng", mal: "Jeg kan sammenligne religiøse og ikke-religiøse syn på liv og død, og vurdere dem kritisk og med respekt.", lop: [
+  { type: "bytt", h: "Bordet", p: "Fem venner svarer på det samme: «Hva er et godt liv?»", bilde: "samtalebord", par: [
+    ["Amina", "#2f8a86", "«Å følge Guds vei og være god mot andre. Jeg tror at vi skal svare for valgene våre.»"],
+    ["Ravi", "#e08a1e", "«Å gjøre min plikt og samle god karma. Den følger meg til det neste livet.»"],
+    ["Liv", "#2f5f8a", "«Å leve i kjærlighet til Gud og dem rundt meg. Jeg tror livet fortsetter hos Gud.»"],
+    ["Sander", "#41644f", "«Å bruke fornuften og skape noe godt her og nå. Dette livet er det vi har.»"],
+    ["Mai", "#c0492f", "«Å finne indre fred og vise medfølelse med alt som lever.»"]], ros: "Hva er <b>likt</b> i de fem svarene?" },
+  { type: "tekst", h: "Fem syn, ett bord", p: ["De er uenige om mye, og de sitter der fortsatt.", "<b>Målet på dette nivået:</b> Du skal kunne sammenligne religiøse og ikke-religiøse syn på liv og død, og vurdere dem kritisk og med respekt.", "Blir noe for tungt, kan du ta en pause eller lukke spillet når du vil."], knapp: "Hva er et livssyn?" },
+  { type: "prove", p: "Et <b>livssyn</b> er en måte å forstå livet på. Hva slags er dette?", h: "To slags livssyn", linjer: [
+    { t: "«Jeg tror livet fortsetter hos Gud.»", rett: "r", valg: REL, hint: "Hvem blir nevnt?" },
+    { t: "«Dette livet er det vi har.»", rett: "i", valg: REL, hint: "Er det noe etterpå?" },
+    { t: "«Karmaen følger meg til det neste livet.»", rett: "r", valg: REL, hint: "Hvilke religioner snakker om karma?" }], ros: "Også den som ikke tror på en gud, <b>har et livssyn</b>." },
+  { type: "sp", h: "Begynnelsen og slutten", t: "Abort og dødshjelp blir ofte nevnt sammen.", sp: "Hva er den viktigste forskjellen?", rett: "v", valg: [["v", "Om den det gjelder, selv kan si hva han eller hun vil"], ["l", "Om det er en lege til stede"], ["r", "Om man er religiøs"]],
+    hint: "Hvem kan snakke for seg selv?", ros: "Dette er <b>to ulike saker</b>, selv om begge handler om liv." },
+  { type: "prove", h: "Hvilken sak?", p: "Hva handler spørsmålet om?", linjer: [
+    { t: "«Når får livet krav på vern?»", rett: "a", valg: SAK, hint: "Er det begynnelsen eller slutten?" },
+    { t: "«Er ønsket til den syke helt fritt?»", rett: "d", valg: SAK, hint: "Hvem har bedt om noe her?" }], ros: "Skill sakene fra hverandre, så blir <b>argumentene klarere</b>." },
+  { type: "rekke", h: "Ulike syn på menneskeverdet", p: "Tanken om at alle har verdi, er gammel. Sett den i rekkefølge.", hint: "Begynn i det gamle Kina, og slutt med FN.", ledd: ["Konfucius snakker om menneskelighet", "I middelalderen: En rett fra Gud står over lovene", "Opplysningstiden: Retten begrunnes med fornuft", "FN vedtar menneskerettighetene"], ros: "FN vedtok verdenserklæringen i <b>1948</b>. Begrunnelsene er ulike, men verdien gjelder <b>alle</b>." },
+  { type: "sp", h: "Vurder kritisk", t: "«Synet mitt er riktig, for nesten alle rundt meg mener det samme.»", sp: "Hva er svakheten?", rett: "m", valg: [["m", "At mange mener noe, er ikke en begrunnelse"], ["f", "At personen har en mening"], ["r", "At personen er religiøs"]],
+    hint: "Kan mange ta feil samtidig?", ros: "Å være <b>kritisk</b> er å spørre etter begrunnelsen. Det gjelder også ditt eget syn." },
+  { type: "velg", husk: "uenig", h: "Uenig med respekt", kort: { fra: "Sander til Amina", t: "Jeg tror ikke på det du sier om døden." }, p: "Hva bør han si etterpå?", valg: [["h", "«Hva betyr det for deg?»"], ["b", "«Hvordan begrunner du det?»"], ["m", "«Her er det jeg tenker.»"]],
+    etter: { h: "Da får hun fortelle. Hva om hun spør om det samme tilbake?", b: "Et godt, kritisk spørsmål. Hva slags tonefall trenger det?", m: "Ærlig. Hvordan kan han si det uten å gjøre narr av troen hennes?" } },
+  { type: "sp", h: "Hva de er enige om", t: "En nabo har mistet mannen sin. Alle fem går bort til henne med mat.", sp: "Hvilken verdi deler de?", rett: "m", valg: [["m", "Medfølelse"], ["r", "Rikdom"], ["k", "Karma"]],
+    hint: "Hva kjenner de når de ser naboen?", ros: "Ulik tro, og den <b>samme gryta på trappa</b>." },
+  { type: "prove", h: "Å bære noe sammen", p: "En venn har mistet noen. Hva er greit å si?", linjer: [
+    { t: "«Jeg er her.»", rett: "g", valg: SI, hint: "Hva kjennes det som å høre dette?" },
+    { t: "«Det går sikkert over snart.»", rett: "u", valg: SI, hint: "Kan du vite det?" },
+    { t: "«Vil du fortelle om henne?»", rett: "g", valg: SI, hint: "Mange vil gjerne snakke om den de savner." }], ros: "Du trenger <b>ikke å si så mye</b>. Det holder å være der." },
+  { type: "skala", husk: "lenge", h: "Sorg", kort: { t: "«Etter et halvt år bør man være ferdig med å sørge.»" }, p: "Hva mener du?", fra: "Uenig", til: "Enig", trinn: ["Sorg har ingen fasit og ingen frist. Hva kan venner gjøre etter et halvt år?", "Sorg har ingen fasit og ingen frist. Hva kan venner gjøre etter et halvt år?", "Det er ulikt fra menneske til menneske. Det finnes ingen frist.", "Noen får det lettere etter en stund. Men det finnes ingen frist, og det er lov å savne lenge.", "Noen får det lettere etter en stund. Men det finnes ingen frist, og det er lov å savne lenge."] },
+  { type: "forklar", svar: [
+    { t: "Alle tror på forskjellige ting, og det må man bare respektere.", hint: "Hva tror de, da? Og kan man også være kritisk?" },
+    { t: "Noen tror på et liv etter døden, og andre mener at dette livet er det eneste.", hint: "Bra sammenligning. Hvordan vurderer du synene kritisk og med respekt?" },
+    { t: "Kristne og muslimer tror på et liv hos Gud, hinduer på gjenfødelse, og en humanist mener at dette livet er det vi har. Jeg kan spørre kritisk etter begrunnelsen og likevel vise respekt for personen. De er enige om medfølelse og om at alle mennesker har verdi.", rett: true, ros: "Du <b>sammenligner</b>, er <b>kritisk</b> og viser <b>respekt</b>." }] },
+  { type: "snakk", h: "Ditt eget bord", verktoy: [["Dere dekker et bord", "for fem helt ulike mennesker."], ["Velg ett spørsmål", "som alle kan svare på uten å bli såret."]], p: "Hvilket spørsmål ble det? Prøv det på hverandre, hvis dere har lyst." },
+  { type: "slutt", laert: [
+    ["Livssyn", "En måte å forstå livet på. Det kan være religiøst eller ikke-religiøst.", () => "De fem rundt bordet."],
+    ["To ulike saker", "Et foster kan ikke si hva det vil. Den som ber om dødshjelp, kan det.", () => "Spørsmålene du sorterte."],
+    ["Menneskeverd", "Alle mennesker har verdi. Det begrunnes på ulike måter.", () => "Fra Konfucius til FN."],
+    ["Kritisk med respekt", "Spør etter begrunnelsen, og vær ordentlig mot personen.", (s) => ({ h: "Du lot Sander spørre hva det betyr for Amina.", b: "Du lot Sander spørre etter begrunnelsen.", m: "Du lot Sander fortelle hva han selv tenker." }[s.uenig] ?? "Sander og Amina.")],
+    ["Sorg", "Det finnes ingen fasit. Vær til stede.", () => "«Jeg er her.»"]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Sammenlign to av de fem rundt bordet.", ja: "Test deg selv: Forklar hvorfor abort og dødshjelp ikke er den samme saken." },
+    kilder: [["Læreboka", "Unibok 10, kapittel 3, s. 116–118"], ["Livssyn", "Store norske leksikon", "https://snl.no/livssyn"], ["Menneskerettigheter", "Store norske leksikon", "https://snl.no/menneskerettigheter"], ["Sorg", "Store norske leksikon", "https://snl.no/sorg"], ["De fem vennene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

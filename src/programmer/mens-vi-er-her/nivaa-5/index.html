@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Mens vi er her. Nivå 5: Meningen med livet</title>
+<meta name="description" content="Et spill om liv og død. Nivå 5: Meningen med livet.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 5: Meningen med livet</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<details class="hjelp"><summary>Trenger du å snakke med noen?</summary><p>Snakk med en voksen du stoler på, eller med helsesykepleieren. Du kan også ringe <a href="https://www.116111.no/" target="_blank" rel="noopener">Alarmtelefonen for barn og unge</a> på <a href="tel:116111">116 111</a> eller Mental Helse på <a href="tel:116123">116 123</a>. Begge svarer hele døgnet.</p></details>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Blomsterenga di"></svg></footer>
+<template data-tegning="stjernehimmel"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const MENING = [["f", "Finne mening"], ["l", "Lage mening"]];
+const TENKER = [["l", "Lévinas"], ["w", "Wiesel"]];
+
+lagSpill({ nokkel: "eng5", bilde: "eng", mal: "Jeg kan gjøre rede for hva Lévinas og Wiesel lærte av krigen, og drøfte hva som gir livet mening.", lop: [
+  { type: "finn", h: "Stjernehimmelen", p: "Tre stjerner er bundet sammen til et bilde. Trykk på dem.", bilde: "stjernehimmel", ros: "Strekene finnes ikke der oppe. <b>Det er mennesker som har tegnet dem.</b>", steder: [
+    ["Stjernen til venstre", 500, 110, 42, true, "Den første."], ["Stjernen nederst", 610, 170, 42, true, "En til."], ["Stjernen øverst", 720, 70, 42, true, "Og en til."], ["En annen stjerne", 180, 120, 40, false, "Den står alene. Se etter strekene."], ["Ugla", 620, 295, 44, false, "Ugla ser på stjernene, hun også."]] },
+  { type: "tekst", h: "Finnes bildet, eller lager vi det?", p: ["Mange stiller det samme spørsmålet om meningen med livet.", "<b>Målet på dette nivået:</b> Du skal kunne gjøre rede for hva Lévinas og Wiesel lærte av krigen, og drøfte hva som gir livet mening.", "Blir noe for tungt, kan du ta en pause eller lukke spillet når du vil."], knapp: "Se opp en gang til" },
+  { type: "velg", husk: "liten", kort: { t: "Du ligger på ryggen i gresset. Himmelen er uendelig stor." }, p: "Hva kjenner du mest?", valg: [["l", "Jeg er liten"], ["d", "Jeg er en del av noe stort"], ["k", "Jeg fryser på ryggen"]],
+    etter: { l: "Mange kjenner det slik. Kan noe lite være viktig?", d: "Da hører du til der. Hva mer hører du til i?", k: "Det er også å være menneske. Hvem ville du delt teppe med?" } },
+  { type: "prove", h: "Finne eller lage mening", p: "Hvordan tenker de?", linjer: [
+    { t: "«Gud har en plan for meg.»", rett: "f", valg: MENING, hint: "Var meningen der fra før?" },
+    { t: "«Jeg bestemmer selv hva livet mitt skal handle om.»", rett: "l", valg: MENING, hint: "Hvem bestemmer her?" },
+    { t: "«Vi blir født uten en ferdig plan.»", rett: "l", valg: MENING, hint: "Hva må du gjøre hvis planen mangler?" }], ros: "Mange religiøse tenker at meningen er <b>gitt</b>. Filosofen Jean-Paul Sartre mente at vi må <b>skape</b> den." },
+  { type: "tekst", h: "Når livet trues", p: ["Under andre verdenskrig drepte nazistene rundt seks millioner jøder. Det kalles <b>Holocaust</b>. De drepte også rom, mennesker med funksjonsnedsettelser og mange andre.", "I leirene ble mennesker fratatt familien, friheten og til og med navnet.", "To jødiske tenkere overlevde krigen og brukte resten av livet på å spørre: Hva skylder vi hverandre?"], knapp: "Møt den første" },
+  { type: "sp", h: "Lévinas og ansiktet", t: "Emmanuel Lévinas satt i tysk krigsfangeleir. Nesten hele familien hans i Litauen ble drept.", sp: "Hva mente han at vi møter i ansiktet til et annet menneske?", rett: "a", valg: [["a", "Et ansvar for den andre"], ["f", "En fiende"], ["s", "Bare oss selv"]],
+    hint: "Hva er vanskeligere å gjøre når noen ser på deg?", ros: "Ansiktet viser at den andre kan såres. Det sier: <b>«Du skal ikke drepe.»</b>" },
+  { type: "velg", husk: "ansikt", h: "Bak skjermen", kort: { t: "En venn vil sende en sår spøk om en i klassen. «Hun ser det jo ikke.»" }, p: "Hva spør du om?", valg: [["s", "«Ville du sagt det til ansiktet hennes?»"], ["h", "«Hvordan tror du hun har det?»"], ["v", "«Hva om det var deg?»"]],
+    etter: { s: "Det er nesten ordrett det Lévinas mente. Hvis noe slikt allerede er sendt, så si fra til en voksen.", h: "Da får hun et ansikt igjen. Hvis noe slikt allerede er sendt, så si fra til en voksen.", v: "Da bytter vennen din plass med henne. Hvis noe slikt allerede er sendt, så si fra til en voksen." } },
+  { type: "sp", h: "Wiesel og likegyldigheten", fra: "Elie Wiesel", t: "Det motsatte av kjærlighet er ikke hat. Det er …", sp: "Hvilket ord mangler?", rett: "l", valg: [["l", "likegyldighet"], ["f", "frykt"], ["e", "ensomhet"]],
+    hint: "Hva er det når noen ser at du har det vondt, og bare går videre?", ros: "Wiesel overlevde Auschwitz og Buchenwald. Han fikk <b>Nobels fredspris</b> i 1986." },
+  { type: "prove", h: "Hvem sa hva?", p: "Koble tanken til tenkeren.", linjer: [
+    { t: "Møtet med ansiktet gir meg ansvar.", rett: "l", valg: TENKER, hint: "Hvem skrev om ansiktet?" },
+    { t: "Den som ikke bryr seg, hjelper den som gjør vondt.", rett: "w", valg: TENKER, hint: "Hvem advarte mot likegyldighet?" },
+    { t: "Vi må fortelle hva som skjedde.", rett: "w", valg: TENKER, hint: "Han skrev om det han hadde sett i leirene." }], ros: "Begge fant mening i å <b>ta vare på andre</b>." },
+  { type: "flere", husk: "gir", antall: 2, h: "Hva gir livet mening?", p: "Velg to du tror betyr mye for mange.", valg: [["a", "Å ta vare på noen"], ["t", "Å tro på noe"], ["s", "Å skape noe"], ["l", "Å lære og oppdage"]],
+    etter: () => "Kjenner du noen som ville valgt helt andre?" },
+  { type: "skala", husk: "men", kort: { t: "Er meningen med livet noe vi finner, eller noe vi lager?" }, p: "Hva tenker du nå?", fra: "Vi finner den", til: "Vi lager den", trinn: ["Hvem eller hva har lagt den der?", "Hva må du likevel gjøre selv?", "Midt på, som stjernebildet: Stjernene er der, og vi tegner strekene.", "Hva finner du som du ikke har laget?", "Hva gjør du en dag du ikke klarer å lage den?"] },
+  { type: "forklar", svar: [
+    { t: "Lévinas og Wiesel mente at krig er galt.", hint: "Det gjorde de nok. Hva lærte de om mennesker?" },
+    { t: "Lévinas lærte at ansiktet til den andre gir oss ansvar. Wiesel advarte mot likegyldighet.", hint: "Godt gjort rede for. Hva med meningen med livet?" },
+    { t: "Lévinas mente at ansiktet til et annet menneske gir oss ansvar. Wiesel advarte mot likegyldighet, det å ikke bry seg. Noen tror at meningen med livet er gitt av Gud, andre at vi må skape den selv. Jeg mener at begge kan finne mening i å ta vare på andre.", rett: true, ros: "Du gjør rede for <b>begge tenkerne</b> og <b>drøfter</b> meningen med livet." }] },
+  { type: "snakk", h: "Ett minutt", verktoy: [["Se på hverandre", "mens den ene forteller om en god dag."], ["Gjør det igjen", "men nå ser den som lytter, på noe annet."]], p: "Hva var forskjellen? Hva ville Lévinas sagt?" },
+  { type: "slutt", laert: [
+    ["Finne eller lage", "Noen mener at meningen er gitt. Andre mener at vi skaper den selv.", (s) => (s.men > 2 ? "Du mente mest at vi lager den." : s.men < 2 ? "Du mente mest at vi finner den." : "Du satte deg midt på, som stjernebildet.")],
+    ["Når livet trues", "I Holocaust ble mennesker fratatt alt, også navnet.", () => "Det de to tenkerne hadde opplevd."],
+    ["Lévinas", "Ansiktet til den andre gir oss ansvar.", (s) => ({ s: "Du spurte om vennen ville sagt det til ansiktet hennes.", h: "Du spurte hvordan hun har det.", v: "Du spurte: «Hva om det var deg?»" }[s.ansikt] ?? "Spøken bak skjermen.")],
+    ["Wiesel", "Likegyldighet er å ikke bry seg. Den er farlig.", () => "Ordet som manglet."],
+    ["Mening", "Mange finner mening i møtet med andre mennesker.", (s) => { const V = { a: "å ta vare på noen", t: "å tro på noe", s: "å skape noe", l: "å lære og oppdage" }, t = (s.gir ?? []).map((x) => V[x]).filter(Boolean); return t.length === 2 ? `Du valgte ${t[0]} og ${t[1]}.` : "De to du valgte."; }]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar hva Lévinas mente med ansiktet.", ja: "Test deg selv: Finn et eksempel på likegyldighet i hverdagen, og si hva som kunne vært gjort." },
+    kilder: [["Læreboka", "Unibok 10, kapittel 3, s. 98–100"], ["Meningen med livet", "Store norske leksikon", "https://snl.no/meningen_med_livet"], ["Emmanuel Lévinas", "Store norske leksikon", "https://snl.no/Emmanuel_L%C3%A9vinas"], ["Elie Wiesel", "Store norske leksikon", "https://snl.no/Elie_Wiesel"], ["Holocaust", "Store norske leksikon", "https://snl.no/Holocaust"], ["Spøken og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

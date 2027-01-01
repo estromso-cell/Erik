@@ -8,7 +8,7 @@
 6. **Mangfold og bærekraft**: hovedemnet, artiklene og spillet «Plass til alle» er bygget. Presentasjonen gjenstår.
 7. **Høytider og tradisjoner**: hovedemnet, artiklene og spillet «Lys i mørket» er bygget. Presentasjonen gjenstår.
 8. **Identitet og samfunn**: hovedemnet, artiklene og spillet «Uten merkelapp» er bygget. Presentasjonen gjenstår.
-9. **Liv og død**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+9. **Liv og død**: hovedemnet, artiklene og spillet «Mens vi er her» er bygget. Presentasjonen gjenstår.
 
 Alle er egne hovedemner under KRLE og følger samme grunnprinsipp og designlest.
 
@@ -265,7 +265,7 @@ Kontrollpunktene står i `src/tema/identitet-og-samfunn.md`.
 
 # Hovedemne 9: Liv og død
 
-Bygger på Unibok 10, kapittel 3. Hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+Bygger på Unibok 10, kapittel 3. Hovedemnet, artiklene og spillet «Mens vi er her» er bygget med de samme ni stegene. Presentasjonen gjenstår.
 
 **Den røde tråden:** Hva gjør et liv verdifullt, og hvem kan bestemme over det?
 

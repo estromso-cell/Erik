@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Mens vi er her. Nivå 6: Ritualer ved liv og død</title>
+<meta name="description" content="Et spill om liv og død. Nivå 6: Ritualer ved liv og død.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 6: Ritualer ved liv og død</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<details class="hjelp"><summary>Trenger du å snakke med noen?</summary><p>Snakk med en voksen du stoler på, eller med helsesykepleieren. Du kan også ringe <a href="https://www.116111.no/" target="_blank" rel="noopener">Alarmtelefonen for barn og unge</a> på <a href="tel:116111">116 111</a> eller Mental Helse på <a href="tel:116123">116 123</a>. Begge svarer hele døgnet.</p></details>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Blomsterenga di"></svg></footer>
+<template data-tegning="overgang"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const KREM = [["v", "Vanlig"], ["i", "Brukes ikke"]];
+const FAR = [["j", "Jødedom"], ["i", "Islam"], ["k", "Kristendom"]];
+
+lagSpill({ nokkel: "eng6", bilde: "eng", mal: "Jeg kan sammenligne ritualer ved fødsel og død i ulike religioner og livssyn, og forklare symbolene.", lop: [
+  { type: "velg", husk: "fugl", h: "En fugl i skolegården", kort: { t: "Noen førsteklassinger har funnet en død fugl. De legger den i en eske, synger en sang og pynter med løvetann." }, p: "Hvorfor gjør de det, tror du?", valg: [["r", "For å vise respekt"], ["t", "For å trøste hverandre"], ["h", "Det føles bare riktig"]],
+    etter: { r: "Ingen hadde lært dem det. Hvor kommer det fra?", t: "De gjør det sammen. Hva ville det vært å gjøre det alene?", h: "Den følelsen er eldre enn alle bøker." } },
+  { type: "tekst", h: "De laget et ritual", p: ["<b>Ritualer</b> er handlinger med et fast mønster og en betydning.", "<b>Målet på dette nivået:</b> Du skal kunne sammenligne ritualer ved fødsel og død i ulike religioner og livssyn, og forklare symbolene.", "Blir noe for tungt, kan du ta en pause eller lukke spillet når du vil."], knapp: "Finn overgangene" },
+  { type: "finn", h: "Hvorfor ritualer", p: "Ritualer hjelper oss over store overganger. Finn den første og den siste på bildet.", bilde: "overgang", ros: "Slike ritualer kalles <b>overgangsriter</b>. De sier hva vi skal gjøre når vi ikke vet det selv.", steder: [
+    ["Vugga", 145, 310, 76, true, "Et barn er født."], ["Steinen med blomster", 758, 300, 62, true, "Noen blir minnet."], ["Ugla", 450, 315, 46, false, "Ugla står midt i livet."], ["Lysene", 400, 215, 30, false, "Lysene er et symbol. Hva er de tent for?"]] },
+  { type: "sp", h: "Hinduisme og buddhisme", t: "Hinduer kaller dødsritualet «det siste offeret». Den døde blir kremert.", sp: "Hvor blir asken ofte spredt?", rett: "v", valg: [["v", "I rennende vann, gjerne i Ganges"], ["f", "På et fjell i Norge"], ["h", "I hagen hjemme"]],
+    hint: "Hvilken elv er hellig for hinduer?", ros: "Kremasjon er også vanlig blant <b>buddhister</b>, og munker leser hellige tekster." },
+  { type: "sp", h: "Jødedom", t: "Jødiske kister er enkle og like for alle.", sp: "Hva vil man vise med det?", rett: "l", valg: [["l", "At rike og fattige er like i døden"], ["b", "At det skal være billig"], ["s", "At man ikke bryr seg"]],
+    hint: "Hva ser du når alle kistene er like?", ros: "Begravelsen skal skje <b>raskt</b>. Ved livets begynnelse feirer man at barnet får <b>navnet sitt</b>." },
+  { type: "sp", h: "Islam", t: "Noe av det første mange muslimske barn får høre, blir hvisket inn i øret.", sp: "Hva er det?", rett: "b", valg: [["b", "Bønneropet"], ["s", "En bursdagssang"], ["g", "En hemmelighet"]],
+    hint: "Det høres også fra moskeen.", ros: "Ved døden blir kroppen <b>vasket og svøpt i hvitt</b>. Den døde vender mot <b>Mekka</b>." },
+  { type: "sp", h: "Kristendom", fra: "Presten ved graven", t: "Av jord er du kommet. Til jord skal du bli. Av jorden skal du igjen oppstå.", sp: "Hva viser den siste setningen?", rett: "h", valg: [["h", "Håpet om oppstandelse"], ["s", "At alt er slutt"], ["g", "Troen på gjenfødelse"]],
+    hint: "Hva betyr det å oppstå?", ros: "Presten kaster jord på kisten tre ganger. I <b>dåpen</b> får barnet vann på hodet." },
+  { type: "sp", h: "Humanistisk", t: "En familie vil feire barnet sitt uten religion, med taler, dikt og musikk.", sp: "Hva heter markeringen?", rett: "n", valg: [["n", "Navnefest"], ["d", "Dåp"], ["b", "Bar mitzva"]],
+    hint: "Hva er det barnet har fått?", ros: "En <b>humanistisk gravferd</b> handler om livet til den som er død, med ord og musikk som betydde noe." },
+  { type: "prove", h: "Kremasjon", p: "Hva er riktig?", linjer: [
+    { t: "I hinduismen", rett: "v", valg: KREM, hint: "Hva ble spredt i elven?" },
+    { t: "I islam", rett: "i", valg: KREM, hint: "Den døde skal ligge vendt mot Mekka." },
+    { t: "I norske kirker i dag", rett: "v", valg: KREM, hint: "Kjenner du til urner på kirkegården?" }], ros: "Det som viser <b>respekt</b> ett sted, kan være feil et annet sted." },
+  { type: "dekk", h: "Hva går igjen?", p: "Tre symboler dukker opp mange steder. Legg dem på bordet.", ros: "<b>Vann, lys og jord</b> sier noe som er vanskelig å si med ord.", ting: [
+    ["Vann", "vann", true, "Vann er ofte et tegn på renselse eller nytt liv. Det brukes i dåpen og når den døde vaskes."],
+    ["Lys", "lys", true, "Lys tennes for håp og for å minnes noen."],
+    ["Jord", "jord", true, "Jord minner om at livet her er over."],
+    ["Mobil", "mobil", false, "Den kan vise bilder av den vi savner, men den er ikke et fast symbol."]] },
+  { type: "prove", h: "Sammenlign", p: "Hvor hører det hjemme?", linjer: [
+    { t: "Svøpt i hvitt, vendt mot Mekka", rett: "i", valg: FAR, hint: "Hvilken religion har Mekka som hellig by?" },
+    { t: "Jord på kisten tre ganger", rett: "k", valg: FAR, hint: "Hvem sa «av jord er du kommet»?" },
+    { t: "En enkel kiste, lik for alle", rett: "j", valg: FAR, hint: "Her er rike og fattige like." }], ros: "Ulike handlinger, men alle viser <b>omsorg for den døde</b> og dem som er igjen." },
+  { type: "forklar", svar: [
+    { t: "Alle religioner har ritualer, og de er ganske like.", hint: "Hvilke? Og hva er ulikt?" },
+    { t: "Kristne døper barn og kaster jord på kisten. Muslimer hvisker bønneropet og gravlegger mot Mekka.", hint: "God sammenligning! Hva betyr symbolene?" },
+    { t: "Ved fødsel døper mange kristne barnet med vann, mens muslimer hvisker bønneropet. Ved død kremerer hinduer den døde, mens muslimer gravlegger mot Mekka. Vann kan bety renselse og nytt liv, lys kan bety håp, og jord minner om at livet her er over.", rett: true, ros: "Du <b>sammenligner</b> og <b>forklarer symbolene</b>." }] },
+  { type: "snakk", h: "Et ritual for klassen", verktoy: [["Velg en overgang", "for eksempel siste dag på ungdomsskolen."], ["Lag et ritual", "med ett symbol, én setning og noe alle gjør sammen."]], p: "Hva skal symbolet bety?" },
+  { type: "slutt", laert: [
+    ["Ritualer", "Handlinger med fast mønster som hjelper oss gjennom overganger.", (s) => ({ r: "Du trodde barna ville vise fuglen respekt.", t: "Du trodde barna ville trøste hverandre.", h: "Du trodde det bare føltes riktig for barna." }[s.fugl] ?? "Fuglen i skolegården.")],
+    ["Ved fødsel", "Dåp, bønnerop i øret, jødisk navnefest og humanistisk navnefest.", () => "Det første mange muslimske barn hører."],
+    ["Ved død", "Kremasjon hos mange hinduer og buddhister. Gravlegging i islam og jødedom.", () => "Elven Ganges og de like kistene."],
+    ["Symboler", "Vann for renselse og nytt liv, lys for håp, jord for avskjed.", () => "Tingene du la på bordet."],
+    ["Trøst", "Faste handlinger og fellesskap gjør sorgen lettere å bære.", () => "Det alle ritualene viser omsorg for."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si hva vann, lys og jord kan bety.", ja: "Test deg selv: Gi ett ritual ved fødsel og ett ved død fra tre ulike religioner." },
+    kilder: [["Læreboka", "Unibok 10, kapittel 3, s. 102–108"], ["Overgangsriter", "Store norske leksikon", "https://snl.no/overgangsriter"], ["Begravelse", "Store norske leksikon", "https://snl.no/begravelse"], ["Kremasjon", "Store norske leksikon", "https://snl.no/kremasjon"], ["Dåp", "Store norske leksikon", "https://snl.no/d%C3%A5p"], ["Førsteklassingene og fuglen", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

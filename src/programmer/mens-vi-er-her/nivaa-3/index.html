@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Mens vi er her. Nivå 3: Filosofene og døden</title>
+<meta name="description" content="Et spill om liv og død. Nivå 3: Filosofene og døden.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 3: Filosofene og døden</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<details class="hjelp"><summary>Trenger du å snakke med noen?</summary><p>Snakk med en voksen du stoler på, eller med helsesykepleieren. Du kan også ringe <a href="https://www.116111.no/" target="_blank" rel="noopener">Alarmtelefonen for barn og unge</a> på <a href="tel:116111">116 111</a> eller Mental Helse på <a href="tel:116123">116 123</a>. Begge svarer hele døgnet.</p></details>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Blomsterenga di"></svg></footer>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const FILO = [["s", "Sokrates"], ["e", "Epikur"], ["k", "Kierkegaard"]];
+const DAG = [["j", "Carpe diem"], ["n", "Noe annet"]];
+
+lagSpill({ nokkel: "eng3", bilde: "eng", mal: "Jeg kan gjøre rede for hva Sokrates, Epikur og Kierkegaard tenkte om døden, og vurdere hvem jeg er mest enig med.", lop: [
+  { type: "velg", husk: "rolig", h: "Fengselet i Athen", kort: { t: "For over 2400 år siden. Vennene gråter. Den gamle mannen som er dømt, er helt rolig." }, p: "Hva tror du gjør ham så rolig?", valg: [["t", "Noe han tror på"], ["v", "At vennene er der"], ["l", "Et langt liv"]],
+    etter: { t: "Godt sett. Hva måtte en tro på for å være så rolig?", v: "De betydde mye. Likevel var det han som trøstet dem.", l: "Han var rundt 70 år. Er det nok til å være rolig?" } },
+  { type: "tekst", h: "Mannen heter Sokrates", p: ["Han er den første av tre filosofer du skal møte. De er svært uenige.", "<b>Målet på dette nivået:</b> Du skal kunne gjøre rede for hva Sokrates, Epikur og Kierkegaard tenkte om døden, og vurdere hvem du er mest enig med.", "Blir noe for tungt, kan du ta en pause eller lukke spillet når du vil."], knapp: "Hør hva han sa" },
+  { type: "sp", h: "Sokrates", t: "Sokrates skrev ingenting selv. Eleven Platon forteller at han snakket om sjelen hele den siste dagen.", sp: "Hva mente han om sjelen?", rett: "l", valg: [["l", "Den lever videre uten kroppen"], ["a", "Den er laget av atomer og forsvinner"], ["f", "Den finnes ikke"]],
+    hint: "Hvorfor var han rolig?", ros: "For ham var <b>sjelen</b> den delen av oss som tenker og søker sannheten." },
+  { type: "sp", t: "Vi vet om samtalen bare fra Platon, og Platon skriver selv at han var syk og ikke til stede.", sp: "Hva bør vi tenke da?", rett: "f", valg: [["f", "Vi kan ikke vite nøyaktig hva Sokrates sa"], ["i", "Ingenting av det er sant"], ["a", "Hvert ord er helt riktig"]],
+    hint: "Hva gjør du når en venn gjengir noe andre har fortalt?", ros: "Derfor sier vi: «<b>Ifølge Platon</b> mente Sokrates …»" },
+  { type: "sp", h: "Epikur", fra: "Epikur", t: "Når vi er her, er ikke døden her. Når døden er her, er ikke vi her.", sp: "Hva vil han si?", rett: "b", valg: [["b", "At vi ikke trenger å være redde for å være døde"], ["g", "At vi lever videre et annet sted"], ["s", "At døden ikke finnes"]],
+    hint: "Kan du kjenne noe når du ikke er til?", ros: "Epikur mente at alt består av <b>atomer</b>, også vi. Når vi dør, går de fra hverandre." },
+  { type: "sp", t: "«Argumentet til Epikur hjelper kanskje den som er redd for å dø.»", sp: "Hva er en god innvending?", rett: "e", valg: [["e", "Det hjelper ikke dem som sitter igjen"], ["g", "Han levde for lenge siden"], ["k", "Det er for kort"]],
+    hint: "Hvem gråt i fengselet?", ros: "Du kan være enig i logikken og likevel si at <b>sorgen mangler</b>." },
+  { type: "prove", h: "Carpe diem", p: "<b>Carpe diem</b> betyr «grip dagen» og er fra den romerske dikteren Horats. Passer det her?", linjer: [
+    { t: "Å ringe bestemor i dag, og ikke en gang i framtiden", rett: "j", valg: DAG, hint: "Hva gjør personen med dagen?" },
+    { t: "Å kjøpe alt du ser", rett: "n", valg: DAG, hint: "Epikur ville ha enkle gleder og gode venner." },
+    { t: "Å legge bort mobilen når dere spiser", rett: "j", valg: DAG, hint: "Hva får du med deg da?" }], ros: "Epikur søkte <b>sjelsro</b>: et liv uten frykt, med enkle gleder og vennskap." },
+  { type: "sp", h: "Kierkegaard", t: "Den danske filosofen Søren Kierkegaard skrev: Det er helt sikkert at vi skal dø. Det er helt usikkert når.", sp: "Hva mente han at dette gjør med livet?", rett: "a", valg: [["a", "Det gir valgene våre alvor"], ["m", "Det gjør livet meningsløst"], ["i", "Det gjør ingen forskjell"]],
+    hint: "Hva hvis du kunne utsette alt for alltid?", ros: "Han blir ofte kalt den første <b>eksistensialisten</b>: en som er opptatt av frihet og valg." },
+  { type: "prove", h: "Hvem sa det?", p: "Koble tanken til filosofen.", linjer: [
+    { t: "«Sjelen er udødelig.»", rett: "s", valg: FILO, hint: "Hvem var rolig i fengselet?" },
+    { t: "«Døden gjør at valgene dine betyr noe.»", rett: "k", valg: FILO, hint: "Hvem snakket om alvor?" },
+    { t: "«Du kommer aldri til å møte døden.»", rett: "e", valg: FILO, hint: "Hvem sa «når vi er her …»?" }], ros: "<b>Tre ulike svar</b> på det samme spørsmålet." },
+  { type: "velg", husk: "valgt", h: "Hvem overbeviser deg?", p: "Hvem av dem ville du helst snakket med en kveld?", valg: [["s", "Sokrates"], ["e", "Epikur"], ["k", "Kierkegaard"]],
+    etter: { s: "Han gir håp om at noe varer. Hva ville Epikur innvendt?", e: "Han gir ro uten å love noe mer. Hva ville Sokrates innvendt?", k: "Han gjør i dag viktig. Hva om noen synes det blir for mye alvor?" } },
+  { type: "skala", husk: "alvor", kort: { t: "«Det er fint at livet ikke varer for alltid.»" }, p: "Hvor enig er du?", fra: "Uenig", til: "Enig", trinn: ["Hva ville du brukt all tiden på?", "Er det noe ved det du likevel forstår?", "Midt på. Hva trekker i hver retning?", "Hva blir mer verdt når det ikke varer?", "Hva ville Kierkegaard sagt om det svaret?"] },
+  { type: "forklar", svar: [
+    { t: "Alle tre mente at man ikke skal tenke på døden.", hint: "Tvert imot. Hva tenkte de?" },
+    { t: "Sokrates mente at sjelen lever videre. Epikur mente at vi ikke merker døden. Kierkegaard mente at den gir livet alvor.", hint: "Alle tre er riktige! Hvem er du mest enig med?" },
+    { t: "Ifølge Platon mente Sokrates at sjelen lever videre. Epikur mente at vi ikke trenger å frykte døden, for vi merker den aldri. Kierkegaard mente at den gir valgene våre alvor. Jeg er mest enig med Kierkegaard, fordi han sier noe om hvordan jeg kan leve nå. Epikur glemmer dem som sørger.", rett: true, ros: "Du gjør rede for <b>alle tre</b> og <b>begrunner</b> din egen mening. Du kan være enig med en annen og ha et like godt svar." }] },
+  { type: "snakk", h: "Samtale på tvers av tiden", verktoy: [["Velg hver deres filosof", "og svar slik dere tror han ville gjort."], ["Spørsmålet er", "«Hva er en god dag?»"]], p: "Ble dere enige om noe?" },
+  { type: "slutt", laert: [
+    ["Sokrates", "Sjelen lever videre uten kroppen. Det vet vi gjennom Platon.", (s) => ({ t: "Du trodde han var rolig på grunn av noe han trodde på.", v: "Du trodde han var rolig fordi vennene var der.", l: "Du trodde han var rolig fordi han hadde levd lenge." }[s.rolig] ?? "Fengselet i Athen.")],
+    ["Epikur", "Når døden er her, er ikke vi her. Søk sjelsro og gode venner.", () => "Innvendingen om dem som sitter igjen."],
+    ["Carpe diem", "Grip dagen. Uttrykket er fra Horats.", () => "Telefonen til bestemor."],
+    ["Kierkegaard", "Døden er sikker, men tidspunktet er usikkert. Det gir valgene alvor.", () => "Spørsmålet om hva døden gjør med livet."],
+    ["Din vurdering", "Et godt svar sier hvem du er enig med, og hvorfor.", (s) => ({ s: "Du ville helst snakket med Sokrates.", e: "Du ville helst snakket med Epikur.", k: "Du ville helst snakket med Kierkegaard." }[s.valgt] ?? "Filosofen du valgte.")]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si argumentet til Epikur, og én innvending.", ja: "Test deg selv: Forklar hva Sokrates og Epikur ville vært uenige om." },
+    kilder: [["Læreboka", "Unibok 10, kapittel 3, s. 84–88"], ["Sokrates", "Store norske leksikon", "https://snl.no/Sokrates"], ["Epikur", "Store norske leksikon", "https://snl.no/Epikur"], ["Carpe diem", "Store norske leksikon", "https://snl.no/Carpe_diem"], ["Søren Kierkegaard", "Store norske leksikon", "https://snl.no/S%C3%B8ren_Kierkegaard"], ["Ordene til filosofene", "gjengitt med våre egne ord"]] },
+] });
+</script>
+</body>
+</html>

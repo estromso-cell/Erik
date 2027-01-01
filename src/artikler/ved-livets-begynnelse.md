@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Liv og død
 del: 4
 tegning: spire
+nivaa: programmer/mens-vi-er-her/nivaa-4/index.html
 mal: "Jeg kan forklare hva abortloven sier, og drøfte abort fra flere etiske og religiøse syn."
 ingress: "Når blir et liv et menneske?"
 ---
@@ -75,6 +76,8 @@ Mange mener at det viktigste er å støtte kvinnen i en vanskelig situasjon. And
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar må forklare at abortloven gir selvbestemmelse til uke 18, og drøfte hvordan kvinners rettigheter og fosterets verdi vektlegges ulikt i ulike livssyn og etiske modeller.
+
+<a class="apne" href="../programmer/mens-vi-er-her/nivaa-4/index.html">Spill nivå 4: Ved livets begynnelse</a>
 
 ## Trenger du å snakke med noen?
 

@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Liv og død
 del: 8
 tegning: samtalebord
+nivaa: programmer/mens-vi-er-her/nivaa-8/index.html
 mal: "Jeg kan sammenligne religiøse og ikke-religiøse syn på liv og død, og vurdere dem kritisk og med respekt."
 ingress: "Fem mennesker rundt et bord. Ett spørsmål: Hva er et godt liv?"
 ---
@@ -71,6 +72,8 @@ Du bør unngå å si ting som: «Det går sikkert over snart.» Det kan føles s
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar må forklare forskjeller på religiøse og sekulære syn på døden, skille mellom etikken i abort og dødshjelp, og vise hvordan felles verdier som menneskeverd og støtte ved sorg binder oss sammen.
+
+<a class="apne" href="../programmer/mens-vi-er-her/nivaa-8/index.html">Spill nivå 8: Ulike tanker om liv og død</a>
 
 ## Trenger du å snakke med noen?
 

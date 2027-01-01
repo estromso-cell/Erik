@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Mens vi er her. Nivå 4: Ved livets begynnelse</title>
+<meta name="description" content="Et spill om liv og død. Nivå 4: Ved livets begynnelse.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 4: Ved livets begynnelse</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<details class="hjelp"><summary>Trenger du å snakke med noen?</summary><p>Snakk med en voksen du stoler på, eller med helsesykepleieren. Du kan også ringe <a href="https://www.116111.no/" target="_blank" rel="noopener">Alarmtelefonen for barn og unge</a> på <a href="tel:116111">116 111</a> eller Mental Helse på <a href="tel:116123">116 123</a>. Begge svarer hele døgnet.</p></details>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Blomsterenga di"></svg></footer>
+<template data-tegning="spire"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const LOV = [["j", "Stemmer"], ["n", "Stemmer ikke"]];
+const SIDE = [["g", "Den gravide"], ["f", "Fosteret"], ["b", "Begge"]];
+
+lagSpill({ nokkel: "eng4", bilde: "eng", mal: "Jeg kan forklare hva abortloven sier, og drøfte abort fra flere etiske og religiøse syn.", lop: [
+  { type: "velg", husk: "spire", bilde: "spire", h: "Når blir et frø en blomst?", p: "Hva mener du?", valg: [["f", "Når frøet spirer"], ["b", "Når bladene kommer"], ["k", "Når blomsten åpner seg"]],
+    etter: { f: "Da er alt som skal til, på plass. Er en spire det samme som en blomst?", b: "Da kan du se hva det blir. Hva var det dagen før?", k: "Da er den ferdig. Hva var den like før?" } },
+  { type: "tekst", h: "Det er ikke så lett å sette en grense", p: ["Dette nivået handler om abort. Det er et tema der folk er uenige, og som kan være nært for noen.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva abortloven sier, og drøfte abort fra flere etiske og religiøse syn.", "Ingen får se svarene dine. Blir noe for tungt, kan du ta en pause eller lukke spillet når du vil."], knapp: "Begynn med ordet" },
+  { type: "sp", h: "Når begynner et liv?", t: "Et svangerskap kan stoppe av seg selv. Det er ganske vanlig og heter spontanabort.", sp: "Hva er en provosert abort?", rett: "v", valg: [["v", "Et svangerskap som blir avbrutt med vilje"], ["f", "En fødsel som kommer for tidlig"], ["u", "En undersøkelse hos legen"]],
+    hint: "Hva er forskjellen på at noe skjer, og at noe blir valgt?", ros: "Når folk sier <b>abort</b>, mener de som regel dette." },
+  { type: "bytt", h: "Tre svar", p: "Tre mennesker svarer på når et liv får krav på vern.", bilde: "spire", par: [
+    ["Den første", "#c04400", "«Fra befruktningen. Da er alt som skal bli et menneske, på plass.»"],
+    ["Den andre", "#41644f", "«Litt etter litt. Jo mer fosteret er utviklet, desto sterkere vern.»"],
+    ["Den tredje", "#2f5f8a", "«Fra fødselen. Før det er fosteret en del av kroppen til den gravide.»"]], ros: "Alle tre synes <b>liv er viktig</b>. De setter grensen på ulike steder." },
+  { type: "sp", h: "Menneskeverd", t: "«Fosterets verdi øker etter hvert som det vokser.»", sp: "Hva kalles den tanken?", rett: "g", valg: [["g", "Gradert menneskeverd"], ["l", "Likt menneskeverd"], ["s", "Sortering"]],
+    hint: "Noe øker grad for grad.", ros: "Andre er uenige og mener at <b>menneskeverdet er det samme</b> fra begynnelsen." },
+  { type: "rekke", h: "Loven før og nå", p: "Sett historien i riktig rekkefølge.", hint: "Det begynner med et forbud. Den nyeste loven gir den lengste fristen.", ledd: ["Abort er forbudt, og mange kvinner blir skadet", "Katti Anker Møller kjemper for mødres rettigheter", "Kvinnen bestemmer selv til og med uke 12", "Den gravide bestemmer selv til og med uke 18"], ros: "Loven om selvbestemt abort kom i <b>1978</b>. Den nye loven gjelder fra <b>1. juni 2025</b>." },
+  { type: "prove", h: "Hvem skal bestemme?", p: "Hva sier loven i dag?", linjer: [
+    { t: "Til og med uke 18 bestemmer den gravide selv.", rett: "j", valg: LOV, hint: "Hva ble endret i 2025?" },
+    { t: "Faren eller familien kan bestemme at det skal bli abort.", rett: "n", valg: LOV, hint: "Hvem sin kropp er det?" },
+    { t: "Etter uke 18 må en abortnemnd gi tillatelse.", rett: "j", valg: LOV, hint: "Kravene blir strengere med tiden." }], ros: "Den gravide har rett til <b>informasjon og veiledning</b>, og skal slippe press." },
+  { type: "prove", h: "Hva legger argumentet vekt på?", p: "Finn hvem argumentet taler for.", linjer: [
+    { t: "«Det er hun som skal bære fram barnet og leve med valget.»", rett: "g", valg: SIDE, hint: "Hvem er «hun»?" },
+    { t: "«Den som ikke kan snakke, trenger at noen andre gjør det.»", rett: "f", valg: SIDE, hint: "Hvem kan ikke snakke?" },
+    { t: "«Samfunnet må gjøre det trygt å velge, også å velge barnet.»", rett: "b", valg: SIDE, hint: "Hvem blir hjulpet av det?" }], ros: "I denne saken <b>krasjer to ting som begge er viktige</b>." },
+  { type: "sp", h: "Sortering", t: "Noen er bekymret for et samfunn der fostre blir valgt bort på grunn av egenskaper, for eksempel Downs syndrom.", sp: "Hva er alle parter enige om?", rett: "m", valg: [["m", "Mennesker med Downs syndrom er like mye verdt som alle andre"], ["f", "All undersøkelse må forbys"], ["v", "Vi bør velge de beste egenskapene"]],
+    hint: "Hva sier ordet menneskeverd?", ros: "Spørsmålet er hva slike valg gjør med <b>samfunnet</b>, og hvem som skal ta dem." },
+  { type: "sp", h: "Ulike syn", t: "Den katolske kirken er imot abort, fordi livet er hellig fra befruktningen. Blant protestanter, jøder og muslimer finnes det flere syn.", sp: "Hva er mest presist å si?", rett: "n", valg: [["n", "Noen religiøse er imot, andre åpner for det i noen tilfeller"], ["a", "Alle religiøse mener det samme"], ["i", "Religion har ikke noe med saken å gjøre"]],
+    hint: "Let etter ordet «noen».", ros: "Mange legger stor vekt på <b>livet og helsen til den gravide</b>." },
+  { type: "vekt", husk: "vekt", h: "Vei argumentene", p: "Hvor tungt veier hvert argument? Svaret er bare ditt.", skaal: ["Vern av fosteret", "Retten til å velge"], grunner: [
+    [1, "Hun bestemmer over sin egen kropp."], [0, "Fosteret er begynnelsen på et menneske."], [1, "Forbud førte til farlige inngrep."], [0, "Det svakeste livet trenger vern."]],
+    etter: ["Vekta tipper mot vern av fosteret. Hvilket argument på den andre siden er sterkest?", "Vekta står i ro. Mange har det slik i denne saken.", "Vekta tipper mot retten til å velge. Hvilket argument på den andre siden er sterkest?"] },
+  { type: "forklar", svar: [
+    { t: "Abort er lov, og da er det ikke noe å diskutere.", hint: "Loven er ett svar. Hva med etikken og de ulike synene?" },
+    { t: "Den gravide bestemmer selv til og med uke 18. Etter det må en nemnd gi tillatelse.", hint: "Helt riktig om loven. Nå må du drøfte." },
+    { t: "Loven sier at den gravide bestemmer selv til og med uke 18. Etter det må en nemnd gi tillatelse. Noen legger mest vekt på retten til å bestemme over egen kropp, andre på vernet av fosteret. Den katolske kirken er imot, mens andre troende kan åpne for det i noen tilfeller. Mange mener at vernet bør øke etter hvert som fosteret vokser.", rett: true, ros: "Du <b>forklarer loven</b> og <b>drøfter</b> fra flere syn." }] },
+  { type: "snakk", h: "Den andres beste argument", verktoy: [["Trekk en side", "Den trenger ikke å være din egen."], ["Lag det beste argumentet", "for den siden, uten å si noe stygt om den andre."]], p: "Snakk om saken, ikke om noen dere kjenner. Dere trenger ikke å si hva dere selv mener." },
+  { type: "slutt", laert: [
+    ["Når begynner et liv?", "Noen sier befruktningen, noen litt etter litt, noen fødselen.", (s) => ({ f: "Du sa at frøet er en blomst når det spirer.", b: "Du sa at frøet er en blomst når bladene kommer.", k: "Du sa at frøet er en blomst når blomsten åpner seg." }[s.spire] ?? "Frøet og blomsten.")],
+    ["Gradert menneskeverd", "Tanken om at fosterets verdi øker mens det vokser.", () => "Det den andre personen sa."],
+    ["Loven", "Den gravide bestemmer selv til og med uke 18. Etter det må en nemnd gi tillatelse.", () => "Det som ble endret i 2025."],
+    ["To hensyn", "Retten til å bestemme over egen kropp og vernet av fosteret.", () => "Argumentene du veide."],
+    ["Ulike syn", "Det er uenighet både mellom religioner og innenfor samme religion.", () => "Ordet «noen»."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si hva loven sier, og ett argument fra hver side.", ja: "Test deg selv: Forklar hva gradert menneskeverd betyr, og hva en som er uenig, kan si." },
+    kilder: [["Læreboka", "Unibok 10, kapittel 3, s. 90–96"], ["Abortloven", "Store norske leksikon", "https://snl.no/abortloven"], ["Spørsmål og svar om ny abortlov", "Regjeringen", "https://www.regjeringen.no/no/tema/helse-og-omsorg/innsikt/abortlova/id3050997/"], ["Abortkampen", "Store norske leksikon", "https://snl.no/abortkampen"], ["Katti Anker Møller", "Store norske leksikon", "https://snl.no/Katti_Anker_M%C3%B8ller"], ["De tre stemmene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

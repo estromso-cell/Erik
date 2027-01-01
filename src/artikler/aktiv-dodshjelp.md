@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Liv og død
 del: 7
 tegning: vektskaal
+nivaa: programmer/mens-vi-er-her/nivaa-7/index.html
 mal: "Jeg kan forklare hva aktiv dødshjelp er, og drøfte argumenter for og mot."
 ingress: "Er det barmhjertig å hjelpe noen å dø, eller å la være?"
 ---
@@ -75,6 +76,8 @@ Mange religiøse ledere avviser aktiv dødshjelp, men de er ofte enige i at man 
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar må forklare at aktiv dødshjelp er når en lege aktivt avslutter en pasients liv etter ønske, vise til argumenter om selvbestemmelse og livets ukrenkelighet, og bruke etiske modeller for å belyse saken.
+
+<a class="apne" href="../programmer/mens-vi-er-her/nivaa-7/index.html">Spill nivå 7: Aktiv dødshjelp</a>
 
 ## Trenger du å snakke med noen?
 

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Mens vi er her. Nivå 9: Vis hva du kan</title>
+<meta name="description" content="Et spill om liv og død. Nivå 9: Vis hva du kan.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 9: Vis hva du kan</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<details class="hjelp"><summary>Trenger du å snakke med noen?</summary><p>Snakk med en voksen du stoler på, eller med helsesykepleieren. Du kan også ringe <a href="https://www.116111.no/" target="_blank" rel="noopener">Alarmtelefonen for barn og unge</a> på <a href="tel:116111">116 111</a> eller Mental Helse på <a href="tel:116123">116 123</a>. Begge svarer hele døgnet.</p></details>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Blomsterenga di"></svg></footer>
+<template data-tegning="kasse-liv-og-dod"></template>
+<template data-tegning="samtalebord"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const INNSIKT = [["d", "Synet på døden"], ["b", "Hvem bestemmer?"], ["r", "Ritualer hjelper"], ["m", "Mening i møtet"]];
+const VERKTOY = [["s", "Finn menneskesynet"], ["e", "Plikt, konsekvens, dyd"], ["v", "Vet, tror, håper"], ["o", "Vis omtanke"]];
+const HVA = [["v", "Vet"], ["t", "Tror"], ["h", "Håper"]];
+const BRILLE = [["p", "Plikt"], ["k", "Konsekvens"], ["d", "Dyd"]];
+
+lagSpill({ nokkel: "eng9", bilde: "eng", mal: "Jeg kan bruke det jeg har lært om liv og død til å vurdere en sak kritisk, kombinere fagbegreper og begrunne hva jeg selv mener.", lop: [
+  { type: "skala", husk: "forst", h: "En melding fra bestemor", kort: { t: "Bestemor er død. Et firma har laget en robot av alle meldingene hennes. Den svarer med ordene og humoren hennes." }, p: "Bør familien bruke den?", fra: "Nei", til: "Ja", trinn: ["Klart nei. Husk det, for du får spørsmålet en gang til.", "Mest nei. Husk det, for du får spørsmålet en gang til.", "Midt på. Husk det, for du får spørsmålet en gang til.", "Mest ja. Husk det, for du får spørsmålet en gang til.", "Klart ja. Husk det, for du får spørsmålet en gang til."] },
+  { type: "tekst", bilde: "kasse-liv-og-dod", h: "Åpne verktøykassa", p: ["Du får ingen nye begreper her. Du skal bruke dem du har.", "<b>Målet på dette nivået:</b> Du skal kunne bruke det du har lært til å vurdere en sak kritisk, kombinere fagbegreper og begrunne hva du selv mener.", "Blir noe for tungt, kan du ta en pause eller lukke spillet når du vil."], knapp: "Hent innsiktene" },
+  { type: "prove", h: "De fire innsiktene", p: "Hvilken innsikt passer?", linjer: [
+    { t: "«Jeg tror dette livet er det eneste, så jeg vil bruke det godt.»", rett: "d", valg: INNSIKT, hint: "Hva tror personen om det som kommer etterpå?" },
+    { t: "«Vi tente lys og sang favorittsangen hennes.»", rett: "r", valg: INNSIKT, hint: "Hva gjorde de sammen?" },
+    { t: "«Det beste i livet mitt har vært menneskene.»", rett: "m", valg: INNSIKT, hint: "Hvor finner personen mening?" },
+    { t: "«Ville hun selv ha sagt ja til dette?»", rett: "b", valg: INNSIKT, hint: "Hvem burde fått et valg?" }], ros: "<b>Alle fire.</b> Dette er kjernen i hele emnet." },
+  { type: "prove", h: "De fire verktøyene", p: "Hvilket verktøy bruker de?", linjer: [
+    { t: "«Er bestemor bare det hun skrev?»", rett: "s", valg: VERKTOY, hint: "Hva er et menneske?" },
+    { t: "«Hva blir følgene for barnebarna?»", rett: "e", valg: VERKTOY, hint: "Ordet «følger» er et spor." },
+    { t: "«Er det et faktum, eller er det noe du ønsker deg?»", rett: "v", valg: VERKTOY, hint: "Her skilles det mellom ulike slags påstander." },
+    { t: "«Bestefar hører på. La oss si det på en annen måte.»", rett: "o", valg: VERKTOY, hint: "Hvem blir det tatt hensyn til?" }], ros: "Da går vi inn i saken." },
+  { type: "prove", h: "Vet, tror eller håper?", p: "Familien snakker om roboten.", linjer: [
+    { t: "«Den er laget av meldingene hennes.»", rett: "v", valg: HVA, hint: "Kan det sjekkes?" },
+    { t: "«Bare jeg får kjenne at hun er her, én gang til.»", rett: "h", valg: HVA, hint: "Hva ønsker personen?" },
+    { t: "«Sjelen hennes er hos Gud og ikke i en maskin.»", rett: "t", valg: HVA, hint: "Personen er sikker, men kan det måles?" }], ros: "Roboten <b>setter sammen ord</b>. Den savner ingen." },
+  { type: "bytt", h: "Finn menneskesynet", p: "Tre i familien er uenige. Hva ligger bak?", bilde: "samtalebord", par: [
+    ["Tante", "#c0492f", "«Et menneske kan ikke kopieres. Hun var mer enn ordene sine.»"],
+    ["Fetter", "#2f5f8a", "«Vi har bilder og videoer av henne. Dette er bare et nytt slags album.»"],
+    ["Bestefar", "#41644f", "«Jeg vil huske henne slik hun var. Jeg er redd for at stemmen i maskinen tar plassen.»"]], ros: "Uenigheten handler om <b>hva et menneske er</b>, mer enn om teknologi." },
+  { type: "prove", h: "Tre etiske briller", p: "Hvilken brille bruker de?", linjer: [
+    { t: "«Vi har en plikt til å la de døde hvile.»", rett: "p", valg: BRILLE, hint: "Ett ord avslører det." },
+    { t: "«Den kan trøste nå, men gjøre det vanskeligere å gi slipp.»", rett: "k", valg: BRILLE, hint: "Personen ser på hva som kan skje." },
+    { t: "«Hva ville vært det kloke og omsorgsfulle å gjøre?»", rett: "d", valg: BRILLE, hint: "Personen spør om karakter." }], ros: "Brillene kan gi <b>ulike svar</b>. Derfor bruker vi flere." },
+  { type: "vekt", husk: "vekt", h: "Vei argumentene", p: "Hvor tungt veier hvert argument for deg?", skaal: ["La være", "Bruke den"], grunner: [
+    [1, "Den kan gi trøst i savnet."], [0, "Hun har ikke sagt ja til det."], [1, "Barnebarna kan bli kjent med humoren hennes."], [0, "Et menneske er mer enn meldinger."]],
+    etter: ["Vekta tipper mot å la være. Hvilket argument på den andre siden er sterkest?", "Vekta står i ro. Hvilket argument ville du undersøkt mer?", "Vekta tipper mot å bruke den. Hvilket argument på den andre siden er sterkest?"] },
+  { type: "skala", husk: "sist", h: "Spørsmålet en gang til", kort: { t: "Bør familien bruke roboten?" }, p: "Hva mener du nå?", fra: "Nei", til: "Ja", trinn: ["Klart nei. Hva er den beste innvendingen mot det?", "Mest nei. Når kunne det likevel vært greit?", "Midt på. Hva kommer det an på?", "Mest ja. Hvilke regler ville du laget?", "Klart ja. Hva er den beste innvendingen mot det?"] },
+  { type: "velg", husk: "rad", h: "Ett år senere", kort: { t: "Familien møtes på dagen hun døde. Hva bør de gjøre sammen?" }, p: "Gi dem et råd.", valg: [["m", "Lage favorittmaten hennes"], ["f", "Fortelle historier om henne"], ["l", "Tenne lys på graven"]],
+    etter: { m: "Da blir kjøkkenet et minnested. Hva er symbolet her?", f: "Da lever humoren hennes videre i dem som kjente henne.", l: "Et gammelt symbol på håp og minne. Hvorfor virker det fortsatt?" } },
+  { type: "forklar", svar: [
+    { t: "De kan jo prøve, for det er kul teknologi.", hint: "Det er en mening. Hvor er begrunnelsen og fagordene?" },
+    { t: "Familien bør kanskje la være. Det er viktig å lære å leve med savnet.", hint: "God begrunnelse. Hva sier den andre siden, og hvilke fagord kan du bruke?" },
+    { t: "Saken handler om menneskeverd og sorg. En god konsekvens er at roboten kan gi trøst. Samtidig kan vi ha en plikt til å respektere den døde, som ikke har sagt ja. Vi vet at roboten bare setter sammen ord, selv om vi kan håpe på noe mer. Jeg mener at de heller bør lage et ritual der de minnes henne sammen.", rett: true, ros: "Du bruker <b>fagord</b>, ser <b>flere sider</b> og <b>begrunner</b>. Du kan mene noe annet og ha et like godt svar." }] },
+  { type: "snakk", h: "Regler for framtiden", verktoy: [["Dere lager tre regler", "for roboter som etterligner døde mennesker."], ["Begrunn hver regel", "med plikt, konsekvens eller dyd."]], p: "Snakk om saken, ikke om noen dere har mistet. Hva gjør et liv verdifullt, og hvem kan bestemme over det?" },
+  { type: "slutt", laert: [
+    ["Synet på døden", "Ingen vet sikkert hva som skjer etter døden, men synet på den påvirker hvordan vi lever.", () => "Det familien vet, tror og håper."],
+    ["Hvem bestemmer?", "Uenighet om liv og død handler ofte om menneskeverd og om hvem som har rett til å bestemme.", () => "Bestemor, som ikke hadde sagt ja."],
+    ["Ritualer hjelper", "De hjelper oss gjennom store overganger.", (s) => ({ m: "Du rådet familien til å lage favorittmaten hennes.", f: "Du rådet familien til å fortelle historier.", l: "Du rådet familien til å tenne lys på graven." }[s.rad] ?? "Rådet til familien.")],
+    ["Mening i møtet", "Mening kan finnes i møtet med andre mennesker.", () => "Tante, fetter og bestefar."],
+    ["De fire verktøyene", "Finn menneskesynet. Bruk plikt, konsekvens og dyd. Skill mellom vet, tror og håper. Vis omtanke.", () => "Verktøykassa."],
+    ["Din mening", "Den kan endre seg når du ser flere sider.", (s) => { const M = ["klart nei", "mest nei", "midt på", "mest ja", "klart ja"]; return M[s.forst] && M[s.sist] ? (s.forst === s.sist ? `Svaret ditt var ${M[s.sist]} både før og etter.` : `Først var svaret ditt ${M[s.forst]}. Til slutt var det ${M[s.sist]}.`) : "Spørsmålet du fikk to ganger."; }]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si de fire verktøyene, og bruk ett av dem på roboten.", ja: "Test deg selv: Gå til «Kan du dette, har du god kontroll» på siden til emnet. Hvor mange punkter kan du krysse av?" },
+    kilder: [["Læreboka", "Unibok 10, kapittel 3, s. 74–118"], ["Bestemor, familien og roboten", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

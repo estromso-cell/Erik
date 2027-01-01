@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Liv og død
 del: 1
 tegning: hjerte
+nivaa: programmer/mens-vi-er-her/nivaa-1/index.html
 mal: "Jeg kan forklare hva organdonasjon er, og drøfte hva saken sier om liv og død."
 ingress: "Ett menneske dør. Et annet får leve. Hva har de med hverandre å gjøre?"
 ---
@@ -76,6 +77,8 @@ Mange synes det er en trøst at noen andre får leve. Andre synes tanken på ope
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar må forklare at organdonasjon er å flytte organer fra en død til en syk, hvordan perspektiver fra medisin og religion påvirker synet på saken, og at valget er vanskelig fordi familien må ta en beslutning i en akutt sorgsituasjon.
+
+<a class="apne" href="../programmer/mens-vi-er-her/nivaa-1/index.html">Spill nivå 1: Når livet snur</a>
 
 ## Trenger du å snakke med noen?
 

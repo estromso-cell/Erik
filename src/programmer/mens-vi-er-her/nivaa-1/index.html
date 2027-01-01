@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Mens vi er her. Nivå 1: Når livet snur</title>
+<meta name="description" content="Et spill om liv og død. Nivå 1: Når livet snur.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 1: Når livet snur</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<details class="hjelp"><summary>Trenger du å snakke med noen?</summary><p>Snakk med en voksen du stoler på, eller med helsesykepleieren. Du kan også ringe <a href="https://www.116111.no/" target="_blank" rel="noopener">Alarmtelefonen for barn og unge</a> på <a href="tel:116111">116 111</a> eller Mental Helse på <a href="tel:116123">116 123</a>. Begge svarer hele døgnet.</p></details>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Blomsterenga di"></svg></footer>
+<template data-tegning="hjerte"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const HVEM = [["l", "Legen"], ["r", "Den religiøse"], ["m", "Mottakeren"]];
+const STEMMER = [["j", "Stemmer"], ["n", "Stemmer ikke"]];
+
+lagSpill({ nokkel: "eng1", bilde: "eng", mal: "Jeg kan forklare hva organdonasjon er, og drøfte hva saken sier om liv og død.", lop: [
+  { type: "velg", husk: "ring", h: "Telefonen", kort: { t: "Jonas er 16 år og har ventet i elleve måneder. En kveld ringer sykehuset: «Vi har en ny lever til deg.»" }, p: "Hva tror du han kjenner først?", valg: [["g", "Glede"], ["f", "Frykt"], ["b", "Begge deler"]],
+    etter: { g: "Kanskje. Og så kommer tanken: Hvor kommer leveren fra?", f: "En stor operasjon venter. Hvem ville du ringt?", b: "Det går an å kjenne flere ting på en gang. Det skal du se mer av nå." } },
+  { type: "tekst", h: "Et annet sted den samme kvelden", p: ["En familie har mistet en de er glad i. De har sagt ja til at den døde kan hjelpe andre.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva organdonasjon er, og drøfte hva saken sier om liv og død.", "Blir noe for tungt, kan du ta en pause eller lukke spillet når du vil."], knapp: "Hva har de sagt ja til?" },
+  { type: "sp", h: "Hva organdonasjon er", t: "Et menneske dør på sykehuset. Nyrene, leveren og hjertet kan fortsatt virke i en annen kropp.", sp: "Hva er organdonasjon?", rett: "g", valg: [["g", "Å gi organer til en som er alvorlig syk"], ["k", "Å kjøpe et nytt organ"], ["m", "Å bytte organer med en venn"]],
+    hint: "Ordet donasjon betyr gave.", ros: "Selve operasjonen heter <b>transplantasjon</b>. Én donor kan hjelpe flere." },
+  { type: "prove", h: "Slik er det i Norge", p: "Stemmer det?", linjer: [
+    { t: "Legene må være sikre på at personen er død først.", rett: "j", valg: STEMMER, hint: "Hva måtte til for at du skulle føle deg trygg?" },
+    { t: "Familien får betalt.", rett: "n", valg: STEMMER, hint: "Husk hva ordet donasjon betyr." },
+    { t: "Legene snakker med de nærmeste om hva den døde ønsket.", rett: "j", valg: STEMMER, hint: "Hvem kjente personen best?" }], ros: "Reglene er strenge, for at <b>alle skal kunne stole på dem</b>." },
+  { type: "bytt", h: "Tre blikk på det samme", p: "Ta på brillene og hør hva de sier.", bilde: "hjerte", par: [
+    ["Legen", "#2f5f8a", "«Jeg ser på kroppen. Hvilke organer virker, og hvem kan de hjelpe?»"],
+    ["Den religiøse", "#6b2a86", "«Den døde skal møtes med respekt. For meg er dette også en gave til et medmenneske.»"],
+    ["Mottakeren", "#41644f", "«Jeg fikk planlegge sommeren. Det hadde jeg ikke turt før.»"]], ros: "Alle tre snakker om <b>den samme kvelden</b>." },
+  { type: "prove", h: "Hvem spør om dette?", p: "Koble spørsmålet til den som er mest opptatt av det.", linjer: [
+    { t: "«Blir den døde behandlet med verdighet?»", rett: "r", valg: HVEM, hint: "Hvem snakket om respekt?" },
+    { t: "«Passer blodtypen?»", rett: "l", valg: HVEM, hint: "Hvem ser på kroppen?" },
+    { t: "«Hvordan takker man for noe slikt?»", rett: "m", valg: HVEM, hint: "Hvem har fått noe?" }], ros: "Mange religiøse ledere i Norge støtter donasjon. <b>Noen troende er likevel skeptiske</b>." },
+  { type: "skala", husk: "kropp", h: "Hva er et menneske?", kort: { t: "«Er jeg kroppen min, eller har jeg en kropp?»" }, p: "Hva tenker du i dag?", fra: "Jeg er kroppen", til: "Jeg har en kropp", trinn: ["Da er du biologi, tvers igjennom. Hvor er minnene dine?", "Mest kropp. Hva er resten?", "Midt på. Kan begge deler være sant?", "Mest noe annet. Hva kaller du det?", "Hva er da «jeg»? Mange bruker ordet sjel."] },
+  { type: "sp", t: "«Kroppen må være hel for å møte det som kommer etter døden.»", sp: "Hvordan kan en som tenker slik, se på donasjon?", rett: "v", valg: [["v", "Som et vanskeligere valg"], ["l", "Som et lett valg"], ["i", "Som noe helt likegyldig"]],
+    hint: "Hva skjer med kroppen ved donasjon?", ros: "Synet på <b>mennesket</b> påvirker synet på <b>saken</b>." },
+  { type: "vekt", husk: "vekt", h: "Ja eller nei", p: "Hvor tungt veier hvert argument for deg? Alle svar er gode.", skaal: ["Nei", "Ja"], grunner: [
+    [1, "Noen andre kan få leve."], [0, "Kroppen bør være urørt."], [1, "Det kan være en trøst for familien."], [0, "Familien må svare midt i sorgen."]],
+    etter: ["Vekta tipper mot nei. Hva måtte til for at den tippet den andre veien?", "Vekta står i ro. Det forteller at dette er vanskelig. Hvilket argument er du mest usikker på?", "Vekta tipper mot ja. Hvilket argument på den andre siden forstår du best?"] },
+  { type: "sp", t: "Familien får spørsmålet den verste dagen i livet.", sp: "Hva gjør det lettere for dem?", rett: "s", valg: [["s", "At de vet hva den døde ønsket"], ["f", "At legen bestemmer alt"], ["r", "At de får svare om et år"]],
+    hint: "Hva slipper de å gjette på?", ros: "Det finnes <b>ikke tvang</b>, og det er lov å svare både ja og nei." },
+  { type: "forklar", svar: [
+    { t: "Organdonasjon er når noen får et nytt organ.", hint: "Hvem gir det? Og hva er vanskelig?" },
+    { t: "Organdonasjon er å gi organer fra et dødt menneske til en som er alvorlig syk.", hint: "God forklaring. Hva sier saken om liv og død?" },
+    { t: "Organdonasjon er å gi organer fra et dødt menneske til en som er alvorlig syk. Døden til én kan gi liv til andre, og det kan være en trøst. Samtidig er det vanskelig, fordi familien sørger, og fordi vi ser ulikt på hva kroppen betyr etter døden.", rett: true, ros: "Du <b>forklarer</b> donasjon og <b>drøfter</b> den fra flere sider." }] },
+  { type: "snakk", h: "To telefoner", verktoy: [["Den ene telefonen", "er fra sykehuset til Jonas."], ["Den andre samtalen", "er mellom legen og familien."]], p: "Hva er likt i de to samtalene? Hvilke ord ville dere brukt hvis dere var legen?" },
+  { type: "slutt", laert: [
+    ["Organdonasjon", "Å gi organer fra et dødt menneske til en som er alvorlig syk.", (s) => ({ g: "Du trodde Jonas kjente glede.", f: "Du trodde Jonas kjente frykt.", b: "Du trodde Jonas kjente både glede og frykt." }[s.ring] ?? "Telefonen til Jonas.")],
+    ["Tre blikk", "En lege, en religiøs leder og en mottaker ser ulike ting.", () => "Brillene du tok på."],
+    ["Menneskesyn", "Det du tenker om kropp og sjel, påvirker hva du mener.", (s) => (s.kropp > 2 ? "Du tenkte mest at du har en kropp." : s.kropp < 2 ? "Du tenkte mest at du er kroppen din." : "Du satte deg midt på skalaen.")],
+    ["Et vanskelig valg", "Familien må svare mens de sørger.", (s) => ({ "-1": "Vekta di tippet mot nei.", 0: "Vekta di sto i ro.", 1: "Vekta di tippet mot ja." }[s.vekt] ?? "Argumentene du veide.")],
+    ["De nærmeste", "Legene spør dem hva den døde ønsket.", () => "Det som gjør spørsmålet lettere."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar hva som er vanskelig for familien.", ja: "Test deg selv: Forklar hvordan en lege og en religiøs leder kan se på den samme saken." },
+    kilder: [["Læreboka", "Unibok 10, kapittel 3, s. 75–79"], ["Samtykke", "Helsedirektoratet", "https://www.helsedirektoratet.no/rundskriv/donasjon-av-organer-celler-og-vev-fra-dod-donor/samtykke-fra-avdode-og-naermeste-parorende"], ["Stiftelsen Organdonasjon", "Store norske leksikon", "https://snl.no/Stiftelsen_Organdonasjon"], ["Jonas og stemmene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

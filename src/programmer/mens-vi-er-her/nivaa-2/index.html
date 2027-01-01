@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Mens vi er her. Nivå 2: Hva skjer etter døden?</title>
+<meta name="description" content="Et spill om liv og død. Nivå 2: Hva skjer etter døden?">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 2: Hva skjer etter døden?</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<details class="hjelp"><summary>Trenger du å snakke med noen?</summary><p>Snakk med en voksen du stoler på, eller med helsesykepleieren. Du kan også ringe <a href="https://www.116111.no/" target="_blank" rel="noopener">Alarmtelefonen for barn og unge</a> på <a href="tel:116111">116 111</a> eller Mental Helse på <a href="tel:116123">116 123</a>. Begge svarer hele døgnet.</p></details>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Blomsterenga di"></svg></footer>
+<template data-tegning="tre-veier"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const SYN = [["s", "Det er slutt"], ["g", "Gjenfødelse"], ["e", "Evig liv"]];
+const HVA = [["v", "Vet"], ["t", "Tror"], ["h", "Håper"]];
+const REL = [["h", "Hinduisme"], ["b", "Buddhisme"]];
+
+lagSpill({ nokkel: "eng2", bilde: "eng", mal: "Jeg kan forklare tre hovedsyn på hva som skjer etter døden, og vurdere hva de betyr for livet før døden.", lop: [
+  { type: "velg", husk: "hamster", h: "Lillebrors spørsmål", kort: { fra: "En gutt på fem år", t: "Hamsteren er død. Hvor er den nå?" }, p: "Hva svarer du?", valg: [["v", "«Jeg vet ikke»"], ["h", "«I dyrehimmelen»"], ["j", "«I jorda, under treet»"]],
+    etter: { v: "Ærlig. Hva sier du hvis han spør en gang til?", h: "Et svar som trøster. Hva om han spør hvordan du vet det?", j: "Det kan dere se sammen. Er det et svar på alt han lurer på?" } },
+  { type: "tekst", h: "Mennesker har alltid spurt", p: ["Ingen har kommet tilbake med et bilde. Likevel finnes det mange svar.", "<b>Målet på dette nivået:</b> Du skal kunne forklare tre hovedsyn på hva som skjer etter døden, og vurdere hva de betyr for livet før døden.", "Blir noe for tungt, kan du ta en pause eller lukke spillet når du vil."], knapp: "Hva vet vi?" },
+  { type: "prove", h: "Vi vet ikke", p: "Hva er dette?", linjer: [
+    { t: "«Hjertet slutter å slå når vi dør.»", rett: "v", valg: HVA, hint: "Kan en lege måle det?" },
+    { t: "«Min Gud tar imot de døde.»", rett: "t", valg: HVA, hint: "Personen er sikker, men kan det måles?" },
+    { t: "«Om jeg bare får se mormor igjen en dag.»", rett: "h", valg: HVA, hint: "Hva ønsker personen?" }], ros: "Læren om døden og det siste som skal skje, heter <b>eskatologi</b>." },
+  { type: "finn", h: "Tre svar", p: "Bildet viser tre hovedsyn. Trykk på det du finner ved enden av hver vei.", bilde: "tre-veier", ros: "<b>Tre veier</b>, og mange står midt imellom.", steder: [
+    ["Treet", 120, 225, 80, true, "Vi er en del av naturen, og døden er slutten."], ["Hjulet", 450, 190, 76, true, "Livet går i en sirkel, og vi blir født igjen."], ["Himmelen", 700, 130, 100, true, "Livet går videre hos Gud."], ["Ugla", 570, 312, 42, false, "Ugla har ikke bestemt seg."]] },
+  { type: "sp", h: "Det er slutt", t: "«Når hjernen slutter å virke, finnes det ingen tanker lenger. Døden er en naturlig del av livet.»", sp: "Hva bygger dette synet på?", rett: "n", valg: [["n", "At mennesket er natur og biologi"], ["k", "At handlinger følger oss videre"], ["d", "At Gud skal dømme"]],
+    hint: "Hva er ordet «naturlig» et spor av?", ros: "Synet kalles ofte <b>naturalisme</b> eller <b>materialisme</b>." },
+  { type: "sp", h: "Gjenfødelse", t: "I hinduisme og buddhisme tenker mange at handlingene dine former det neste livet.", sp: "Hva heter den tanken?", rett: "k", valg: [["k", "Karma"], ["o", "Oppstandelse"], ["n", "Naturalisme"]],
+    hint: "Ordet brukes i dagligtale når noe «kommer tilbake».", ros: "Å bli født på nytt kalles <b>reinkarnasjon</b> eller sjelevandring." },
+  { type: "prove", h: "To religioner, én forskjell", p: "Hvem lærer dette?", linjer: [
+    { t: "En evig sjel går fra kropp til kropp.", rett: "h", valg: REL, hint: "Den andre religionen sier at det ikke finnes en fast sjel." },
+    { t: "Det finnes ingen fast sjel som flytter.", rett: "b", valg: REL, hint: "Den andre religionen har en evig sjel." }], ros: "For begge er det et mål å bli <b>fri fra sirkelen</b> av gjenfødelser." },
+  { type: "sp", h: "Evig liv og dom", t: "Kristendom, islam og jødedom har en tanke om at de døde skal stå opp.", sp: "Hva kalles det?", rett: "o", valg: [["o", "Oppstandelse"], ["r", "Reinkarnasjon"], ["k", "Karma"]],
+    hint: "Ordet ligner på det du gjør om morgenen.", ros: "I islam er <b>dommedag</b> viktig. Mange jøder er mest opptatt av hvordan vi lever her og nå." },
+  { type: "prove", h: "Hvem snakker?", p: "Hvilket syn hører du?", linjer: [
+    { t: "«Hun lever videre hos Gud.»", rett: "e", valg: SYN, hint: "Hvor er hun nå?" },
+    { t: "«Hun lever videre i minnene våre, ikke noe annet sted.»", rett: "s", valg: SYN, hint: "Er det et liv etter døden her?" },
+    { t: "«Kanskje hun er født et sted i dag.»", rett: "g", valg: SYN, hint: "Hva skjer på nytt?" }], ros: "<b>Alle tre</b> savner henne." },
+  { type: "skala", husk: "nu", h: "Hva synet gjør med livet nå", kort: { t: "«Det jeg tror om døden, påvirker hva jeg gjør i dag.»" }, p: "Hvor enig er du?", fra: "Uenig", til: "Enig", trinn: ["Hva er det som styrer dagene dine, da?", "Kan det påvirke deg uten at du merker det?", "Midt på. Når merkes det mest?", "Hvordan kunne du merket det på en vanlig tirsdag?", "Hva ville du gjort annerledes hvis du trodde noe annet?"] },
+  { type: "sp", t: "«Jeg tror vi møtes igjen. Det trøster meg.»", sp: "Hva er det mest presise å si?", rett: "t", valg: [["t", "Troen kan gi styrke, selv om vi ikke kan vite"], ["b", "Trøsten beviser at det er sant"], ["f", "Trøsten viser at det er feil"]],
+    hint: "Kan noe trøste uten at vi vet om det er sant?", ros: "For noen gir døden <b>trøst og håp</b>. For andre gjør den at <b>dagene haster mer</b>." },
+  { type: "forklar", svar: [
+    { t: "Etter døden kommer man til himmelen, eller så gjør man ikke det.", hint: "Hvor ble det av det tredje synet?" },
+    { t: "De tre hovedsynene er at det er slutt, at vi blir født på nytt, og at vi får evig liv.", hint: "Alle tre er med! Hva betyr de for livet før døden?" },
+    { t: "Noen mener at døden er slutten, noen at vi blir født på nytt, og noen at vi får evig liv hos Gud. Er dette livet det eneste, kan dagene føles ekstra dyrebare. Tror jeg på et nytt liv eller en dom, blir det viktig hvordan jeg handler nå, og jeg kan få trøst.", rett: true, ros: "Du forklarer <b>tre syn</b> og hva de gjør med <b>livet nå</b>." }] },
+  { type: "snakk", h: "Svar til en femåring", verktoy: [["Lag et svar", "på «Hvor er hamsteren nå?» som både er ærlig og snilt."], ["Prøv det på hverandre", "Den andre spør «hvorfor?» tre ganger."]], p: "Hva var det vanskeligste å svare på?" },
+  { type: "slutt", laert: [
+    ["Vi vet ikke", "Det finnes mye tro og håp, men ikke sikker kunnskap.", (s) => ({ v: "Du svarte lillebror at du ikke vet.", h: "Du svarte lillebror at hamsteren er i dyrehimmelen.", j: "Du svarte lillebror at hamsteren er i jorda." }[s.hamster] ?? "Spørsmålet om hamsteren.")],
+    ["Det er slutt", "Mennesket er natur, og døden er slutten.", () => "Treet på bildet."],
+    ["Gjenfødelse", "Vi blir født på nytt. Karma former det neste livet.", () => "Hjulet på bildet."],
+    ["Evig liv og dom", "De døde skal stå opp og leve hos Gud.", () => "Himmelen på bildet."],
+    ["Livet nå", "Synet på døden kan gi trøst og gjøre dagene dyrebare.", (s) => (s.nu > 2 ? "Du var enig i at synet på døden påvirker hva du gjør." : s.nu < 2 ? "Du var uenig i at synet på døden påvirker hva du gjør." : "Du satte deg midt på skalaen.")]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si de tre hovedsynene med egne ord.", ja: "Test deg selv: Forklar hva eskatologi betyr, og gi et eksempel." },
+    kilder: [["Læreboka", "Unibok 10, kapittel 3, s. 80–82"], ["Død i religionene", "Store norske leksikon", "https://snl.no/d%C3%B8d_-_religion"], ["Sjelevandring", "Store norske leksikon", "https://snl.no/sjelevandring"], ["Oppstandelse", "Store norske leksikon", "https://snl.no/oppstandelse"], ["Dommedag", "Store norske leksikon", "https://snl.no/dommedag"], ["Lillebror og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

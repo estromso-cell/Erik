@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Liv og død
 del: 2
 tegning: tre-veier
+nivaa: programmer/mens-vi-er-her/nivaa-2/index.html
 mal: "Jeg kan forklare tre hovedsyn på hva som skjer etter døden, og vurdere hva de betyr for livet før døden."
 ingress: "Ingen har kommet tilbake med et bilde. Likevel har alle folk hatt svar."
 ---
@@ -67,6 +68,8 @@ For andre gir troen på et liv etterpå en stor trøst. Det kan gjøre det lette
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer at de tre hovedsynene er at alt er slutt, at man fødes på ny eller at man får evig liv hos Gud, og viser hvordan disse synene kan gi enten trøst eller en følelse av at livet her og nå haster mer.
+
+<a class="apne" href="../programmer/mens-vi-er-her/nivaa-2/index.html">Spill nivå 2: Hva skjer etter døden?</a>
 
 ## Trenger du å snakke med noen?
 

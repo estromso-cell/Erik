@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Liv og død
 del: 5
 tegning: stjernehimmel
+nivaa: programmer/mens-vi-er-her/nivaa-5/index.html
 mal: "Jeg kan gjøre rede for hva Lévinas og Wiesel lærte av krigen, og drøfte hva som gir livet mening."
 ingress: "Kan livet ha mening når alt er tatt fra deg?"
 ---
@@ -67,6 +68,8 @@ Han sa at det motsatte av kjærlighet ikke er hat, men likegyldighet. Hvis vi sl
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar må inneholde en forklaring på at mening enten kan finnes gjennom tro eller skapes gjennom egne valg, hvordan Lévinas mente at møtet med den andre gir oss ansvar, og hvorfor Wiesel advarte mot likegyldighet som en trussel mot menneskeverdet.
+
+<a class="apne" href="../programmer/mens-vi-er-her/nivaa-5/index.html">Spill nivå 5: Meningen med livet</a>
 
 ## Trenger du å snakke med noen?
 

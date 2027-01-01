@@ -1,4 +1,4 @@
-// Felles spillregler for KRLE-spillene («Ikke la deg lure», «På jakt etter svar», «Spor overalt», «En god gjest», «Hva ville du gjort?», «Plass til alle», «Lys i mørket» og «Uten merkelapp»).
+// Felles spillregler for KRLE-spillene («Ikke la deg lure», «På jakt etter svar», «Spor overalt», «En god gjest», «Hva ville du gjort?», «Plass til alle», «Lys i mørket», «Uten merkelapp» og «Mens vi er her»).
 // Et nivå kaller lagSpill({...}) med sitt eget innhold: enten med bygg (egne steg), eller med lop (en liste med steg, se nederst). Hvert nivå har sitt eget navn på lagringen,
 // og leser aldri noe fra et annet nivå. Svarene ligger bare i fanen og forsvinner når den lukkes.
 const lagSpill = ({ nokkel, ny, lop, mal, forste = lop && "n0", bygg = stegFra(lop, mal), bilde = "mur" }) => {
@@ -84,7 +84,15 @@ const MONSTER = [
   (f) => `<path d="M24 5l17 18-17 18L7 23z" fill="${f}"/>`,
 ];
 const STOFF = [["#c04400", "#f0c14b"], ["#2f8a86", "#dcebe6"], ["#f0c14b", "#c0492f"], ["#2f5f8a", "#bdd3e6"], ["#e7d3ee", "#6b2a86"], ["#41644f", "#f0c14b"], ["#e08a1e", "#fdf3d8"]];
+// Enga: 14 blomster med ulik høyde, farge og form. Midten er ledig, for der sitter ugla.
+const ENG = [[300, 62], [610, 70], [352, 48], [556, 50], [254, 46], [662, 44], [326, 88], [584, 96], [382, 76], [520, 74], [276, 92], [636, 90], [232, 74], [684, 72]].map(([x, h], n) => {
+  const f = ["#c04400", "#f0c14b", "#7d3a99", "#fdfcfa", "#d45a84", "#2f5f8a", "#e08a1e"][n % 7], y = 142 - h, k = n % 2 ? 7 : -7;
+  const blad = n % 3 === 2 ? `<path d="M${x - 13} ${y + 8}q-2-20 2-24l7 9 4-13 4 13 7-9q4 4 2 24-13 9-26 0z" fill="${f}"/>` : // tulipan
+    Array.from({ length: n % 3 ? 5 : 8 }, (_, i, a = (i * 360) / (n % 3 ? 5 : 8)) => `<ellipse cx="${x}" cy="${y - 11}" rx="${n % 3 ? 8 : 5}" ry="10" fill="${f}" transform="rotate(${a} ${x} ${y})"/>`).join("") + `<circle cx="${x}" cy="${y}" r="6" fill="${f === "#f0c14b" ? "#8a4a2c" : "#f0c14b"}"/>`;
+  return `<path d="M${x} 145q${k}-${h / 2} 0-${h}" fill="none" stroke="#41644f" stroke-width="4" stroke-linecap="round"/><path d="M${x + k / 2} 124q${k * 2}-4 ${k * 2.5}-16-${Math.abs(k)} 0-${k * 2.5} 16z" fill="#5f8f58"/>${blad}`;
+});
 const BILDE = {
+  eng: { navn: "Blomsterenga di", ord: "blomster", ugle: () => [0, -4], tegn: () => BAKKE + `<path d="M204 146q246-16 492 0z" fill="#7f9468"/>` + ENG.map((d) => `<g class="stein">${d}</g>`).join("") },
   // Ugla står ved siden av teppet og flyr opp på stanga når halve teppet er sydd
   teppe: { navn: "Lappeteppet ditt", ord: "lapper", ugle: (n) => (n > 7 ? [0, -106] : [-204, -4]),
     tegn: () => BAKKE + `<path d="M268 146V36M632 146V36" stroke="#5a3420" stroke-width="7" stroke-linecap="round"/><path d="M262 38h376" stroke="#8a6236" stroke-width="7" stroke-linecap="round"/><path d="M282 42h336v92H282z" fill="#fff" opacity=".35"/>` +
@@ -254,6 +262,7 @@ return {
   ris: SKAAL("#fdfcfa") + `<path d="M18 52q8-26 32-26t32 26q-32 10-64 0z" fill="#fdfcfa" stroke="#d9cfbf" stroke-width="2"/><path d="M36 42h5M50 35h5M60 44h5M46 47h5" stroke="#c9bda9" stroke-width="3" stroke-linecap="round"/>`,
   farger: `<g><path d="M8 78q16-34 32 0z" fill="#d45a84"/><path d="M34 78q16-44 32 0z" fill="#f0c14b"/><path d="M60 78q16-34 32 0z" fill="#2f8a86"/></g><path d="M6 78h88v8H6z" fill="#8a6236"/><g fill="#d45a84"><circle cx="24" cy="44" r="4"/><circle cx="74" cy="36" r="4" fill="#2f8a86"/><circle cx="50" cy="28" r="4" fill="#e08a1e"/></g>`,
   note: `<path d="M34 74V22l44-10v50" fill="none" stroke="#6b2a86" stroke-width="7" stroke-linejoin="round"/><ellipse cx="24" cy="76" rx="13" ry="10" fill="#6b2a86"/><ellipse cx="68" cy="64" rx="13" ry="10" fill="#6b2a86"/>`,
+  jord: `<path d="M8 84q12-38 42-38t42 38z" fill="#6b4428"/><path d="M50 48V26" stroke="#41644f" stroke-width="4" stroke-linecap="round"/><path d="M50 32q-18 0-20-16 18-2 20 16zM50 28q2-16 20-16-2 16-20 16z" fill="#5f8f58"/><g fill="#4a2c1d"><circle cx="34" cy="68" r="3"/><circle cx="56" cy="60" r="3"/><circle cx="70" cy="74" r="3"/></g>`,
   kors: `<path d="M43 10h14v22h20v14H57v42H43V46H23V32h20z" fill="#8a6236"/>`,
 };
 })();
@@ -272,6 +281,8 @@ const bordting = (navn) => `<svg viewBox="0 0 100 100" aria-hidden="true">${BORD
    bytt    { h, p, bilde, par, ros }           ta på alle brillene og se tegningen på nytt. par = [navn, farge, det personen sier]
    dekk    { h, p, ting, ros }                 sett de riktige tingene på bordet. ting = [navn, tegning i BORDTING, rett, hva den betyr]
    lapper  { h, p, lapper, ros }               snu alle merkelappene. lapper = [det andre sier, det som står på baksiden]
+   vekt    { h, p, skaal, grunner, husk, etter } eleven bestemmer hvor tungt hvert argument veier. skaal = [venstre, høyre], grunner = [0 eller 1, tekst],
+             etter = [tipper til venstre, i ro, tipper til høyre]. Alle svar er gode
    egen    { vis(api, videre) }                egne små eksperimenter
    forklar { svar }, snakk { h, p, verktoy }, slutt { laert, kan, kilder } */
 const stegFra = (lop, mal) => (api) => {
@@ -395,6 +406,32 @@ const stegFra = (lop, mal) => (api) => {
         if (--igjen) { api.humor("glad"); svar.innerHTML = `<p><span class="skjult">${q.lapper[i][1]}</span> ${igjen} igjen</p>`; return; }
         stein(); etter(svar, q.ros, videre);
       }));
+    },
+    vekt(q, videre) {
+      const tall = q.grunner.map(() => 0);
+      const skaalen = (n) => `<g class="skaal"><path d="M${n ? 440 : 160} 42l-46 62h92z" fill="none" stroke="#8a7d92" stroke-width="3"/><g class="lodd"></g><path d="M${n ? 384 : 104} 104h112q-8 28-56 28t-56-28z" fill="#f0c14b"/></g>`;
+      vis(`${topp(q)}<div class="vekt"><svg viewBox="0 0 600 190" aria-hidden="true"><path d="M294 40h12v132h-12zM236 172h128v12H236z" fill="#8a6236"/><g class="arm"><path d="M156 36h288v12H156z" fill="#e08a1e"/></g><circle cx="300" cy="42" r="14" fill="#c04400"/>${skaalen(0)}${skaalen(1)}</svg><div><b>${q.skaal[0]}</b><b>${q.skaal[1]}</b></div></div><div class="kort innlegg">${q.grunner.map(([side, t]) => `<div><p><small>${q.skaal[side]}</small>${t}</p><span class="tre" role="group" aria-label="${t.replace(/"/g, "")}">${["Lett", "Middels", "Tungt"].map((x) => `<button aria-pressed="false">${x}</button>`).join("")}</span></div>`).join("")}</div><div class="svar" aria-live="polite"><p></p></div>`);
+      const svar = scene.querySelector(".svar"), skaaler = [...scene.querySelectorAll(".skaal")];
+      const sum = (side) => q.grunner.reduce((a, [x], n) => a + (x === side ? tall[n] : 0), 0);
+      const ferdig = document.createElement("button");
+      ferdig.className = "videre"; ferdig.textContent = "Ferdig veid"; ferdig.disabled = true; svar.append(ferdig);
+      scene.querySelectorAll(".innlegg>div").forEach((rad, n) => rad.querySelectorAll("button").forEach((b, k, alle) => (b.onclick = () => {
+        tall[n] = k + 1; alle.forEach((x) => x.setAttribute("aria-pressed", x === b));
+        const tipp = Math.max(-1, Math.min(1, (sum(1) - sum(0)) / 4));
+        scene.querySelector(".arm").style.transform = `rotate(${tipp * 10}deg)`;
+        skaaler.forEach((g, side) => {
+          g.style.transform = `translateY(${(side ? 1 : -1) * tipp * 25}px)`;
+          let x = side ? 394 : 114;
+          g.querySelector(".lodd").innerHTML = q.grunner.map(([v], i) => { if (v !== side || !tall[i]) return ""; const d = 9 + tall[i] * 5; x += d + 4; return `<circle cx="${x - d / 2}" cy="${104 - d / 2}" r="${d / 2}" fill="#6b2a86"/>`; }).join("");
+        });
+        ferdig.disabled = tall.includes(0);
+      })));
+      ferdig.onclick = () => {
+        const d = sum(1) - sum(0);
+        if (q.husk) s[q.husk] = Math.sign(d);
+        scene.querySelectorAll(".innlegg button").forEach((b) => (b.disabled = true));
+        stein(); etter(svar, q.etter[Math.sign(d) + 1], videre);
+      };
     },
     egen: (q, videre) => q.vis(api, videre),
     forklar: (q, videre) => api.forklar(mal, stokk(q.svar), videre),

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Mens vi er her. Nivå 7: Aktiv dødshjelp</title>
+<meta name="description" content="Et spill om liv og død. Nivå 7: Aktiv dødshjelp.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 7: Aktiv dødshjelp</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<details class="hjelp"><summary>Trenger du å snakke med noen?</summary><p>Snakk med en voksen du stoler på, eller med helsesykepleieren. Du kan også ringe <a href="https://www.116111.no/" target="_blank" rel="noopener">Alarmtelefonen for barn og unge</a> på <a href="tel:116111">116 111</a> eller Mental Helse på <a href="tel:116123">116 123</a>. Begge svarer hele døgnet.</p></details>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Blomsterenga di"></svg></footer>
+<template data-tegning="vektskaal"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const ORD = [["a", "Aktiv dødshjelp"], ["p", "Lindrende behandling"], ["s", "Avslutte behandling"]];
+const SIDE = [["f", "For"], ["m", "Mot"]];
+const BRILLE = [["p", "Pliktetikk"], ["k", "Konsekvensetikk"], ["d", "Dydsetikk"]];
+
+lagSpill({ nokkel: "eng7", bilde: "eng", mal: "Jeg kan forklare hva aktiv dødshjelp er, og drøfte argumenter for og mot.", lop: [
+  { type: "velg", husk: "sosken", bilde: "vektskaal", h: "To søsken", kort: { t: "Bestefar er svært syk og blir ikke frisk. To søsken er like glade i ham, men helt uenige om hva som er best." }, p: "Hvordan kan det gå til?", valg: [["v", "De verdsetter ulike ting"], ["f", "De er redde for ulike ting"], ["b", "Begge deler"]],
+    etter: { v: "Hva kan være viktigst for den ene, og hva for den andre?", f: "Hva kan den ene være redd for, og hva kan den andre?", b: "Da må de lytte godt til hverandre. Det skal du også øve på nå." } },
+  { type: "tekst", h: "Et vanskelig spørsmål", p: ["Dette handler om mennesker som er alvorlig syke ved slutten av livet. Det handler ikke om å ha det vondt som ung. Da skal du få hjelp til å få det bedre.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva aktiv dødshjelp er, og drøfte argumenter for og mot.", "Blir noe for tungt, kan du ta en pause eller lukke spillet når du vil."], knapp: "Først: ordene" },
+  { type: "prove", h: "Hva ordene betyr", p: "Tre ting blir ofte blandet sammen. Hva er hva?", linjer: [
+    { t: "Smertelindring, pleie og ro den siste tiden", rett: "p", valg: ORD, hint: "Å lindre er å gjøre noe lettere å bære." },
+    { t: "Legen stopper en behandling som ikke lenger virker", rett: "s", valg: ORD, hint: "Hva blir stoppet?" },
+    { t: "Legen avslutter livet til en alvorlig syk som har bedt om det", rett: "a", valg: ORD, hint: "Her handler legen for at livet skal ta slutt." }], ros: "Lindrende behandling heter også <b>palliasjon</b>." },
+  { type: "sp", h: "Loven", t: "I 2000 sa Høyesterett sitt i Sandsdalen-saken. En lege hadde hjulpet en alvorlig syk pasient å dø etter at hun ba om det.", sp: "Hva ble slått fast?", rett: "u", valg: [["u", "At aktiv dødshjelp er ulovlig i Norge"], ["l", "At det er lov hvis pasienten ber om det"], ["i", "At loven ikke gjelder leger"]],
+    hint: "Legen ble dømt, men slapp straff.", ros: "I for eksempel <b>Nederland og Belgia</b> er det lov på strenge vilkår." },
+  { type: "sp", t: "En lege i Norge slutter med en behandling som ikke lenger hjelper, og gir god smertelindring.", sp: "Er det lov?", rett: "j", valg: [["j", "Ja"], ["n", "Nei"], ["f", "Bare i Nederland"]],
+    hint: "Er dette det samme som aktiv dødshjelp?", ros: "Man <b>lar livet få ta slutt</b> uten å avslutte det." },
+  { type: "prove", h: "Argumenter for", p: "Finn de to argumentene for.", linjer: [
+    { t: "«Et menneske bør få bestemme over sin egen kropp.»", rett: "f", valg: SIDE, hint: "Hvem bestemmer her?" },
+    { t: "«Noen kan føle seg til bry og si ja uten å ville det.»", rett: "m", valg: SIDE, hint: "Er valget fritt da?" },
+    { t: "«Det er barmhjertig å la en som lider, få slippe.»", rett: "f", valg: SIDE, hint: "Hva vil personen gjøre for den syke?" }], ros: "Argumentene for handler mest om <b>selvbestemmelse</b> og <b>barmhjertighet</b>." },
+  { type: "prove", h: "Argumenter mot", p: "Finn de to argumentene mot.", linjer: [
+    { t: "«Legens oppgave er å hjelpe og lindre, ikke å ta liv.»", rett: "m", valg: SIDE, hint: "Hva skal legen være?" },
+    { t: "«Med god hjelp kan et ønske om å dø forandre seg.»", rett: "m", valg: SIDE, hint: "Hva bør vi gjøre først, da?" },
+    { t: "«Den syke kjenner selv best hva som er verdig.»", rett: "f", valg: SIDE, hint: "Hvem får bestemme her?" }], ros: "Mange mener at samfunnet heller må gi <b>bedre pleie</b> ved slutten av livet." },
+  { type: "prove", h: "Tre etiske briller", p: "Hvilken brille har personen på?", linjer: [
+    { t: "«Livet er ukrenkelig. Det er en regel uten unntak.»", rett: "p", valg: BRILLE, hint: "Legg merke til ordet «regel»." },
+    { t: "«Hva skjer med andre syke hvis dette blir lov?»", rett: "k", valg: BRILLE, hint: "Personen ser på følgene." },
+    { t: "«Hva ville et klokt og omsorgsfullt menneske gjort her?»", rett: "d", valg: BRILLE, hint: "Personen spør om karakter." }], ros: "Mange religiøse tenker at livet er en <b>gave fra Gud</b>, som vi ikke skal råde over." },
+  { type: "vekt", husk: "vekt", h: "Vei argumentene", p: "Hvor tungt veier hvert argument? Svaret er bare ditt.", skaal: ["Mot", "For"], grunner: [
+    [1, "Retten til å bestemme selv."], [0, "Livet er ukrenkelig."], [1, "Ingen bør tvinges til å lide."], [0, "Noen kan føle seg presset."]],
+    etter: ["Vekta tipper mot nei. Hvilket argument for forstår du best?", "Vekta står i ro. Hva måtte du visst mer om?", "Vekta tipper mot ja. Hvilket argument mot forstår du best?"] },
+  { type: "flere", husk: "omtanke", antall: 2, h: "Drøft med omtanke", p: "I klassen kan det sitte noen som har en svært syk i familien. Hva er viktigst når dere snakker?", valg: [["l", "Lytte ferdig"], ["s", "Snakke om saken, ikke om personer"], ["p", "Si fra hvis noen trenger pause"], ["a", "Si «noen mener»"]],
+    etter: () => "Alle fire er gode. Hvilken er vanskeligst å få til?" },
+  { type: "sp", t: "En venn sier: «Alt er så tungt. Jeg orker ikke mer.»", sp: "Hva gjør du?", rett: "v", valg: [["v", "Tar det på alvor og henter en voksen"], ["h", "Lover å ikke si det til noen"], ["t", "Sier at det går over"]],
+    hint: "Dette er for stort til å bære alene, både for vennen din og for deg.", ros: "Det er <b>ikke å sladre</b>. Dere kan ringe 116 111 sammen, hele døgnet. Haster det, ring 113." },
+  { type: "forklar", svar: [
+    { t: "Aktiv dødshjelp er når legene slutter å behandle.", hint: "Det er noe annet, og det er lov. Husk ordene fra starten." },
+    { t: "Aktiv dødshjelp er når en lege avslutter livet til en alvorlig syk som har bedt om det. Det er ulovlig i Norge.", hint: "Riktig forklart! Nå mangler argumentene." },
+    { t: "Aktiv dødshjelp er når en lege avslutter livet til en alvorlig syk som har bedt om det. Det er ulovlig i Norge. Noen er for, fordi de legger vekt på selvbestemmelse og barmhjertighet. Andre er mot, fordi livet er ukrenkelig, og fordi syke kan føle seg presset. De fleste er enige om at god lindring er viktig.", rett: true, ros: "Du <b>forklarer</b> og <b>drøfter</b> begge sider." }] },
+  { type: "snakk", h: "Søsknene", verktoy: [["Vær hvert deres søsken", "Den ene er for, den andre er mot."], ["Regelen er", "Dere er like glade i bestefar. Si det først."]], p: "Hva er dere enige om? Bruk bestefar i historien, og la ekte personer være utenfor." },
+  { type: "slutt", laert: [
+    ["Aktiv dødshjelp", "En lege avslutter livet til en alvorlig syk som har bedt om det. Ulovlig i Norge.", () => "Sandsdalen-saken."],
+    ["Noe annet", "Å lindre og å stoppe behandling som ikke virker, er lov.", () => "De tre ordene du sorterte."],
+    ["For", "Selvbestemmelse og barmhjertighet.", () => "De to argumentene du fant."],
+    ["Mot", "Livet er ukrenkelig, og noen kan føle seg presset.", () => "De to argumentene du fant."],
+    ["Tre briller", "Plikt spør om regelen, konsekvens om følgene, dyd om hva et klokt menneske gjør.", () => "Hvilken brille personen hadde på."],
+    ["Omtanke", "To som er uenige, kan være like glade i den samme personen.", (s) => ({ v: "Du sa at søsknene verdsetter ulike ting.", f: "Du sa at søsknene er redde for ulike ting.", b: "Du sa at søsknene både verdsetter og er redde for ulike ting." }[s.sosken] ?? "De to søsknene.")]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si to argumenter for og to mot.", ja: "Test deg selv: Forklar forskjellen på aktiv dødshjelp og lindrende behandling." },
+    kilder: [["Læreboka", "Unibok 10, kapittel 3, s. 110–114"], ["Sandsdalen-saken", "Store norske leksikon", "https://snl.no/Sandsdalen-saken"], ["Norsk Palliativ Forening", "Store norske leksikon", "https://snl.no/Norsk_Palliativ_Forening"], ["Hjelpetelefoner", "Alarmtelefonen for barn og unge, 116 111", "https://www.116111.no/"], ["Søsknene og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

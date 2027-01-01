@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Liv og død
 del: 9
 tegning: kasse-liv-og-dod
+nivaa: programmer/mens-vi-er-her/nivaa-9/index.html
 mal: "Jeg kan bruke det jeg har lært om liv og død til å vurdere en sak kritisk, kombinere fagbegreper og begrunne hva jeg selv mener."
 ingress: "En app som lar de døde svare. Ville du brukt den?"
 ---
@@ -80,6 +81,8 @@ Hva har det sterke svaret som det greie mangler?
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar viser at du kan bruke det du har lært om liv og død til å vurdere en sak kritisk, kombinere fagbegreper og begrunne hva du selv mener. Gå gjerne gjennom [«Kan du dette, har du god kontroll»](tema/liv-og-dod.html#kontroll) til slutt.
+
+<a class="apne" href="../programmer/mens-vi-er-her/nivaa-9/index.html">Spill nivå 9: Vis hva du kan</a>
 
 ## Trenger du å snakke med noen?
 
