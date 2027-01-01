@@ -67,6 +67,8 @@ Kroppen har et immunforsvar mot sykdom. Tankene dine trenger også vakter, for m
 
 <p class="viktig">Å endre mening når du får gode grunner, er ikke å tape. Det er å ha tenkt.</p>
 
+<a class="dypere" href="trolldomsprosessene.html">Vardø: hva skjedde da ingen tenkte kritisk?</a>
+
 ## Snakk sammen
 
 1. Gjør om til et åpent spørsmål: «Hvordan kan du like den musikken?»

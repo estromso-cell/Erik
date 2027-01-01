@@ -39,6 +39,8 @@ Seksuell orientering beskriver hvem vi forelsker oss i og føler tiltrekning til
 
 Norsk lov har endret seg mye for å gi alle like rettigheter. Fram til 1972 var det straffbart for menn å ha et forhold til andre menn. Da ble paragrafen fjernet. I 2009 fikk vi en felles ekteskapslov som gjør at likekjønnede par kan gifte seg på lik linje med alle andre. Dette betyr også at de har samme rettigheter når det gjelder adopsjon og assistert befruktning. I 2017 åpnet Den norske kirke for at likekjønnede par kan vies i kirken.
 
+<a class="dypere" href="kim-friele.html">Kim Friele: kampen mot paragraf 213</a>
+
 ## Ulike syn i religionene
 
 Mennesker har mange ulike livssyn, og religioner har derfor ulike måter å forstå familie og kjærlighet på. Innenfor mange religioner finnes det også store uenigheter mellom troende. Noen mener at ekteskap er forbeholdt mann og kvinne, mens andre trossamfunn legger vekt på kjærligheten mellom to mennesker uavhengig av kjønn. I mange land i verden er homofili fortsatt forbudt ved lov, noe som viser at rettighetene vi har i Norge ikke er en selvfølge overalt.

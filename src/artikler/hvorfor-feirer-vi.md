@@ -66,6 +66,8 @@ Når vi møter nye tradisjoner og høytider, enten de er religiøse eller ikke, 
 
 <p class="viktig">Mennesker feirer for å huske historien, høre sammen i et fellesskap, takke for det vi har, og markere tiden som går.</p>
 
+<a class="dypere" href="17-mai.html">Torgslaget: da 17. mai var forbudt</a>
+
 ## Snakk sammen
 
 1. Hvorfor tror du mennesker har behov for å markere overganger i livet med spesielle ritualer?

@@ -28,6 +28,8 @@ Den norske filosofen **Arne Næss** ga tanken et navn i 1973. **Dypøkologi** si
 
 Dypøkologi er en filosofi og ikke en religion. Men den har betydd mye for folk som ser noe hellig i naturen. Noen av dem tror at Gud er *i* alt som finnes. Det kalles **panteisme**.
 
+<a class="dypere" href="arne-naess.html">Arne Næss: fra fjellhytta til fossen</a>
+
 ## Nysjamanisme: reisen med tromma
 
 En **sjaman** er et bindeledd mellom menneskene og åndenes verden. Hos samene hadde **noaiden** en slik rolle, og tromma var viktig. Da samene skulle bli kristne, ble trommene tatt fra dem, og noaider ble straffet.
@@ -45,6 +47,8 @@ Det er folk uenige om. Noen mener at gamle tradisjoner må få leve videre og fo
 **Wicca** er en moderne hekse-religion som ble kjent i England på 1950-tallet gjennom Gerald Gardner. Den har ingenting med eventyrhekser å gjøre. Mange i wicca dyrker både en gudinne og en gud, og feirer årstidene og månen med ritualer.
 
 **Magi** er her ritualer som skal påvirke deg selv og det rundt deg. For mange ligner det mer på en bønn eller et løfte enn på trylling.
+
+<a class="dypere" href="wicca-blir-til.html">Wicca: hvor gammel er den gamle religionen?</a>
 
 ## Regelen om ikke å skade
 

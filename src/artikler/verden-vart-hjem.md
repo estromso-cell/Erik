@@ -25,6 +25,8 @@ Mange tror at universet har en begynnelse som henger sammen med en skaper. Blant
 
 Det finnes mange slike fortellinger rundt om i verden. Felles for dem er at de prøver å gi svar på hvor alt kommer fra.
 
+<a class="dypere" href="skapelsesfortellinger.html">Fire skapelsesfortellinger fra fire steder</a>
+
 ## Naturvitenskapens forklaring
 
 Ved siden av de religiøse fortellingene finnes naturvitenskapens forklaring. Ifølge vitenskapen er universet omtrent 13,8 milliarder år gammelt, og jorda er rundt 4,5 milliarder år. Livet på jorda har utviklet seg gjennom **evolusjon**, der artene gradvis har forandret seg over svært lang tid.
@@ -50,6 +52,8 @@ En slik utvikling deles ofte inn i tre deler:
 - Miljø og klima, som handler om å beskytte naturen mot forurensning.
 - Økonomi, som handler om arbeid og trygg inntekt for folk.
 - Sosiale forhold, som handler om helse, utdanning og rettferdighet.
+
+<a class="dypere" href="brundtland.html">Brundtland: hvor kommer ordet «bærekraftig» fra?</a>
 
 ## De 17 målene
 

@@ -25,6 +25,8 @@ I middelalderen ble det bygd mange trekirker i Norge. En **stavkirke** er en spe
 
 Forskere mener det har stått minst 750 stavkirker i Norge gjennom tidene. I dag er bare 28 av dem bevart. Stavkirkene regnes som Norges viktigste bidrag til byggekunsten i Europa fra denne perioden.
 
+<a class="dypere" href="stavkirkene-som-ble-revet.html">Hvorfor rev de stavkirkene?</a>
+
 ## Dyrene på Urnes
 
 Urnes stavkirke i Luster er den eldste bevarte stavkirken vi har. Den ble bygd på 1130-tallet. Noen av utskjæringene på kirken er enda eldre, fra tiden mellom 1050 og 1100. Fordi kirken er så spesiell, står den på UNESCOs verdensarvliste.

@@ -51,6 +51,8 @@ Prinsippet om **ahimsa**, som betyr ikke-vold eller ikke-beskadigelse, står sen
 
 </details>
 
+<a class="dypere" href="chipko.html">Chipko: kvinnene som klemte trærne</a>
+
 ## Uenighet innenfra
 
 Troende mennesker er ofte uenige med hverandre, selv om de tilhører samme religion. Noen mener at det haster med å legge om til grønn energi, mens andre er mer opptatt av økonomisk vekst og arbeidsplasser.

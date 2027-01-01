@@ -21,6 +21,8 @@ Samisk kultur er mangfoldig og har røtter som går tusenvis av år tilbake. Hva
 
 I tradisjonell samisk tro var tromma, også kalt **runebomme**, et viktig redskap. Den ble brukt av en **noaide**, som var samfunnets religiøse ekspert. Noaiden fungerte som et bindeledd mellom menneskene og åndeverdenen. Ved hjelp av tromma kunne noaiden komme i kontakt med guder, hjelpeånder eller forfedre. Dette kunne skje for å søke råd om framtiden, helbrede syke eller for å finne ut hvordan det sto til med reinflokken.
 
+<a class="dypere" href="anders-poulsen.html">Anders Poulsen: mannen, rettssaken og tromma</a>
+
 ## Tradisjonell samisk religion
 
 I den tradisjonelle samiske religionen var naturen levende. Fjell, vann og steiner kunne ha en åndelig kraft, og noen steder var hellige. Dette kalles et **animistisk** verdensbilde. Det fantes ulike guder, som solguden Beaivi og Sáráhkká, som var knyttet til kvinner og skapelsen. **Joik** er en tradisjonell samisk musikkform som er svært gammel. Den ble brukt i ritualene til noaiden, men også til å synge fram et menneske, et dyr eller et sted.

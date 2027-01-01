@@ -49,6 +49,8 @@ Hva har kulturarv med religion å gjøre? Religioner inneholder også både mate
 - **Lære**: ideer, filosofi og læresetninger.
 - **Ting og bygninger**: gjenstander, kunst og hellige rom.
 
+<a class="dypere" href="nar-norge-fant-seg-selv.html">Hvem bestemte hva som er norsk?</a>
+
 ## Prøv punktene på jula
 
 Du kan bruke punktene til Ninian Smart for å undersøke feiringer du kjenner. Jula har røtter i kristen tradisjon, og vi kan finne eksempler på alle de sju punktene i julefeiringen:

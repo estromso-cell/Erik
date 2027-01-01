@@ -35,9 +35,13 @@ Det betyr at du tar egne valg basert på din egen overbevisning i stedet for å 
 
 </details>
 
+<a class="dypere" href="kierkegaard.html">Kierkegaard: hvorfor ble han så opptatt av valg?</a>
+
 ## Sartre
 
 Jean-Paul Sartre (1905–1980) var en fransk filosof som var opptatt av menneskets frihet. Han mente at vi er dømt til frihet. Det høres kanskje rart ut, men han mente at fordi vi er frie til å velge, er vi også fullstendig ansvarlige for valgene våre. Selv det å la være å velge er et valg. Hvis du ikke sier ifra når noen blir urettferdig behandlet, har du valgt å være taus. Du kan ikke skylde på at andre gjorde det eller at du følte deg tvunget.
+
+<a class="dypere" href="sartre.html">Sartre: hvorfor skrev han om frihet i en okkupert by?</a>
 
 ## Frihet og ansvar
 

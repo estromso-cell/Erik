@@ -41,6 +41,8 @@ En stor del av bønnen handler ikke om å be om noe, men om å gi noe tilbake. D
 
 Hinduer bruker ofte sanger, kalt bhajan, for å kommunisere med guder og gudinner. Ved å synge eller si fine ord, uttrykker de respekt og takknemlighet.
 
+<a class="dypere" href="fem-bonner.html">Fem bønner du kan lese selv</a>
+
 ## Meditasjon
 
 Noen ganger er bønn mer lik **meditasjon**. Dette er en mental praksis der du bevisst samler oppmerksomheten din. Målet er ofte å finne indre ro, få åndelig innsikt eller tømme sinnet for tanker.

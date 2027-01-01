@@ -21,6 +21,8 @@ Alle er helt sikre. Så begynner de å krangle.
 
 <p class="viktig">Ingen av dem tar helt feil. Men ingen har hele bildet.</p>
 
+<a class="dypere" href="elefantens-historie.html">Elefanten på reise: én fortelling, fire religioner</a>
+
 ## Hva har dette med deg å gjøre?
 
 Fortellingen er svært gammel og kommer fra India. Den er blitt fortalt i flere religioner, for den sier noe om alle mennesker: **Vi ser verden fra der vi står.** Hva du har opplevd, hvor du bor, og hva du tror på, avgjør hvilken del av elefanten du får tak i.

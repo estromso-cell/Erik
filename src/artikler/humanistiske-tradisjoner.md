@@ -23,6 +23,8 @@ I Norge kan ungdom velge en humanistisk konfirmasjon. Dette er et alternativ til
 
 Selv om rammen er annerledes enn i kirken, er det mange likhetstrekk. Det er faste former med taler, musikk og samling av familie. Forskjellen ligger i begrunnelsen. I en humanistisk seremoni handler det om mennesket, etikk og ansvar for egne valg, ikke om å bekrefte en tro.
 
+<a class="dypere" href="borgerlig-konfirmasjon.html">Hvem fant på konfirmasjon uten kirke?</a>
+
 ## Hva livssynshumanisme er
 
 **Livssynshumanisme** er et ikke-religiøst livssyn. Det betyr at man finner mening i livet uten å tro på en guddommelig kraft eller overnaturlige forklaringer. Mennesket, fornuft og medmenneskelighet står i sentrum.

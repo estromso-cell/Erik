@@ -32,6 +32,8 @@ Regelen kan uttrykkes på flere måter. Noen bruker en positiv form, mens andre 
 - Konfutse i Kina: Gjør aldri noe mot andre som du ikke ønsker for deg selv.
 - Zarathustras religion i det gamle Persia: Du skal ikke gjøre mot andre det du ikke vil at andre skal gjøre mot deg selv.
 
+<a class="dypere" href="fortellinger-om-regelen.html">Hillel, Konfutse og samaritanen: tre fortellinger om regelen</a>
+
 ## Gjør eller la være
 
 Mange lurer på om det er forskjell på å si «gjør» og «ikke gjør». Den positive formen oppfordrer deg til å ta initiativ. Du skal aktivt være grei eller hjelpsom. Den negative formen krever at du stopper opp og lar være å gjøre noe som kan skade eller såre andre. Hvilken form synes du krever mest?

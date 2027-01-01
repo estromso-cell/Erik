@@ -47,15 +47,19 @@ Når du ser deg rundt i en synagoge, kan du legge merke til flere faste symboler
 
 For mange jøder er Jerusalem den viktigste byen i verden. Her sto det store jødiske tempelet, som var sentrum for jødisk tro i oldtiden. Romerne ødela dette tempelet i år 70, og siden den gang har ikke tempelet blitt gjenoppbygd. Synagoger over hele verden er derfor ofte vendt mot Jerusalem når folk ber.
 
+<a class="dypere" href="tempelet-som-forsvant.html">År 70: hvordan kan en religion leve uten tempelet sitt?</a>
+
 ## Vestmuren
 
 Vestmuren i Jerusalem er en rest av støttemuren som en gang omkranset tempelplassen. Siden det gamle tempelet er borte, regnes Vestmuren som det helligste stedet jøder kan be ved i dag. Mange besøkende skriver bønner på små lapper og stikker dem inn i sprekkene mellom de store steinblokkene i muren.
 
 ## Synagogene i Norge
 
-Det finnes synagoger i både Oslo og Trondheim. Synagogen i Trondheim er verdens nordligste. Jødene er en nasjonal minoritet i Norge, noe som betyr at de har en lang historie i landet vårt. Under andre verdenskrig ble jøder i Norge arrestert og sendt til nazistenes leirer. De fleste av dem ble drept. På grunn av historien, og fordi det fortsatt finnes trusler, kan synagogene i Norge ha vakthold for å trygge de som går dit.
+Det finnes synagoger i både Oslo og Trondheim. Synagogen i Trondheim er en av verdens nordligste. Jødene er en nasjonal minoritet i Norge, noe som betyr at de har en lang historie i landet vårt. Under andre verdenskrig ble jøder i Norge arrestert og sendt til nazistenes leirer. De fleste av dem ble drept. På grunn av historien, og fordi det fortsatt finnes trusler, kan synagogene i Norge ha vakthold for å trygge de som går dit.
 
 <p class="viktig">Synagogen er et hellig samlingssted for jøder, mens Vestmuren i Jerusalem er det viktigste stedet for bønn fordi den er en rest av muren rundt plassen der tempelet sto.</p>
+
+<a class="dypere" href="synagogen-i-trondheim.html">Synagogen i Trondheim: hva skjedde med menneskene?</a>
 
 ## Snakk sammen
 

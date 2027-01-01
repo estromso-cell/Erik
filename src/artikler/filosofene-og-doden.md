@@ -42,6 +42,8 @@ Argumentet kan kanskje trøste den som skal dø, men det tar ikke hensyn til de 
 
 </details>
 
+<a class="dypere" href="epikur.html">Epikur: filosofen i hagen</a>
+
 ## Kierkegaard
 
 Mange hundre år senere levde den danske filosofen Søren Kierkegaard. Han var opptatt av at døden er helt sikker, men at vi aldri vet når den inntreffer.

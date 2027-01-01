@@ -27,6 +27,8 @@ Her i Norge diskuterer vi ofte oljeindustrien. På den ene siden gir oljen arbei
 
 Slike saker viser at det er vanskelig å veie økonomisk gevinst mot hensynet til natur og miljø. Begge hensynene er viktige for folk, men de peker i ulik retning.
 
+<a class="dypere" href="rachel-carson.html">Rachel Carson: boka som vekket verden</a>
+
 ## Tre nivåer for ansvar
 
 Spørsmålet om vern og bruk handler om tre ulike nivåer. På det lokale nivået bestemmer kommunen over egne skoger og bygninger.

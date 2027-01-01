@@ -21,6 +21,8 @@ Den greske filosofen Aristoteles mente at det er på samme måte med å bli et g
 
 Platon og Aristoteles var opptatt av hva det vil si å leve et godt liv. De mente at et menneske som fungerer godt, er et menneske som har utviklet sine beste sider. Aristoteles mente at mennesket er skapt for å leve sammen med andre. Samtidig mente han at kvinner og slaver sto lavere enn frie menn. Også store tenkere kan ta feil.
 
+<a class="dypere" href="aristoteles.html">Hvem var Aristoteles, og hvem gjaldt det gode livet for?</a>
+
 ## Hva en dyd er
 
 En **dyd** er en god egenskap eller et positivt karaktertrekk. Det kan for eksempel være mot, rettferdighet, raushet eller måtehold. Aristoteles mente at dyder ikke er noe vi er født med. Vi er født med evnen til å bli gode, men vi må forme oss selv gjennom valg. En dyd er ikke en enkeltstående handling, men en vane. Hvis du ofte velger å dele med andre, vil raushet til slutt bli en del av hvem du er.

@@ -59,6 +59,8 @@ I 1543 kom det ut en bok som skulle endre verden. Nicolaus Copernicus skrev at d
 
 Copernicus arbeidet selv for kirken, og han sluttet ikke å tro. Læreboka bruker ham derfor som eksempel på kritikk innenfra. Boka ble senere forbudt av kirken. **Den som stiller spørsmål, kan altså godt være en som tror.**
 
+<a class="dypere" href="kopernikus-og-galilei.html">Kopernikus og Galilei: var det tro mot vitenskap?</a>
+
 ## Snakk sammen
 
 1. Beskriv noe dere gjør i Norge, som om dere kom fra en annen planet. Klarer de andre å gjette hva det er?

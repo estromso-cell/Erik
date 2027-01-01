@@ -43,6 +43,8 @@ Etter slaget ble kroppen til Olav gravlagt i Nidaros, som i dag heter Trondheim.
 
 En **helgen** er i katolsk tradisjon en person som anses å ha en særlig nær kontakt med Gud, og som huskes som et moralsk forbilde. Olav fikk navnet Olav den hellige. Dødsdagen hans, 29. juli, kalles olsok. I år 2030 feires et 1000-årsjubileum for slaget på Stiklestad.
 
+<a class="dypere" href="olav-blir-helgen.html">Fra død konge til helgen på ett år</a>
+
 ## Nidarosdomen
 
 Over graven til Olav begynte man å bygge Kristkirken rundt år 1070. Bygningen ble utvidet, og den store katedralen vi ser i dag ble reist mellom år 1150 og 1300. Dette kirkebygget kalles Nidarosdomen.

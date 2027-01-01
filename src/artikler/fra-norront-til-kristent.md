@@ -44,6 +44,8 @@ Endring av tro og tradisjoner tar tid fordi skikker sitter dypt i folks hverdag.
 
 </details>
 
+<a class="dypere" href="kongen-og-hestekjottet.html">Håkon den gode: kongen mellom to religioner</a>
+
 ## Nytt syn på mennesket
 
 Da kristendommen ble innført, endret synet på samfunnet og menneskeverdet seg på flere måter. Kristne tror at hvert enkelt menneske er skapt i Guds bilde og har en egen verdi.
