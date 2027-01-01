@@ -30,6 +30,8 @@ Veda er de eldste kjente hellige skriftene i India. Språket er sanskrit, et gam
 
 Ifølge tradisjonen er Veda tidløs, og tekstene ble mottatt av vise menn som kalles rishier.
 
+<a class="dypere" href="vedaene.html">Les vers fra Vedaene på norsk</a>
+
 ## Upanishadene
 
 Upanishadene er en samling tekster som utgjør den siste delen av Veda. Navnet viser til hvordan disiplene satt ved føttene til læreren sin for å lære. Tekstene handler om dype spørsmål:
@@ -45,11 +47,15 @@ Hinduismen har vokst fram over flere tusen år med mange ulike tradisjoner. **De
 
 </details>
 
+<a class="dypere" href="upanishadene.html">Les om frøet og saltet fra Upanishadene på norsk</a>
+
 ## Bhagavadgita
 
 Bhagavadgita, eller Herrens sang, er en del av det store eposet Mahabharata. Historien handler om krigeren Arjuna som står foran et avgjørende slag. Han mister motet og vil ikke kjempe mot sin egen familie. Da begynner Krishna å snakke med ham.
 
 Krishna forklarer Arjuna hva **dharma** er, altså plikten man har ut fra sin plass i samfunnet. Teksten kan også leses som en kamp inni oss, mellom det vi har lyst til, og det vi vet er rett.
+
+<a class="dypere" href="bhagavadgita.html">Les de viktigste versene fra Bhagavadgita på norsk</a>
 
 ## Tripitaka, tre kurver
 

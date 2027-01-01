@@ -49,6 +49,8 @@ Helt fram til 2012 hadde Norge en egen statskirke. Det betydde at staten og kirk
 
 I 2012 ble denne ordningen endret. Den norske kirke er ikke lenger en statskirke, men kalles i Grunnloven for en **folkekirke**, som er et trossamfunn for en stor del av befolkningen. Staten skal nå behandle Den norske kirke og alle andre tros- og livssynssamfunn likeverdig.
 
+<a class="dypere" href="fra-enevelde-til-folkekirke.html">Fra enevelde til folkekirke: 350 år på tre minutter</a>
+
 ## Bør det være sånn?
 
 Noen mener at lovene våre bør bevare kristne tradisjoner, mens andre ønsker et helt nøytralt regelverk.

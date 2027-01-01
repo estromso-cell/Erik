@@ -29,6 +29,8 @@ Nei. **Det som gjør et rom til en moské, er at det brukes til bønn**, og at d
 
 </details>
 
+<a class="dypere" href="bilal.html">Bilal: den første bønneroperen</a>
+
 ## Kjennetegn og dekor
 
 Mange moskeer har en kuppel på taket og høye tårn som kalles **minareter**. Fra disse tårnene kalles de troende til bønn. Disse arkitektoniske elementene er vanlige, men de er ikke nødvendige for at et bygg skal fungere som en moské. Dekoren inne i rommene består ofte av geometriske mønstre, blomstermotiver og vakker skrift som kalles **kalligrafi**. Man unngår bilder av mennesker eller dyr i utsmykningen.

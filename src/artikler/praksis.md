@@ -25,6 +25,8 @@ Sara har vondt i ryggen. Noah kjenner at han kommer nærmere noe som er større 
 
 **Yoga** kommer fra India og har røtter i hinduismen. Der er målet å bli åndelig fri. På treningssenteret er målet kanskje en mykere rygg.
 
+<a class="dypere" href="yoga-til-vesten.html">Hvordan havnet yogaen på treningssenteret?</a>
+
 ## Kanalisering: å få beskjeder
 
 En person sier at hun er en kanal for engler, ånder eller døde. I 1848 sa Fox-søstrene i USA at de fikk svar fra en ånd som banket i veggene. Folk strømmet til. Førti år senere fortalte en av dem at lydene var juks. Året etter tok hun det tilbake.
@@ -38,6 +40,8 @@ Bak ligger ofte et ekte ønske: å få si noe til en man savner.
 Hvorfor kjenner så mange seg igjen i horoskopet? I 1948 ga psykologen Bertram Forer studentene sine en beskrivelse av personligheten deres. I snitt ga de den over 4 av 5 poeng for å treffe. Men alle hadde fått **nøyaktig den samme teksten**.
 
 Det kalles Barnum-effekten: Når noe er vagt nok, passer det på nesten alle.
+
+<a class="dypere" href="astrologiens-historie.html">Astrologi: hvorfor så menneskene mot stjernene?</a>
 
 ## Manifestering: å ønske seg fram
 

@@ -55,6 +55,8 @@ Jonas mente at jo mer makt vi har til å ødelegge naturen eller framtiden, dest
 
 <p class="viktig">Vi har et moralsk ansvar for å ta vare på jorda og framtidige generasjoner, fordi våre valg i dag får store følger for de som kommer etter oss.</p>
 
+<a class="dypere" href="hans-jonas.html">Hans Jonas: fra krigen til ansvaret for framtida</a>
+
 ## Snakk sammen
 
 1. Hvordan kan du vise respekt for en person selv om du er helt uenig i hva vedkommende mener?

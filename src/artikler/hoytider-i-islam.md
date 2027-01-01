@@ -55,6 +55,8 @@ Den andre store årlige festen i islam er **id al-adha**, som er offerfesten. De
 
 Offerfesten er til minne om Abraham, som var villig til å ofre sønnen sin, men ble stanset av Gud. Under denne høytiden blir kjøtt delt med familie, naboer og trengende.
 
+<a class="dypere" href="malcolm-x-i-mekka.html">Malcolm X i Mekka: reisen som forandret ham</a>
+
 ## Fredagsbønn
 
 Utenom høytidene samles mange muslimer i moskeen til felles bønn hver uke. **Fredagsbønn** er en spesiell ukentlig samling der troende møtes for å høre en preken og be sammen.

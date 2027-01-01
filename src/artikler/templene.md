@@ -45,6 +45,8 @@ I templene møter du ofte symboler som forteller en historie. Hjulet med åtte e
 
 Du vil også se et gammelt symbol som heter **svastika**. I India har dette vært et lykkesymbol i tusenvis av år. Dessverre tok nazistene symbolet og gjorde det til et hatsymbol i Europa. Mange opplever derfor svastikaen som noe vondt og skremmende. Derfor må vi skille mellom den gamle, religiøse bruken og nazistenes misbruk, og samtidig forstå at tegnet fortsatt gjør vondt.
 
+<a class="dypere" href="svastika.html">Svastika: et lykketegn som ble stjålet</a>
+
 ## Templer i Norge
 
 Templer finnes også i Norge. Noen er bygget som egne, store tempelbygg, mens andre holder til i vanlige lokaler som er innredet for religiøs bruk. Kanskje finnes det et nær deg?

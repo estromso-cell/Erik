@@ -63,6 +63,8 @@ Når Norge trenger mer grønn strøm for klimaets skyld, er det lett å tenke at
 
 <p class="viktig">Høyesterett slo fast at vindmøllene på Fosen krenket samenes rett til å utøve sin kultur, noe som viser at flertallet ikke alltid kan overstyre mindretallet.</p>
 
+<a class="dypere" href="alta-saken.html">Alta-saken: det som skjedde før Fosen</a>
+
 ## Snakk sammen
 
 1. På hvilke måter kan grønn strøm fra vindmøller komme i konflikt med tradisjonell kulturbruk?

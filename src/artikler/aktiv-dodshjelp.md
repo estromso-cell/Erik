@@ -48,6 +48,8 @@ Mange er redde for at lovlig dødshjelp kan føre til et press på de gamle og s
 
 Noen peker også på at legens rolle skal være å hjelpe og trøste, ikke å ta liv. Et annet poeng er at et ønske om å dø kan endre seg. Hvis man får bedre smertelindring eller mer omsorg, vil kanskje pasienten leve likevel. Mange mener derfor at samfunnet heller bør satse på bedre pleie ved livets slutt.
 
+<a class="dypere" href="cicely-saunders.html">Cicely Saunders: hvordan kan de siste dagene bli gode?</a>
+
 ## Tre etiske briller
 
 Når vi tenker over dette temaet, kan vi se saken gjennom ulike etiske retninger:

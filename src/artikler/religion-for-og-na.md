@@ -22,6 +22,8 @@ Rundt 1750 var skolen for barn på landet nylig startet. I 1739 kom en lov som s
 
 Fra 1736 ble **konfirmasjon** innført som en obligatorisk plikt for alle. Ordet kommer fra latin og betyr å bekrefte. I praksis fungerte det som en eksamen i kristendomskunnskap. Du måtte kunne lese og svare på spørsmål om troen din foran hele menigheten i kirken. Uten denne godkjennelsen var mye stengt: Du kunne for eksempel ikke gifte deg, få jobb eller vitne i en rettssak. Det var en kontroll av at du hadde lært deg det du skulle.
 
+<a class="dypere" href="konfirmasjonen-1736.html">1736: eksamen foran hele bygda</a>
+
 ## Friheten kommer
 
 I lang tid var det få valgmuligheter for den som hadde en annen tro enn den lutherske. Men gradvis ble lovene endret fordi noen kjempet for retten til å tro og mene fritt.

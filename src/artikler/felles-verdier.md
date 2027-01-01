@@ -54,6 +54,8 @@ Prøv denne øvelsen: Skriv ned fem verdier du synes er viktige, for eksempel ve
 
 <p class="viktig">Selv om religioner og livssyn begrunner valgene sine forskjellig, deler mange den samme grunnleggende ideen om at vi skal behandle andre med respekt.</p>
 
+<a class="dypere" href="le-chambon.html">Le Chambon: verdier som ble satt på prøve</a>
+
 ## Snakk sammen
 
 1. I hvilke situasjoner på skolen blir verdiene dine satt på prøve?

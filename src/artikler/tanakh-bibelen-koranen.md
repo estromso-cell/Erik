@@ -35,6 +35,8 @@ Jødedommens hellige skriftsamling heter **Tanakh**. Navnet er satt sammen av fo
 
 Ved siden av Tanakh finnes **Talmud**. Dette er en stor samling med samtaler og tolkninger av loven. Gjennom historien diskuterte jødiske lærde hvordan reglene i Toraen skulle følges i det virkelige liv, og disse forklaringene ble skrevet ned.
 
+<a class="dypere" href="dodehavsrullene.html">Dødehavsrullene: funnet i en hule</a>
+
 ## Bibelen
 
 De kristnes hellige bok heter **Bibelen**. Den består av to hoveddeler.
@@ -54,6 +56,8 @@ De første kristne var jøder, og Jesus var jøde. De kristne overtok derfor jø
 For muslimer er **Koranen** den viktigste hellige boken. Muslimer tror at Koranen er Guds egne ord, gitt til profeten Muhammad på arabisk via engelen Gabriel. Teksten er delt inn i 114 kapitler, som kalles **surer**. I Koranen regnes Jesus som en stor profet, men muslimer ser ham ikke som Guds sønn.
 
 Muslimer leser også **hadith**. Dette er samlinger av fortellinger om hva profeten Muhammad sa og gjorde i livet sitt. Mange muslimer bruker disse fortellingene som veiledning for god oppførsel og leveregler.
+
+<a class="dypere" href="abraham-i-tre-boker.html">Abraham: samme fortelling, tre bøker</a>
 
 ## Hvordan man behandler og leser en hellig tekst
 

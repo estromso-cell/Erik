@@ -45,7 +45,7 @@ Blavatsky sa at hun hadde fått kunnskapen sin fra hemmelige mestere i Himalaya.
 - **Kvinner kunne lede.** Kvinner kunne ikke bli prester i de fleste kirker. Her var det en kvinne som skrev bøkene, og senere ble Annie Besant leder for hele bevegelsen.
 - **Det tok India på alvor.** I 1879 flyttet Blavatsky og Olcott hovedsetet til India. I en tid da mange europeere så ned på indere, sa de at Europa hadde noe å lære.
 
-To teosofer i London ba en ung jusstudent fra India lese *Bhagavadgita*, en av hinduismens viktigste tekster. Han het Mohandas Gandhi, og boka fulgte ham resten av livet.
+To teosofer i London ba en ung jusstudent fra India lese [*Bhagavadgita*](bhagavadgita.html), en av hinduismens viktigste tekster. Han het Mohandas Gandhi, og boka fulgte ham resten av livet.
 
 ## Kritikken
 

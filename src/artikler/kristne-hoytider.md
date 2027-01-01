@@ -51,6 +51,8 @@ Julen feires til minne om Jesu fødsel, selv om datoen i virkeligheten er ukjent
 
 Før jul kommer adventstiden som varer i omtrent fire uker. I kirken markerer advent ventetiden fram til jul. Folk tenner fire lys på en stake søndag for søndag, og noen kirkesamfunn bruker fiolette farger som tegn på faste og ettertanke. I den ortodokse kirken varer advent i førti dager, og noen av dem feirer jul den 7. januar.
 
+<a class="dypere" href="julens-historie.html">Hvor gammel er egentlig jula?</a>
+
 ## Tro og tradisjon om hverandre
 
 I Norge blandes ofte tro og skikk i hverdagen. Mange setter fram en krybbe som viser Jesu fødsel, og en nisse, i samme stue. Julemiddagen består ofte av svineribbe eller pinnekjøtt, og familien går rundt juletreet julaften.

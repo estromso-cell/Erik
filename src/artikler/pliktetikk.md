@@ -53,6 +53,8 @@ En svakhet er at regler noen ganger kan krasje. Tenk deg at en venninne gjemmer 
 
 <p class="viktig">Pliktetikken lærer oss at noe kan være rett eller galt uansett hvordan det går, og at et menneske aldri bare er et verktøy.</p>
 
+<a class="dypere" href="eichmann.html">Eichmann: da plikten ble en unnskyldning</a>
+
 ## Snakk sammen
 
 1. Hvorfor kan det være vanskelig å alltid følge regelen om aldri å lyve?

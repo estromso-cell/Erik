@@ -25,6 +25,8 @@ Helt nytt er det likevel ikke. Bondesønnen **Hans Nielsen Hauge** reiste rundt 
 
 <p class="viktig">Følgere viser at noen er populær. De viser ikke at noen har rett.</p>
 
+<a class="dypere" href="hans-nielsen-hauge.html">Hans Nielsen Hauge: hvorfor var makta redd for en bonde?</a>
+
 ## I mediene og i filmene
 
 Du møter religiøse ideer uten å lete etter dem:

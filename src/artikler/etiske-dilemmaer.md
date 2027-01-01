@@ -33,6 +33,8 @@ Teoriene fokuserer på ulike ting: resultatet, reglene eller personen. **Det vik
 
 </details>
 
+<a class="dypere" href="ferga-hydro.html">Ferga «Hydro»: et dilemma fra virkeligheten</a>
+
 ## Slik går du fram
 
 For å finne ut hva du skal gjøre, kan du bruke en enkel fremgangsmåte i fem steg:

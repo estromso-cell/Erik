@@ -50,6 +50,8 @@ Kors kan lages av tre, stein eller metall, og de kan se ulike ut:
 - Et nakent kors uten figurer viser at Jesus sto opp og overvant døden.
 - Et **krusifiks** er et kors som viser Jesus på korset. Det minner om lidelsen.
 
+<a class="dypere" href="korset-i-romerriket.html">Korset i Romerriket: fra skam til symbol</a>
+
 ## Inkarnasjon
 
 I kristen tro henger korset sammen med **inkarnasjon**. Dette begrepet betyr at en gud blir til et menneske eller et dyr.

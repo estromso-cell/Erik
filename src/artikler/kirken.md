@@ -55,6 +55,8 @@ Ikonostasen har porter som presten går gjennom i løpet av gudstjenesten. I ort
 
 <p class="viktig">En kirke er et vigslet hus for kristen tro, der utformingen av rommet viser hva den enkelte kirkeretningen legger mest vekt på.</p>
 
+<a class="dypere" href="da-kirken-delte-seg.html">1054: hvorfor ble det to kirker?</a>
+
 ## Snakk sammen
 
 1. Hvorfor tror du noen kristne trives best i et enkelt rom, mens andre vil ha gull og bilder?

@@ -40,6 +40,8 @@ Ingen har målt henne i joule, så det er ikke naturfag. Men det trenger ikke å
 
 </details>
 
+<a class="dypere" href="mesmer.html">Mesmer: da «energi» ble testet med bind for øynene</a>
+
 ## Rommet etter krangelen
 
 Du kommer inn i klasserommet. Ingen sier noe, men du kjenner det med en gang: Her har det skjedd noe. To har kranglet, og lufta er tung.

@@ -36,6 +36,8 @@ Ja, en tekst kan være både historisk og symbolsk på samme tid. «Jeg dør av 
 
 </details>
 
+<a class="dypere" href="scopes-saken.html">Scopes-saken: da måten å lese Bibelen på havnet i retten</a>
+
 ## Historisk-kritisk
 
 Når forskere leser tekster historisk-kritisk, prøver de å finne ut hva som foregikk da teksten ble skrevet. De spør: Hvem skrev dette? Når ble det skrevet, og til hvem? Ved å se på historien bak ordene, kan man forstå hvorfor reglene i teksten ser ut som de gjør. Hvis en tekst for eksempel sier at kvinner skal underordne seg menn, vil en historisk-kritisk leser se på kvinners plass i samfunnet for flere tusen år siden og forklare regelen ut fra den tidens kultur.

@@ -33,6 +33,8 @@ I 1517 offentliggjorde Luther 95 **teser**, som betyr læresetninger eller påst
 
 Luthers kritikk skapte store reaksjoner. Paven erklærte ham for **kjetter**, altså en som sprer feil lære. Likevel fikk Luther støtte fra mange. Protestene hans var starten på **reformasjonen**, som var en stor religiøs og kulturell endring i Europa. Luther hadde også mørke sider, og han skrev blant annet hatefullt om jødene.
 
+<a class="dypere" href="luther-i-samtiden.html">Hvorfor lyttet folk til akkurat Luther?</a>
+
 ## Nåde og Bibelen
 
 Kjernen i det Luther mente, var at mennesket får tilgivelse fra Gud gjennom **nåde**. Nåde betyr en gratis gave fra Gud som man ikke kan kjøpe for penger eller fortjene gjennom gode gjerninger.
