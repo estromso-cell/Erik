@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Lys i mørket. Nivå 7: Samiske tradisjoner</title>
+<meta name="description" content="Et spill om høytider og tradisjoner. Nivå 7: Samiske tradisjoner.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 7: Samiske tradisjoner</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Lyktene dine"></svg></footer>
+<template data-tegning="sami"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const SANT = [["j", "Stemmer"], ["n", "Stemmer ikke"]];
+
+lagSpill({ nokkel: "lys7", bilde: "lykter", mal: "Jeg kan gjøre rede for samisk religion og tradisjoner og forklare hvordan misjon og fornorsking påvirket dem.", lop: [
+  { type: "finn", h: "Noe i bildet ble en gang forbudt", p: "Hva tror du det var? Trykk på det.", bilde: "sami", ros: "Mange trommer ble <b>tatt eller brent</b>. Hvorfor var noen redde for en tromme?", steder: [
+    ["Tromma", 520, 292, 66, true, "Ja, tromma."], ["Lavvoen", 300, 245, 92, false, "Lavvoen fikk stå. Se etter noe som lager lyd."], ["Reinen", 735, 275, 80, false, "Reinen ble ikke forbudt. Se etter noe som lager lyd."], ["Ugla", 427, 318, 30, false, "Ugla er lovlig. Se til høyre for den."]] },
+  { type: "tekst", h: "Den stille tromma", p: ["Noen trommer havnet på museer langt unna. Hva skjer når de får lyd igjen?", "<b>Målet på dette nivået:</b> Du skal kunne gjøre rede for samisk religion og tradisjoner og forklare hvordan misjon og fornorsking påvirket dem."], knapp: "Hvem slo på den?" },
+  { type: "sp", h: "Noaiden", t: "Når noen var syke, eller når man lurte på framtiden, kunne noaiden bruke tromma.", sp: "Hva var noaiden?", rett: "b", valg: [["b", "Et bindeledd mellom mennesker og åndeverdenen"], ["m", "En musiker på turné"], ["h", "En høvding som samlet inn skatt"]],
+    hint: "Hvem ville du spurt hvis legen ikke fantes?", ros: "Noaiden var den <b>religiøse eksperten</b> i samfunnet. Tromma kalles også <b>runebomme</b>." },
+  { type: "prove", h: "En levende natur", p: "Stemmer dette om tradisjonell samisk religion?", linjer: [
+    { t: "Fjell, vann og steiner kunne ha åndelig kraft.", rett: "j", valg: SANT, hint: "Noen steder var hellige." },
+    { t: "Det fantes bare én gud.", rett: "n", valg: SANT, hint: "Beaivi var knyttet til sola. Sáráhkká var knyttet til kvinner og skapelsen." },
+    { t: "Man kan joike et menneske, et dyr eller et sted.", rett: "j", valg: SANT, hint: "Joik er en svært gammel musikkform." }], ros: "At naturen er fylt av ånder, kalles et <b>animistisk</b> verdensbilde." },
+  { type: "bytt", h: "Tre blikk på den samme tromma", p: "Hør på alle tre.", bilde: "sami", par: [
+    ["Noaiden", "#c04400", "«Tromma hjelper meg å få kontakt med åndene, så jeg kan hjelpe folket mitt.»"],
+    ["Misjonæren", "#2f5f8a", "«Jeg tror at tromma er farlig. Den må bort, så de blir kristne.»"],
+    ["En ung same i dag", "#2f8a86", "«Den minner meg om dem som var her før meg.»"]], ros: "Den som hadde <b>makten</b>, bestemte hva som skjedde med tromma. Noen samer ble dømt for <b>trolldom</b>." },
+  { type: "rekke", h: "Fra lyd til stillhet, og tilbake", p: "Sett historien i riktig rekkefølge.", hint: "Trommene ble tatt før staten begynte med fornorsking i skolen.", ledd: ["Noaiden bruker tromma", "Misjonærer samler inn trommer", "Staten vil gjøre samene norske", "Stortinget får en rapport om uretten"], ros: "Misjonen var sterkest på <b>1700-tallet</b>. Fornorskingen begynte på midten av <b>1800-tallet</b>. Rapporten kom i <b>2023</b>." },
+  { type: "velg", husk: "sprak", h: "Første skoledag", kort: { t: "Læreren snakker et språk du ikke kan. Ditt eget språk er ikke lov." }, p: "Hva ville vært vanskeligst?", valg: [["h", "Å be om hjelp"], ["v", "Å få venner"], ["s", "Å være meg selv"]],
+    etter: { h: "Da kan du sitte lenge med noe du ikke forstår. Hva tror du det gjør med lysten til å lære?", v: "Hvordan blir du kjent med noen når du ikke har lov til å bruke ordene dine?", s: "Språket er en del av deg. Hva lærer du om deg selv når det er forbudt?" } },
+  { type: "sp", h: "Fornorsking", t: "Dette opplevde mange samiske barn på skolen.", sp: "Hva ville staten oppnå?", rett: "n", valg: [["n", "At samene skulle bli norske"], ["f", "At alle skulle lære flere språk"], ["r", "At flere skulle drive med rein"]],
+    hint: "Ordet sier det.", ros: "<b>Fornorsking</b> svekket språket og kulturen. Mange kjenner fortsatt følgene." },
+  { type: "sp", h: "Læstadius", t: "Lars Levi Læstadius var prest og startet en kristen vekkelse i nord på 1800-tallet.", sp: "Hvorfor nådde han fram til så mange samer?", rett: "s", valg: [["s", "Han snakket til dem på samisk og finsk"], ["p", "Han delte ut penger"], ["t", "Han tvang dem med loven"]],
+    hint: "Hva gjør det med deg når noen bruker ditt språk?", ros: "<b>Læstadianismen</b> står fortsatt sterkt i flere samiske miljøer." },
+  { type: "prove", h: "Feiring i dag", p: "Stemmer det?", linjer: [
+    { t: "Samenes nasjonaldag er 6. februar.", rett: "j", valg: SANT, hint: "Den markerer et landsmøte i Trondheim i 1917." },
+    { t: "Alle samer har den samme religionen.", rett: "n", valg: SANT, hint: "Gjelder det noe folk i verden?" },
+    { t: "I påsken er det festival, bryllup og reinkappløp i Kautokeino.", rett: "j", valg: SANT, hint: "Påsken er en viktig tid for å samles der." }], ros: "Joiken <b>lever</b>, og samisk kultur er både gammel og ny." },
+  { type: "forklar", svar: [
+    { t: "Samene trodde på natur, men så sluttet de med det.", hint: "Sluttet de bare? Hva skjedde?" },
+    { t: "I tradisjonell samisk religion var naturen levende, og noaiden brukte tromma for å få kontakt med åndene.", hint: "Godt forklart. Men hva gjorde misjon og fornorsking?" },
+    { t: "I tradisjonell samisk religion var naturen levende, og noaiden brukte tromma for å få kontakt med åndene. Misjonærer tok mange trommer, og senere ville staten gjøre samene norske, så barn ikke fikk bruke språket sitt på skolen. Kulturen ble svekket, men lever i dag, for eksempel i joik og på 6. februar.", rett: true, ros: "Du forklarer <b>før</b>, <b>hva som skjedde</b>, og <b>i dag</b>." }] },
+  { type: "snakk", h: "Tromma på museet", verktoy: [["En tromme ligger på et museum", "langt fra stedet den ble tatt."], ["Diskuter", "Hvem bør bestemme hva som skjer med den nå?"]], p: "Finn det beste argumentet for begge sider før dere bestemmer dere." },
+  { type: "slutt", laert: [
+    ["Noaide og tromme", "Noaiden var bindeledd til åndeverdenen og brukte tromma.", () => "Tingen som ble forbudt."],
+    ["Levende natur", "Fjell, vann og steiner kunne ha åndelig kraft.", () => "Beaivi og Sáráhkká."],
+    ["Misjon", "Misjonærer og myndigheter tok trommer, og noen ble dømt for trolldom.", () => "Tre blikk på den samme tromma."],
+    ["Fornorsking", "Staten ville at samene skulle bli norske. Språket ble motarbeidet.", (s) => ({ h: "Du mente at det vanskeligste ville vært å be om hjelp.", v: "Du mente at det vanskeligste ville vært å få venner.", s: "Du mente at det vanskeligste ville vært å være deg selv." }[s.sprak] ?? "Første skoledag.")],
+    ["I dag", "Joik, påskefestivaler og samenes nasjonaldag 6. februar.", () => "Kautokeino i påsken."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Fortell historien om tromma fra noaiden til i dag.", ja: "Test deg selv: Forklar forskjellen på misjon og fornorsking." },
+    kilder: [["Læreboka", "Unibok 9, kapittel 2, s. 84–86"], ["Samisk religion", "Store norske leksikon", "https://snl.no/samisk_religion"], ["Noaide", "Store norske leksikon", "https://snl.no/noaide"], ["Joik", "Store norske leksikon", "https://snl.no/joik"], ["Lars Levi Læstadius", "Store norske leksikon", "https://snl.no/Lars_Levi_L%C3%A6stadius"], ["Samenes nasjonaldag", "Store norske leksikon", "https://snl.no/samenes_nasjonaldag"], ["De tre stemmene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

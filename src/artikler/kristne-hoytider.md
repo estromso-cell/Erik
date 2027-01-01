@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Høytider og tradisjoner
 del: 2
 tegning: paske
+nivaa: programmer/lys-i-morket/nivaa-2/index.html
 mal: "Jeg kan forklare hva kristne feirer i påsken, pinsen og jula, og sammenligne hvordan det gjøres."
 ingress: "Hva er størst for kristne: jul eller påske?"
 ---
@@ -67,6 +68,8 @@ I Norge blandes ofte tro og skikk i hverdagen. Mange setter fram en krybbe som v
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer hendelsene i påsken, pinsen og jula, og viser hvordan disse høytidene markeres ulikt i tradisjoner og kirkesamfunn.
+
+<a class="apne" href="../programmer/lys-i-morket/nivaa-2/index.html">Spill nivå 2: Kristne høytider</a>
 
 ## Kilder
 

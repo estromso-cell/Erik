@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Lys i mørket. Nivå 3: Høytider i islam</title>
+<meta name="description" content="Et spill om høytider og tradisjoner. Nivå 3: Høytider i islam.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 3: Høytider i islam</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Lyktene dine"></svg></footer>
+<template data-tegning="id"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const SOYLE = [["b", "Bønnen"], ["v", "Velferdsskatten"], ["p", "Pilegrimsreisen"]];
+const SANT = [["j", "Stemmer"], ["n", "Stemmer ikke"]];
+const ID = [["f", "Id al-fitr"], ["a", "Id al-adha"]];
+
+lagSpill({ nokkel: "lys3", bilde: "lykter", mal: "Jeg kan forklare hva ramadan, id al-fitr og id al-adha er, og hvilke verdier de handler om.", lop: [
+  { type: "velg", husk: "daddel", h: "Ett minutt igjen", kort: { t: "Klokka er 21.14. Du holder en daddel i hånda. Når sola er nede, kan alle rundt bordet spise." }, p: "Hva legger du merke til?", valg: [["s", "Hvor sulten jeg er"], ["f", "At alle venter sammen"], ["d", "Hvor god en daddel kan være"]],
+    etter: { s: "Noen kjenner det slik hver dag, uten å ha valgt det. Hva gjør den tanken med deg?", f: "Ville det vært like lett å vente alene?", d: "Når smakte noe så lite sist så godt?" } },
+  { type: "tekst", h: "Kan sult være en gave?", p: ["Millioner av muslimer sitter slik hver kveld i en måned.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva ramadan, id al-fitr og id al-adha er, og hvilke verdier de handler om."], knapp: "De fem søylene" },
+  { type: "prove", h: "De fem søylene", p: "Fasten er en av fem plikter i islam. Hvilken annen søyle er dette?", linjer: [
+    { t: "Fem ganger om dagen", rett: "b", valg: SOYLE, hint: "Hva gjør mange muslimer vendt mot Mekka?" },
+    { t: "Penger til dem som trenger det", rett: "v", valg: SOYLE, hint: "Hva slags skatt er til hjelp for andre?" },
+    { t: "Minst én gang i livet, hvis man kan", rett: "p", valg: SOYLE, hint: "Det er en lang vei å gå." }], ros: "De to andre søylene er <b>trosbekjennelsen</b> og <b>fasten</b>." },
+  { type: "prove", h: "Ramadan", p: "Ifølge troen begynte Koranen å bli åpenbart i denne måneden. Stemmer dette om fasten?", linjer: [
+    { t: "Den varer fra daggry til solnedgang.", rett: "j", valg: SANT, hint: "Når ble daddelen spist?" },
+    { t: "Man kan drikke vann om dagen.", rett: "n", valg: SANT, hint: "Fasten gjelder både mat og drikke." },
+    { t: "Barn og syke må også faste.", rett: "n", valg: SANT, hint: "Skal fasten skade noen?" }], ros: "Barn, gravide, syke, eldre og reisende er <b>fritatt</b>." },
+  { type: "dekk", h: "Sola er nede", p: "Måltidet som bryter fasten, heter <b>iftar</b>. Dekk bordet.", ting: [
+    ["Dadler", "daddel", true, "Mange begynner med en daddel."],
+    ["Vann", "vann", true, "Endelig! Det første glasset på hele dagen."],
+    ["Varm suppe", "suppe", true, "Suppe er vanlig mange steder. Hva som står på bordet, varierer fra land til land."],
+    ["Tom tallerken", "tallerken", false, "Nå er dagens faste over. Fyll den!"]], ros: "Mange spiser iftar <b>sammen med familie og venner</b>." },
+  { type: "sp", fra: "En i klassen", t: "Hvorfor vil noen være sultne med vilje?", sp: "Hva er et godt svar?", rett: "v", valg: [["v", "For å øve selvkontroll, være takknemlig og huske dem som har lite"], ["s", "For å bli tynnere"], ["m", "Fordi det er lite mat i den måneden"]],
+    hint: "Tenk på hva du la merke til da du ventet.", ros: "<b>Selvkontroll, takknemlighet og omsorg</b> er verdier i fasten." },
+  { type: "sp", t: "I fjor begynte ramadan omtrent elleve dager senere enn i år.", sp: "Hvorfor flytter den seg?", rett: "m", valg: [["m", "Kalenderen følger månen"], ["v", "Været bestemmer"], ["s", "Skolen bestemmer"]],
+    hint: "Hva lyser på himmelen om natta?", ros: "Måneåret er <b>kortere enn solåret</b>. Derfor kan ramadan komme både om vinteren og om sommeren." },
+  { type: "finn", h: "En ny måned begynner", p: "Ramadan er over når en ny måne viser seg. Finn månen.", bilde: "id", ros: "Nå er det <b>id al-fitr</b>, fastebrytingens fest, med festklær, felles bønn, gaver og besøk.", steder: [
+    ["Månen", 705, 125, 62, true, "Der er den!"], ["Moskeen", 682, 275, 76, false, "Der samles mange til bønn. Se høyere opp."], ["Familien", 330, 250, 120, false, "De speider også etter den. Se opp."], ["Ugla", 551, 312, 42, false, "Ugla ser opp. Gjør det samme."]] },
+  { type: "prove", h: "To fester", p: "<b>Id al-adha</b>, offerfesten, henger sammen med pilegrimsreisen til Mekka. Hvilken fest er dette?", linjer: [
+    { t: "Markerer at fasten er over", rett: "f", valg: ID, hint: "Hvilken fest kommer rett etter ramadan?" },
+    { t: "Minnes Abraham, som var villig til å ofre sønnen sin", rett: "a", valg: ID, hint: "Hvilken fest kalles offerfesten?" },
+    { t: "Kjøtt deles med naboer og trengende", rett: "a", valg: ID, hint: "Hva blir delt på offerfesten?" }], ros: "Ifølge fortellingen <b>stanset Gud Abraham</b>. Begge festene handler også om å <b>dele</b>." },
+  { type: "sp", h: "Hver uke", t: "Mange muslimer samles i moskeen til felles bønn og preken.", sp: "Hvilken dag?", rett: "f", valg: [["m", "Mandag"], ["f", "Fredag"], ["s", "Søndag"]],
+    hint: "Det er dagen før helgen i Norge.", ros: "<b>Fredagsbønnen</b> samler folk også utenom høytidene." },
+  { type: "bytt", h: "Ulike måter", p: "Tre familier i Norge feirer id. Hør på alle.", bilde: "id", par: [
+    ["Familie 1", "#c04400", "«Vi lager de samme rettene som bestemor lagde i Pakistan.»"],
+    ["Familie 2", "#2f8a86", "«Vi besøker slekt hele dagen. Barna får penger og godteri.»"],
+    ["Familie 3", "#2f5f8a", "«Vi har fått en ny tradisjon: id-frokost med hele nabolaget.»"]], ros: "<b>Samme høytid, ulike familier.</b> Ingen av dem feirer mer riktig enn de andre." },
+  { type: "forklar", svar: [
+    { t: "Ramadan er når muslimer ikke spiser på en måned.", hint: "En hel måned uten mat? Når spiser de?" },
+    { t: "I ramadan faster muslimer fra daggry til solnedgang. Etterpå kommer festen id al-fitr.", hint: "Riktig. Men hva er id al-adha, og hvilke verdier handler det om?" },
+    { t: "I ramadan faster muslimer fra daggry til solnedgang. Id al-fitr feirer at fasten er over. Id al-adha er offerfesten, som minnes Abraham og henger sammen med pilegrimsreisen. Høytidene handler om selvkontroll, takknemlighet og å dele med andre.", rett: true, ros: "Du forklarer <b>alle tre</b> og får med <b>verdiene</b>." }] },
+  { type: "snakk", h: "Å vente", verktoy: [["Fortell om en gang", "du måtte vente lenge på noe godt."], ["Finn ut", "Hva gjorde ventingen med det du ventet på?"]], p: "Hva kan skolen gjøre for elever som faster, uten å gjøre det til noe flaut?" },
+  { type: "slutt", laert: [
+    ["De fem søylene", "Trosbekjennelsen, bønnen, velferdsskatten, fasten og pilegrimsreisen.", () => "«Minst én gang i livet.»"],
+    ["Ramadan", "Måneden med faste fra daggry til solnedgang.", (s) => ({ s: "Du la merke til hvor sulten du var.", f: "Du la merke til at alle ventet sammen.", d: "Du la merke til hvor god en daddel kan være." }[s.daddel] ?? "Ett minutt før solnedgang.")],
+    ["Id al-fitr", "Festen når fasten er over.", () => "Den nye månen du fant."],
+    ["Id al-adha", "Offerfesten, som henger sammen med pilegrimsreisen.", () => "Kjøttet som ble delt."],
+    ["Månekalenderen", "Måneåret er kortere enn solåret, så datoene flytter seg omtrent elleve dager.", () => "Ramadan som kom tidligere enn i fjor."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar forskjellen på de to id-festene.", ja: "Test deg selv: Forklar hvorfor sult kan oppleves som en gave." },
+    kilder: [["Læreboka", "Unibok 9, kapittel 2, s. 54–58"], ["Ramadan", "Store norske leksikon", "https://snl.no/ramadan"], ["Id al-fitr", "Store norske leksikon", "https://snl.no/id_al-fitr"], ["Id al-adha", "Store norske leksikon", "https://snl.no/id_al-adha"], ["Hajj", "Store norske leksikon", "https://snl.no/hajj"], ["Familiene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

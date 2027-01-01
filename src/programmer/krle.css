@@ -151,3 +151,15 @@ footer svg{position:absolute;left:50%;bottom:0;width:900px;height:195px;margin-l
 /* Se tegningen gjennom andres briller */
 .bytt{position:relative;border-radius:28px;overflow:hidden;overflow:clip}
 .bytt .glass{position:absolute;inset:0;width:100%;height:100%}
+/* Dekk bordet */
+.bord{display:flex;flex-direction:column;justify-content:flex-end;height:150px;border-radius:28px;background:linear-gradient(#0000 118px,#8a6236 118px,#6f4c28),#f0dcc4;box-shadow:0 2px 4px #2a1f1014,0 18px 36px -16px #2a1f1066}
+.bord div{display:flex;justify-content:space-evenly;height:112px;margin-bottom:24px}
+.bord svg{width:auto;height:112px;min-width:0;animation:dekk .3s ease-out}
+@keyframes dekk{from{transform:translateY(-30px);opacity:0}}
+.brett{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.brett button{display:flex;align-items:center;justify-content:center;gap:12px;min-height:72px;padding:8px 12px;border:1px solid #fff;border-bottom-color:#0002;border-radius:20px;background:var(--hvit);box-shadow:0 2px 3px #2a1f101f,0 10px 20px -12px #2a1f1080;font-weight:600;font-size:18px;line-height:1.2;text-align:left;transition:transform .12s}
+.brett svg{flex:none;width:52px;height:52px}
+.brett button:active{transform:scale(.97)}
+.brett button:disabled{cursor:default;opacity:.45;box-shadow:none}
+@media(max-width:760px){.brett{grid-template-columns:repeat(2,1fr)}.brett button{font-size:16px;gap:8px;padding:8px}.brett svg{width:44px;height:44px}}
+@media(max-height:700px) and (min-width:601px){.bord{height:120px;background:linear-gradient(#0000 92px,#8a6236 92px,#6f4c28),#f0dcc4}.bord div,.bord svg{height:88px}.bord div{margin-bottom:22px}}

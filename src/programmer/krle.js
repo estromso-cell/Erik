@@ -1,4 +1,4 @@
-// Felles spillregler for KRLE-spillene («Ikke la deg lure», «På jakt etter svar», «Spor overalt», «En god gjest», «Hva ville du gjort?» og «Plass til alle»).
+// Felles spillregler for KRLE-spillene («Ikke la deg lure», «På jakt etter svar», «Spor overalt», «En god gjest», «Hva ville du gjort?», «Plass til alle» og «Lys i mørket»).
 // Et nivå kaller lagSpill({...}) med sitt eget innhold: enten med bygg (egne steg), eller med lop (en liste med steg, se nederst). Hvert nivå har sitt eget navn på lagringen,
 // og leser aldri noe fra et annet nivå. Svarene ligger bare i fanen og forsvinner når den lukkes.
 const lagSpill = ({ nokkel, ny, lop, mal, forste = lop && "n0", bygg = stegFra(lop, mal), bilde = "mur" }) => {
@@ -70,7 +70,14 @@ const BYGD = [
   `<path d="M300 30q9-9 16 0q7-9 16 0M352 8q7-7 13 0q6-7 13 0" fill="none" stroke="#3a2a1c" stroke-width="3" stroke-linecap="round"/>`,
   `<circle cx="602" cy="12" r="22" fill="#efc14a"/><path d="M602-22v-9M602 46v9M568 12h-9M636 12h9M578-12l-6-6M626-12l6-6M578 36l-6 6M626 36l6 6" stroke="#efc14a" stroke-width="5" stroke-linecap="round"/>`,
 ];
+// Lyktene: 14 lykter på en snor. Snoren henger der fra starten, og én lykt tennes for hvert steg.
+const LYKTER = Array.from({ length: 14 }, (_, n) => ({ x: 252 + n * 30.5, y: Math.sin(((n + .5) / 14) * Math.PI) * 22 - 14, f: ["#c04400", "#e08a1e", "#2f8a86", "#6b2a86"][n % 4] }));
+const lykt = (x, y, f, glass) => `<path d="M${x} ${y - 6}v8" stroke="#3a2a1c" stroke-width="2"/><path d="M${x - 6} ${y + 2}h12l4 6v18l-4 6h-12l-4-6v-18z" fill="${f}"/><path d="M${x - 5} ${y + 9}h10v16h-10z" fill="${glass}"/>`;
 const BILDE = {
+  // Ugla går under snoren og tenner lyktene
+  lykter: { navn: "Lyktene dine", ord: "lykter", ugle: (n) => [n ? LYKTER[n - 1].x - 450 : -204, -4],
+    tegn: () => BAKKE + `<path d="M236 146V-22M664 146V-22" stroke="#5a3420" stroke-width="6" stroke-linecap="round"/><path d="M236-20Q450 32 664-20" fill="none" stroke="#3a2a1c" stroke-width="2"/>` + LYKTER.map(({ x, y }) => lykt(x, y, "#9a92a3", "#7a7284")).join("") +
+      LYKTER.map(({ x, y, f }) => `<g class="stein"><circle cx="${x}" cy="${y + 17}" r="21" fill="#f6c84c" opacity=".4"/>${lykt(x, y, f, "#ffe9a8")}</g>`).join("") },
   // Ugla står midt i bygda og flyr opp på taket når blokka er bygget
   bygd: { navn: "Bygda din", ord: "deler", ugle: (n) => (n > 5 ? [66, -86] : [-76, -4]), tegn: () => BAKKE + BYGD.map((d) => `<g class="stein">${d}</g>`).join("") },
   bro: { navn: "Broen din", ord: "planker", ugle: (n) => (n > 13 ? [204, -22] : n ? [PLANKE[n - 1].x + 13 - 450, PLANKE[n - 1].y - 148] : [-204, -22]),
@@ -205,6 +212,38 @@ tegnMur();
 // En tegning fra nettsiden. Den ligger i <template data-tegning="navn"> og legges inn når siden bygges.
 const tegning = (navn) => `<div class="scenebilde">${document.querySelector(`[data-tegning="${navn}"]`)?.innerHTML ?? ""}</div>`;
 
+// Små tegninger til «dekk bordet», 100 x 100 hver
+const BORDTING = (() => {
+const flamme = (x, y) => `<path d="M${x} ${y}q10 12 5 21-5 5-10 0-5-9 5-21z" fill="#e08a1e"/><path d="M${x} ${y + 10}q4 6 2 10-2 2-4 0-2-4 2-10z" fill="#ffe08a"/>`;
+const FAT = `<ellipse cx="50" cy="80" rx="44" ry="11" fill="#fdfcfa" stroke="#c9bda9" stroke-width="2"/>`;
+const SKAAL = (f) => `<ellipse cx="50" cy="54" rx="38" ry="10" fill="${f}"/><path d="M12 54h76q-4 32-26 34h-24q-22-2-26-34z" fill="#5b8fb5"/><ellipse cx="50" cy="54" rx="38" ry="10" fill="${f}" stroke="#3f6f94" stroke-width="3"/>`;
+const BLOMST = (x, y, f) => `<path d="M${x} ${y}L50 88" stroke="#41644f" stroke-width="4"/><g fill="${f}"><circle cx="${x}" cy="${y - 9}" r="8"/><circle cx="${x + 9}" cy="${y}" r="8"/><circle cx="${x}" cy="${y + 9}" r="8"/><circle cx="${x - 9}" cy="${y}" r="8"/></g><circle cx="${x}" cy="${y}" r="6" fill="#f0c14b"/>`;
+return {
+  kake: FAT + `<path d="M16 48h68v28q-34 12-68 0z" fill="#8a4a2c"/><path d="M16 48q0-10 34-10t34 10v8q-6 9-12 0-6 11-12 2-5 9-11 0-6 10-12-2-6 8-12 0-9 6-9-8z" fill="#f4c6d4"/><path d="M50 40V24" stroke="#2f5f8a" stroke-width="5"/>${flamme(50, 4)}`,
+  lys: `<path d="M26 40h12v48H26zM62 30h12v58H62z" fill="#fdfcfa" stroke="#c9bda9" stroke-width="2"/>${flamme(32, 14)}${flamme(68, 4)}`,
+  gave: `<path d="M16 42h68v46H16z" fill="#2f8a86"/><path d="M10 32h80v14H10z" fill="#246e6b"/><path d="M44 32h12v56H44z" fill="#f0c14b"/><path d="M50 32Q24 30 28 16t22 16q16-30 22-16T50 32z" fill="none" stroke="#f0c14b" stroke-width="6" stroke-linejoin="round"/>`,
+  bok: `<path d="M50 30Q32 18 10 24v56q22-6 40 6 18-12 40-6V24q-22-6-40 6z" fill="#fdfcfa" stroke="#6b2a86" stroke-width="5" stroke-linejoin="round"/><path d="M50 30v54M20 40q12-2 20 3M20 54q12-2 20 3M60 43q8-5 20-3M60 57q8-5 20-3" fill="none" stroke="#9a86a8" stroke-width="3" stroke-linecap="round"/>`,
+  daddel: FAT + `<g fill="#6b3a1e"><ellipse cx="32" cy="68" rx="17" ry="10"/><ellipse cx="67" cy="69" rx="17" ry="10"/><ellipse cx="50" cy="54" rx="17" ry="10"/></g><path d="M40 51q8-4 16-1M22 65q8-4 14-1M57 66q8-4 14-1" fill="none" stroke="#a8673c" stroke-width="3" stroke-linecap="round"/>`,
+  vann: `<path d="M24 18h52l-6 70H30z" fill="#eef6fa" stroke="#8fb3c8" stroke-width="3" stroke-linejoin="round"/><path d="M27 40h46l-4 45H31z" fill="#8cc0dc"/>`,
+  suppe: SKAAL("#e08a1e") + `<path d="M36 36q-6-8 0-14t0-14M54 36q-6-8 0-14t0-14" fill="none" stroke="#b9ada0" stroke-width="4" stroke-linecap="round"/>`,
+  tallerken: `<ellipse cx="50" cy="62" rx="44" ry="20" fill="#fdfcfa" stroke="#c9bda9" stroke-width="3"/><ellipse cx="50" cy="61" rx="27" ry="11" fill="none" stroke="#d9cfbf" stroke-width="3"/>`,
+  matza: `<path d="M16 22h68v62H16z" fill="#ecd3a0" stroke="#b98a4c" stroke-width="3" stroke-linejoin="round"/><path d="M26 34h5M40 34h5M54 34h5M68 34h5M26 47h5M40 47h5M54 47h5M68 47h5M26 60h5M40 60h5M54 60h5M68 60h5M26 73h5M40 73h5M54 73h5M68 73h5" stroke="#8a5a2c" stroke-width="4" stroke-linecap="round"/>`,
+  urter: FAT + `<path d="M50 78Q30 62 32 34M50 78Q50 50 50 20M50 78q20-16 18-44" fill="none" stroke="#41644f" stroke-width="4"/><g fill="#5f8f58"><ellipse cx="31" cy="36" rx="11" ry="16" transform="rotate(-20 31 36)"/><ellipse cx="50" cy="24" rx="11" ry="17"/><ellipse cx="69" cy="36" rx="11" ry="16" transform="rotate(20 69 36)"/></g>`,
+  saltvann: SKAAL("#a9d3e6") + `<path d="M50 8q12 16 7 24-7 7-14 0-5-8 7-24z" fill="#8cc0dc"/>`,
+  loff: FAT + `<path d="M12 62q-4-30 38-32t38 32q0 14-10 14H22q-10 0-10-14z" fill="#c98a45"/><path d="M32 42l8 14M48 38l8 14M64 42l7 13" stroke="#f0d3a0" stroke-width="5" stroke-linecap="round"/>`,
+  lampe: `<path d="M10 56h80q-8 30-40 30T10 56z" fill="#c04400"/><path d="M18 62q32 10 64 0" fill="none" stroke="#f0c14b" stroke-width="4" stroke-linecap="round"/>${flamme(50, 28).replaceAll("#e08a1e", "#f0a020")}`,
+  blomster: BLOMST(28, 34, "#d45a84") + BLOMST(72, 34, "#e08a1e") + BLOMST(50, 22, "#fdfcfa") + `<path d="M34 62h32l-5 28H39z" fill="#5b8fb5"/>`,
+  rokelse: `<path d="M22 74h56q-4 16-28 16T22 74z" fill="#8a6236"/><path d="M44 74L38 36M56 74l6-38" stroke="#5a3420" stroke-width="4" stroke-linecap="round"/><path d="M38 32q-8-8 0-15t0-13M62 32q-8-8 0-15t0-13" fill="none" stroke="#a79db0" stroke-width="4" stroke-linecap="round"/>`,
+  mobil: `<rect x="28" y="8" width="44" height="82" rx="8" fill="#1c1b1a"/><rect x="33" y="17" width="34" height="60" rx="2" fill="#5b8fb5"/><circle cx="50" cy="84" r="3" fill="#fff"/>`,
+  lykt: `<path d="M50 4v12" stroke="#3a2a1c" stroke-width="4"/><ellipse cx="50" cy="48" rx="32" ry="33" fill="#e08a1e"/><path d="M50 15q-20 33 0 66M50 15q20 33 0 66" fill="none" stroke="#c04400" stroke-width="3"/><path d="M36 14h28v7H36zM36 76h28v7H36z" fill="#5a3420"/><path d="M50 83v12" stroke="#c04400" stroke-width="4"/>`,
+  ris: SKAAL("#fdfcfa") + `<path d="M18 52q8-26 32-26t32 26q-32 10-64 0z" fill="#fdfcfa" stroke="#d9cfbf" stroke-width="2"/><path d="M36 42h5M50 35h5M60 44h5M46 47h5" stroke="#c9bda9" stroke-width="3" stroke-linecap="round"/>`,
+  farger: `<g><path d="M8 78q16-34 32 0z" fill="#d45a84"/><path d="M34 78q16-44 32 0z" fill="#f0c14b"/><path d="M60 78q16-34 32 0z" fill="#2f8a86"/></g><path d="M6 78h88v8H6z" fill="#8a6236"/><g fill="#d45a84"><circle cx="24" cy="44" r="4"/><circle cx="74" cy="36" r="4" fill="#2f8a86"/><circle cx="50" cy="28" r="4" fill="#e08a1e"/></g>`,
+  note: `<path d="M34 74V22l44-10v50" fill="none" stroke="#6b2a86" stroke-width="7" stroke-linejoin="round"/><ellipse cx="24" cy="76" rx="13" ry="10" fill="#6b2a86"/><ellipse cx="68" cy="64" rx="13" ry="10" fill="#6b2a86"/>`,
+  kors: `<path d="M43 10h14v22h20v14H57v42H43V46H23V32h20z" fill="#8a6236"/>`,
+};
+})();
+const bordting = (navn) => `<svg viewBox="0 0 100 100" aria-hidden="true">${BORDTING[navn]}</svg>`;
+
 /* Et nivå kan skrives som en liste med steg (lop). Teksten kan være en funksjon av s, så den kan bruke tidligere valg.
    Hvert steg gir ett blad (eller én del av kirken), unntatt tekst og slutt. bilde = en tegning over teksten:
    tekst   { h, p, verktoy, knapp }
@@ -216,6 +255,7 @@ const tegning = (navn) => `<div class="scenebilde">${document.querySelector(`[da
    rekke   { h, p, ledd, hint, ros }           trykk på kortene i riktig rekkefølge. ledd skrives i riktig rekkefølge
    skala   { h, p, kort, fra, til, trinn, rett, husk }  fem punkter mellom to ytterpunkter. trinn = svaret til hvert punkt. Uten rett er alle svar gode
    bytt    { h, p, bilde, par, ros }           ta på alle brillene og se tegningen på nytt. par = [navn, farge, det personen sier]
+   dekk    { h, p, ting, ros }                 sett de riktige tingene på bordet. ting = [navn, tegning i BORDTING, rett, hva den betyr]
    egen    { vis(api, videre) }                egne små eksperimenter
    forklar { svar }, snakk { h, p, verktoy }, slutt { laert, kan, kilder } */
 const stegFra = (lop, mal) => (api) => {
@@ -314,6 +354,20 @@ const stegFra = (lop, mal) => (api) => {
         if (ferdig) return etter(svar, `${tekst}</p><p>${q.ros}`, videre);
         api.humor("glad"); svar.innerHTML = `<p>${tekst}</p>`; svar.scrollIntoView({ block: "nearest" });
       }; });
+    },
+    dekk(q, videre) {
+      const antall = q.ting.filter((x) => x[2]).length, alle = stokk(q.ting);
+      let n = 0;
+      vis(`${q.h ? `<h1>${q.h}</h1>` : ""}${avsnitt(q.p)}<div class="bord" aria-hidden="true"><div></div></div><div class="brett">${alle.map(([navn, t], i) => `<button data-i="${i}">${bordting(t)}<span>${navn}</span></button>`).join("")}</div><div class="svar" aria-live="polite"><p>0 av ${antall} på bordet</p></div>`);
+      const plass = scene.querySelector(".bord div"), svar = scene.querySelector(".svar");
+      scene.querySelectorAll(".brett button").forEach((b) => (b.onclick = () => {
+        const [, t, rett, tekst] = alle[b.dataset.i];
+        if (!rett) { api.humor("lurer"); svar.innerHTML = `<p>${tekst}</p>`; return svar.scrollIntoView({ block: "nearest" }); }
+        b.disabled = true; n++; plass.insertAdjacentHTML("beforeend", bordting(t));
+        if (n < antall) { api.humor("glad"); svar.innerHTML = `<p>${tekst} <b>${n} av ${antall} på bordet.</b></p>`; return svar.scrollIntoView({ block: "nearest" }); }
+        scene.querySelectorAll(".brett button").forEach((k) => (k.disabled = true));
+        stein(); etter(svar, `${tekst}</p><p>${q.ros}`, videre);
+      }));
     },
     egen: (q, videre) => q.vis(api, videre),
     forklar: (q, videre) => api.forklar(mal, stokk(q.svar), videre),

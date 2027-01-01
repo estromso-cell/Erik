@@ -6,7 +6,7 @@
 4. **Hellige hus, steder og tekster**: hovedemnet, artiklene og spillet «En god gjest» er bygget. Presentasjonen gjenstår.
 5. **Filosofi og etikk**: hovedemnet, artiklene og spillet «Hva ville du gjort?» er bygget. Presentasjonen gjenstår.
 6. **Mangfold og bærekraft**: hovedemnet, artiklene og spillet «Plass til alle» er bygget. Presentasjonen gjenstår.
-7. **Høytider og tradisjoner**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+7. **Høytider og tradisjoner**: hovedemnet, artiklene og spillet «Lys i mørket» er bygget. Presentasjonen gjenstår.
 8. **Identitet og samfunn**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
 9. **Liv og død**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
 
@@ -205,7 +205,7 @@ Kontrollpunktene står i `src/tema/mangfold-og-baerekraft.md`.
 
 # Hovedemne 7: Høytider og tradisjoner
 
-Bygger på Unibok 9, kapittel 2. Hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+Bygger på Unibok 9, kapittel 2. Hovedemnet, artiklene og spillet «Lys i mørket» er bygget med de samme ni stegene. Presentasjonen gjenstår.
 
 **Den røde tråden:** Hva er det mennesker egentlig feirer, og hvorfor gjør de det sammen, år etter år?
 

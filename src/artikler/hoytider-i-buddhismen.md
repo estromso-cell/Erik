@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Høytider og tradisjoner
 del: 6
 tegning: vesak
+nivaa: programmer/lys-i-morket/nivaa-6/index.html
 mal: "Jeg kan forklare hva vesak er, og hvordan Buddhas liv og lære preger buddhistiske høytider."
 ingress: "Hva feirer man når målet er å slippe taket?"
 ---
@@ -74,6 +75,8 @@ Midt i byen står et tre som er en avlegger av det opprinnelige bodhitreet. Like
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer at vesak er en feiring av Buddhas fødsel, oppvåkning og død med lykter og vasking av figurer, at de fire edle sannhetene handler om lidelse og begjær, og at Bodh Gaya er det sentrale pilegrimsstedet.
+
+<a class="apne" href="../programmer/lys-i-morket/nivaa-6/index.html">Spill nivå 6: Høytider i buddhismen</a>
 
 ## Kilder
 

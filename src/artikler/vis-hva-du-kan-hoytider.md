@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Høytider og tradisjoner
 del: 9
 tegning: kasse-hoytider-og-tradisjoner
+nivaa: programmer/lys-i-morket/nivaa-9/index.html
 mal: "Jeg kan bruke det jeg har lært om høytider og tradisjoner til å sammenligne feiringer, se dem innenfra og utenfra og begrunne hva jeg selv mener."
 ingress: "Du skal lage skolens høytidskalender. Hva må du passe på?"
 ---
@@ -80,6 +81,8 @@ Hva har det sterke svaret som det greie mangler?
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar viser at du kan sammenligne ulike høytider, se dem fra flere sider og begrunne dine egne meninger om tradisjoner. Gå gjerne gjennom [«Kan du dette, har du god kontroll»](tema/hoytider-og-tradisjoner.html#kontroll) til slutt.
+
+<a class="apne" href="../programmer/lys-i-morket/nivaa-9/index.html">Spill nivå 9: Vis hva du kan</a>
 
 ## Kilder
 

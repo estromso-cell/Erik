@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Høytider og tradisjoner
 del: 7
 tegning: sami
+nivaa: programmer/lys-i-morket/nivaa-7/index.html
 mal: "Jeg kan gjøre rede for samisk religion og tradisjoner og forklare hvordan misjon og fornorsking påvirket dem."
 ingress: "En tromme kan bli forbudt. Hva skjer når den får lyd igjen?"
 ---
@@ -55,6 +56,8 @@ I dag feires samisk kultur på mange måter. Samenes nasjonaldag 6. februar mark
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar beskriver noaidens rolle, hvordan fornorsking påvirket samisk språk og kultur, og gir eksempler på hvordan samisk identitet markeres i dag.
+
+<a class="apne" href="../programmer/lys-i-morket/nivaa-7/index.html">Spill nivå 7: Samiske tradisjoner</a>
 
 ## Kilder
 

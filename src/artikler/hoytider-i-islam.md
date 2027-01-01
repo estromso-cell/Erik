@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Høytider og tradisjoner
 del: 3
 tegning: id
+nivaa: programmer/lys-i-morket/nivaa-3/index.html
 mal: "Jeg kan forklare hva ramadan, id al-fitr og id al-adha er, og hvilke verdier de handler om."
 ingress: "Hvordan kan sult være en gave?"
 ---
@@ -79,6 +80,8 @@ Derfor kan feiringen av høytider se ulik ut fra en familie til en annen.
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer at ramadan er en måned med faste på dagtid, at id al-fitr markerer slutten på fasten med gaver og mat, at id al-adha er offerfesten knyttet til pilegrimsreisen, og at månekalenderen gjør at datoene flytter seg hvert år.
+
+<a class="apne" href="../programmer/lys-i-morket/nivaa-3/index.html">Spill nivå 3: Høytider i islam</a>
 
 ## Kilder
 

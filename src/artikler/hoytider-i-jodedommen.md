@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Høytider og tradisjoner
 del: 4
 tegning: hanukka
+nivaa: programmer/lys-i-morket/nivaa-4/index.html
 mal: "Jeg kan forklare hva pesach, hanukka og sabbat er, og hvordan jøder minnes historien sin."
 ingress: "Hvordan smaker frihet? For noen smaker den av flatbrød og saltvann."
 ---
@@ -67,6 +68,8 @@ Høytidene gjør historien til noe man kan smake, se og kjenne:
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar må forklare at pesach minner om utgangen av Egypt med sedermåltid og usyret brød, at hanukka er lysfesten som varer i åtte dager på grunn av oljeunderet, og at sabbaten er den ukentlige hviledagen fra fredag til lørdag.
+
+<a class="apne" href="../programmer/lys-i-morket/nivaa-4/index.html">Spill nivå 4: Høytider i jødedommen</a>
 
 ## Kilder
 

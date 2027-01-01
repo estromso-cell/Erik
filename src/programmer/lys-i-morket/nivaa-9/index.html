@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Lys i mørket. Nivå 9: Vis hva du kan</title>
+<meta name="description" content="Et spill om høytider og tradisjoner. Nivå 9: Vis hva du kan.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 9: Vis hva du kan</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Lyktene dine"></svg></footer>
+<template data-tegning="fest"></template>
+<template data-tegning="kasse-hoytider-og-tradisjoner"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const INNSIKT = [["1", "Å huske sammen"], ["2", "Samme symbol, ulik mening"], ["3", "Ulikt i samme religion"], ["4", "Ritual uten religion"]];
+const VERKTOY = [["f", "De fem spørsmålene"], ["i", "Innenfra og utenfra"], ["l", "Likt og ulikt"], ["t", "Feiring eller tro?"]];
+const LYS = [["a", "Advent"], ["h", "Hanukka"], ["d", "Divali"]];
+const LIK = [["l", "Likt"], ["u", "Ulikt"]];
+const TRO = [["f", "Hva feiringen handler om"], ["e", "Hva én person tror"]];
+
+lagSpill({ nokkel: "lys9", bilde: "lykter", mal: "Jeg kan bruke det jeg har lært om høytider og tradisjoner til å sammenligne feiringer, se dem innenfra og utenfra og begrunne hva jeg selv mener.", lop: [
+  { type: "skala", husk: "forst", h: "Forslag fra elevrådet", kort: { fra: "Elevrådet", t: "Vi slår sammen advent, hanukka og divali til én stor lysfest!" }, p: "Hva tenker du med en gang?", fra: "Dårlig idé", til: "God idé", trinn: ["Du er klart imot. Husk det, for du får spørsmålet en gang til.", "Du er mest imot. Husk det, for du får spørsmålet en gang til.", "Midt på. Husk det, for du får spørsmålet en gang til.", "Du er mest for. Husk det, for du får spørsmålet en gang til.", "Du er klart for. Husk det, for du får spørsmålet en gang til."] },
+  { type: "tekst", bilde: "kasse-hoytider-og-tradisjoner", h: "Du skal gi elevrådet et råd", p: ["Ingen nye begreper nå. Du har alt du trenger.", "<b>Målet på dette nivået:</b> Du skal kunne bruke det du har lært til å sammenligne feiringer, se dem innenfra og utenfra og begrunne hva du selv mener."], knapp: "Hent innsiktene" },
+  { type: "prove", h: "De fire innsiktene", p: "Hvilken innsikt passer?", linjer: [
+    { t: "To naboer tenner lys samme kveld, men tenker på helt ulike fortellinger.", rett: "2", valg: INNSIKT, hint: "Hva er likt i de to vinduene?" },
+    { t: "Hvert år forteller bestemor den samme historien ved bordet.", rett: "1", valg: INNSIKT, hint: "Hvorfor gjentar hun den?" },
+    { t: "På navnefesten er det sang og dikt, men ingen bønn.", rett: "4", valg: INNSIKT, hint: "Hva er ikke med?" },
+    { t: "To kristne familier feirer påske på ulike datoer.", rett: "3", valg: INNSIKT, hint: "Hører de til samme religion?" }], ros: "<b>Alle fire.</b> Dette er kjernen i hele emnet." },
+  { type: "prove", h: "De fire verktøyene", p: "Hvilket verktøy bruker de?", linjer: [
+    { t: "«Hva minnes de, og hva spiser de?»", rett: "f", valg: VERKTOY, hint: "Dette kan du spørre om enhver høytid." },
+    { t: "«Hvordan føles kvelden for en som tror?»", rett: "i", valg: VERKTOY, hint: "Hvor må du stå for å kjenne det?" },
+    { t: "«Begge har lys. Men hva skiller dem?»", rett: "l", valg: VERKTOY, hint: "Her sammenligner noen." },
+    { t: "«Hun er med på festen. Tror hun også på det?»", rett: "t", valg: VERKTOY, hint: "Er det alltid det samme?" }], ros: "Da går vi i gang med saken." },
+  { type: "prove", h: "Tre lys, tre fortellinger", p: "Hva hører lyset til?", linjer: [
+    { t: "Vi teller ned til vi feirer at Jesus ble født.", rett: "a", valg: LYS, hint: "Fire lys, ett for hver søndag." },
+    { t: "Oljen i tempelet varte mye lenger enn noen trodde.", rett: "h", valg: LYS, hint: "Åtte lys og ett til." },
+    { t: "Rama og Sita kom hjem, og lyset vant over mørket.", rett: "d", valg: LYS, hint: "Små oljelamper i hele gata." }], ros: "Lysene ser like ut. <b>Fortellingene</b> er helt ulike." },
+  { type: "prove", h: "Likt og ulikt", p: "Sammenlign hanukka og divali.", linjer: [
+    { t: "Folk tenner lys i mørketiden.", rett: "l", valg: LIK, hint: "Gjelder det begge?" },
+    { t: "Hva de minnes", rett: "u", valg: LIK, hint: "Tempelet i Jerusalem og byen Ayodhya." },
+    { t: "Familien samles og spiser god mat.", rett: "l", valg: LIK, hint: "Gjelder det begge?" }], ros: "En god sammenligning har <b>både</b> likheter og forskjeller." },
+  { type: "bytt", h: "Innenfra og utenfra", p: "Hvordan ser den felles lysfesten ut for disse?", bilde: "fest", par: [
+    ["En som feirer hanukka", "#2f5f8a", "«Fint at dere vil ha det med. Men hvis ingen forteller om tempelet, er det bare et lys.»"],
+    ["En som feirer divali", "#c04400", "«Jeg gleder meg til å dele det med klassen! Den ordentlige festen har vi hjemme.»"],
+    ["En som bare ser på", "#2f8a86", "«Koselig med lys. Var det noe mer?»"]], ros: "Den som ser på <b>utenfra</b>, kan gå glipp av det viktigste." },
+  { type: "prove", h: "Feiring eller tro?", p: "Hva handler utsagnet om?", linjer: [
+    { t: "«Hanukka minnes at tempelet ble innviet på nytt.»", rett: "f", valg: TRO, hint: "Står dette i et leksikon?" },
+    { t: "«Jeg er med på divali, men jeg er ikke sikker på hva jeg tror.»", rett: "e", valg: TRO, hint: "Hvem snakker personen for?" },
+    { t: "«Advent er ventetiden før jul.»", rett: "f", valg: TRO, hint: "Gjelder det bare én person?" }], ros: "Man kan <b>vite</b> hva en feiring handler om, og <b>delta</b>, uten å tro det samme." },
+  { type: "flere", husk: "regler", antall: 2, h: "Regler for festen", p: "Hvis den blir noe av, hvilke to regler er viktigst?", valg: [["h", "Fortell historien bak hvert lys"], ["s", "Spør dem som feirer, hva de ønsker"], ["f", "Det er frivillig å delta"], ["e", "Hver høytid får sin egen plass"]],
+    etter: (s) => `${(s.regler ?? []).includes("s") ? "Du vil spørre dem det gjelder. De kan være uenige, også med hverandre." : "Hvem skal bestemme hva som er viktig i hver høytid, hvis ingen spør dem som feirer?"} <b>Hva skjer med de to reglene du ikke valgte?</b>` },
+  { type: "skala", husk: "sist", h: "Rådet ditt", kort: { t: "Skal skolen slå sammen de tre til én lysfest?" }, p: "Hvor står du nå?", fra: "Dårlig idé", til: "God idé", trinn: ["Du er klart imot. Hvordan vil du samle elevene i stedet?", "Du er mest imot. Hva måtte endres for at du skulle si ja?", "Midt på. Kan lysfesten komme i tillegg til høytidene?", "Du er mest for. Hvordan passer du på at fortellingene ikke blir borte?", "Du er klart for. Hva sier du til den som synes at noe viktig forsvinner?"] },
+  { type: "forklar", svar: [
+    { t: "Jeg synes ideen er god, fordi det er gøy med fest.", hint: "Hva med høytidene? Du har ikke sagt noe om dem." },
+    { t: "En felles lysfest er lurt, for lys er viktig i både advent, hanukka og divali. Da kan alle være sammen.", hint: "Du har funnet en likhet. Hva er ulikt, og hvordan ser det ut innenfra?" },
+    { t: "Lys er felles for advent, hanukka og divali, så en lysfest kan samle skolen. Men de minnes ulike ting. For en som feirer hanukka, er lyset knyttet til tempelet, og det kan bli borte hvis alt blandes. Jeg mener at festen kan være felles hvis hver høytid får fortelle sin egen historie.", rett: true, ros: "Du <b>sammenligner</b>, ser det <b>innenfra og utenfra</b> og <b>begrunner</b> det du mener. Du kan mene det motsatte og ha et like godt svar." }] },
+  { type: "snakk", h: "Møte i elevrådet", verktoy: [["Den ene taler for lysfesten", "Den andre taler imot."], ["Så lager dere et forslag", "som begge kan leve med."]], p: "Ingen trenger å fortelle hva de selv tror. Hva er det mennesker egentlig feirer, og hvorfor gjør de det sammen, år etter år?" },
+  { type: "slutt", laert: [
+    ["Å huske sammen", "Høytider får mennesker til å huske sammen.", () => "Bestemor ved bordet."],
+    ["Samme symbol", "Det samme symbolet kan bety ulike ting.", () => "Tre lys og tre fortellinger."],
+    ["Mange måter", "Folk feirer ulikt innenfor samme religion.", () => "To familier med ulik påskedato."],
+    ["Uten religion", "Man kan ha ritualer uten å være religiøs.", () => "Navnefesten med sang og dikt."],
+    ["Innenfra og utenfra", "Spør hva feiringen betyr for dem som feirer.", () => "«Var det noe mer?»"],
+    ["Å ta stilling", "Sammenlign først. Si så hva du mener, og hvorfor.", (s) => { const M = ["klart imot", "mest imot", "midt på", "mest for", "klart for"]; return M[s.forst] && M[s.sist] ? (s.forst === s.sist ? `Du var ${M[s.sist]} både før og etter. Nå kan du begrunne det.` : `Først var du ${M[s.forst]}. Til slutt var du ${M[s.sist]}.`) : "Rådet til elevrådet."; }]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si de fire verktøyene, og bruk ett av dem på en høytid du kjenner.", ja: "Test deg selv: Gå til «Kan du dette, har du god kontroll» på siden til emnet. Hvor mange punkter kan du krysse av?" },
+    kilder: [["Læreboka", "Unibok 9, kapittel 2, s. 38–91"], ["Hanukka", "Store norske leksikon", "https://snl.no/hanukka"], ["Divali", "Store norske leksikon", "https://snl.no/divali"], ["Advent", "Store norske leksikon", "https://snl.no/advent"], ["Elevrådet og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Lys i mørket. Nivå 6: Høytider i buddhismen</title>
+<meta name="description" content="Et spill om høytider og tradisjoner. Nivå 6: Høytider i buddhismen.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 6: Høytider i buddhismen</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Lyktene dine"></svg></footer>
+<template data-tegning="vesak"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const SANN = [["l", "Livet har lidelse"], ["b", "Begjær er årsaken"], ["s", "Det kan ta slutt"]];
+const RETN = [["t", "Theravada"], ["m", "Mahayana"]];
+
+lagSpill({ nokkel: "lys6", bilde: "lykter", mal: "Jeg kan forklare hva vesak er, og hvordan Buddhas liv og lære preger buddhistiske høytider.", lop: [
+  { type: "velg", husk: "slipp", h: "Du har alt du kan ønske deg", p: "Hva ville vært vanskeligst å gi slipp på?", valg: [["m", "Mobilen"], ["r", "Rommet mitt"], ["p", "Pengene mine"]],
+    etter: { m: "Hva er det egentlig du ville savnet? Tingen eller det den gir deg?", r: "Et sted som er ditt. Hva ville du vært uten det?", p: "Hvor mye måtte du hatt for å være helt fornøyd?" } },
+  { type: "tekst", h: "Han ga slipp på alt", p: ["For rundt 2500 år siden gikk en ung mann ut av palasset sitt og kom ikke tilbake.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva vesak er, og hvordan Buddhas liv og lære preger buddhistiske høytider."], knapp: "Hvorfor gikk han?" },
+  { type: "sp", h: "Prinsen som våknet", t: "Utenfor palasset så prins Siddhartha en syk, en gammel og en død.", sp: "Hva forsto han?", rett: "l", valg: [["l", "At alle mennesker møter lidelse"], ["p", "At palasset var for lite"], ["b", "At han måtte bli konge"]],
+    hint: "Kan penger hindre at du blir gammel?", ros: "Han ville finne ut hvordan mennesker kan bli <b>fri fra lidelsen</b>." },
+  { type: "rekke", h: "Livet hans", p: "Sett hendelsene i riktig rekkefølge.", hint: "Han prøvde en streng vei før han fant svaret.", ledd: ["Han bor i et palass", "Han forlater alt", "Han sulter seg for å finne svar", "Han våkner til innsikt under et tre", "Han reiser rundt og underviser"], ros: "<b>Buddha</b> betyr den oppvåknede. Han var en læremester, ikke en gud." },
+  { type: "prove", h: "De fire sannhetene", p: "Buddha oppsummerte læren i fire sannheter. Her er et forenklet eksempel. Hvilken passer?", linjer: [
+    { t: "«Jeg er misfornøyd med telefonen min.»", rett: "l", valg: SANN, hint: "Hva kjenner personen?" },
+    { t: "«Jeg vil alltid ha den nyeste.»", rett: "b", valg: SANN, hint: "Hva er det som skaper misnøyen?" },
+    { t: "«Hva om jeg slutter å jage?»", rett: "s", valg: SANN, hint: "Hva skjer hvis ønsket slipper taket?" }], ros: "Den fjerde sannheten er <b>veien dit</b>: den åttedelte veien. Målet er <b>nirvana</b>, der lidelsen tar slutt." },
+  { type: "prove", h: "To retninger", p: "Hvilken retning passer best?", linjer: [
+    { t: "Munker og klostre står svært sterkt", rett: "t", valg: RETN, hint: "Ordet betyr «de eldstes lære»." },
+    { t: "Bodhisattvaer venter med nirvana for å hjelpe andre", rett: "m", valg: RETN, hint: "Ordet betyr «den store vognen». Hvem får plass?" }], ros: "<b>Begge</b> bygger på Buddhas lære." },
+  { type: "finn", h: "Det er fullmåne", p: "Vesak feires på fullmånedagen i april eller mai. Finn Buddha og de fire lyktene.", bilde: "vesak", ros: "<b>Vesak</b> er den viktigste høytiden i buddhismen.", steder: [
+    ["Buddhafiguren", 450, 280, 72, true, "Ja, Buddha sitter under treet."],
+    ["Den øverste lykta til venstre", 180, 120, 34, true, "Ja, en lykt."], ["Den nederste lykta til venstre", 260, 160, 34, true, "Ja, en lykt."],
+    ["Den nederste lykta til høyre", 650, 140, 34, true, "Ja, en lykt."], ["Den øverste lykta til høyre", 730, 100, 34, true, "Ja, en lykt."],
+    ["Ugla", 780, 310, 50, false, "Ugla sitter stille, den også."]] },
+  { type: "sp", h: "Tre ting på én dag", t: "Under vesak minnes mange buddhister Buddhas fødsel og oppvåkning.", sp: "Hva er den tredje tingen?", rett: "d", valg: [["d", "Hans død"], ["b", "Hans bryllup"], ["p", "Palasset hans"]],
+    hint: "Hva hører til i hvert eneste liv?", ros: "<b>Fødsel, oppvåkning og død.</b> Slik er det i mange land, mens andre feirer dem på <b>hver sin dag</b>." },
+  { type: "dekk", h: "Gjør klart til vesak", p: "Finn fram det dere trenger i tempelet.", ting: [
+    ["Skål med vann", "saltvann", true, "Vannet helles over en liten figur av Buddha."],
+    ["Lykt", "lykt", true, "Lykter lyser opp kvelden."],
+    ["Mat å gi bort", "ris", true, "Maten er til munkene og til dem som trenger det."],
+    ["Fargepulver", "farger", false, "Det hører til holi, en vårfest i hinduismen."]], ros: "Å <b>gi bort</b> er en øvelse i å slippe taket. Slik blir læren til handling. Feiringen varierer fra land til land." },
+  { type: "sp", h: "Bodh Gaya", t: "Midt i en by i India står et tre som mange reiser langt for å sitte under.", sp: "Hvorfor akkurat der?", rett: "o", valg: [["o", "Der nådde Buddha oppvåkning"], ["f", "Der vokser verdens beste fiken"], ["p", "Der lå palasset"]],
+    hint: "Hva skjedde under treet?", ros: "Treet er en <b>avlegger</b> av det opprinnelige. Ved siden av ligger Mahabodhi-tempelet." },
+  { type: "forklar", svar: [
+    { t: "Vesak er når buddhister feirer guden sin.", hint: "Var Buddha en gud?" },
+    { t: "Vesak er den viktigste høytiden i buddhismen. Man minnes Buddhas fødsel, oppvåkning og død.", hint: "Riktig. Men hvordan merker man læren hans i feiringen?" },
+    { t: "Under vesak minnes buddhister Buddhas fødsel, oppvåkning og død. De vasker en figur av Buddha, tenner lykter og gir mat til andre. Buddha lærte at begjær skaper lidelse. Når man gir bort noe, øver man på å slippe taket.", rett: true, ros: "Du kobler <b>livet</b>, <b>læren</b> og <b>feiringen</b> sammen." }] },
+  { type: "snakk", h: "Å slippe taket", verktoy: [["Tenk på noe", "du ønsket deg veldig, og som du fikk."], ["Fortell", "Hvor lenge varte gleden?"]], p: "Er det galt å ønske seg ting? Når blir det et problem?" },
+  { type: "slutt", laert: [
+    ["Buddha", "Den oppvåknede. Siddhartha Gautama var en læremester, ikke en gud.", (s) => ({ m: "Du ville hatt vanskeligst for å gi slipp på mobilen. Han ga slipp på alt.", r: "Du ville hatt vanskeligst for å gi slipp på rommet ditt. Han ga slipp på alt.", p: "Du ville hatt vanskeligst for å gi slipp på pengene. Han ga slipp på alt." }[s.slipp] ?? "Prinsen som ga slipp på alt.")],
+    ["De fire sannhetene", "Livet har lidelse, begjær er årsaken, den kan ta slutt, og det finnes en vei.", () => "Den nyeste telefonen."],
+    ["To retninger", "Theravada og mahayana.", () => "Munkene og bodhisattvaene."],
+    ["Vesak", "Minnes Buddhas fødsel, oppvåkning og død på fullmånedagen i april eller mai.", () => "Vannet, lyktene og maten."],
+    ["Bodh Gaya", "Stedet der Buddha våknet til innsikt.", () => "Treet som folk reiser langt for å sitte under."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si de fire sannhetene med egne ord.", ja: "Test deg selv: Forklar hvorfor det passer å gi bort mat under vesak." },
+    kilder: [["Læreboka", "Unibok 9, kapittel 2, s. 78–82"], ["Vesak", "Store norske leksikon", "https://snl.no/vesak"], ["Buddha", "Store norske leksikon", "https://snl.no/Buddha"], ["Bodh Gaya", "Store norske leksikon", "https://snl.no/Bodh_Gaya"], ["Nirvana", "Store norske leksikon", "https://snl.no/nirvana"], ["Utsagnene om telefonen", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>
