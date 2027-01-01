@@ -4,6 +4,7 @@ fag: KRLE
 ikon: vekt
 date: 2026-12-31
 erTema: true
+visFilosofer: true
 rekke: 5
 kontroll:
   - del: 1
@@ -42,5 +43,5 @@ kontroll:
     kan:
       - forskjellen på toleranse, respekt og aksept
       - hva Hans Jonas mente med ansvar for framtida
-ingress: "Hva er riktig å gjøre, og hvordan vet du det? Ni steg med Sokrates, Aristoteles, Kant og Mill."
+ingress: "Hva er riktig å gjøre, og hvordan vet du det? Møt filosofene, øv på dilemmaer og følg de ni stegene."
 ---

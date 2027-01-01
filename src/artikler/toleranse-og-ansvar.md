@@ -47,6 +47,8 @@ Etikk handler også om hvordan vi behandler verden og de som kommer etter oss. *
 
 Dette er vanskelig fordi de som slipper ut mest klimagasser, ofte ikke er de som rammes hardest av klimaendringene. I tillegg kan ikke de som ennå ikke er født, være med på å stemme eller bestemme hva vi skal gjøre. Vi har derfor et ansvar for mennesker som ikke kan si fra selv.
 
+<a class="dypere" href="rawls.html">John Rawls: lag reglene før du vet hvem du er</a>
+
 ## Hans Jonas
 
 Filosofen Hans Jonas (1903–1993) var opptatt av vårt ansvar for framtiden. Han mente at **ansvarsetikk** er nødvendig i en verden med moderne teknologi.

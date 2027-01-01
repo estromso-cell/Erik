@@ -68,6 +68,8 @@ Neste gang noen sier «vitenskapen har bevist at Gud ikke finnes» eller «jeg k
 
 Husk også at Kant var et barn av sin tid. Han mente at moralen gjelder for alle, men skrev selv nedsettende om folk fra andre verdensdeler. Det henger ikke sammen, og det er lov å si det.
 
+<a class="dypere" href="kants-etikk.html">Hva Kant mente om rett og galt</a>
+
 ## Snakk sammen
 
 1. Nevn et spørsmål vitenskapen kan svare på, og ett den ikke kan svare på. Hva er forskjellen?

@@ -21,6 +21,8 @@ Sokrates skrev aldri ned noe selv. Han mente at den ekte samtalen foregikk mello
 
 Sokrates sa at han ikke satt med svarene selv. Han stilte spørsmål for å hjelpe andre med å tenke gjennom sine egne påstander. Målet hans var ikke å vinne en diskusjon, men å undersøke hva som var sant. Hvis du for eksempel sier at du er god i gaming, kan et sokratisk spørsmål være: Hva betyr det egentlig å være god? Handler det om reaksjonsevne, taktikk eller hvordan du samarbeider med andre?
 
+<a class="dypere" href="sokrates.html">Sokrates: dømt for å stille spørsmål</a>
+
 ## Ytringsfrihet
 
 **Ytringsfrihet** er retten til å si din mening uten å bli straffet for det. I et samfunn trenger vi at folk er uenige, for det er gjennom uenighet vi lærer nye ting. Hvis alle bare sa det samme, ville vi aldri utfordret våre egne tanker. Ytringsfriheten gir oss mulighet til å dele ideer og kritisere det vi mener er feil. Det er likevel noen grenser, for eksempel mot trusler og hatefulle ytringer.
@@ -48,6 +50,8 @@ En **stereotypi** er et forenklet bilde av en gruppe mennesker. Vi lager oss oft
 ## Å lytte
 
 En god samtale handler like mye om å lytte som å snakke. Når du er uenig med noen, kan du prøve å gjenta det den andre sa med dine egne ord før du svarer. Da viser du at du har forstått poenget deres. Prøv å angripe saken, ikke personen. Du kan være uenig i en mening uten å være slem mot den som sier det.
+
+<a class="dypere" href="arendt.html">Hannah Arendt: stopp og tenk</a>
 
 <p class="viktig">Ved å stille spørsmål, sjekke fakta og lytte til andre, kan vi unngå fordommer og ha samtaler som gjør oss klokere.</p>
 

@@ -187,6 +187,8 @@ Bygger på Unibok 8, kapittel 3. Hovedemnet, artiklene og spillet «Hva ville du
 
 Kontrollpunktene står i `src/tema/filosofi-og-etikk.md`.
 
+**Filosofene:** Siden til hovedemnet samler 16 filosofer med portrett, i samme rekkefølge som stegene: Epikur (1) → Kierkegaard, Sartre, Beauvoir (2) → Sokrates, Arendt (3) → Platon, Aristoteles, Konfutse (4) → Kant (5) → Mill og Bentham (6) → Foot, Hume (7) → Rawls, Næss, Jonas (8). Hver har et dilemma som øvelse, og alle dilemmaene ligger samlet på «Øv på dilemmaer».
+
 # Hovedemne 6: Mangfold og bærekraft
 
 Bygger på Unibok 9, kapittel 1. Hovedemnet, artiklene og spillet «Plass til alle» er bygget med de samme ni stegene. Presentasjonen gjenstår.
@@ -335,12 +337,12 @@ Bestemt av Erik 1. januar 2027: Alle stegene 1–8 i KRLE-emnene skal ha dybde o
 
 - Steg 1, De store spørsmålene: De som begynte å undre seg
 - Steg 2, Hvem vil du være?: Søren Kierkegaard og kunsten å velge → Sartre og byen uten frihet
-- Steg 3, Tenk selv, lytt til andre: Klassen som ble delt etter øyenfarge
-- Steg 4, Dydsetikk: hvem vil jeg bli?: Aristoteles: legesønnen som studerte det gode livet
-- Steg 5, Pliktetikk: hva hvis alle gjorde det?: «Jeg gjorde bare min plikt»
+- Steg 3, Tenk selv, lytt til andre: Klassen som ble delt etter øyenfarge → Hannah Arendt: stopp og tenk
+- Steg 4, Dydsetikk: hvem vil jeg bli?: Platon og ringen som gjør deg usynlig → Aristoteles: legesønnen som studerte det gode livet → Konfutse: vinden og gresset
+- Steg 5, Pliktetikk: hva hvis alle gjorde det?: Kant: gjør det fordi det er rett → «Jeg gjorde bare min plikt»
 - Steg 6, Konsekvensetikk: hvordan går det?: Gutten som ble oppdratt til å regne ut lykke
-- Steg 7, Etiske dilemmaer: Ferga på Tinnsjøen
-- Steg 8, Toleranse og ansvar: Filosofen som tenkte på dem som ikke er født
+- Steg 7, Etiske dilemmaer: Ferga på Tinnsjøen → Philippa Foot og den løpske sporvogna → David Hume: det begynner i magen → Øv på dilemmaer
+- Steg 8, Toleranse og ansvar: John Rawls: reglene før du vet hvem du er → Filosofen som tenkte på dem som ikke er født
 
 ## Mangfold og bærekraft
 

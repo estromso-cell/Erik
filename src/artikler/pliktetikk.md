@@ -27,6 +27,8 @@ Kant mente at vi må handle etter fornuften vår. Hvis du lyver til tanten din, 
 
 Immanuel Kant (1724–1804) var en tysk filosof. Han mente at alle mennesker har en indre evne til å tenke ut hva som er rett og galt. Dette kalles **pliktetikk**. Det betyr at vi har plikt til å følge visse moralske regler, uansett om vi har lyst eller ikke. Kant mente at moralen ikke skal styres av hva vi føler eller hva andre forventer av oss, men av hva fornuften forteller oss er riktig.
 
+<a class="dypere" href="kants-etikk.html">Hvem var Kant, og hva mente han om den ærlige kjøpmannen?</a>
+
 ## Regel 1: hva hvis alle
 
 Den første regelen kalles ofte **det kategoriske imperativ**. Den sier at du bare skal handle slik at du kan ønske at alle andre også gjorde det samme i samme situasjon.

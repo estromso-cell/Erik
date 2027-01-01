@@ -22,3 +22,18 @@
 <ul class="kontroll">{% for k in liste %}{% for a in artikler %}{% if a.data.del == k.del %}<li class="kort"><span class="navn">{{ flis(a.data) }}<span><small>Steg {{ k.del }}</small><b>{{ a.data.title }}</b></span></span>
 <fieldset><legend>Jeg kan forklare</legend>{% for p in k.kan %}<label><input type="checkbox" autocomplete="off"><span>{{ p }}</span></label>{% endfor %}</fieldset>
 <span class="valg"><a class="apne lys-knapp" href="{{ r }}{{ a.url | replace('/', '', 1) }}" aria-label="Les igjen: {{ a.data.title }}">Les igjen</a>{% if a.data.nivaa %}<a class="apne lys-knapp" href="{{ r }}{{ a.data.nivaa }}" aria-label="Spill igjen: nivå {{ k.del }}, {{ a.data.title }}">Spill igjen</a>{% endif %}</span></li>{% endif %}{% endfor %}{% endfor %}</ul></section>{% endmacro %}
+
+{# Filosofene som portretter på siden til hovedemnet. Redigeres i src/_data/filosofer.js. #}
+{% macro portretter(liste, r) %}<section id="filosofene"><h2 class="neste">Filosofene</h2>
+<p class="ingress">Trykk på et portrett for å lese om mennesket bak tankene og prøve et dilemma.</p>
+<ul class="portretter">{% for f in liste %}<li><a class="kort" href="{{ r }}artikler/{{ f.fil }}.html">{% if f.portrett %}<span class="bilde"><img src="{{ r }}{{ f.portrett }}" alt="" width="640" height="640" loading="lazy"></span>{% endif %}<b>{{ f.navn }}</b><small>{{ f.levde }}</small><span class="maal">{{ f.ide }}</span><span class="knagger"><span>Steg {{ f.steg }}</span></span></a></li>{% endfor %}</ul>
+<p class="dus">Portrettene er malt av KI. Hvordan de eldste filosofene så ut, vet vi ikke sikkert.</p></section>{% endmacro %}
+{# Øvelse: velg, hør på filosofen, se saken på nytt når én ting forandres, og velg igjen. Trinnene åpnes av skjerm.js. Ingenting lagres. #}
+{% macro ovelse(f, r, liten) %}{% set d = f.dilemma %}<div class="ovelse">{% if d.bilde %}<img src="{{ r }}{{ d.bilde }}" alt="{{ d.alt }}" width="1200" height="680" loading="lazy">{% endif %}
+<p>{{ d.sak }}</p>
+<div role="group" aria-label="Første valg"><p class="spm">{{ d.sporsmal }}</p><span class="valg">{% for v in [d.a, d.b] %}<button type="button" class="apne lys-knapp" aria-pressed="false">{{ v }}</button>{% endfor %}</span></div>
+<div class="trinn2" tabindex="-1"><h3>Slik ville {{ f.navn }} trolig ha tenkt</h3><p>{{ d.syn }}</p>{% if liten %}<p><a href="{{ r }}artikler/{{ f.fil }}.html">Les om {{ f.navn }}</a></p>{% endif %}
+<div class="vri"><h3>Hva om én ting var annerledes?</h3><p>{{ d.vri }}</p></div>
+<div role="group" aria-label="Andre valg"><p class="spm">Hva velger du nå?</p><span class="valg">{% for v in [d.a2 or d.a, d.b2 or d.b] %}<button type="button" class="apne lys-knapp" aria-pressed="false">{{ v }}</button>{% endfor %}</span></div></div>
+<div class="trinn3" role="status"><p class="utfall"></p><p class="spm">{{ d.etter }}</p></div>
+<button type="button" class="apne lys-knapp igjen" hidden>Begynn på nytt</button></div>{% endmacro %}

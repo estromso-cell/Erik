@@ -131,6 +131,7 @@ export default function (cfg) {
   cfg.addFilter("iTema", (liste, tema) => liste.filter((a) => tema && a.data.tema === tema).sort((a, b) => (a.data.del ?? 0) - (b.data.del ?? 0)));
 
   // Dybdeartikler ligger under en annen artikkel (under = filnavnet på den)
+  cfg.addFilter("finnFilosof", (liste, fil) => liste.find((f) => f.fil === fil));
   cfg.addFilter("dybde", (liste, fil) => liste.filter((a) => fil && a.data.under === fil).sort((a, b) => a.data.nr - b.data.nr));
 
   // Relativ vei til roten, så siden virker uansett hvilken adresse den ligger på.

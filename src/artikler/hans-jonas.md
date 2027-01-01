@@ -4,7 +4,7 @@ fag: KRLE
 ikon: spire
 date: 2027-01-01
 under: toleranse-og-ansvar
-nr: 1
+nr: 2
 tegning: klode-hender
 ingress: "Hans Jonas mistet moren sin i Auschwitz. Senere spurte han: Hvem passer på dem som ennå ikke finnes?"
 ---
