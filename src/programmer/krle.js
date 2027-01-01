@@ -1,4 +1,4 @@
-// Felles spillregler for KRLE-spillene («Ikke la deg lure», «På jakt etter svar», «Spor overalt», «En god gjest» og «Hva ville du gjort?»).
+// Felles spillregler for KRLE-spillene («Ikke la deg lure», «På jakt etter svar», «Spor overalt», «En god gjest», «Hva ville du gjort?» og «Plass til alle»).
 // Et nivå kaller lagSpill({...}) med sitt eget innhold: enten med bygg (egne steg), eller med lop (en liste med steg, se nederst). Hvert nivå har sitt eget navn på lagringen,
 // og leser aldri noe fra et annet nivå. Svarene ligger bare i fanen og forsvinner når den lukkes.
 const lagSpill = ({ nokkel, ny, lop, mal, forste = lop && "n0", bygg = stegFra(lop, mal), bilde = "mur" }) => {
@@ -9,7 +9,7 @@ const s = NY();
 try { Object.assign(s, JSON.parse(sessionStorage.getItem(nokkel) || "{}")); } catch {}
 const lagre = () => { try { sessionStorage.setItem(nokkel, JSON.stringify(s)); } catch {} };
 
-/* Bildet nederst: muren, treet, stavkirken, glassvinduet eller broen, og ugla */
+/* Bildet nederst: muren, treet, stavkirken, glassvinduet, broen eller bygda, og ugla */
 const FARGER = ["#c9a56f", "#b98f5b", "#d6b683", "#a98252"];
 const RADER = [5, 4, 5];
 const steiner = RADER.flatMap((n, r) => Array.from({ length: n }, (_, k) => ({ x: 450 - n * 48 + k * 96, y: 122 - r * 28, r })).sort((a, b) => Math.abs(a.x - 402) - Math.abs(b.x - 402))); // midten først, så ugla får stå
@@ -54,7 +54,25 @@ const GLASS = [
 ];
 // Broen: 14 planker fra land til land. Ugla står alltid på den siste planken.
 const PLANKE = Array.from({ length: 14 }, (_, n) => ({ x: 268 + n * 26, y: 118 - Math.sin(((n + .5) / 14) * Math.PI) * 34 }));
+// Bygda: ulike hus, trær og folk som får plass sammen
+const hus = (x, b, h, f, tak) => `<path d="M${x} ${144 - h}h${b}v${h}h${-b}z" fill="${f}"/><path d="M${x - 5} ${145 - h}l${b / 2 + 5}-20 ${b / 2 + 5} 20z" fill="${tak}"/><path d="M${x + b / 2 - 5} 144v-16h10v16z" fill="#3a2a1c"/><path d="M${x + 6} ${152 - h}h8v8h-8zM${x + b - 14} ${152 - h}h8v8h-8z" fill="#fdf3d8"/>`;
+const gran = (x) => `<path d="M${x - 3} 134h6v11h-6z" fill="#5a3420"/><path d="M${x} 72l12 24h-7l10 20h-6l9 20h-36l9-20h-6l10-20h-7z" fill="#41644f"/>`;
+const BYGD = [
+  hus(212, 46, 38, "#c0492f", "#4a2c1d"), gran(280), hus(302, 42, 34, "#efc14a", "#5a3420"),
+  `<path d="M430 82l26 62h-52z" fill="#e9dcc2"/><path d="M430 104l9 40h-18z" fill="#3a2a1c"/><path d="M430 84l-6-13M430 84l1-15M430 84l7-12" stroke="#5a3420" stroke-width="3" stroke-linecap="round"/><path d="M412 125l36 0" stroke="#c04400" stroke-width="3"/>`,
+  `<path d="M468 90v54" stroke="#f4f0e6" stroke-width="7"/><path d="M465 112h5M466 128h5" stroke="#1c1b1a" stroke-width="2"/><circle cx="468" cy="84" r="17" fill="#76a368"/><circle cx="458" cy="96" r="11" fill="#5f8f58"/><circle cx="479" cy="97" r="11" fill="#5f8f58"/>`,
+  `<path d="M492 64h48v80h-48z" fill="#d9cfe0"/><path d="M489 60h54v7h-54z" fill="#6b2a86"/><path d="M499 74h9v11h-9zM524 74h9v11h-9zM499 94h9v11h-9zM524 94h9v11h-9zM499 114h9v11h-9zM524 114h9v11h-9z" fill="#5b8fb5"/><path d="M511 128h10v16h-10z" fill="#3a2a1c"/>`,
+  `<path d="M552 144l7-40h22l7 40M559 104h22" fill="none" stroke="#c04400" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M566 104v26M574 104v26" stroke="#3a2a1c" stroke-width="1.500"/><path d="M563 130h14" stroke="#e08a1e" stroke-width="5" stroke-linecap="round"/>`,
+  hus(598, 46, 40, "#2f5f8a", "#4a2c1d"), gran(664),
+  `<g fill="#5f8f58"><ellipse cx="282" cy="144" rx="17" ry="8"/><ellipse cx="478" cy="145" rx="13" ry="6"/><ellipse cx="655" cy="145" rx="13" ry="6"/></g><g fill="#c0392b"><circle cx="274" cy="142" r="3"/><circle cx="283" cy="139" r="3"/><circle cx="291" cy="143" r="3"/><circle cx="474" cy="143" r="2.500"/><circle cx="482" cy="144" r="2.500"/><circle cx="652" cy="143" r="2.500"/><circle cx="660" cy="144" r="2.500"/></g>`,
+  `<path d="M323 90Q410 92 492 68" fill="none" stroke="#3a2a1c" stroke-width="1.500"/>` + [[350, 90, "#c04400"], [376, 89, "#efc14a"], [402, 87, "#2f8a86"], [428, 83, "#6b2a86"], [454, 78, "#e08a1e"], [475, 73, "#5b8fb5"]].map(([x, y, f]) => `<path d="M${x - 7} ${y}h14l-7 13z" fill="${f}"/>`).join(""),
+  `<path d="M354 128h40M354 119h40" stroke="#8a6236" stroke-width="6" stroke-linecap="round"/><path d="M360 128v16M388 128v16" stroke="#5a3420" stroke-width="4"/>`,
+  `<path d="M300 30q9-9 16 0q7-9 16 0M352 8q7-7 13 0q6-7 13 0" fill="none" stroke="#3a2a1c" stroke-width="3" stroke-linecap="round"/>`,
+  `<circle cx="602" cy="12" r="22" fill="#efc14a"/><path d="M602-22v-9M602 46v9M568 12h-9M636 12h9M578-12l-6-6M626-12l6-6M578 36l-6 6M626 36l6 6" stroke="#efc14a" stroke-width="5" stroke-linecap="round"/>`,
+];
 const BILDE = {
+  // Ugla står midt i bygda og flyr opp på taket når blokka er bygget
+  bygd: { navn: "Bygda din", ord: "deler", ugle: (n) => (n > 5 ? [66, -86] : [-76, -4]), tegn: () => BAKKE + BYGD.map((d) => `<g class="stein">${d}</g>`).join("") },
   bro: { navn: "Broen din", ord: "planker", ugle: (n) => (n > 13 ? [204, -22] : n ? [PLANKE[n - 1].x + 13 - 450, PLANKE[n - 1].y - 148] : [-204, -22]),
     tegn: () => `<path d="M0 150v-6q225-10 450-4t450-2v12z" fill="#5b8fb5" opacity=".7"/><path d="M0 150v-20q130-10 268-8l-8 28zM900 150v-20q-130-10-268-8l8 28z" fill="#7f9468"/>` +
       PLANKE.map(({ x, y }, n) => `<g class="stein">${n % 3 === 1 ? `<path d="M${x + 13} ${y}V148" stroke="#5a3420" stroke-width="6"/>` : ""}<path d="M${x + 13} ${y}v-30" stroke="#8a6236" stroke-width="4"/><path d="M${x} ${y - 28}h26" stroke="#c04400" stroke-width="4" stroke-linecap="round"/><rect x="${x + 1}" y="${y}" width="24" height="9" rx="3" fill="${n % 2 ? "#8a6236" : "#a87a45"}"/></g>`).join("") },
@@ -197,6 +215,7 @@ const tegning = (navn) => `<div class="scenebilde">${document.querySelector(`[da
    finn    { h, p, bilde, steder, ros }        let i en tegning. Hvert sted: [navn, x, y, radius, rett, tekst] på en flate som er 900 x 380
    rekke   { h, p, ledd, hint, ros }           trykk på kortene i riktig rekkefølge. ledd skrives i riktig rekkefølge
    skala   { h, p, kort, fra, til, trinn, rett, husk }  fem punkter mellom to ytterpunkter. trinn = svaret til hvert punkt. Uten rett er alle svar gode
+   bytt    { h, p, bilde, par, ros }           ta på alle brillene og se tegningen på nytt. par = [navn, farge, det personen sier]
    egen    { vis(api, videre) }                egne små eksperimenter
    forklar { svar }, snakk { h, p, verktoy }, slutt { laert, kan, kilder } */
 const stegFra = (lop, mal) => (api) => {
@@ -280,6 +299,21 @@ const stegFra = (lop, mal) => (api) => {
         alle.forEach((k) => (k.disabled = true));
         stein(); etter(svar, q.trinn[n], videre);
       }));
+    },
+    bytt(q, videre) {
+      vis(`${q.h ? `<h1>${q.h}</h1>` : ""}${avsnitt(q.p)}<div class="bytt">${tegning(q.bilde)}</div>${knapper(q.par.map(([n], i) => [i, n]))}<div class="svar" aria-live="polite"><p>Ta på alle brillene.</p></div>`);
+      const ramme = scene.querySelector(".bytt"), svar = scene.querySelector(".svar"), sett = new Set();
+      scene.querySelectorAll(".valg button").forEach((b, i, alle) => { b.setAttribute("aria-pressed", false); b.onclick = () => {
+        const [, farge, tekst] = q.par[i];
+        ramme.querySelector(".glass")?.remove();
+        ramme.insertAdjacentHTML("beforeend", `<svg class="glass" viewBox="0 0 900 380" preserveAspectRatio="none" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h900v380H0zM52 190a178 172 0 1 0 356 0a178 172 0 1 0-356 0zM492 190a178 172 0 1 0 356 0a178 172 0 1 0-356 0z" fill="#1c1b1a" opacity=".55"/><g fill="${farge}" fill-opacity=".2" stroke="${farge}" stroke-width="16"><ellipse cx="230" cy="190" rx="178" ry="172"/><ellipse cx="670" cy="190" rx="178" ry="172"/><path d="M408 180q42-34 84 0" fill="none"/></g></svg>`);
+        alle.forEach((k) => k.setAttribute("aria-pressed", k === b));
+        b.classList.add("rett"); sett.add(i);
+        const ferdig = sett.size === alle.length;
+        if (ferdig && !ramme.ferdig) { ramme.ferdig = true; stein(); }
+        if (ferdig) return etter(svar, `${tekst}</p><p>${q.ros}`, videre);
+        api.humor("glad"); svar.innerHTML = `<p>${tekst}</p>`; svar.scrollIntoView({ block: "nearest" });
+      }; });
     },
     egen: (q, videre) => q.vis(api, videre),
     forklar: (q, videre) => api.forklar(mal, stokk(q.svar), videre),

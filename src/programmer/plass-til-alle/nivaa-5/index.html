@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Plass til alle. Nivå 5: Verden, vårt felles hjem</title>
+<meta name="description" content="Et spill om mangfold og bærekraft. Nivå 5: Verden, vårt felles hjem.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 5: Verden, vårt felles hjem</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Bygda din"></svg></footer>
+<template data-tegning="klode"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const SLAG = [["h", "Hvordan"], ["m", "Hvorfor"]];
+const DEL = [["m", "Miljø"], ["o", "Økonomi"], ["s", "Sosialt"]];
+const SYN = [["g", "Én Gud"], ["b", "Hinduismen"], ["n", "Vitenskap"]];
+
+lagSpill({ nokkel: "plass5", bilde: "bygd", mal: "Jeg kan sammenligne fortellinger om hvordan verden ble til, og forklare hva bærekraftig utvikling er.", lop: [
+  { type: "velg", husk: "oppvask", h: "Oppvasken", kort: { t: "Du deler hus med fire andre. Kjøkkenet flyter, og alle sier: «Det var ikke jeg som sølte.»" }, p: "Hva gjør du?", valg: [["v", "Tar oppvasken selv"], ["m", "Kaller inn til husmøte"], ["i", "Vasker bare min egen kopp"]],
+    etter: { v: "Rent i dag. Hvem tar den i morgen?", m: "Nå må alle si noe. Blir dere enige?", i: "Rettferdig, på en måte. Men kjøkkenet flyter fortsatt." } },
+  { type: "tekst", bilde: "klode", h: "Et litt større hus", p: ["Vi er over åtte milliarder som deler det samme huset. Hvem lagde det, og hvem skal ta oppvasken?", "<b>Målet på dette nivået:</b> Du skal kunne sammenligne fortellinger om hvordan verden ble til, og forklare hva bærekraftig utvikling er."], knapp: "Hvem lagde det?" },
+  { type: "prove", h: "Hvordan ble verden til?", p: "Hvem forteller dette?", linjer: [
+    { t: "«Gud skapte alt som finnes.» Slik tenker mange jøder, kristne og muslimer.", rett: "g", valg: SYN, hint: "Hva er felles for de tre religionene?" },
+    { t: "«Verden blir skapt og går under, om og om igjen.» Brahma er skaperguden.", rett: "b", valg: SYN, hint: "I hvilken religion finner du Brahma?" },
+    { t: "«Universet er omtrent 13,8 milliarder år gammelt.»", rett: "n", valg: SYN, hint: "Hvem måler alder?" }], ros: "Mange folk har sine egne <b>skapelsesfortellinger</b>. Alle prøver å svare på hvor alt kommer fra." },
+  { type: "sp", t: "I den ene fortellingen har verden én begynnelse. I den andre går det i ring.", sp: "Hvilken går i ring?", rett: "h", valg: [["h", "Den fra hinduismen"], ["k", "Den fra kristendommen"], ["i", "Den fra islam"]],
+    hint: "I hvilken blir verden skapt om og om igjen?", ros: "Det er en viktig <b>forskjell</b>: én begynnelse mot gjentatte <b>sykluser</b>. En <b>likhet</b> er at begge har en skaper." },
+  { type: "rekke", h: "Vitenskapens fortelling", p: "Hva kom først? Trykk i riktig rekkefølge.", hint: "Jorda er yngre enn universet, og vi mennesker kom sent.", ledd: ["Universet blir til", "Jorda blir til", "Livet utvikler seg", "Mennesket"], ros: "Jorda er rundt 4,5 milliarder år gammel. Artene har forandret seg gradvis gjennom <b>evolusjon</b>." },
+  { type: "prove", h: "To slags spørsmål", p: "Spør personen <b>hvordan</b> det skjedde, eller <b>hvorfor</b> vi er her?", linjer: [
+    { t: "«Hvor gammel er steinen?»", rett: "h", valg: SLAG, hint: "Kan det måles?" },
+    { t: "«Har livet en mening?»", rett: "m", valg: SLAG, hint: "Kan det måles?" },
+    { t: "«Hvilke dyr stammer hvalen fra?»", rett: "h", valg: SLAG, hint: "Hva kan fossiler fortelle?" }], ros: "Mange troende godtar begge deler: Vitenskapen svarer på <b>hvordan</b>, og troen på <b>hvorfor</b>. Andre mener at de ikke går sammen." },
+  { type: "sp", h: "Hvem skal vaske opp?", t: "Vi skal dekke behovene våre i dag, uten å ødelegge for dem som kommer etter oss.", sp: "Hva heter det?", rett: "b", valg: [["b", "Bærekraftig utvikling"], ["e", "Evolusjon"], ["s", "Skapelse"]],
+    hint: "Jorda må tåle å bære det.", ros: "<b>Bærekraftig utvikling</b> er å bruke kjøkkenet og forlate det slik at neste også kan lage mat." },
+  { type: "prove", h: "Tre deler", p: "Bærekraft har tre deler. Hvor hører dette til?", linjer: [
+    { t: "Rent vann i elva", rett: "m", valg: DEL, hint: "Handler det om naturen?" },
+    { t: "Arbeid og trygg inntekt", rett: "o", valg: DEL, hint: "Handler det om penger?" },
+    { t: "Skole og helsehjelp til alle", rett: "s", valg: DEL, hint: "Handler det om hvordan folk har det?" }], ros: "<b>Miljø, økonomi og sosiale forhold.</b> Alle tre må være med." },
+  { type: "flere", husk: "mal", antall: 2, h: "Du sitter i FN", p: "Du har penger til å begynne med to mål i dag. Hvilke?", valg: [["f", "Utrydde fattigdom"], ["s", "God utdanning"], ["k", "Stoppe klimaendringene"], ["v", "Rent vann til alle"], ["u", "Mindre ulikhet"], ["h", "God helse"]],
+    etter: () => "Hvorfor akkurat de to? I 2015 vedtok landene i FN <b>17 slike mål</b> som skal nås innen 2030." },
+  { type: "bytt", h: "Når gode mål krasjer", p: "En ny elbil ruller ut av fabrikken. Se den fra to steder på jorda.", bilde: "klode", par: [
+    ["Byen med ren luft", "#2f8a86", "«Endelig! Mindre utslipp og bedre luft å puste i.»"],
+    ["Landsbyen ved gruva", "#c04400", "«Metallene til batteriene blir gravd ut her. Elva vår er blitt forurenset.»"]], ros: "Begge har et poeng. <b>To gode mål kan stange mot hverandre.</b>" },
+  { type: "forklar", svar: [
+    { t: "Gud skapte verden, og bærekraft er å kildesortere.", hint: "Målet sier «sammenligne fortellinger». Og er bærekraft bare søppel?" },
+    { t: "Bærekraftig utvikling er å dekke behovene våre i dag uten å ødelegge for dem som kommer etter oss. Den har tre deler: miljø, økonomi og sosiale forhold.", hint: "Godt forklart. Hva med fortellingene om hvordan verden ble til?" },
+    { t: "Mange jøder, kristne og muslimer tror at én Gud skapte verden. I hinduismen blir verden skapt og går under om og om igjen. Bærekraftig utvikling er å dekke behovene våre uten å ødelegge for dem som kommer etter oss, i både miljø, økonomi og sosiale forhold.", rett: true, ros: "Du <b>sammenligner</b> to fortellinger og <b>forklarer</b> bærekraft med alle tre delene." }] },
+  { type: "snakk", h: "Husmøte på jorda", verktoy: [["Fire i huset", "én som er rik, én som er fattig, én som er gammel, og én som ikke er født ennå."], ["Møtet", "Hver sier én ting de vil at de andre skal rydde opp i."]], p: "Hvem var lettest å glemme?" },
+  { type: "slutt", laert: [
+    ["Skapelsesfortellinger", "Én Gud som skapte alt, eller en verden som blir skapt om og om igjen.", () => "Den ene hadde én begynnelse, og den andre gikk i ring."],
+    ["Vitenskapens forklaring", "Universet er omtrent 13,8 milliarder år gammelt, og livet utvikler seg gjennom evolusjon.", () => "De fire kortene fra universet til mennesket."],
+    ["To slags spørsmål", "Hvordan det skjedde, og hvorfor vi er her.", () => "Steinen og meningen med livet."],
+    ["Bærekraftig utvikling", "Å dekke behovene i dag uten å ødelegge for dem som kommer etter oss.", (s) => ({ v: "Du tok oppvasken selv.", m: "Du kalte inn til husmøte.", i: "Du vasket bare din egen kopp." }[s.oppvask] ?? "Oppvasken.")],
+    ["Tre deler", "Miljø, økonomi og sosiale forhold. Gode mål kan krasje.", () => "Elbilen og gruva."]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar bærekraft med oppvasken som eksempel.", ja: "Test deg selv: Finn et nytt eksempel på at to gode mål krasjer." },
+    kilder: [["Læreboka", "Unibok 9, kapittel 1, s. 22–24"], ["Skapelsesmyter", "Store norske leksikon", "https://snl.no/skapelsesmyter"], ["Bærekraftig utvikling", "Store norske leksikon", "https://snl.no/b%C3%A6rekraftig_utvikling"], ["FNs bærekraftsmål", "Store norske leksikon", "https://snl.no/FNs_b%C3%A6rekraftsm%C3%A5l"], ["Huset, byen og landsbyen", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

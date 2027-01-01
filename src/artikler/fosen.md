@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Mangfold og bærekraft
 del: 8
 tegning: vindmoller
+nivaa: programmer/plass-til-alle/nivaa-8/index.html
 mal: "Jeg kan gjøre rede for Fosen-saken og drøfte verdiene som krasjer."
 ingress: "Grønn strøm mot reinens vinterbeite. Hvem har rett?"
 ---
@@ -73,6 +74,8 @@ Når Norge trenger mer grønn strøm for klimaets skyld, er det lett å tenke at
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar må forklare hva et urfolk er, hva Høyesterett kom fram til i Fosen-saken på grunn av internasjonale konvensjoner, og hvilke verdier som krasjer mellom grønn energiproduksjon og samisk reindrift.
+
+<a class="apne" href="../programmer/plass-til-alle/nivaa-8/index.html">Spill nivå 8: Fosen: når to gode ting krasjer</a>
 
 ## Kilder
 

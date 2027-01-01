@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Plass til alle. Nivå 1: Samme verden, ulike briller</title>
+<meta name="description" content="Et spill om mangfold og bærekraft. Nivå 1: Samme verden, ulike briller.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 1: Samme verden, ulike briller</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Bygda din"></svg></footer>
+<template data-tegning="mangebriller"></template>
+<template data-tegning="skogkant"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const HVA = [["p", "Mangfold"], ["l", "Likt"]];
+const FELL = [["i", "Åpner"], ["u", "Stenger ute"]];
+
+lagSpill({ nokkel: "plass1", bilde: "bygd", mal: "Jeg kan forklare hva mangfold og perspektiv er, og hvorfor ulike blikk kan gi bedre løsninger.", lop: [
+  { type: "velg", husk: "skog", h: "En helt vanlig skog", p: "Du står ved kanten av skogen. Hva tenker du på først?", bilde: "skogkant", valg: [["t", "Alt det går an å bygge av trærne"], ["d", "Dyrene som bor der"], ["r", "Hvor stille det er"]],
+    etter: { t: "Du så noe nyttig. Var det det samme som sidemannen så?", d: "Du så et hjem. Var det det samme som sidemannen så?", r: "Du så et sted å være i fred. Var det det samme som sidemannen så?" } },
+  { type: "tekst", h: "Samme skog, ulike svar", p: ["Slik er hele spillet: Du gjør noe først og får forklaringen etterpå. For hvert steg får bygda nederst noe nytt, og til slutt er det plass til alle.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva mangfold og perspektiv er, og hvorfor ulike blikk kan gi bedre løsninger."], knapp: "Tilbake til skogen" },
+  { type: "bytt", h: "Tre venner i skogen", p: "Trykk på hver av dem, og se skogen med deres briller.", bilde: "skogkant", par: [
+    ["Skogeieren", "#c04400", "«Rette, fine stammer. Dette kan bli godt tømmer.»"],
+    ["Reineieren", "#2f8a86", "«Her kan reinen finne mat om vinteren.»"],
+    ["Turgåeren", "#2f5f8a", "«Endelig stille. Her kan jeg puste ut.»"]], ros: "Skogen er den samme. Det er <b>blikket</b> som er forskjellig." },
+  { type: "sp", t: "Hva du legger merke til, er formet av hvem du er, hvor du kommer fra, og hva du har opplevd.", sp: "Hva kalles det?", rett: "p", valg: [["p", "Perspektiv"], ["f", "Fasit"], ["t", "Tilfeldigheter"]],
+    hint: "Brillene var et bilde på det.", ros: "Et <b>perspektiv</b> er mer enn en mening. Det er måten du ser verden på, ut fra din plass." },
+  { type: "finn", h: "Brillene er ulike", p: "Finn alle som ser på skogen med farget glass.", bilde: "mangebriller", ros: "Vi har alle briller på. Som regel <b>merker vi dem ikke selv</b>.", steder: [
+    ["Den første personen", 160, 270, 62, true, "Ja, med oransje glass."],
+    ["Den andre personen", 290, 270, 62, true, "Ja, med grønne glass."],
+    ["Den tredje personen", 420, 270, 62, true, "Ja, med blå glass."],
+    ["Ugla", 522, 312, 40, false, "Ugla har bare store øyne."],
+    ["Trærne", 712, 230, 120, false, "Trærne blir sett på. Hvem er det som ser?"]] },
+  { type: "prove", h: "Hva er mangfold?", p: "Mangfold betyr stor variasjon. Hva er hva?", linjer: [
+    { t: "En klasse med seks språk", rett: "p", valg: HVA, hint: "Er det variasjon her?" },
+    { t: "En åker med bare én slags korn", rett: "l", valg: HVA, hint: "Hvor mange slag ser du?" },
+    { t: "En eng med tretti slags blomster", rett: "p", valg: HVA, hint: "Mangfold finnes også i naturen." }], ros: "<b>Mangfold</b> finnes både i naturen og blant mennesker, kulturer og livssyn." },
+  { type: "velg", husk: "lag", h: "Skolen er for varm", kort: { t: "Dere skal finne en løsning. Hvem vil du ha med på laget?" }, valg: [["l", "Tre som tenker som meg"], ["u", "Tre som er helt ulike"], ["b", "De tre jeg liker best"]],
+    etter: { l: "Da går det fort. Men hvem oppdager det dere alle har glemt?", u: "Da tar det kanskje litt lenger tid. Men det er større sjanse for at noen oppdager det du ikke tenkte på.", b: "Koselig. Men er de lette å være uenig med?" } },
+  { type: "sp", t: "Tre som sitter foran i klasserommet, foreslår å åpne vinduet. Da sier en som sitter bakerst: «Det vinduet går ikke opp.»", sp: "Hva viser det?", rett: "u", valg: [["u", "Ulike blikk oppdager ulike feil"], ["b", "De bakerst er smartest"], ["i", "Det er best å bestemme alene"]],
+    hint: "Hvorfor visste ikke de andre det?", ros: "Når alle ser fra samme sted, <b>overser alle det samme</b>. Derfor kan ulike blikk gi bedre løsninger." },
+  { type: "prove", h: "Et fellesskap", p: "Et fellesskap samler folk om noe. Det kan også stenge noen ute. Hva gjør dette?", linjer: [
+    { t: "«Vi spiller kort. Vil du lære reglene?»", rett: "i", valg: FELL, hint: "Kan en ny bli med?" },
+    { t: "«Vi har en vits som bare vi skjønner.» Alle ler, unntatt én.", rett: "u", valg: FELL, hint: "Hvordan har den ene det?" },
+    { t: "«Den plassen er opptatt.» Stolen er tom.", rett: "u", valg: FELL, hint: "Er stolen egentlig opptatt?" }], ros: "Ofte skjer det uten at vi tenker over det, fordi vi søker oss til dem som <b>ligner oss selv</b>. Er det du som blir stengt ute, så si det til en voksen du stoler på." },
+  { type: "sp", t: "To søker på samme jobb. Den ene får ikke komme på intervju på grunn av navnet sitt.", sp: "Hva kalles det?", rett: "d", valg: [["d", "Diskriminering"], ["m", "Mangfold"], ["p", "Perspektiv"]],
+    hint: "Er det en rimelig grunn?", ros: "<b>Diskriminering</b> er å behandle noen dårligere enn andre på en urimelig måte." },
+  { type: "sp", h: "Å bytte briller", t: "Du er uenig med noen. Du forklarer synet deres så godt at de sier: «Ja, nettopp!»", sp: "Hva har du gjort?", rett: "f", valg: [["f", "Forstått, uten å måtte bli enig"], ["g", "Gitt opp"], ["l", "Løyet om hva du mener"]],
+    hint: "Må du mene det samme for å forstå?", ros: "Det er å <b>bytte briller</b>. Du får dine egne tilbake etterpå." },
+  { type: "forklar", svar: [
+    { t: "Mangfold er at folk er forskjellige, og det er bra.", hint: "Hvorfor er det bra? Og hva er perspektiv?" },
+    { t: "Perspektiv er måten vi ser verden på ut fra det vi har opplevd. Mangfold er stor variasjon.", hint: "To gode forklaringer. Men hvorfor kan ulike blikk gi bedre løsninger?" },
+    { t: "Perspektiv er måten jeg ser verden på, ut fra hvem jeg er og hva jeg har opplevd. Mangfold er stor variasjon av mennesker og livssyn. Ulike blikk oppdager ulike feil, slik som vinduet som ikke gikk opp. Derfor kan løsningen bli bedre.", rett: true, ros: "Du forklarer <b>begge ordene</b> og sier <b>hvorfor</b> det hjelper." }] },
+  { type: "snakk", h: "Ja, nettopp!", verktoy: [["En sier hva hen mener", "Bør skoledagen begynne senere?"], ["Den andre", "forklarer det tilbake til den første sier: «Ja, nettopp!»"]], p: "Hvor mange forsøk trengte dere?" },
+  { type: "slutt", laert: [
+    ["Perspektiv", "Måten du ser verden på, ut fra hvem du er og hva du har opplevd.", (s) => ({ t: "Du så alt det går an å bygge av trærne.", d: "Du så dyrene i skogen.", r: "Du la merke til stillheten." }[s.skog] ?? "Det du så i skogen.")],
+    ["Mangfold", "Stor variasjon av mennesker, kulturer og livssyn, og i naturen.", () => "Klassen med seks språk."],
+    ["Ulike blikk", "De oppdager ulike feil og kan gi bedre løsninger.", (s) => ({ l: "Du valgte et lag som tenker som deg.", u: "Du valgte et lag med tre ulike.", b: "Du valgte de tre du liker best." }[s.lag] ?? "Vinduet som ikke gikk opp.")],
+    ["Fellesskap", "Kan samle, men også stenge noen ute.", () => "Den tomme stolen."],
+    ["Å bytte briller", "Å forstå hvordan andre ser det, uten å måtte bli enig.", () => "«Ja, nettopp!»"]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar perspektiv med skogen som eksempel.", ja: "Test deg selv: Finn en sak hjemme der to personer ser det samme helt ulikt." },
+    kilder: [["Læreboka", "Unibok 9, kapittel 1, s. 5–11"], ["Mangfold", "Store norske leksikon", "https://snl.no/mangfold"], ["Diskriminering", "Store norske leksikon", "https://snl.no/diskriminering"], ["Vennene, vinduet og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

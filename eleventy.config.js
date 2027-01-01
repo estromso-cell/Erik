@@ -70,6 +70,12 @@ export default function (cfg) {
     "node_modules/chess.js/LICENSE": "programmer/sjakk/chess.txt",
     "node_modules/stockfish/Copying.txt": "programmer/sjakk/gpl.txt"
   });
+  // Videoripperen leser og lager filer med Mediabunny, som ligger på vår egen side.
+  cfg.addPassthroughCopy({
+    "node_modules/mediabunny/dist/bundles/mediabunny.min.mjs": "programmer/videoripper/mediabunny.js",
+    "node_modules/@mediabunny/mp3-encoder/dist/bundles/mediabunny-mp3-encoder.min.mjs": "programmer/videoripper/mp3.js",
+    "node_modules/mediabunny/LICENSE": "programmer/videoripper/mediabunny.txt"
+  });
   cfg.on("eleventy.after", async ({ directories }) => {
     await tegningerIProgrammer(directories.output);
     await fagIProgrammer(directories.output);

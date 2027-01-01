@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Mangfold og bærekraft
 del: 6
 tegning: dele-skog
+nivaa: programmer/plass-til-alle/nivaa-6/index.html
 mal: "Jeg kan forklare hva en verdikonflikt er, og drøfte en sak om vern og bruk av natur."
 ingress: "Hytte, hoggst eller urørt? Du sitter i kommunestyret."
 ---
@@ -65,6 +66,8 @@ Her er en enkel måte å gjøre det på:
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar må forklare forskjellen på nytteverdi og egenverdi, gi et konkret eksempel på en verdikonflikt og vise hvordan man drøfter en sak ved å veie argumenter mot hverandre.
+
+<a class="apne" href="../programmer/plass-til-alle/nivaa-6/index.html">Spill nivå 6: Naturvern eller naturbruk?</a>
 
 ## Kilder
 

@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Mangfold og bærekraft
 del: 5
 tegning: klode
+nivaa: programmer/plass-til-alle/nivaa-5/index.html
 mal: "Jeg kan sammenligne fortellinger om hvordan verden ble til, og forklare hva bærekraftig utvikling er."
 ingress: "Hvem lagde hjemmet, og hvem skal vaske opp?"
 ---
@@ -69,6 +70,8 @@ Noen ganger kan målene krasje med hverandre i praksis. Et eksempel på en slik 
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar inneholder en forklaring på minst to skapelsesfortellinger og hva som skiller dem, hva de tre delene i bærekraftig utvikling er, og et konkret eksempel på at to gode mål kan komme i konflikt med hverandre.
+
+<a class="apne" href="../programmer/plass-til-alle/nivaa-5/index.html">Spill nivå 5: Verden, vårt felles hjem</a>
 
 ## Kilder
 

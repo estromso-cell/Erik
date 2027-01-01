@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Mangfold og bærekraft
 del: 3
 tegning: gyllen
+nivaa: programmer/plass-til-alle/nivaa-3/index.html
 mal: "Jeg kan forklare den gylne regel og sammenligne hvordan den finnes i ulike religioner og livssyn."
 ingress: "Finnes det én regel alle kan være med på?"
 ---
@@ -62,6 +63,8 @@ Vi kan også bruke den gylne regel når vi ser fremover. Hva ønsker du at de so
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar må forklare innholdet i den gylne regel, vise forskjellen på positiv og negativ formulering, og gi et eksempel på at man må ta hensyn til andres behov framfor egne ønsker.
+
+<a class="apne" href="../programmer/plass-til-alle/nivaa-3/index.html">Spill nivå 3: Den gylne regel</a>
 
 ## Kilder
 

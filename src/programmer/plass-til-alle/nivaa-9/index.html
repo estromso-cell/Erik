@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Plass til alle. Nivå 9: Vis hva du kan</title>
+<meta name="description" content="Et spill om mangfold og bærekraft. Nivå 9: Vis hva du kan.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 9: Vis hva du kan</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Bygda din"></svg></footer>
+<template data-tegning="bygd"></template>
+<template data-tegning="kasse-mangfold-og-baerekraft"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const INNSIKT = [["1", "Ser det ulikt"], ["2", "Den gylne regel"], ["3", "To gode ting"], ["4", "Mindretallets rett"]];
+const VERKTOY = [["b", "Bytt briller"], ["v", "Finn verdiene"], ["r", "Hvem mangler?"], ["l", "Lov eller rett?"]];
+const VERDI = [["t", "Trygg økonomi"], ["n", "Natur"], ["h", "Tro"]];
+const LOV = [["l", "Hva loven sier"], ["m", "Hva jeg synes"]];
+
+lagSpill({ nokkel: "plass9", bilde: "bygd", mal: "Jeg kan bruke det jeg har lært om mangfold og bærekraft til å analysere en verdikonflikt, se den fra flere sider og begrunne hva jeg selv mener.", lop: [
+  { type: "skala", husk: "forst", h: "Du leder møtet i bygda", kort: { fra: "Et firma", t: "Vi vil bygge et stort datasenter her. Det gir arbeid og penger til bygda." }, p: "Det krever mye strøm, og tomta er der folk plukker bær. Hva tenker du med en gang?", fra: "Nei", til: "Ja", trinn: ["Et klart nei. Husk det, for du får spørsmålet en gang til.", "Mest nei. Husk det, for du får spørsmålet en gang til.", "Midt på. Husk det, for du får spørsmålet en gang til.", "Mest ja. Husk det, for du får spørsmålet en gang til.", "Et klart ja. Husk det, for du får spørsmålet en gang til."] },
+  { type: "tekst", bilde: "kasse-mangfold-og-baerekraft", h: "Nå henter du fram alt du kan", p: ["Du får ingen nye begreper her, bare en ordentlig sak.", "<b>Målet på dette nivået:</b> Du skal kunne bruke det du har lært til å analysere en verdikonflikt, se den fra flere sider og begrunne hva du selv mener."], knapp: "Hent innsiktene" },
+  { type: "prove", h: "De fire innsiktene", p: "Hvilken innsikt passer til hva?", linjer: [
+    { t: "Firmaet ser en ledig tomt. Naboen ser bærene.", rett: "1", valg: INNSIKT, hint: "De ser på det samme stedet." },
+    { t: "«Hvordan ville jeg ønsket å bli spurt hvis det var min tomt?»", rett: "2", valg: INNSIKT, hint: "Hvilken regel finnes i mange religioner?" },
+    { t: "Bygda trenger jobber. Bygda trenger natur.", rett: "3", valg: INNSIKT, hint: "Hva heter det når viktige ting krasjer?" },
+    { t: "Ti stykker bruker stedet til gudstjeneste. De andre glemte å spørre dem.", rett: "4", valg: INNSIKT, hint: "Hvem er få her?" }], ros: "<b>Alle fire.</b> Dette er kjernen i hele emnet." },
+  { type: "prove", h: "De fire verktøyene", p: "Hvilket verktøy bruker de?", linjer: [
+    { t: "«Hva er det egentlig du er redd for å miste?»", rett: "v", valg: VERKTOY, hint: "Hva ligger bak en mening?" },
+    { t: "«Har noen tenkt på dem som ikke er født ennå?»", rett: "r", valg: VERKTOY, hint: "Er de på møtet?" },
+    { t: "«Hvordan ser dette ut for den som bor ved tomta?»", rett: "b", valg: VERKTOY, hint: "Hva gjør du for å se det samme som en annen?" },
+    { t: "«Det er lov, men er det greit?»", rett: "l", valg: VERKTOY, hint: "Er det alltid det samme?" }], ros: "Verktøykassa er full. Nå begynner møtet." },
+  { type: "bytt", h: "Bytt briller", p: "Se tomta slik tre av dem på møtet ser den.", bilde: "bygd", par: [
+    ["Firmaet", "#c04400", "«God plass, vei helt fram og folk som trenger arbeid. Perfekt!»"],
+    ["Naboen", "#2f8a86", "«Farmor viste meg dette stedet. Bærene kommer tilbake hvert år.»"],
+    ["Menigheten", "#6b2a86", "«En gang i året holder vi gudstjeneste her ute. For oss er stedet spesielt.»"]], ros: "Tre par briller og <b>samme tomt</b>." },
+  { type: "prove", h: "Finn verdiene", p: "Hva er viktigst for hver av dem?", linjer: [
+    { t: "«Datteren min trenger en jobb, så hun kan bli boende.»", rett: "t", valg: VERDI, hint: "Hva handler bekymringen om?" },
+    { t: "«Skogen er hjemmet til mange dyr.»", rett: "n", valg: VERDI, hint: "Hvem snakker personen for?" },
+    { t: "«Her har vi bedt sammen hvert år.»", rett: "h", valg: VERDI, hint: "Hva slags samling er dette?" }], ros: "Når du finner <b>verdien bak meningen</b>, blir det lettere å lete etter løsninger." },
+  { type: "flere", husk: "mangler", antall: 2, h: "Hvem er ikke i rommet?", p: "Du har to ledige stoler. Hvem vil du ha noen til å snakke for?", valg: [["f", "De som ikke er født ennå"], ["d", "Dyrene i skogen"], ["n", "Nabobygda som også trenger strøm"], ["b", "De som ikke våget å komme"]],
+    etter: (s) => `${(s.mangler ?? []).includes("f") ? "Framtida fikk en stol. Den ville kanskje spurt om det er nok strøm og natur igjen." : "Ingen snakket for dem som ikke er født ennå. Hva ville de sagt?"} <b>Den som ikke er i rommet, blir lett glemt.</b>` },
+  { type: "prove", h: "Loven eller du?", p: "Hva handler utsagnet om?", linjer: [
+    { t: "«Kommunen kan gi tillatelse til å bygge.»", rett: "l", valg: LOV, hint: "Kan du sjekke det i regler?" },
+    { t: "«Det er galt å ta plassen fra en liten gruppe.»", rett: "m", valg: LOV, hint: "Står det i en lov, eller er det en vurdering?" },
+    { t: "«Folk har rett til å utøve religionen sin.»", rett: "l", valg: LOV, hint: "Husk menneskerettighetene." }], ros: "Noe kan være <b>lovlig</b> uten at du synes det er rett. Du må vite hvilket av dem du snakker om." },
+  { type: "skala", husk: "sist", h: "Avstemning i bygda", kort: { t: "Skal datasenteret bygges på denne tomta?" }, p: "Hvor står du nå?", fra: "Nei", til: "Ja", trinn: ["Et klart nei. Hva sier du til dem som trenger jobb?", "Mest nei. Hva måtte firmaet endre?", "Midt på. Finnes det en annen tomt?", "Mest ja. Hva skal menigheten og bærplukkerne få?", "Et klart ja. Hva sier du til dem som mister stedet sitt?"] },
+  { type: "forklar", svar: [
+    { t: "Jeg synes de skal bygge, for bygda trenger penger.", hint: "Dette er én side. Hva sier de andre?" },
+    { t: "De bør ikke bygge der, fordi folk plukker bær og menigheten bruker stedet. Naturen er viktigere enn jobber.", hint: "Du har en mening og en grunn. Men hva er det beste argumentet for datasenteret?" },
+    { t: "Dette er en verdikonflikt mellom trygg økonomi og bevaring av natur og tro. Datasenteret gir jobber, men krever mye strøm og tar et sted som betyr mye for noen få. De som ikke er født, er heller ikke spurt. Jeg mener at firmaet bør finne en annen tomt, så bygda kan få begge deler.", rett: true, ros: "Du finner <b>verdiene</b>, ser saken fra <b>flere sider</b> og <b>begrunner</b> det du mener. Du kan mene det motsatte og ha et like godt svar." }] },
+  { type: "snakk", h: "Bygdemøte", verktoy: [["Fem roller", "firmaet, en bærplukker, en fra menigheten, en som trenger jobb, og en som ikke er født ennå."], ["Hver får ett minutt", "Let sammen etter en løsning som flest kan leve med."]], p: "Hvordan kan mennesker som er uenige, ta vare på det samme hjemmet?" },
+  { type: "slutt", laert: [
+    ["Ulike briller", "Folk kan se det samme og likevel se noe ulikt.", () => "Firmaet, naboen og menigheten."],
+    ["Den gylne regel", "Mange tradisjoner deler tanken om å behandle andre som seg selv.", () => "«Hvordan ville jeg ønsket å bli spurt?»"],
+    ["Verdikonflikt", "To gode ting kan krasje. Finn verdiene bak meningene.", () => "Trygg økonomi, natur og tro."],
+    ["Mindretall", "Flertallet kan ta feil av hva mindretallet har rett til.", () => "De ti som ingen husket å spørre."],
+    ["De som mangler", "Spør hvem som ikke er i rommet, også de som ikke er født.", () => "De to ledige stolene."],
+    ["Å ta stilling", "Se flere sider først. Si så hva du mener, og hvorfor.", (s) => { const M = ["et klart nei", "mest nei", "midt på", "mest ja", "et klart ja"]; return M[s.forst] && M[s.sist] ? (s.forst === s.sist ? `Svaret ditt var ${M[s.sist]} både før og etter. Nå kan du begrunne det.` : `Først var svaret ditt ${M[s.forst]}. Til slutt var det ${M[s.sist]}.`) : "Avstemningen i bygda."; }]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si de fire verktøyene, og bruk ett av dem på en sak der du bor.", ja: "Test deg selv: Gå til «Kan du dette, har du god kontroll» på siden til emnet. Hvor mange punkter kan du krysse av?" },
+    kilder: [["Læreboka", "Unibok 9, kapittel 1, s. 4–37"], ["Datasenteret, bygda og utsagnene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

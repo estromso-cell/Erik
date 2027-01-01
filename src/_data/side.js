@@ -17,5 +17,6 @@ export default {
     { navn: "Produksjon for scene", kort: "Scene", ikon: "scene", farge: "#c4213a", paa: "#ffffff" },
     { navn: "Samfunnsfag", kort: "Samfunn", ikon: "globus", farge: "#ffc917", paa: "#14161a" },
     { navn: "Spill", ikon: "spill", farge: "#0f7f54", paa: "#ffffff", ingress: "Brettspill og hjernetrim" },
+    { navn: "Verktøykasse", kort: "Verktøy", ikon: "verktoy", farge: "#14b8c4", paa: "#14161a", ingress: "Tekniske verktøy for lyd, bilde og video" },
   ],
 };
