@@ -23,7 +23,7 @@ Hva skal hun tro på nå?
 
 Tre ting skjedde på 1800-tallet:
 
-- **Darwin** la fram evolusjonsteorien i 1859. Den passet dårlig med å lese skapelsesfortellingen i Bibelen ord for ord.
+- **Darwin** la fram evolusjonsteorien i 1859. Den passet dårlig med å lese [skapelsesfortellingen](https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.1) i Bibelen ord for ord.
 - **Fabrikkene** trakk folk til byene, bort fra bygda og kirken de kjente.
 - **Vitenskapen** forklarte stadig mer av det religionen før hadde forklart.
 

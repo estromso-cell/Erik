@@ -17,7 +17,7 @@ Det er kanskje derfor nesten alle kulturer har fortellinger om de døde. Noen vi
 
 ## 1. Kongen som ikke tålte svaret
 
-**Israel, rundt 1000 år før vår tidsregning.** *Fra 1. Samuelsbok 28 i Bibelen.*
+**Israel, rundt 1000 år før vår tidsregning.** *Fra [1. Samuelsbok 28](https://bibel.no/nettbibelen/les/nb-2024/1SA/1SA.28) i Bibelen.*
 
 Kong Saul er redd. Fiendens hær er stor, og Gud svarer ham ikke lenger. Saul har selv forbudt folk å kontakte de døde. Nå kler han seg ut og går om natten til en kvinne i Endor som kan gjøre det.
 
@@ -95,7 +95,7 @@ Kanskje du savner noen selv. Snakk med en voksen du stoler på, eller med helses
 
 ## Kilder
 
-- Bibelen: 1. Samuelsbok 28
+- Bibelen: [1. Samuelsbok 28](https://bibel.no/nettbibelen/les/nb-2024/1SA/1SA.28), Bibelselskapet
 - Homer: Odysseen, sang 11. Se også [Odysseen](https://snl.no/Odysseen), Store norske leksikon
 - [Julaften](https://snl.no/julaften) og [åsgårdsrei](https://snl.no/%C3%A5sg%C3%A5rdsrei), Store norske leksikon
 - [Spiritisme](https://snl.no/spiritisme), Store norske leksikon

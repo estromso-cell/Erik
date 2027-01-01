@@ -29,7 +29,7 @@ Noen moskeer har satt opp solceller for å bruke grønn energi og vise et miljø
 
 I både kristendom og jødedom står tanken om **forvalteransvar** sterkt. Dette betyr at jorda tilhører Gud, og at mennesket er satt til å være en forvalter som skal passe på den.
 
-I Første Mosebok i Bibelen står det at mennesket skal dyrke og passe hagen, men teksten sier også at mennesket skal råde over jorden. Det har vært uenighet om hva det betyr å råde over naturen. Noen mener det gir rett til å bruke naturen slik vi vil, mens andre mener det betyr å ta vare på den på en ansvarlig måte.
+I Første Mosebok i Bibelen står det at mennesket skal [dyrke og passe hagen](https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.2), men teksten sier også at mennesket skal [råde over jorden](https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.1). Det har vært uenighet om hva det betyr å råde over naturen. Noen mener det gir rett til å bruke naturen slik vi vil, mens andre mener det betyr å ta vare på den på en ansvarlig måte.
 
 I 2015 skrev pave Frans et kjent brev, *Laudato si’*, om klima og omsorg for det han kalte vårt felles hjem. Frans døde i 2025, og Leo 14. er pave etter ham.
 

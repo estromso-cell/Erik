@@ -65,7 +65,7 @@ Men en ung mann hadde lest ham nøye. **Karl Marx** var enig i at mennesket lage
 ## Hva kan en som tror, svare?
 
 - «At vi lager oss bilder av Gud, avgjør ikke om Gud finnes. Jeg har også et bilde av bestemor i hodet, og hun finnes.»
-- «Bibelen sier det motsatte: Mennesket ligner på Gud fordi Gud skapte oss i sitt bilde.»
+- «Bibelen sier det motsatte: Mennesket ligner på Gud fordi Gud [skapte oss i sitt bilde](https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.1).»
 - «Gud stiller krav til meg og er ofte vanskelig å forstå. Det er ikke akkurat noe jeg ville ønsket meg.»
 
 ## Snakk sammen

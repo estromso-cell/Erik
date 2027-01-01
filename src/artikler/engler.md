@@ -17,7 +17,7 @@ Ordet kommer av gresk *angelos*, som betyr **sendebud**. En engel er altså før
 
 ## 1. Tre fremmede i varmen
 
-**Jødedom, kristendom og islam.** *Fra 1. Mosebok 18, og også i Koranen.*
+**Jødedom, kristendom og islam.** *Fra [1. Mosebok 18](https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.18), og også i Koranen.*
 
 Abraham sitter utenfor teltet sitt midt på den varmeste tiden av dagen. Plutselig står det tre menn der. Han vet ikke hvem de er, men han løper mot dem, gir dem vann og skynder seg å lage mat.
 
@@ -27,7 +27,7 @@ Så sier en av gjestene at Abraham og Sara skal få en sønn innen et år. Sara 
 
 ## 2. Stigen i drømmen
 
-**Jødedom og kristendom.** *Fra 1. Mosebok 28.*
+**Jødedom og kristendom.** *Fra [1. Mosebok 28](https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.28).*
 
 Jakob har lurt broren sin og er på flukt. Han er alene, det er natt, og han har bare en stein å legge hodet på. Da drømmer han om en stige som når helt til himmelen. Engler går opp og ned på den. Gud lover å være med ham.
 
@@ -37,7 +37,7 @@ Jakob våkner og sier: Gud er på dette stedet, og jeg visste det ikke.
 
 ## 3. Gabriel og Maria
 
-**Kristendom og islam.** *Fra Lukas 1, og i Koranen, sure 3 og 19.*
+**Kristendom og islam.** *Fra [Lukas 1](https://bibel.no/nettbibelen/les/nb-2024/LUK/LUK.1), og i Koranen, sure 3 og 19.*
 
 Engelen Gabriel kommer til en ung jente i Nasaret. Han sier at hun skal få en sønn, og at han skal hete Jesus. Maria blir redd og spør hvordan det kan skje. Hun har jo ikke vært sammen med noen mann. I Bibelen svarer hun til slutt: La det skje som du har sagt.
 
@@ -57,7 +57,7 @@ Muhammad skynder seg hjem, skjelvende. Kona hans, Khadija, legger et teppe om ha
 
 ## 5. Reisefølget
 
-**Jødedom og kristendom.** *Fra Tobits bok. Den er med i katolske og ortodokse bibler, men ikke i den jødiske.*
+**Jødedom og kristendom.** *Fra [Tobits bok](https://bibel.no/nettbibelen/les/nb-2024/TOB/TOB.5). Den er med i katolske og ortodokse bibler, men ikke i den jødiske.*
 
 Tobias skal ut på en lang reise for å hente penger til familien. Faren hans er blitt blind. En fremmed mann tilbyr seg å bli med som veiviser. Hunden til Tobias blir også med.
 
@@ -95,7 +95,7 @@ I **nyreligiøsiteten** er engler ofte personlige hjelpere. Du kan be dem om rå
 
 ## Kilder
 
-- Bibelen: 1. Mosebok 18 og 28, Lukas 1, og Tobits bok
+- Bibelen: [1. Mosebok 18](https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.18), [1. Mosebok 28](https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.28), [Lukas 1](https://bibel.no/nettbibelen/les/nb-2024/LUK/LUK.1) og [Tobit 5](https://bibel.no/nettbibelen/les/nb-2024/TOB/TOB.5), Bibelselskapet
 - Koranen: sure 3, 11, 19, 51 og 96
 - [Engel](https://snl.no/engel), Store norske leksikon
 - [Erkeengelen Gabriel](https://snl.no/Gabriel_-_erkeengel), Store norske leksikon

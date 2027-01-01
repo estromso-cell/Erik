@@ -21,7 +21,7 @@ Kan en gammel tekst om en elv egentlig handle om noe helt annet enn vann?
 
 ## Salmer
 
-En **salme** er en religiøs sang som blir brukt i gudstjenester. De eldste salmene finner vi i Bibelen, i en bok som heter Salmenes bok. Noen er lovsanger som priser Gud, mens andre er klagesalmer der mennesker forteller om vanskelige tider.
+En **salme** er en religiøs sang som blir brukt i gudstjenester. De eldste salmene finner vi i Bibelen, i en bok som heter [Salmenes bok](https://bibel.no/nettbibelen/les/nb-2024/PSA/PSA.1). Noen er lovsanger som priser Gud, mens andre er klagesalmer der mennesker forteller om vanskelige tider.
 
 Før i tiden sang man ofte salmer på latin, men etter reformasjonen ble det vanlig å skrive dem på språk folk forstod. Da kunne alle i kirken synge med. I dag finnes det egne salmebøker med mange hundre sanger. Mange salmer er skrevet for at en hel menighet skal synge dem sammen.
 

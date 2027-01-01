@@ -37,11 +37,11 @@ Selv om formene er forskjellige, handler høytiden om det samme budskapet.
 
 ## Pinse og søndag
 
-Sju uker etter første påskedag kommer pinsen. Den markerer at Den hellige ånd kom til apostlene. Også hver vanlige søndag er en liten påskedag: Kristne samles på dagen da Jesus ifølge Bibelen sto opp.
+Sju uker etter første påskedag kommer pinsen. Den markerer at Den hellige ånd kom til apostlene. Også hver vanlige søndag er en liten påskedag: Kristne samles på dagen da Jesus ifølge Bibelen [sto opp](https://bibel.no/nettbibelen/les/nb-2024/LUK/LUK.24).
 
 <details><summary>Tenk først: Hvorfor kalles pinsen for kirkens bursdag?</summary>
 
-Ifølge Det nye testamentet fikk apostlene Den hellige ånd over seg i pinsen og begynte å snakke på mange språk. **Dette gjorde at budskapet om Jesus kunne spres til alle folkeslag**, og det regnes som starten på de første kristne menighetene.
+Ifølge Det nye testamentet ([Apostlenes gjerninger 2](https://bibel.no/nettbibelen/les/nb-2024/ACT/ACT.2)) fikk apostlene Den hellige ånd over seg i pinsen og begynte å snakke på mange språk. **Dette gjorde at budskapet om Jesus kunne spres til alle folkeslag**, og det regnes som starten på de første kristne menighetene.
 
 </details>
 

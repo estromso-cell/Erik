@@ -27,7 +27,7 @@ Den gylne regel finnes i mange ulike religioner og livssyn. Du finner den i kris
 
 Regelen kan uttrykkes på flere måter. Noen bruker en positiv form, mens andre bruker en negativ form:
 
-- Kristendommen, i Jesu bergpreken: Alt du vil at andre skal gjøre mot deg, skal også du gjøre mot dem.
+- Kristendommen, i Jesu bergpreken ([Matteus 7](https://bibel.no/nettbibelen/les/nb-2024/MAT/MAT.7)): Alt du vil at andre skal gjøre mot deg, skal også du gjøre mot dem.
 - Jødedommen, slik rabbineren Hillel sa det: Det du ikke vil at andre skal gjøre mot deg, skal du heller ikke gjøre mot andre.
 - Konfutse i Kina: Gjør aldri noe mot andre som du ikke ønsker for deg selv.
 - Zarathustras religion i det gamle Persia: Du skal ikke gjøre mot andre det du ikke vil at andre skal gjøre mot deg selv.
