@@ -25,6 +25,8 @@ Når du ser på verden, bruker du ditt eget **perspektiv**. Det betyr at blikket
 
 Et perspektiv er ikke bare en mening, men en måte å organisere verden på. Det er helt naturlig at mennesker ser ulikt på ting. Noen ser en utfordring som en trussel, mens andre ser den samme utfordringen som en mulighet for forandring. Når vi forstår at andre ser verden med andre briller, blir det lettere å snakke sammen om løsninger som fungerer for flere.
 
+<a class="dypere" href="kartet-som-lurer-oss.html">Verdenskartet: hvem bestemte hvor stort Afrika er?</a>
+
 ## Mangfold
 
 Verden er preget av **mangfold**, som betyr at det finnes en stor variasjon av mennesker, kulturer og livssyn. Dette mangfoldet finnes både i naturen og i samfunnet vårt. Mange mener at et samfunn med stor variasjon er sterkere enn et samfunn der alle tenker likt. Når vi har ulik bakgrunn, har vi også ulike verktøy for å løse problemer.

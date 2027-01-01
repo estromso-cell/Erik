@@ -45,6 +45,8 @@ Ordet betyr kjærlighet til visdom og ble først brukt av tenkere i antikken. I 
 
 </details>
 
+<a class="dypere" href="de-forste-filosofene.html">De første filosofene: mannen som falt i brønnen</a>
+
 ## Filosofi og naturvitenskap
 
 Før i tiden var naturvitenskapen en del av filosofien. I dag jobber de på hver sin måte. **Naturvitenskap** handler om å måle, teste og etterprøve ting i naturen. En forsker kan bruke teleskop for å se på stjerner eller mikroskop for å studere bakterier.

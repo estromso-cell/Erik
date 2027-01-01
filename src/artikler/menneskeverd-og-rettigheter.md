@@ -44,6 +44,8 @@ Andre verdenskrig og folkemordet på jødene hadde vist hva som kan skje når no
 
 </details>
 
+<a class="dypere" href="menneskerettighetene-blir-til.html">Hvordan ble menneskerettighetene til?</a>
+
 ## Når rettigheter brytes
 
 Menneskerettighetene gjelder for alle uavhengig av land og bakgrunn. Likevel skjer det ofte at disse rettighetene blir brutt rundt om i verden.

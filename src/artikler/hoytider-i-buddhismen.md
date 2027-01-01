@@ -25,6 +25,8 @@ Før han ble kalt Buddha, levde Siddhartha Gautama som en indisk prins i Nord-In
 
 Buddha brukte resten av livet sitt på å vandre rundt og undervise i det han hadde funnet ut. Han var ingen gud, men en læremester som viste veien videre for andre. Blant annet opprettet han en orden for munker som skulle leve et enkelt liv i tråd med læren.
 
+<a class="dypere" href="buddhas-reise.html">Siddharthas reise: hele fortellingen</a>
+
 ## De fire sannhetene
 
 Kjernen i Buddhas lære handler om fire grunnleggende sannheter som gjelder for mennesket. Disse hjelper buddhistene til å forstå hvorfor livet kan være vanskelig.

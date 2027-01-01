@@ -42,6 +42,8 @@ I en vanskelig situasjon er det de nærmeste pårørende som blir spurt om hva d
 
 </details>
 
+<a class="dypere" href="det-forste-hjertet.html">1967: den første hjertetransplantasjonen</a>
+
 ## Tre blikk på det samme
 
 Mennesker ser ulikt på hva som skjer når vi dør. En lege ser særlig på kroppen: Hvilke organer virker, og hvem kan de hjelpe?

@@ -64,6 +64,8 @@ Forbundet arbeider også for at staten skal behandle alle livssyn likt.
 
 <p class="viktig">Et livssyn trenger ikke en gud.</p>
 
+<a class="dypere" href="retten-til-ikke-a-tro.html">Retten til ikke å tro: veien til Human-Etisk Forbund</a>
+
 ## Snakk sammen
 
 1. Hvorfor vil mange ha seremonier, også når de ikke er religiøse?

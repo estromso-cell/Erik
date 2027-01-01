@@ -61,6 +61,8 @@ Du bør unngå å si ting som: «Det går sikkert over snart.» Det kan føles s
 
 <p class="viktig">Alle mennesker har samme verdi uavhengig av tro, og det å vise medfølelse og støtte i sorg er en verdi de fleste deler.</p>
 
+<a class="dypere" href="sennepsfroet.html">Kisa Gotami og sennepsfrøet</a>
+
 ## Snakk sammen
 
 1. Hvordan kan troen på et liv etter døden påvirke hvordan man velger å leve her og nå?

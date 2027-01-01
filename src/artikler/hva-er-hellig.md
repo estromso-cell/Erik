@@ -38,7 +38,7 @@ I religionene kalles det som har med det guddommelige å gjøre for **hellig**. 
 Mange religioner har ting som regnes som hellige. Det kan være:
 
 - Steder og bygninger, som for eksempel templer og kirker.
-- Tekster, som Bibelen, Koranen, Vedaene og Tripitaka.
+- Tekster, som Bibelen, Koranen, [Vedaene](vedaene.html) og Tripitaka.
 - Handlinger, som dåp og begravelse.
 - Bestemte tider og dager, som helligdager.
 - Mennesker, som helgener.
@@ -62,6 +62,8 @@ Et **utenfrablikk** betyr at du ser på religionen fra utsiden, som en som ikke 
 <p class="viktig">Du trenger ikke å tro på det samme som andre for å vise respekt for det som er hellig for dem.</p>
 
 Du kan enkelt vise respekt i praksis når du besøker steder som er hellige for andre. Det gjør du ved å følge reglene på stedet, for eksempel ved å ta av deg skoene, bruke lav stemme eller spørre om lov før du tar bilder.
+
+<a class="dypere" href="uluru.html">Uluru: hva skjer når noe hellig blir en turistattraksjon?</a>
 
 ## Snakk sammen
 

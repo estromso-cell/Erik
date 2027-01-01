@@ -58,6 +58,8 @@ Stortinget sa nei i 1842. Wergeland døde i 1845, og samme år ble det nei igjen
 
 Wergeland var ikke jøde. **Han brukte sin frihet for at andre skulle få sin.**
 
+<a class="dypere" href="wergeland.html">Wergeland: sønnen som kjempet mot farens lov</a>
+
 ## Når frihetene kolliderer
 
 Noen vil brenne en hellig bok på torget. Politiet i Norge sier at det som hovedregel er lov. Men mange som tror, opplever det som et angrep. Hva bør samfunnet gjøre?

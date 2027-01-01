@@ -52,7 +52,7 @@ I Kritisk tenkning bygger lista på Eriks tolv punkter «Til vurdering» fra Goo
 
 ## Dybdeartikler
 
-Under steg 7, Seks tenkere: Opplysningstiden → Voltaire → Kant → Feuerbach → Marx → Freud → Dawkins. Skrevet 1. januar 2027.
+Se «Dybdeartikler i alle hovedemnene» nederst.
 
 ## Presentasjonen
 
@@ -82,11 +82,7 @@ Rød tråd: Hva gjør mennesker når de gamle svarene ikke lenger holder?
 
 ## Dybdeartikler
 
-Skrevet 1. januar 2027.
-
-- Steg 1, Hva er nyreligiøsitet?: Teosofi → Antroposofi → New Age → Så løsnet det fra religionen. Lenker også til Darwin.
-- Steg 3, Guder, vesener og sjelen: Engler → Ånder → Naturånder.
-- Steg 8, Darwin, evolusjon og ordet «teori»: Darwin.
+Se «Dybdeartikler i alle hovedemnene» nederst.
 
 ## De fire innsiktene
 
@@ -286,3 +282,106 @@ Bygger på Unibok 10, kapittel 3. Hovedemnet, artiklene og spillet «Mens vi er 
 **De fire verktøyene:** Finn menneskesynet bak meningen. Prøv pliktetikk, konsekvensetikk og dydsetikk. Skill mellom det vi vet, det vi tror og det vi håper. Snakk om vanskelige ting med omtanke.
 
 Kontrollpunktene står i `src/tema/liv-og-dod.md`.
+
+# Dybdeartikler i alle hovedemnene
+
+Bestemt av Erik 1. januar 2027: Alle stegene 1–8 i KRLE-emnene skal ha dybde og kontekst på nivået under. Skrevet 1. januar 2027. Steg 9 er en oppsummering og har ingen. Oversettelsene av Vedaene, Upanishadene og Bhagavadgita er laget med KI og merket med det.
+
+## Kritisk tenkning
+
+- Steg 1, Tro eller vite: Legen som ba kollegene vaske hendene
+- Steg 2, Å tenke kritisk: Vardø: da ingen stilte de kritiske spørsmålene
+- Steg 3, Trippelfilteret: Sokrates: dømt for å stille spørsmål
+- Steg 4, Kildesjekken: Det falske brevet som ga paven makt
+- Steg 5, Elefanten: Hvor kommer elefanten fra?
+- Steg 6, To par briller: Da jorda begynte å bevege seg
+- Steg 7, Seks tenkere: Opplysningstiden: Hvorfor akkurat da? → Voltaire: makta og intoleransen → Kant: fornuftens grense → Feuerbach: speilbildet på himmelen → Marx: smerten bak sitatet → Freud: ønsket om en far → Dawkins: Hvorfor så høyt akkurat da?
+- Steg 8, Kritikk eller hets: Wergeland og paragrafen faren hans var med på
+
+## Nyreligiøsitet og livssyn
+
+- Steg 1, Hva er nyreligiøsitet?: Darwin: verden før og etter 1859 → Teosofi: Hvorfor kom den? → Antroposofi: Hvorfor kom den? → New Age: Hvorfor kom den? → Så løsnet det fra religionen
+- Steg 2, Verdensbilde og energi: Mesmer og den usynlige kraften
+- Steg 3, Guder, vesener og sjelen: Engler: seks fortellinger → Ånder: fem fortellinger om de døde → Naturånder: sju steder på kartet
+- Steg 4, Praksis: det folk faktisk gjør: Da yogaen kom til Vesten → Fra Babylon til horoskopet på mobilen
+- Steg 5, Naturen som hellig: Filosofen som lenket seg fast → Mannen som sa at han hadde funnet heksene
+- Steg 6, Nyreligiøsitet i samfunnet: Bonden som satt ti år i fengsel for å snakke om Gud
+- Steg 7, Livssyn med og uten religion: Retten til ikke å tro
+- Steg 8, Darwin, evolusjon og ordet «teori»: Darwin: verden før og etter 1859
+
+## Kristendom og kulturarv
+
+- Steg 1, Et tegn du kjenner igjen: Da korset var en skam
+- Steg 2, Fra norrønt til kristent: Kongen som ikke ville spise hestekjøtt
+- Steg 3, Hva er kulturarv?: Da Norge lette etter seg selv
+- Steg 4, Olav den hellige og Nidarosdomen: Hvordan en konge ble helgen
+- Steg 5, Luther og reformasjonen: Luther og verden rundt ham
+- Steg 6, Kirker som forteller: Stavkirkene som ble revet
+- Steg 7, Løven, loven og kongen: Da kongen eide troen din
+- Steg 8, Musikken som arv: Sangene fra bomullsmarken
+
+## Hellige hus, steder og tekster
+
+- Steg 1, Hva er hellig?: Uluru: fjellet som fikk eierne sine tilbake
+- Steg 2, Kirken: ett hus, mange måter: Da kirken delte seg
+- Steg 3, Moskeen: Bilal: slaven som kalte til bønn
+- Steg 4, Synagogen: Tempelet som forsvant → Synagogen som hadde vært jernbanestasjon
+- Steg 5, Templene: Svastika: tegnet som ble stjålet
+- Steg 6, Tanakh, Bibelen og Koranen: Gjeteren som fant Bibelen i en krukke → Abraham i tre bøker
+- Steg 7, Veda og Tripitaka: Vedaene på norsk → Upanishadene på norsk → Bhagavadgita på norsk: sangen på slagmarken
+- Steg 8, Bønn: Fem bønner fra fem religioner
+
+## Filosofi og etikk
+
+- Steg 1, De store spørsmålene: De som begynte å undre seg
+- Steg 2, Hvem vil du være?: Søren Kierkegaard og kunsten å velge → Sartre og byen uten frihet
+- Steg 3, Tenk selv, lytt til andre: Klassen som ble delt etter øyenfarge
+- Steg 4, Dydsetikk: hvem vil jeg bli?: Aristoteles: legesønnen som studerte det gode livet
+- Steg 5, Pliktetikk: hva hvis alle gjorde det?: «Jeg gjorde bare min plikt»
+- Steg 6, Konsekvensetikk: hvordan går det?: Gutten som ble oppdratt til å regne ut lykke
+- Steg 7, Etiske dilemmaer: Ferga på Tinnsjøen
+- Steg 8, Toleranse og ansvar: Filosofen som tenkte på dem som ikke er født
+
+## Mangfold og bærekraft
+
+- Steg 1, Samme verden, ulike briller: Kartet som lurer oss
+- Steg 2, Mangfoldet i Norge: Da staten ville gjøre alle like
+- Steg 3, Den gylne regel: Tre fortellinger om den gylne regel
+- Steg 4, Menneskeverd og menneskerettigheter: Natten da verden ble enig
+- Steg 5, Verden, vårt felles hjem: Fire fortellinger om begynnelsen → Ordet «bærekraftig» og kvinnen bak
+- Steg 6, Naturvern eller naturbruk?: Våren som ble stille
+- Steg 7, Religion og ansvar for jorda: Kvinnene som klemte trærne
+- Steg 8, Fosen: når to gode ting krasjer: Alta-saken: elva som forandret Norge
+
+## Høytider og tradisjoner
+
+- Steg 1, Hvorfor feirer vi?: Da det var farlig å feire 17. mai
+- Steg 2, Kristne høytider: Hvordan jula ble til
+- Steg 3, Høytider i islam: Brevet fra Mekka
+- Steg 4, Høytider i jødedommen: Makkabeerne: opprøret bak lysene
+- Steg 5, Høytider i hinduismen: Rama og Sita: fortellingen bak divalilysene
+- Steg 6, Høytider i buddhismen: Prinsen som dro om natten
+- Steg 7, Samiske tradisjoner: Anders Poulsen og tromma som kom hjem
+- Steg 8, Humanistiske tradisjoner: Konfirmasjon uten kirke
+
+## Identitet og samfunn
+
+- Steg 1, Ulike og like på en gang: To gjenger på sommerleir
+- Steg 2, Felles verdier: Landsbyen som gjemte flyktninger
+- Steg 3, Kjønn og forventninger: Simone de Beauvoir: kvinnen som stilte spørsmålet → Norges første kvinnelige prest
+- Steg 4, Familie og kjærlighet: Kvinnen som brukte sitt eget navn
+- Steg 5, Religion før og nå: Eksamen foran hele bygda
+- Steg 6, Sekularisering: Skolefaget som skiftet navn
+- Steg 7, Samme tekst, ulike lesemåter: Læreren som ble dømt for å undervise om Darwin
+- Steg 8, Toleranse, respekt og frihet: Karl Popper og det åpne samfunnet
+
+## Liv og død
+
+- Steg 1, Når livet snur: Det første hjertet
+- Steg 2, Hva skjer etter døden?: Tre reiser til dødsriket
+- Steg 3, Filosofene og døden: Hagen til Epikur
+- Steg 4, Ved livets begynnelse: Katti Anker Møller og mødrene
+- Steg 5, Meningen med livet: To som overlevde
+- Steg 6, Ritualer ved liv og død: Natten med den døde
+- Steg 7, Aktiv dødshjelp: Sykepleieren som ville gi et vindu
+- Steg 8, Ulike tanker om liv og død: Sennepsfrøet

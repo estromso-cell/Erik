@@ -47,6 +47,8 @@ Mange av disse sangene hadde en dobbel betydning. Når de sang om å krysse elva
 - Vogner med engler var bilder på å bli hentet bort fra lidelsen.
 - Fortellinger om det jødiske folkets vei ut av fangenskap ga styrke.
 
+<a class="dypere" href="spirituals.html">Spirituals: hvem sang, og hvorfor?</a>
+
 ## Gospel
 
 På 1920- og 30-tallet vokste en ny sjanger fram i byer som Chicago og New York. Denne musikken kalles **gospel**. Ordet betyr «godt budskap». Gospel blander elementer fra spirituals med andre stiler som blues og jazz.

@@ -41,6 +41,8 @@ Et **urfolk** har bodd i et område fra gammelt av, før staten ble dannet. En *
 
 </details>
 
+<a class="dypere" href="fornorskingen.html">Fornorskingen: da Norge ville bli kvitt mangfoldet</a>
+
 ## Religioner og livssyn
 
 Norge er et samfunn med stor trosfrihet. Den norske kirke er det største trossamfunnet med omtrent 62 prosent av befolkningen. Samtidig er det religiøse landskapet blitt mer mangfoldig. Her finner vi blant annet:

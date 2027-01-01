@@ -41,6 +41,8 @@ Hun mente at kjønn ikke bare er biologi, men at **samfunnet former identiteten 
 
 </details>
 
+<a class="dypere" href="simone-de-beauvoir.html">Simone de Beauvoir: hvorfor skrev hun den boka?</a>
+
 ## Forventninger til alle
 
 Forventninger om kjønn påvirker alle mennesker. Når gutter får beskjed om å ikke gråte, eller jenter blir fortalt at de bør være forsiktige, legger samfunnet begrensninger på hvem vi kan være.
@@ -54,6 +56,8 @@ Synet på kjønnsroller varierer mye, også innenfor religioner og livssyn. Noen
 Et eksempel er spørsmålet om kvinner kan være prester. I Den norske kirke var dette lenge et tema for debatt. Den første kvinnelige presten i Norge, Ingrid Bjerkås, ble ordinert i 1961. Det førte til sterke reaksjoner fra dem som mente at kvinner ikke kunne ha slike roller. I dag er det stor variasjon i hvordan ulike trossamfunn ser på dette, og mange steder er det nå vanlig at kvinner har lederstillinger.
 
 <p class="viktig">Kjønnsroller er forventninger som et samfunn skaper, og de endrer seg. Derfor kan de også diskuteres.</p>
+
+<a class="dypere" href="ingrid-bjerkas.html">Ingrid Bjerkås: Norges første kvinnelige prest</a>
 
 ## Snakk sammen
 

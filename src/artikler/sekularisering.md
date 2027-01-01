@@ -41,6 +41,8 @@ Nei, ikke nødvendigvis. **Sekularisering betyr ikke at staten er imot religion*
 
 </details>
 
+<a class="dypere" href="skolefaget-som-skiftet-navn.html">Fra kristendom til KRLE: kampen om et skolefag</a>
+
 ## Tegn på ja og nei
 
 Er Norge egentlig sekularisert? Det finnes argumenter for begge sider.

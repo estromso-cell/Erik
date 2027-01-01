@@ -31,7 +31,7 @@ En **fordom** er en mening du har uten at den er basert på kunnskap om den konk
 
 **Toleranse** betyr å la noen ha en mening eller tro som du selv misliker eller er uenig i. Du trenger ikke toleranse for det du allerede er enig i. Det er først når du møter en mening du synes er feil, at toleransen settes på prøve.
 
-Hvis en klassekamerat for eksempel ikke vil håndhilse av religiøse grunner, kan toleranse være å la være å presse. Hva ville respekt vært her, fra begge sider?. Filosofen Karl Popper advarte om toleransens paradoks: Hvis et samfunn tåler alt, kan de som er intolerante til slutt ødelegge toleransen for alle andre.
+Hvis en klassekamerat for eksempel ikke vil håndhilse av religiøse grunner, kan toleranse være å la være å presse. Hva ville respekt vært her, fra begge sider? Filosofen Karl Popper advarte om toleransens paradoks: Hvis et samfunn tåler alt, kan de som er intolerante til slutt ødelegge toleransen for alle andre.
 
 <details><summary>Tenk først: Hvorfor er toleranse viktig i et samfunn?</summary>
 
@@ -52,6 +52,8 @@ Respekt betyr at du møter andre på en ordentlig måte, selv om du mener at de 
 Det finnes likevel grenser for frihet. Grensen går der din frihet skader andre, for eksempel gjennom trusler eller hets. Når meningene dine går over til å bli skadelige for andres trygghet, må samfunnet si stopp.
 
 <p class="viktig">Toleranse handler om å tåle uenighet, mens respekt handler om å anerkjenne menneskeverdet uavhengig av hva folk mener.</p>
+
+<a class="dypere" href="popper.html">Karl Popper: må vi tåle alt?</a>
 
 ## Snakk sammen
 

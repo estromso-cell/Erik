@@ -25,6 +25,8 @@ I konsekvensetikken ser man ikke på selve løftet som det viktigste. Det er kon
 
 John Stuart Mill (1806–1873) var en engelsk filosof som arbeidet mye med konsekvensetikk. Han var opptatt av at vi mennesker skal være frie til å forme våre egne liv. Selv om han mente at vi bør tenke på flertallet, var han også en tydelig forsvarer for mindretallet. Han kjempet blant annet for kvinners rett til å stemme, selv om mange på hans tid mente noe annet.
 
+<a class="dypere" href="mill-og-bentham.html">Bentham og Mill: kan lykke regnes ut?</a>
+
 ## Størst mulig lykke for flest mulig
 
 En kjent form for konsekvensetikk kalles **utilitarisme**. Det er en lære som sier at en handling er god hvis den fører til størst mulig nytte eller lykke for flest mulig mennesker. Man tenker altså gjennom alle de gode og dårlige følgene av et valg, og velger det som samlet sett gir mest godt.

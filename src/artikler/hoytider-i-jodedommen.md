@@ -39,6 +39,8 @@ Hanukka varer i åtte dager fordi tempeloljen som egentlig bare skulle rekke til
 
 </details>
 
+<a class="dypere" href="makkabeerne.html">Hva skjedde egentlig før hanukka?</a>
+
 ## Sabbat: hviledagen
 
 Sabbat er den ukentlige hviledagen som varer fra fredag kveld til lørdag kveld. På denne dagen skal mennesker og dyr la arbeidet ligge for å hvile og være sammen.

@@ -39,6 +39,8 @@ Før i tiden var abort ulovlig i Norge. Kvinner som ikke ønsket å være gravid
 
 I 1978 fikk Norge en lov om selvbestemt abort fram til utgangen av uke 12. Fra 1. juni 2025 gjelder en ny abortlov. Den sier at den gravide selv bestemmer over abort fram til utgangen av uke 18. Etter dette må en **nemnd**, en egen abortnemnd, gi tillatelse.
 
+<a class="dypere" href="katti-anker-moller.html">Katti Anker Møller: hva kjempet hun for?</a>
+
 ## Hvem skal bestemme?
 
 Loven skal sikre at den gravide kan ta egne valg om sin egen kropp. Hun skal få nøytral informasjon og veiledning uten å bli utsatt for press. Et viktig argument for selvbestemmelse er at det er kvinnen som må bære fram barnet og ha omsorg for det etterpå.

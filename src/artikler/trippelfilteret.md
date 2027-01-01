@@ -33,6 +33,8 @@ Ingen ble kalt dum, og ingen kranglet. Likevel falt påstanden sammen.
 
 <p class="viktig">Et åpent spørsmål får folk til å tenke. Et angrep får dem til å forsvare seg.</p>
 
+<a class="dypere" href="sokrates.html">Sokrates: hvorfor var spørsmålene hans farlige?</a>
+
 ## Trippelfilteret
 
 Trippelfilteret er tre spørsmål du stiller før du tror på noe, og før du deler det:

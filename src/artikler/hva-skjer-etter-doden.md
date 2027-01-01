@@ -33,7 +33,7 @@ Når hjernen slutter å fungere, finnes det ikke lenger noen bevissthet eller sj
 
 ## Gjenfødelse
 
-I religioner som hinduismen og buddhismen tror mange at livet er en sirkel. Når kroppen dør, fødes man på ny i en annen kropp. Dette kalles **reinkarnasjon** eller sjelevandring.
+I religioner som hinduismen og buddhismen tror mange at livet er en sirkel. Når kroppen dør, fødes man på ny i en annen kropp. Dette kalles **reinkarnasjon** eller sjelevandring. I [Bhagavadgita](bhagavadgita.html) blir det sammenlignet med å legge bort utslitte klær og ta på seg nye.
 
 Hva man blir i neste liv, avhenger av hvordan man har oppført seg. Tanken om at handlingene dine følger deg videre, kalles **karma**. Gode handlinger gir en god gjenfødelse. Mens hinduer tror på en evig sjel, lærer buddhismen at det ikke finnes en fast sjel som flytter fra kropp til kropp. For dem er målet å slippe unna denne sirkelen av gjenfødelser.
 
@@ -48,6 +48,8 @@ Karma er tanken om at handlinger får følger, også i neste liv. **Det du gjør
 I kristendommen, islam og jødedommen er det vanlig å tenke at vi bare lever ett liv på jorden. Etter døden venter en **oppstandelse**, som betyr at de døde skal vekkes til liv igjen.
 
 Kristne tror at håpet om et liv etter døden bygger på at Jesus stod opp fra de døde. De ser på det evige livet som en gave fra Gud som man får gjennom tro. I islam er tanken på en **dommedag** sentral. Da skal Gud dømme alle rettferdig, og de troende skal få komme til paradis. Jødedommen lærer også om en dom, men mange jøder er mest opptatt av hvordan vi lever livene våre her og nå.
+
+<a class="dypere" href="dodsrikene.html">Tre gamle reiser til dødsriket</a>
 
 ## Hva synet gjør med livet nå
 

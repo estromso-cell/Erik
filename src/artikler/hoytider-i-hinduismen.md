@@ -51,6 +51,8 @@ For mange er divali også knyttet til fortellingen om kongssønnen Rama og hans 
 
 Også sikher og jainaer feirer divali med sine egne fortellinger.
 
+<a class="dypere" href="rama-og-sita.html">Les hele fortellingen om Rama og Sita</a>
+
 ## Ganges
 
 Elven Ganges er hellig for hinduer, og den renner forbi byen Varanasi. Pilegrimer reiser hit for å ta et hellig bad som renser dem for synder.

@@ -25,6 +25,8 @@ Når livet endrer seg, bruker vi ofte **ritualer**. Dette er handlinger som føl
 
 Ritualer gir trygghet fordi de forteller oss hva vi skal gjøre i situasjoner som er uvanlige eller vanskelige. De skaper et fellesskap der vi deler både glede og sorg. Ved å bruke faste tegn og ord, hjelper ritualene oss med å forstå de store endringene i livet.
 
+<a class="dypere" href="likvaken.html">Likvaken: da naboene våket over den døde</a>
+
 ## Hinduisme og buddhisme
 
 I hinduismen finnes det mange ritualer som følger et menneske fra før fødselen til etter døden. Ved døden er det vanlig med **kremasjon**, som betyr at den døde kroppen brennes. Hinduer kaller dødsritualet for det siste offeret. Etterpå blir asken ofte spredt i rennende vann, gjerne i den hellige elven Ganges.

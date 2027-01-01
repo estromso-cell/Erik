@@ -35,6 +35,8 @@ Kjempefint sitat. Søker du på det, står det ofte at den franske forfatteren V
 
 Hvorfor har så mange trodd på det? Fordi det er klokt, og fordi vi **vil** at det skal være ekte. Fella igjen.
 
+<a class="dypere" href="lorenzo-valla.html">Lorenzo Valla: mannen som avslørte paven med grammatikk</a>
+
 ## Fire spørsmål
 
 Slik kunne du funnet det ut:

@@ -48,9 +48,11 @@ Personlig identitet handler om dine egne egenskaper og hvem du mener du er. **So
 
 ## Mindretall og flertall
 
-I et demokrati stemmer vi ofte over ting, for eksempel hvor klassen skal dra på tur. Hvis 22 elever vil til en klatrepark, og tre elever ikke kan være med på det, har flertallet bestemt. Men å telle stemmer er ikke det samme som å lytte. Selv om flertallet vinner avstemningen, må noen spørre de tre: Hva skal til for at dere kan være med?.
+I et demokrati stemmer vi ofte over ting, for eksempel hvor klassen skal dra på tur. Hvis 22 elever vil til en klatrepark, og tre elever ikke kan være med på det, har flertallet bestemt. Men å telle stemmer er ikke det samme som å lytte. Selv om flertallet vinner avstemningen, må noen spørre de tre: Hva skal til for at dere kan være med?
 
 <p class="viktig">Identitet er en kombinasjon av hvem du er som person og hvilke grupper du tilhører, mens mangfold gjør fellesskapet sterkere når vi lytter til både flertallet og mindretallet.</p>
+
+<a class="dypere" href="robbers-cave.html">Klapperslangene og Ørnene: hvor lite skal til for å bli fiender?</a>
 
 ## Snakk sammen
 

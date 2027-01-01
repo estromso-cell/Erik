@@ -57,6 +57,8 @@ Han sa at det motsatte av kjærlighet ikke er hat, men likegyldighet. Hvis vi sl
 
 <p class="viktig">Lévinas og Wiesel lærte oss at meningen med livet ikke bare er noe vi føler, men noe vi gjør ved å ta ansvar for andre og kjempe mot likegyldighet.</p>
 
+<a class="dypere" href="wiesel-og-levinas.html">Wiesel og Lévinas: hva bar de med seg fra krigen?</a>
+
 ## Snakk sammen
 
 1. Hvorfor kan det være lettere å ta ansvar for noen når vi ser dem ansikt til ansikt?

@@ -43,6 +43,8 @@ Da slutter vi å være nysgjerrige. **Det viktigste er å skille mellom hva vi v
 
 En **stereotypi** er et forenklet bilde av en gruppe mennesker. Vi lager oss ofte slike bilder for at verden skal virke enklere å forstå. Hvis du for eksempel tenker at alle som spiller dataspill er innesluttede, har du en stereotypi. Problemet er at dette bildet sjelden stemmer med virkeligheten. Det hindrer oss i å se hvem den enkelte personen faktisk er.
 
+<a class="dypere" href="jane-elliott.html">Blå og brune øyne: et forsøk med fordommer</a>
+
 ## Å lytte
 
 En god samtale handler like mye om å lytte som å snakke. Når du er uenig med noen, kan du prøve å gjenta det den andre sa med dine egne ord før du svarer. Da viser du at du har forstått poenget deres. Prøv å angripe saken, ikke personen. Du kan være uenig i en mening uten å være slem mot den som sier det.

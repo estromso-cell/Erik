@@ -34,6 +34,8 @@ Når du vet noe, stemmer det, og du har gode grunner. **Grunnene kan andre sjekk
 
 Legg merke til at påstanden handler om religion. Det betyr ikke at den er tro. Mye om religion kan vi vite.
 
+<a class="dypere" href="semmelweis.html">Semmelweis: mannen som visste noe ingen ville tro</a>
+
 ## Å mene
 
 En mening sier hva du synes er bra, dårlig, rett eller galt. «Skolen burde begynne klokka ti» er en mening. Den kan ikke måles, men **du kan gi grunner for den**. Noen meninger er mye bedre begrunnet enn andre.
