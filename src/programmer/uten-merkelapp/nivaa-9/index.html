@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Uten merkelapp. Nivå 9: Vis hva du kan</title>
+<meta name="description" content="Et spill om identitet og samfunn. Nivå 9: Vis hva du kan.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 9: Vis hva du kan</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Lappeteppet ditt"></svg></footer>
+<template data-tegning="kasse-identitet-og-samfunn"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const INNSIKT = [["1", "Mange biter"], ["2", "Ulik begrunnelse"], ["3", "Steg for steg"], ["4", "Uenig med respekt"]];
+const VERKTOY = [["h", "Hvem definerer hvem?"], ["f", "Forventninger i ordene"], ["l", "Tre lesemåter"], ["n", "«Noen», ikke «alle»"]];
+const FRIHET = [["s", "Å slippe noe"], ["v", "Å velge selv"]];
+const MAATE = [["b", "Bokstavelig"], ["s", "Symbolsk"], ["h", "Historisk-kritisk"]];
+
+lagSpill({ nokkel: "lapp9", bilde: "teppe", mal: "Jeg kan bruke det jeg har lært om identitet og samfunn til å analysere en sak, se den fra flere sider og begrunne hva jeg selv mener.", lop: [
+  { type: "skala", husk: "forst", h: "Mira legger ut et bilde", kort: { t: "Mira er 18 år og artist. I dag har hun på seg hijab for første gang. Kommentarfeltet koker." }, p: "Hvor sikker er du på at du vet hvorfor hun gjør det?", fra: "Helt usikker", til: "Helt sikker", trinn: ["Helt usikker. Husk det, for du får spørsmålet en gang til.", "Ganske usikker. Husk det, for du får spørsmålet en gang til.", "Midt på. Husk det, for du får spørsmålet en gang til.", "Ganske sikker. Husk det, for du får spørsmålet en gang til.", "Helt sikker. Husk det, for du får spørsmålet en gang til."] },
+  { type: "tekst", bilde: "kasse-identitet-og-samfunn", h: "Alle vet best", p: ["Du får ingen nye begreper her. Du skal bruke dem du har.", "<b>Målet på dette nivået:</b> Du skal kunne bruke det du har lært til å analysere en sak, se den fra flere sider og begrunne hva du selv mener."], knapp: "Hent innsiktene" },
+  { type: "prove", h: "De fire innsiktene", p: "Hvilken innsikt passer?", linjer: [
+    { t: "Mira er artist, søster, venn og troende på en gang.", rett: "1", valg: INNSIKT, hint: "Hvor mange ting er hun?" },
+    { t: "«Jeg ville ikke valgt det samme, men jeg respekterer deg.»", rett: "4", valg: INNSIKT, hint: "Er personen enig?" },
+    { t: "For 200 år siden fikk ikke alle tro fritt i Norge.", rett: "3", valg: INNSIKT, hint: "Hvordan kom friheten?" },
+    { t: "To er enige om at frihet er viktig. Den ene sier «Gud», den andre sier «fornuft».", rett: "2", valg: INNSIKT, hint: "Hva er likt, og hva er ulikt?" }], ros: "<b>Alle fire.</b> Dette er kjernen i hele emnet." },
+  { type: "prove", h: "De fire verktøyene", p: "Hvilket verktøy bruker de?", linjer: [
+    { t: "«Har noen spurt Mira?»", rett: "h", valg: VERKTOY, hint: "Hvem bør få si hvem hun er?" },
+    { t: "«Hvorfor valgte du akkurat det ordet?»", rett: "f", valg: VERKTOY, hint: "Hva hadde den som skrev «endelig», ventet på?" },
+    { t: "«Kjenner du virkelig hver eneste en?»", rett: "n", valg: VERKTOY, hint: "Noen har snakket om en hel gruppe." },
+    { t: "«Er plagget en regel, et symbol eller noe med en historie?»", rett: "l", valg: VERKTOY, hint: "Personen ser på det samme på flere måter." }], ros: "Da går vi inn i kommentarfeltet." },
+  { type: "lapper", h: "Kommentarfeltet", p: "Snu kommentarene og se hva som mangler.", lapper: [
+    ["«Hun er tvunget!»", "Hvordan vet du det? Mira har ikke sagt noe om det."],
+    ["«Endelig!»", "Her ligger det en forventning om hvordan hun burde vært."],
+    ["«Alle som bruker hijab, mener det samme.»", "Alle? Folk har ulike grunner."]], ros: "Tre meninger om Mira, og <b>ingen har spurt henne</b>." },
+  { type: "prove", h: "Ett ord, to meninger", p: "Alle skriver om <b>frihet</b>. Hva mener de med det?", linjer: [
+    { t: "«Frihet er at ingen forventer at hun skal dekke håret.»", rett: "s", valg: FRIHET, hint: "Hva skal hun slippe?" },
+    { t: "«Frihet er at hun kan gå med hva hun vil, også hijab.»", rett: "v", valg: FRIHET, hint: "Hvem bestemmer her?" }], ros: "De krangler om det samme ordet, men <b>fyller det med ulikt innhold</b>." },
+  { type: "prove", h: "Tre måter å se det på", p: "Hvilken lesemåte ligner dette på?", linjer: [
+    { t: "«Det står i teksten, så slik er det.»", rett: "b", valg: MAATE, hint: "Ordene tas for det de er." },
+    { t: "«For meg er plagget et tegn på hvem jeg er.»", rett: "s", valg: MAATE, hint: "Plagget står for noe mer." },
+    { t: "«Hvordan kledde folk seg da teksten ble til?»", rett: "h", valg: MAATE, hint: "Her spør noen om tiden." }], ros: "Også <b>muslimer</b> leser tekstene ulikt og er uenige om hijab." },
+  { type: "flere", husk: "sporsmal", antall: 2, h: "Du møter Mira", p: "Hun har tid til to spørsmål. Hvilke velger du?", valg: [["b", "Hva betyr det for deg?"], ["h", "Hvordan har du det med kommentarene?"], ["v", "Var det ditt eget valg?"], ["m", "Kan du fortelle om musikken din?"]],
+    etter: (s) => `${(s.sporsmal ?? []).includes("m") ? "Du husket at hun er artist også, og ikke bare et plagg." : "Ingen spurte om musikken. Hun er jo artist."} ${(s.sporsmal ?? []).includes("v") ? "Spørsmålet om valg kan vise omsorg, men det kan også høres ut som en mistanke. Hvordan ville du stilt det?" : ""}` },
+  { type: "sp", fra: "Mira", t: "Dere skrev fire hundre kommentarer om meg. Ingen av dem var til meg.", sp: "Hva er kjernen i det hun sier?", rett: "d", valg: [["d", "Andre tok makten til å si hvem hun er"], ["f", "Hun ville hatt flere kommentarer"], ["b", "Bildet var for dårlig"]],
+    hint: "Legg merke til forskjellen på «om» og «til».", ros: "Noen kan bli presset, og da skal de få hjelp. Men det kan du ikke <b>se på et bilde</b>." },
+  { type: "skala", husk: "sist", h: "Spørsmålet en gang til", kort: { t: "Mira har på seg hijab på et bilde." }, p: "Hvor sikker er du på at du vet hvorfor?", fra: "Helt usikker", til: "Helt sikker", trinn: ["Helt usikker. Det kan være det klokeste svaret.", "Ganske usikker. Hva måtte du visst?", "Midt på. Hva bygger du det på?", "Ganske sikker. Hva er det du vet, og hva er det du tror?", "Helt sikker. Hva ville Mira sagt til det?"] },
+  { type: "velg", husk: "rad", h: "En venn vil kommentere", kort: { t: "«Jeg må bare skrive hva jeg mener om dette!»" }, p: "Hva sier du?", valg: [["s", "Skriv til henne, ikke om henne"], ["v", "Vent en time først"], ["l", "La være"]],
+    etter: { s: "Hvordan ville setningen sett ut da?", v: "Hva kan skje med kommentaren på en time?", l: "Når er det riktig å være stille, og når er det viktig å si noe?" } },
+  { type: "forklar", svar: [
+    { t: "Folk må få gå med det de vil. Ferdig.", hint: "Det er en mening. Hvor er begrunnelsen og de andre sidene?" },
+    { t: "Mira er 18 år og bestemmer selv. Det er dumt at folk krangler om det i kommentarfeltet.", hint: "God begynnelse. Hva er de andre redde for, og hva legger de i ordet frihet?" },
+    { t: "Saken handler om hvem som får definere Mira. Noen er redde for at hun er tvunget, og det er viktig at ingen blir det. Andre mener at frihet er å velge selv. De legger ulikt innhold i det samme ordet. Jeg mener at vi må respektere valget hennes og spørre henne, for vi kan ikke se grunnen på et bilde.", rett: true, ros: "Du <b>analyserer</b>, viser <b>flere sider</b> og <b>begrunner</b>. Du kan mene noe annet og ha et like godt svar." }] },
+  { type: "snakk", h: "Skriv om kommentaren", verktoy: [["Velg en av de tre", "«Hun er tvunget!», «Endelig!» eller «Alle som …»"], ["Skriv den på nytt", "så den er til Mira og viser respekt, også hvis dere er uenige."]], p: "Snakk om saken, ikke om noen dere kjenner. Hvordan lager vi et samfunn der alle kan være seg selv, også når vi er uenige?" },
+  { type: "slutt", laert: [
+    ["Mange biter", "Identitet er satt sammen av mye, og den kan endre seg.", (s) => ((s.sporsmal ?? []).includes("m") ? "Du spurte Mira om musikken." : "Mira er også artist.")],
+    ["Ulik begrunnelse", "Samme verdi kan ha ulike begrunnelser.", () => "To som er enige om frihet."],
+    ["Steg for steg", "Religiøs frihet i Norge kom steg for steg.", () => "For 200 år siden."],
+    ["Uenig med respekt", "Du kan respektere et menneske og være uenig i meningen.", (s) => ({ s: "Du ba vennen din skrive til Mira, ikke om henne.", v: "Du ba vennen din vente en time.", l: "Du ba vennen din la være." }[s.rad] ?? "Rådet til vennen din.")],
+    ["Hvem definerer?", "Spør personen før du setter på en lapp.", () => "400 kommentarer om Mira."],
+    ["Hva vet du?", "Skill mellom det du vet, og det du tror.", (s) => { const M = ["helt usikker", "ganske usikker", "midt på", "ganske sikker", "helt sikker"]; return M[s.forst] && M[s.sist] ? (s.forst === s.sist ? `Du var ${M[s.sist]} både før og etter.` : `Først var du ${M[s.forst]}. Til slutt var du ${M[s.sist]}.`) : "Spørsmålet du fikk to ganger."; }]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Si de fire verktøyene, og bruk ett av dem på en sak fra nyhetene.", ja: "Test deg selv: Gå til «Kan du dette, har du god kontroll» på siden til emnet. Hvor mange punkter kan du krysse av?" },
+    kilder: [["Læreboka", "Unibok 9, kapittel 3, s. 92–125"], ["Hijab", "Store norske leksikon", "https://snl.no/hijab"], ["Mira, bildet og kommentarene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

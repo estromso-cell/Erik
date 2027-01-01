@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Identitet og samfunn
 del: 3
 tegning: forventninger
+nivaa: programmer/uten-merkelapp/nivaa-3/index.html
 mal: "Jeg kan forklare hva kjønnsroller er, og hva Simone de Beauvoir mente."
 ingress: "Hvem har bestemt hva gutter og jenter skal like?"
 ---
@@ -69,6 +70,8 @@ Et eksempel er spørsmålet om kvinner kan være prester. I Den norske kirke var
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer at kjønnsroller er forventninger samfunnet har til oss, hva Simone de Beauvoir mente om hvordan vi formes sosialt, og hvordan disse forventningene kan være begrensende for både gutter og jenter.
+
+<a class="apne" href="../programmer/uten-merkelapp/nivaa-3/index.html">Spill nivå 3: Kjønn og forventninger</a>
 
 ## Kilder
 

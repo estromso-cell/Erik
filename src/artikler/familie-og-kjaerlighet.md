@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Identitet og samfunn
 del: 4
 tegning: familie
+nivaa: programmer/uten-merkelapp/nivaa-4/index.html
 mal: "Jeg kan forklare hvordan synet på familie og kjærlighet har endret seg, og gjøre rede for ulike syn."
 ingress: "Hvem er familien din? Hvem bestemmer hva som teller?"
 ---
@@ -59,6 +60,8 @@ Hvis du opplever at ord som «homo» blir brukt som et skjellsord, kan du si fra
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar må forklare at familie kan være mange ulike sammensetninger, beskrive hvordan norsk lov har gått fra forbud til like rettigheter, og vise at det finnes ulike meninger om dette både i samfunnet og innad i trossamfunn.
+
+<a class="apne" href="../programmer/uten-merkelapp/nivaa-4/index.html">Spill nivå 4: Familie og kjærlighet</a>
 
 ## Trenger du å snakke med noen?
 

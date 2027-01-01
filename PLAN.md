@@ -7,7 +7,7 @@
 5. **Filosofi og etikk**: hovedemnet, artiklene og spillet «Hva ville du gjort?» er bygget. Presentasjonen gjenstår.
 6. **Mangfold og bærekraft**: hovedemnet, artiklene og spillet «Plass til alle» er bygget. Presentasjonen gjenstår.
 7. **Høytider og tradisjoner**: hovedemnet, artiklene og spillet «Lys i mørket» er bygget. Presentasjonen gjenstår.
-8. **Identitet og samfunn**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+8. **Identitet og samfunn**: hovedemnet, artiklene og spillet «Uten merkelapp» er bygget. Presentasjonen gjenstår.
 9. **Liv og død**: hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
 
 Alle er egne hovedemner under KRLE og følger samme grunnprinsipp og designlest.
@@ -237,7 +237,7 @@ Kontrollpunktene står i `src/tema/hoytider-og-tradisjoner.md`.
 
 # Hovedemne 8: Identitet og samfunn
 
-Bygger på Unibok 9, kapittel 3. Hovedemnet og artiklene er skrevet. Spill og presentasjon gjenstår.
+Bygger på Unibok 9, kapittel 3. Hovedemnet, artiklene og spillet «Uten merkelapp» er bygget med de samme ni stegene. Presentasjonen gjenstår.
 
 **Den røde tråden:** Hvordan lager vi et samfunn der alle kan være seg selv, også når vi er uenige?
 

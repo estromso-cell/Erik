@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Identitet og samfunn
 del: 7
 tegning: lesemater
+nivaa: programmer/uten-merkelapp/nivaa-7/index.html
 mal: "Jeg kan forklare bokstavelig, symbolsk og historisk-kritisk lesing, og bruke dem på en tekst."
 ingress: "«Skynd deg, jeg dør av sult!» Skal vi ringe 113?"
 ---
@@ -59,6 +60,8 @@ Dette handler om **definisjonsmakt**, altså hvem som har autoritet til å beste
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer forskjellen på bokstavelig, symbolsk og historisk-kritisk lesing ved å bruke eksempler, og drøfter hvordan definisjonsmakt påvirker hvem som bestemmer tolkningen.
+
+<a class="apne" href="../programmer/uten-merkelapp/nivaa-7/index.html">Spill nivå 7: Samme tekst, ulike lesemåter</a>
 
 ## Kilder
 

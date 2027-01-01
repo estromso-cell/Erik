@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Identitet og samfunn
 del: 2
 tegning: verdier
+nivaa: programmer/uten-merkelapp/nivaa-2/index.html
 mal: "Jeg kan forklare hva en verdi er, og vise hvordan ulike religioner og livssyn deler tanken om gjensidighet."
 ingress: "Hva kan vi være enige om når vi tror så ulikt?"
 ---
@@ -67,6 +68,8 @@ Prøv denne øvelsen: Skriv ned fem verdier du synes er viktige, for eksempel ve
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar inneholder en definisjon av verdier som retningslinjer for valg, eksempler på hvordan ulike livssyn begrunner gjensidighet gjennom for eksempel karma eller bud, og en refleksjon rundt hvordan verdier viser seg i handling.
+
+<a class="apne" href="../programmer/uten-merkelapp/nivaa-2/index.html">Spill nivå 2: Felles verdier</a>
 
 ## Kilder
 

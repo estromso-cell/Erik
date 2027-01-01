@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Identitet og samfunn
 del: 6
 tegning: kirke-by
+nivaa: programmer/uten-merkelapp/nivaa-6/index.html
 mal: "Jeg kan forklare hva sekularisering er, og drøfte om Norge er et sekulært samfunn."
 ingress: "Kirken er nesten tom på søndag, men full på julaften. Hvorfor?"
 ---
@@ -76,6 +77,8 @@ Sekularisering ser ulikt ut i verden. I noen land er religion og stat tett samme
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer at sekularisering er en prosess der religion får mindre makt over samfunnet, nevner skillet mellom stat og kirke i 2017, og drøfter eksempler på hvorfor Norge både kan kalles sekularisert og religiøst preget.
+
+<a class="apne" href="../programmer/uten-merkelapp/nivaa-6/index.html">Spill nivå 6: Sekularisering</a>
 
 ## Kilder
 

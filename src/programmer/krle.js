@@ -1,4 +1,4 @@
-// Felles spillregler for KRLE-spillene («Ikke la deg lure», «På jakt etter svar», «Spor overalt», «En god gjest», «Hva ville du gjort?», «Plass til alle» og «Lys i mørket»).
+// Felles spillregler for KRLE-spillene («Ikke la deg lure», «På jakt etter svar», «Spor overalt», «En god gjest», «Hva ville du gjort?», «Plass til alle», «Lys i mørket» og «Uten merkelapp»).
 // Et nivå kaller lagSpill({...}) med sitt eget innhold: enten med bygg (egne steg), eller med lop (en liste med steg, se nederst). Hvert nivå har sitt eget navn på lagringen,
 // og leser aldri noe fra et annet nivå. Svarene ligger bare i fanen og forsvinner når den lukkes.
 const lagSpill = ({ nokkel, ny, lop, mal, forste = lop && "n0", bygg = stegFra(lop, mal), bilde = "mur" }) => {
@@ -73,7 +73,22 @@ const BYGD = [
 // Lyktene: 14 lykter på en snor. Snoren henger der fra starten, og én lykt tennes for hvert steg.
 const LYKTER = Array.from({ length: 14 }, (_, n) => ({ x: 252 + n * 30.5, y: Math.sin(((n + .5) / 14) * Math.PI) * 22 - 14, f: ["#c04400", "#e08a1e", "#2f8a86", "#6b2a86"][n % 4] }));
 const lykt = (x, y, f, glass) => `<path d="M${x} ${y - 6}v8" stroke="#3a2a1c" stroke-width="2"/><path d="M${x - 6} ${y + 2}h12l4 6v18l-4 6h-12l-4-6v-18z" fill="${f}"/><path d="M${x - 5} ${y + 9}h10v16h-10z" fill="${glass}"/>`;
+// Lappeteppet: 14 lapper med ulike farger og mønstre, sydd sammen til ett teppe
+const MONSTER = [
+  (f) => `<path d="M8 0v46M20 0v46M32 0v46M44 0v46" stroke="${f}" stroke-width="5"/>`,
+  (f) => [[12, 12], [36, 12], [24, 23], [12, 34], [36, 34]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.500" fill="${f}"/>`).join(""),
+  (f) => `<path d="M24 36Q6 24 12 14q7-7 12 2 5-9 12-2 6 10-12 22z" fill="${f}"/>`,
+  (f) => `<path d="M0 14l12-8 12 8 12-8 12 8M0 28l12-8 12 8 12-8 12 8M0 42l12-8 12 8 12-8 12 8" fill="none" stroke="${f}" stroke-width="4"/>`,
+  (f) => `<path d="M0 0h24v23H0zM24 23h24v23H24z" fill="${f}"/>`,
+  (f) => `<path d="M24 6l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z" fill="${f}"/>`,
+  (f) => `<path d="M24 5l17 18-17 18L7 23z" fill="${f}"/>`,
+];
+const STOFF = [["#c04400", "#f0c14b"], ["#2f8a86", "#dcebe6"], ["#f0c14b", "#c0492f"], ["#2f5f8a", "#bdd3e6"], ["#e7d3ee", "#6b2a86"], ["#41644f", "#f0c14b"], ["#e08a1e", "#fdf3d8"]];
 const BILDE = {
+  // Ugla står ved siden av teppet og flyr opp på stanga når halve teppet er sydd
+  teppe: { navn: "Lappeteppet ditt", ord: "lapper", ugle: (n) => (n > 7 ? [0, -106] : [-204, -4]),
+    tegn: () => BAKKE + `<path d="M268 146V36M632 146V36" stroke="#5a3420" stroke-width="7" stroke-linecap="round"/><path d="M262 38h376" stroke="#8a6236" stroke-width="7" stroke-linecap="round"/><path d="M282 42h336v92H282z" fill="#fff" opacity=".35"/>` +
+      Array.from({ length: 14 }, (_, n) => { const rad = n > 6 ? 1 : 0, [bunn, f] = STOFF[(n * 3 + rad * 2) % 7]; return `<g class="stein"><g transform="translate(${282 + (n % 7) * 48} ${42 + rad * 46})"><path d="M0 0h48v46H0z" fill="${bunn}"/>${MONSTER[(n + rad * 3) % 7](f)}<path d="M2.500 2.500h43v41h-43z" fill="none" stroke="#fdfcfa" stroke-width="1.500" stroke-dasharray="4 3"/></g></g>`; }).join("") },
   // Ugla går under snoren og tenner lyktene
   lykter: { navn: "Lyktene dine", ord: "lykter", ugle: (n) => [n ? LYKTER[n - 1].x - 450 : -204, -4],
     tegn: () => BAKKE + `<path d="M236 146V-22M664 146V-22" stroke="#5a3420" stroke-width="6" stroke-linecap="round"/><path d="M236-20Q450 32 664-20" fill="none" stroke="#3a2a1c" stroke-width="2"/>` + LYKTER.map(({ x, y }) => lykt(x, y, "#9a92a3", "#7a7284")).join("") +
@@ -256,6 +271,7 @@ const bordting = (navn) => `<svg viewBox="0 0 100 100" aria-hidden="true">${BORD
    skala   { h, p, kort, fra, til, trinn, rett, husk }  fem punkter mellom to ytterpunkter. trinn = svaret til hvert punkt. Uten rett er alle svar gode
    bytt    { h, p, bilde, par, ros }           ta på alle brillene og se tegningen på nytt. par = [navn, farge, det personen sier]
    dekk    { h, p, ting, ros }                 sett de riktige tingene på bordet. ting = [navn, tegning i BORDTING, rett, hva den betyr]
+   lapper  { h, p, lapper, ros }               snu alle merkelappene. lapper = [det andre sier, det som står på baksiden]
    egen    { vis(api, videre) }                egne små eksperimenter
    forklar { svar }, snakk { h, p, verktoy }, slutt { laert, kan, kilder } */
 const stegFra = (lop, mal) => (api) => {
@@ -367,6 +383,17 @@ const stegFra = (lop, mal) => (api) => {
         if (n < antall) { api.humor("glad"); svar.innerHTML = `<p>${tekst} <b>${n} av ${antall} på bordet.</b></p>`; return svar.scrollIntoView({ block: "nearest" }); }
         scene.querySelectorAll(".brett button").forEach((k) => (k.disabled = true));
         stein(); etter(svar, `${tekst}</p><p>${q.ros}`, videre);
+      }));
+    },
+    lapper(q, videre) {
+      vis(`${q.h ? `<h1>${q.h}</h1>` : ""}${avsnitt(q.p)}<div class="lapper">${q.lapper.map(([foran]) => `<button><small>Merkelapp</small><span>${foran}</span></button>`).join("")}</div><div class="svar" aria-live="polite"><p>Snu alle merkelappene.</p></div>`);
+      const svar = scene.querySelector(".svar");
+      let igjen = q.lapper.length;
+      scene.querySelectorAll(".lapper button").forEach((b, i) => (b.onclick = () => {
+        b.disabled = true; b.classList.add("snudd");
+        b.innerHTML = `<small>${q.lapper[i][0]}</small><span>${q.lapper[i][1]}</span>`;
+        if (--igjen) { api.humor("glad"); svar.innerHTML = `<p><span class="skjult">${q.lapper[i][1]}</span> ${igjen} igjen</p>`; return; }
+        stein(); etter(svar, q.ros, videre);
       }));
     },
     egen: (q, videre) => q.vis(api, videre),

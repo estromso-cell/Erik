@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Uten merkelapp. Nivå 7: Samme tekst, ulike lesemåter</title>
+<meta name="description" content="Et spill om identitet og samfunn. Nivå 7: Samme tekst, ulike lesemåter.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 7: Samme tekst, ulike lesemåter</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Lappeteppet ditt"></svg></footer>
+<template data-tegning="lesemater"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const ROTTER = [["m", "Midtøsten"], ["i", "India"]];
+const MAATE = [["b", "Bokstavelig"], ["s", "Symbolsk"], ["h", "Historisk-kritisk"]];
+
+lagSpill({ nokkel: "lapp7", bilde: "teppe", mal: "Jeg kan forklare bokstavelig, symbolsk og historisk-kritisk lesing, og bruke dem på en tekst.", lop: [
+  { type: "velg", husk: "sult", h: "Du får en melding", kort: { fra: "En venn", t: "Skynd deg, jeg dør av sult!" }, p: "Hva gjør du?", valg: [["r", "Ringer 113"], ["p", "Tar med pizza"], ["s", "Spør hva som står på"]],
+    etter: { r: "Da får vennen din litt av en overraskelse. Hva leste du som ikke var ment slik?", p: "Du forsto det med en gang. Hvordan visste du at ordene ikke var helt sanne?", s: "Lurt hvis du er i tvil. Men hva om den som skrev, levde for 2500 år siden?" } },
+  { type: "tekst", h: "Du tolker hele tiden", p: ["Du gjør det uten å tenke på det. Det er vanskeligere når teksten er gammel og hellig.", "<b>Målet på dette nivået:</b> Du skal kunne forklare bokstavelig, symbolsk og historisk-kritisk lesing, og bruke dem på en tekst."], knapp: "Hvor kommer tekstene fra?" },
+  { type: "prove", h: "To familier av religioner", p: "Hvor har religionen røttene sine?", linjer: [
+    { t: "Islam", rett: "m", valg: ROTTER, hint: "Abraham er viktig i denne religionen." },
+    { t: "Buddhisme", rett: "i", valg: ROTTER, hint: "Tanken om gjenfødelse er viktig her." },
+    { t: "Jødedom", rett: "m", valg: ROTTER, hint: "Abraham er viktig i denne religionen." }], ros: "Jødedom, kristendom og islam deler <b>Abraham</b>. Hinduisme, buddhisme og sikhisme deler tanken om <b>gjenfødelse</b>." },
+  { type: "bytt", h: "Én tekst, tre lesemåter", p: "I Første Mosebok står det at Gud skapte verden på seks dager. Tre leser den samme siden.", bilde: "lesemater", par: [
+    ["Leser 1", "#c04400", "«Det står seks dager, så det tok seks dager.»"],
+    ["Leser 2", "#41644f", "«Dagene er et bilde på at verden har orden og mening.»"],
+    ["Leser 3", "#2f5f8a", "«Hvem skrev dette, når, og for hvem?»"]], ros: "Læren om å tolke tekster heter <b>hermeneutikk</b>." },
+  { type: "sp", h: "Bokstavelig", t: "Leser 1 tar ordene for det de er.", sp: "Hva kalles det gjerne når noen mener at teksten er uten feil og må følges ordrett på alle områder?", rett: "f", valg: [["f", "Fundamentalisme"], ["m", "Metafor"], ["s", "Sekularisering"]],
+    hint: "Et fundament er det et hus står på.", ros: "Man kan lese noe bokstavelig <b>uten</b> å være fundamentalist. Du leser en oppskrift bokstavelig." },
+  { type: "sp", h: "Symbolsk", fra: "En salme", t: "Gud er mitt skjold.", sp: "Hva betyr det hvis du leser symbolsk?", rett: "b", valg: [["b", "Gud beskytter meg"], ["m", "Gud er laget av metall"], ["k", "Gud samler på våpen"]],
+    hint: "Hva gjør et skjold?", ros: "Det er en <b>metafor</b>, et bilde på noe annet." },
+  { type: "sp", h: "Historisk-kritisk", t: "En gammel tekst sier at kvinner skal underordne seg menn.", sp: "Hva spør en historisk-kritisk leser om?", rett: "t", valg: [["t", "Hvordan var samfunnet da dette ble skrevet?"], ["l", "Hvordan kan vi lyde best mulig?"], ["f", "Hvilken farge har boka?"]],
+    hint: "Ordet «historisk» er et godt hint.", ros: "Da kan man forklare regelen ut fra <b>tiden den kom fra</b>." },
+  { type: "prove", h: "Prøv på en sangtekst", p: "«Hjertet mitt er knust.» Hvilken lesemåte er dette?", linjer: [
+    { t: "«Ring sykehuset!»", rett: "b", valg: MAATE, hint: "Personen tar ordene for det de er." },
+    { t: "«Hun har kjærlighetssorg.»", rett: "s", valg: MAATE, hint: "Personen ser etter meningen bak bildet." },
+    { t: "«Når ble sangen skrevet, og hva hadde skjedd da?»", rett: "h", valg: MAATE, hint: "Personen spør om tiden rundt." }], ros: "Du kan bruke <b>alle tre</b> på den samme teksten." },
+  { type: "prove", h: "Og på den store floden", p: "Noa bygger en båt, og hele jorda blir dekket av vann. Hvilken lesemåte?", linjer: [
+    { t: "«Fortellingen handler om at det går an å begynne på nytt.»", rett: "s", valg: MAATE, hint: "Hva er fortellingen et bilde på?" },
+    { t: "«Det finnes eldre fortellinger om en stor flom i Mesopotamia. Har de sammenheng?»", rett: "h", valg: MAATE, hint: "Her sammenlignes kilder." },
+    { t: "«La oss lete etter restene av båten.»", rett: "b", valg: MAATE, hint: "Hva må du tro for å lete?" }], ros: "Samme fortelling og <b>tre ulike svar</b>. Hva du spør om, avgjør hva du finner." },
+  { type: "sp", h: "Hvem får tolke?", t: "I mange trossamfunn forklarer en prest, imam eller rabbiner hva teksten betyr.", sp: "Hva kalles makten til å bestemme hva noe betyr?", rett: "d", valg: [["d", "Definisjonsmakt"], ["h", "Hestekraft"], ["s", "Stemmerett"]],
+    hint: "Å definere er å si hva noe er.", ros: "Den som har <b>definisjonsmakt</b>, kan påvirke hva mange andre tror og gjør." },
+  { type: "skala", husk: "makt", h: "Hvem bør bestemme?", kort: { t: "To i samme trossamfunn er uenige om hva en tekst betyr." }, p: "Hvem bør ha det siste ordet?", fra: "Lederen", til: "Hver enkelt", trinn: ["Hva gjør du hvis lederen tar feil?", "Når er det greit å være uenig med lederen?", "Midt på. Hva kan de lære av hverandre?", "Hva kan en som har studert teksten hele livet, bidra med?", "Hva holder gruppen sammen hvis alle mener noe ulikt?"] },
+  { type: "forklar", svar: [
+    { t: "Bokstavelig er riktig, og symbolsk er feil.", hint: "Hva med «jeg dør av sult»?" },
+    { t: "Bokstavelig er å ta ordene for det de er, symbolsk er å se etter et bilde, og historisk-kritisk er å spørre om tiden teksten kom fra.", hint: "Fint forklart! Men målet sier at du skal bruke dem på en tekst." },
+    { t: "Ta skapelsesfortellingen. Leser jeg bokstavelig, tok det seks dager. Leser jeg symbolsk, er dagene et bilde på orden og mening. Leser jeg historisk-kritisk, spør jeg hvem som skrev den, når og for hvem.", rett: true, ros: "Du forklarer <b>alle tre</b> ved å <b>bruke</b> dem." }] },
+  { type: "snakk", h: "Tre ganger samme setning", verktoy: [["Finn en setning", "fra en sang, en reklame eller et ordtak."], ["Les den på tre måter", "bokstavelig, symbolsk og historisk-kritisk."]], p: "Hvilken lesemåte ga mest mening? Hvorfor?" },
+  { type: "slutt", laert: [
+    ["Bokstavelig", "Ta ordene for det de er.", (s) => ({ r: "Du ringte 113 da vennen din «døde av sult».", p: "Du tok med pizza og leste ikke bokstavelig.", s: "Du spurte hva som sto på." }[s.sult] ?? "«Jeg dør av sult!»")],
+    ["Symbolsk", "Se etter meningen bak bildet.", () => "Skjoldet og det knuste hjertet."],
+    ["Historisk-kritisk", "Spør hvem som skrev, når og for hvem.", () => "Regelen fra et annet samfunn."],
+    ["Samme tekst", "Ulike lesemåter kan gi ulike svar.", () => "De seks dagene og den store floden."],
+    ["Definisjonsmakt", "Makten til å bestemme hva noe betyr.", (s) => (s.makt > 2 ? "Du mente at hver enkelt bør ha mest å si." : s.makt < 2 ? "Du mente at lederen bør ha mest å si." : "Du satte deg midt mellom lederen og den enkelte.")]],
+    kan: { nei: "Det er greit. Les punktene over en gang til, eller spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Bruk de tre lesemåtene på «jeg dør av sult».", ja: "Test deg selv: Forklar hva definisjonsmakt er, med et eksempel fra hverdagen." },
+    kilder: [["Læreboka", "Unibok 9, kapittel 3, s. 118–120"], ["Hermeneutikk", "Store norske leksikon", "https://snl.no/hermeneutikk"], ["Metafor", "Store norske leksikon", "https://snl.no/metafor"], ["Fundamentalisme", "Store norske leksikon", "https://snl.no/fundamentalisme"], ["Skapelsen og floden", "Første Mosebok, kapittel 1 og 6–9"], ["Meldingen og leserne", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

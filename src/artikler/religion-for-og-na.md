@@ -6,6 +6,7 @@ date: 2026-12-31
 tema: Identitet og samfunn
 del: 5
 tegning: skolebenk
+nivaa: programmer/uten-merkelapp/nivaa-5/index.html
 mal: "Jeg kan gjøre rede for hvordan religionens plass i Norge har endret seg fra 1700-tallet til i dag."
 ingress: "To fag på timeplanen: kristendom og lesing."
 ---
@@ -60,6 +61,8 @@ I dag lever vi i et samfunn der religion og livssyn er mer sammensatt. I 2017 bl
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
 Et godt svar forklarer hvordan skolen og konfirmasjonen ble brukt til å lære barn kristendom, og hvordan endringer i lovverket fra 1800-tallet og fram til i dag har skapt et mer åpent og mangfoldig samfunn.
+
+<a class="apne" href="../programmer/uten-merkelapp/nivaa-5/index.html">Spill nivå 5: Religion før og nå</a>
 
 ## Kilder
 
