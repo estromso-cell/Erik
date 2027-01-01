@@ -64,13 +64,15 @@ const DELER = {
 const kode = (p) => (p.NAME === "N. Cyprus" ? "CY" : p.NAME === "Somaliland" ? "SO" : p.ISO_A2_EH);
 // Krim er en del av Ukraina etter folkeretten. Kilden viser hvem som styrer der nå.
 // Vest-Sahara er ikke en del av Marokko etter folkeretten. Grensen går langs 27,67 grader nord.
-const VS = 27.667;
-const kutt = (ring, nord) => {
-  const inne = (p) => (nord ? p[1] >= VS : p[1] <= VS), ut = [];
-  for (let i = 1; i < ring.length; i++) {
-    const a = ring[i - 1], b = ring[i];
+// Golanhøydene er en del av Syria etter folkeretten, ikke av Israel. Grensen går langs 35,645 grader øst.
+// [akse, grense, land over grensen, land under], det samme som i kartquiz-religion.mjs
+const KUTT = { MA: [1, 27.667, "MA", "EH"], IL: [0, 35.645, "SY", "IL"] };
+const kutt = (ring, i, grense, over) => {
+  const inne = (p) => (over ? p[i] >= grense : p[i] <= grense), ut = [];
+  for (let n = 1; n < ring.length; n++) {
+    const a = ring[n - 1], b = ring[n], t = (grense - a[i]) / (b[i] - a[i]);
     if (inne(a)) ut.push(a);
-    if (inne(a) !== inne(b)) ut.push([a[0] + ((b[0] - a[0]) * (VS - a[1])) / (b[1] - a[1]), VS]);
+    if (inne(a) !== inne(b)) ut.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
   }
   return ut.length > 2 ? [...ut, ut[0]] : null;
 };
@@ -79,10 +81,11 @@ const delOpp = (land) => {
   for (const f of land) for (const coordinates of f.geometry.type === "Polygon" ? [f.geometry.coordinates] : f.geometry.coordinates) {
     const g = { type: "Polygon", coordinates };
     const k = kode(f.properties);
-    if (k === "MA") {
-      for (const nord of [true, false]) {
-        const ring = kutt(coordinates[0], nord);
-        if (ring) biter.push({ type: "Feature", geometry: { type: "Polygon", coordinates: [ring] }, properties: { k: nord ? "MA" : "EH" } });
+    if (KUTT[k]) {
+      const [i, grense, over, under] = KUTT[k];
+      for (const o of [true, false]) {
+        const ring = kutt(coordinates[0], i, grense, o);
+        if (ring) biter.push({ type: "Feature", geometry: { type: "Polygon", coordinates: [ring, ...(o ? [] : coordinates.slice(1))] }, properties: { k: o ? over : under } });
       }
       continue;
     }
