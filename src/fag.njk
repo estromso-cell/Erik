@@ -17,4 +17,3 @@ eleventyComputed:
 {% set artikler = [] %}{% for a in collections.hylla | iFag(fag) %}{% if not a.data.erTema %}{% set artikler = (artikler.push(a), artikler) %}{% endif %}{% endfor %}
 {% if artikler.length %}<h2 class="neste">Artikler</h2><ul class="rader">{% for a in artikler %}{{ knapp(a, r, side.fag) }}{% endfor %}</ul>{% endif %}
 {% if not (samlinger.length or emner.length or apper.length or artikler.length) %}<p class="neste">Her er det ikke noe ennå. Apper og artikler kommer etter hvert.</p>{% endif %}
-{% if fag == "KRLE" %}{% include "storm-dor.njk" %}{% endif %}

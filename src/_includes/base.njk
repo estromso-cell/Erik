@@ -24,6 +24,7 @@
 <a class="hjem" href="{{ r }}index.html" aria-label="Hjem" title="Hjem"><img src="ting:dor.webp" alt="" width="224" height="224"></a></nav>
 <main id="innhold">
 {{ content | safe }}
+{% set d = dor[title if title else ("Hjem" if page.url in ["/", "/index.html"] else "")] %}{% if d %}{% include "storm-dor.njk" %}{% endif %}
 </main>
 <footer class="forlagt">© Professor John Storm. Alle rettigheter reservert. Noen av dem er dessverre forlagt.</footer>
 </body>
