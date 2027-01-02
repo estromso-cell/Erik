@@ -116,4 +116,6 @@ export const stille = ["abraham-i-tre-boker", "alta-saken", "ander", "anders-pou
 // Uten professoren: sider om bønnerommet i moskeen, der det er vanlig å unngå bilder av dyr og mennesker
 export const uten = ["bilal", "moskeen"];
 
-export default { hilsen, iApp, avslutning, avslutningStille, stille, uten };
+// Artikler med sin egen replikk nederst
+export const egen = { "professor-john-storm": ["11", "Har dere skrevet om meg? Jeg skulle bare se etter kaffekoppen min. Hvem viste dere albumet?"] };
+export default { hilsen, iApp, egen, avslutning, avslutningStille, stille, uten };
