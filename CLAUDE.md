@@ -20,7 +20,7 @@ Uten en slik beskjed skal ingenting inn i `main`.
 Eieren har flere chatter som alle kan publisere. Derfor:
 
 - Hent siste `main` og les denne filen på nytt før du begynner på en ny oppgave, også i en gammel chat. Design og regler kan være endret siden sist. Stol på filene, ikke på det du husker fra tidligere i chatten.
-- Hold deg til appen eller artikkelen oppgaven gjelder. Må du endre noe felles (`stil.css`, `storm.css`, `skjerm.js`, `krle.css`, `krle.js`, `base.njk`, `biter.njk`, `side.js`, `storm.js`, `eleventy.config.js`, forsiden eller menyen), si fra til eieren før du gjør det, med mindre det er nettopp det eieren ba om.
+- Hold deg til appen eller artikkelen oppgaven gjelder. Må du endre noe felles (`stil.css`, `storm.css`, `skjerm.js`, `tilbake.js`, `krle.css`, `krle.js`, `base.njk`, `biter.njk`, `side.js`, `storm.js`, `eleventy.config.js`, forsiden eller menyen), si fra til eieren før du gjør det, med mindre det er nettopp det eieren ba om.
 - Er to chatter uenige om det samme, spør eieren. Ikke fjern det en annen chat har laget.
 
 ## Innhold
@@ -130,6 +130,10 @@ Oppsettet er etter bilskjermen i CarPlay/Spotify:
   - Forsiden og fellessidene (Fag, Apper, Artikler, Søk): alle fagene. Hvert fag er én knapp i fagets farge med bare symbolet. Navnet kommer fram i en hvit lapp ved siden av når man peker med mus (gjelder også appene). På mobil og nettbrett, der man ikke kan peke, står navnet i knappen. Ingen apper her.
   - Inne i et fag (fagsiden, artikler, appsider og selve appene): faget rett under klokken, og appene i faget nedover under det. Appikonene er tydelig mindre enn fagknappen. Appen man er i, er markert.
 - Fagnavnet står alltid stort rett på bakgrunnen inne i et fag: som overskrift på fagsiden, ellers ved siden av fanene. KRLE-spillene har ikke meny, bare fagnavnet øverst.
+- **Tilbake til der du var:** Alle sider, apper og spill har den samme runde tilbakeknappen øverst til venstre, bestemt av eieren. Ett trykk fører til siden man kom fra, uansett hvor den er, og til det samme stedet på siden, med det samme åpnet og det samme søket. Flere visninger inne i den samme appen hoppes over. Knappen vises bare når det finnes et sted å gå tilbake til på nettsiden, og navnet på stedet vises når man peker.
+  - Den ligger i `src/tilbake.js` og `src/tilbake.css` og legges inn på alle sider når nettsiden bygges (`tilbakePaaAlle` i `eleventy.config.js`). Skriv den aldri inn for hånd. En ny app får den av seg selv når den har `<header class="topp">` (eller en `<header>` rett i `body`).
+  - Lenker til våre egne sider åpnes alltid i samme fane, aldri med `target="_blank"`, ellers brytes sporet. Lag ikke egne tilbakeknapper som gjetter hvor eleven kom fra. Lenker med et fast mål, som «Tilbake til professoren», er greit.
+  - Sporet ligger bare i fanen til eleven og forsvinner når den lukkes.
 - Fagsidene lages av `src/fag.njk` og har samme topp som appsidene (stort ikon, navn, kort tekst). Siden Apper er sortert etter fag.
 - Stil og skript får et merke i adressen ved bygging, så ingen ser nye sider med gammel stil. Gjelder alle HTML-sider, også appene.
 - Menyen og fagnavnet lages bare i `base.njk` og legges inn i appene i `src/programmer` når siden bygges (`eleventy.config.js`). Skriv dem aldri inn i appene for hånd.

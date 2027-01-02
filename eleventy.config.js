@@ -87,6 +87,17 @@ async function stormITegninger(ut) {
   }
 }
 
+// Tilbakeknappen skal være på alle sider, også i appene og spillene, så den legges inn her og aldri for hånd.
+async function tilbakePaaAlle(ut) {
+  for (const f of await readdir(ut, { recursive: true })) {
+    if (!f.endsWith(".html")) continue;
+    const fil = join(ut, f);
+    const opp = "../".repeat(f.split(/[\\/]/).length - 1);
+    const html = await readFile(fil, "utf8");
+    await writeFile(fil, html.replace("</head>", `<link rel="stylesheet" href="${opp}tilbake.css">\n<script src="${opp}tilbake.js" defer></script>\n</head>`));
+  }
+}
+
 // Stil og skript får et merke i adressen som endres når filen endres. Uten det kan nettleseren vise
 // en ny side med gammel stil, fordi den tar vare på filene en stund.
 async function merkFiler(ut) {
@@ -134,6 +145,7 @@ export default function (cfg) {
     await religiosGeografi(directories.output);
     await fagIProgrammer(directories.output);
     await stormITegninger(directories.output);
+    await tilbakePaaAlle(directories.output);
     await merkFiler(directories.output);
   });
   cfg.addCollection("fagsider", () => side.fag.filter((f) => !f.ikkeFag));
@@ -159,7 +171,7 @@ export default function (cfg) {
   });
   // Artiklene om verdensreligionene: tidslinjer, kart og «Se her!»
   cfg.addPassthroughCopy({ "src/religion.css": "religion.css" });
-  cfg.addPassthroughCopy({ "src/stil.css": "stil.css", "src/skjerm.js": "skjerm.js", "src/bilder": "bilder" });
+  cfg.addPassthroughCopy({ "src/stil.css": "stil.css", "src/skjerm.js": "skjerm.js", "src/tilbake.js": "tilbake.js", "src/tilbake.css": "tilbake.css", "src/bilder": "bilder" });
   // Hele apper: src/programmer/navn/index.html blir til /programmer/navn/
   cfg.addPassthroughCopy({ "src/programmer": "programmer" });
   cfg.ignores.add("src/programmer/**");
