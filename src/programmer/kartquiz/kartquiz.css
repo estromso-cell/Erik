@@ -1,5 +1,5 @@
 /* Kartquiz. Legges oppå stil.css. Kartet har mørk bunn og lyse land, så prikkene synes godt. */
-body.app{--fag:#775a0c;--paa:#fff1d6;--morkt:#142834;--riktig:#1fd35f;display:flex;flex-direction:column;min-height:100dvh;padding-bottom:var(--kant)}
+body.app{--fag:#775a0c;--paa:#fff1d6;--morkt:#22302c;--riktig:#1fd35f;display:flex;flex-direction:column;min-height:100dvh;padding-bottom:var(--kant)}
 .app main,.app .topp{width:100%}
 .app .topp{position:static;padding-bottom:18px}
 .app .nyest{margin-left:auto}
@@ -19,7 +19,7 @@ body.app{--fag:#775a0c;--paa:#fff1d6;--morkt:#142834;--riktig:#1fd35f;display:fl
 #melding{margin-bottom:14px;padding:14px 22px;border-radius:18px;background:#ffd9d1;font-weight:600}
 
 /* Velg quiz */
-.helt{display:flex;justify-content:space-between;gap:16px;min-height:clamp(200px,30vw,350px);padding:clamp(22px,3.4vw,44px) clamp(22px,3.4vw,44px) clamp(56px,7vw,92px);border-radius:28px 28px 0 0;background:var(--morkt);color:#fff;clip-path:polygon(0 0,100% 0,100% 100%,0 80%);overflow:hidden}
+.helt{display:flex;justify-content:space-between;gap:16px;min-height:clamp(200px,30vw,350px);padding:clamp(22px,3.4vw,44px) clamp(22px,3.4vw,44px) clamp(22px,3.4vw,44px);border-radius:16px;background:var(--morkt);color:#fff;overflow:hidden}
 .helt h1{font-size:clamp(38px,6vw,76px)}
 .helt p{max-width:16em;margin-top:8px;font-size:clamp(17px,1.9vw,22px);line-height:1.4}
 .helt>div{position:relative;z-index:1}
@@ -60,10 +60,10 @@ body.app{--fag:#775a0c;--paa:#fff1d6;--morkt:#142834;--riktig:#1fd35f;display:fl
 #svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
 #svg.drar{cursor:grabbing}
 #lag path{vector-effect:non-scaling-stroke}
-#resten{fill:#34505f}
-#land path{stroke:#142834;stroke-width:.8;stroke-linejoin:round}
-#land .f1{fill:#6fc1bd}#land .f2{fill:#9bcb78}#land .f3{fill:#ffb06a}#land .f4{fill:#ffc97c}#land .f5{fill:#f7d3c9}#land .f6{fill:#a6d3b1}#land .f7{fill:#f5bcb0}
-#land .ute,.elvekart #land path{fill:#4b6473}
+#resten{fill:#46564f}
+#land path{stroke:#22302c;stroke-width:.8;stroke-linejoin:round}
+#land .f1{fill:#7fa596}#land .f2{fill:#a9b06f}#land .f3{fill:#d08f4e}#land .f4{fill:#e6c67f}#land .f5{fill:#e3bda3}#land .f6{fill:#c3c69a}#land .f7{fill:#bf7f68}
+#land .ute,.elvekart #land path{fill:#5c6a60}
 .elvekart #land path{fill:#ecd9ae;stroke:#a89d89}
 @media(hover:hover){.landkart #land .med:hover{fill-opacity:.8}}
 #elver path{fill:none;stroke:#2560d8;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
@@ -99,7 +99,7 @@ body.app{--fag:#775a0c;--paa:#fff1d6;--morkt:#142834;--riktig:#1fd35f;display:fl
 #merker{pointer-events:none}
 #merker g{outline:none}
 #merker .ring{fill:#5a6a72;fill-opacity:.32}
-#merker .prikk{fill:#e8197d;stroke:#fff;stroke-width:1.5}
+#merker .prikk{fill:#c4163a;stroke:#fff;stroke-width:1.5}
 #merker g:focus-visible .ring{fill-opacity:.2;stroke:#2a1a10;stroke-width:4}
 #merker .hake{display:none;stroke:#2a1a10;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
 #merker .hake circle{fill:var(--riktig)}
@@ -107,7 +107,7 @@ body.app{--fag:#775a0c;--paa:#fff1d6;--morkt:#142834;--riktig:#1fd35f;display:fl
 #merker .vist .hake .v,#merker .ja .hake .u{display:none}
 #merker .ja .hake,#merker .vist .hake{display:block}
 #merker .ja>circle,#merker .vist>circle{display:none}
-#merker .blink .ring{fill:#fff;fill-opacity:.75;stroke:#e8197d;stroke-width:3;animation:puls .8s ease-in-out infinite alternate}
+#merker .blink .ring{fill:#fff;fill-opacity:.75;stroke:#c4163a;stroke-width:3;animation:puls .8s ease-in-out infinite alternate}
 @keyframes puls{from{transform:scale(1)}to{transform:scale(1.9)}}
 .skilt{position:absolute;top:0;left:24px;width:min(23%,300px);display:grid;justify-items:start;pointer-events:none}
 #sporsmal{padding:10px 24px 14px;border-radius:0 0 22px 22px;background:#1a100a;color:#fff;font-size:clamp(24px,3vw,38px);font-weight:650;letter-spacing:-.02em;line-height:1.2}

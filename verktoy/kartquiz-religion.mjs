@@ -165,4 +165,4 @@ const p = lagProj(68, 22);
 tilpass(p, KART.verden.ramme, [120, 10, 400, 340]);
 p.clipExtent([[20, -4], [644, 364]]);
 const prikker = Object.values(STEDER).map((s) => rund(p(s[4])).map(Math.round).join()).filter((q, i, l) => l.indexOf(q) === i);
-fs.writeFileSync(new URL("kart/religios-geografi.svg", app), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><path fill="#e6dcc8" d="${geoPath(p).digits(0)(kort)}"/><g fill="#e8197d" stroke="#fff" stroke-width="1.5">${prikker.map((q) => `<circle cx="${q.split(",")[0]}" cy="${q.split(",")[1]}" r="6"/>`).join("")}</g></svg>\n`);
+fs.writeFileSync(new URL("kart/religios-geografi.svg", app), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><path fill="#e6d1a0" d="${geoPath(p).digits(0)(kort)}"/><g fill="#c4163a" stroke="#fff" stroke-width="1.5">${prikker.map((q) => `<circle cx="${q.split(",")[0]}" cy="${q.split(",")[1]}" r="6"/>`).join("")}</g></svg>\n`);

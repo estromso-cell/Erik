@@ -100,7 +100,7 @@ const slaa = delOpp(fint), slaaGrovt = delOpp(les("ne_110m_admin_0_countries"));
 const info = (k) => fint.find((f) => f.properties.ISO_A2_EH === k).properties;
 const byer = les("ne_10m_populated_places_simple").filter((f) => f.properties.adm0cap === 1);
 const elver = les("ne_10m_rivers_lake_centerlines").filter((f) => f.geometry);
-const FARGER = ["", "#6fc1bd", "#9bcb78", "#ffb06a", "#ffc97c", "#f7d3c9", "#a6d3b1", "#f5bcb0"];
+const FARGER = ["", "#7fa596", "#a9b06f", "#d08f4e", "#e6c67f", "#e3bda3", "#c3c69a", "#bf7f68"];
 
 fs.mkdirSync(new URL("kart/", app), { recursive: true });
 for (const [id, del] of Object.entries(DELER)) {

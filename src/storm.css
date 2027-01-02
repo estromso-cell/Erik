@@ -230,7 +230,7 @@ body.spiller .avslutning,:fullscreen .avslutning{display:none}
 @media(max-width:760px){.avslutning.iapp img{height:84px}.avslutning.iapp .replikk{margin-bottom:12px;font-size:16px}}
 
 /* Kartquiz */
-body.app.storm{--morkt:#142834}
+body.app.storm{--morkt:#22302c}
 .storm #stedliste details{color:var(--blekk2);--dus:var(--dus2);background:#fffaf0}
 .storm .hopp{background:#fff4dc;color:#2a1a10}
 .storm #svar{color:var(--blekk2)}

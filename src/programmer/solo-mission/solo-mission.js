@@ -166,10 +166,13 @@ const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.f
 function nextIndex(){const h=location.hash.match(/^#m(\d+)$/);if(h&&M[h[1]-1])return h[1]-1;const n=M.findIndex(m=>!log.some(e=>e.m===m.t));return n<0?log.length%M.length:n}
 function steps(on){document.getElementById("steps").innerHTML=on<0?"":STEPS.map((s,i)=>`<span class="${i===on?"on":i<on?"done":""}">${s[0]}</span>`).join("")}
 
+// Ikonene for de fire stegene (fra ikon.njk), og hvordan Professor Storm står til hvert oppdrag
+const IKON=["<path d=\"M16 62V50a34 34 0 0 1 68 0v12\"/><rect class=\"f\" x=\"12\" y=\"54\" width=\"18\" height=\"30\" rx=\"8\"/><rect class=\"f\" x=\"70\" y=\"54\" width=\"18\" height=\"30\" rx=\"8\"/><rect x=\"12\" y=\"54\" width=\"18\" height=\"30\" rx=\"8\"/><rect x=\"70\" y=\"54\" width=\"18\" height=\"30\" rx=\"8\"/>","<path class=\"f\" d=\"M14 40h72v44H14z\"/><path d=\"M14 40h72v44H14zM14 62h72M50 40v22M32 62v22M68 62v22M26 40V20h22v20\"/>","<path class=\"f\" d=\"M50 10a15 15 0 0 1 15 15v22a15 15 0 0 1-30 0V25a15 15 0 0 1 15-15z\"/><path d=\"M50 10a15 15 0 0 1 15 15v22a15 15 0 0 1-30 0V25a15 15 0 0 1 15-15zM22 46a28 28 0 0 0 56 0M50 74v16M34 90h32\"/>","<path class=\"f\" d=\"M28 16h52L68 36l12 20H28z\"/><path d=\"M28 88V16h52L68 36l12 20H28M16 88h24\"/>"];
+const FIGUR={"The new student":"01","At the café":"12","Gaming":"36","Lost in the city":"09","My weekend":"08","My future job":"28","Screen time":"18","Feeling ill":"24","Back to the shop":"11","Music":"04","At the airport":"10","A problem with a friend":"32"};
 function home(){
  steps(-1);const i=nextIndex(),m=M[i];
- app.innerHTML=`<div class="flate card"><p class="count">Today's mission · Dagens oppdrag</p><div class="emoji" aria-hidden="true">${m.e}</div><h1>${esc(m.t)}</h1><p class="no">${esc(m.n)} · about ${L.min} minutes · ca. ${L.min} minutter</p>
- <ul class="plan">${STEPS.map((s,k)=>`<li><b aria-hidden="true">${["🎧","🧩","🎤","✅"][k]}</b><span><strong>${s[0]}</strong> · ${s[1]}</span></li>`).join("")}</ul>
+ app.innerHTML=`<div class="flate card"><p class="count">Today's mission · Dagens oppdrag</p><img class="storm-figur" src="../../bilder/storm/${FIGUR[m.t]||"01"}.webp" alt="" width="324" height="424"><h1>${esc(m.t)}</h1><p class="no">${esc(m.n)} · about ${L.min} minutes · ca. ${L.min} minutter</p>
+ <ul class="plan">${STEPS.map((s,k)=>`<li><b aria-hidden="true"><svg class="ikon" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${IKON[k]}</svg></b><span><strong>${s[0]}</strong> · ${s[1]}</span></li>`).join("")}</ul>
  <button class="go" id="start">Start</button>
  <p class="no oppdrag-t">All missions · Alle oppdragene</p>
  <div class="oppdrag">${M.map((x,k)=>{const d=log.some(e=>e.m===x.t);return `<a href="#m${k+1}"${k===i?' aria-current="true"':""} title="${esc(x.t)}" aria-label="${k+1}. ${esc(x.t)}${d?", completed":""}">${d?"✓":k+1}</a>`}).join("")}</div></div>`;

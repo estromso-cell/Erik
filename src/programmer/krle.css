@@ -106,8 +106,8 @@ footer svg{position:absolute;left:50%;bottom:0;width:900px;height:195px;margin-l
 @media(max-width:600px){body{font-size:17px}header{padding-inline:16px 6px;font-size:15px}header b,header button{white-space:nowrap}header{flex-wrap:wrap;row-gap:0}header .fagnavn{flex:0 0 100%;justify-content:start;min-height:28px;padding:0;font-size:20px}header div{gap:0}header a,header button{padding:0 9px}main{justify-content:flex-start;padding:14px 16px 20px}.scene{gap:18px}footer,footer svg{height:138px}footer svg{width:637px;margin-left:-318px}.valg button{flex-basis:130px}.tre button{padding:0 14px}}
 @media(max-height:700px) and (min-width:601px){footer,footer svg{height:120px}footer svg{width:554px;margin-left:-277px}.kort{padding-block:26px}.scene{gap:16px}.svar{min-height:112px}main{padding-block:10px}}
 /* Hullene i veggen (elefanten) */
-.hull{display:block;width:min(230px,56vw);aspect-ratio:1;border-radius:50%;background:#dcebe6;box-shadow:0 0 0 12px #b98f5b,0 0 0 16px #8a6236,0 18px 30px -8px #2a1f1066;margin:16px}
-.hele{display:block;width:100%;max-width:520px;height:auto;border-radius:28px;background:#dcebe6}
+.hull{display:block;width:min(230px,56vw);aspect-ratio:1;border-radius:50%;background:#f3dbab;box-shadow:0 0 0 12px #b98f5b,0 0 0 16px #8a6236,0 18px 30px -8px #2a1f1066;margin:16px}
+.hele{display:block;width:100%;max-width:520px;height:auto;border-radius:28px;background:#f3dbab}
 .hullrad{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .hullrad figure{display:grid;gap:12px;justify-items:center;margin:0;text-align:center;font-weight:600}
 .hullrad .hull{width:min(130px,100%);margin:0;box-shadow:0 0 0 7px #b98f5b,0 0 0 10px #8a6236}

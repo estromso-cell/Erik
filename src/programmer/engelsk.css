@@ -1,5 +1,5 @@
 /* Felles utseende for de engelske appene. Legges oppå stil.css. */
-body.app{--fag:#22477a;--paa:#fff1d6;--gul:#ffc931;--lyseblaa:#dbe6ec;--varm:#9a3d08;--lysvarm:#fbdcc0;display:flex;flex-direction:column;min-height:100dvh;padding-bottom:var(--kant)}
+body.app{--fag:#22477a;--paa:#fff1d6;--gul:#ffc931;--lysgull:#ecd196;--varm:#9a3d08;--lysvarm:#fbdcc0;display:flex;flex-direction:column;min-height:100dvh;padding-bottom:var(--kant)}
 .app main,.app .topp{width:100%}
 .app .topp{position:static;padding-bottom:18px}
 .app .nyest{margin-left:auto}
