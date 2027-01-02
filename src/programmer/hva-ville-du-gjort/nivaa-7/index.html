@@ -18,7 +18,7 @@
 const ER = [["j", "Dilemma"], ["n", "Ikke dilemma"]];
 const BRILLE = [["d", "Dyd"], ["p", "Plikt"], ["k", "Konsekvens"]];
 
-lagSpill({ nokkel: "gjort7", bilde: "bro", mal: "Jeg kan forklare hva et etisk dilemma er, og se det med tre etiske briller.", lop: [
+lagSpill({ nokkel: "gjort7", rolig: true, bilde: "bro", mal: "Jeg kan forklare hva et etisk dilemma er, og se det med tre etiske briller.", lop: [
   { type: "velg", husk: "forst", h: "Kvelden før finalen", kort: { fra: "Du er kaptein", t: "Den beste spilleren har sendt stygge meldinger til en på laget. Bare du vet det." }, p: "Sier du det til treneren, mister laget stjernen i finalen. Hva gjør du?", valg: [["s", "Sier det til treneren nå"], ["v", "Venter til etter finalen"], ["p", "Snakker med spilleren først"]],
     etter: { s: "Raskt valgt. Klarer du å forklare det for laget i morgen?", v: "En dag til. Hvordan blir den dagen for den som får meldingene?", p: "Kanskje det hjelper. Hva gjør du hvis spilleren ler det bort?" } },
   { type: "tekst", bilde: "dilemma", h: "Her finnes ingen lett vei", p: ["Du skal se på saken en gang til, med tre ulike par briller.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva et etisk dilemma er, og se det med tre etiske briller."], knapp: "Hva er et dilemma?" },

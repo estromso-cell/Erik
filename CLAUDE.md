@@ -20,8 +20,8 @@ Uten en slik beskjed skal ingenting inn i `main`.
 - Spillet «Ikke la deg lure» (KRLE): ett nivå per mappe, `src/programmer/ikke-la-deg-lure/nivaa-N/index.html`. Eleven handler først og får forklaringen etterpå. Utseende og spillregler er felles for KRLE-spillene (`src/programmer/krle.css` og `krle.js`), og hver nivåfil har bare sitt eget innhold. Hvert nivå virker alene og bruker aldri svar fra et annet nivå. Læringsmålet vises tydelig, og nivået slutter med en oppsummering som knytter innholdet til målet.
 - Spillet «På jakt etter svar» (KRLE, Nyreligiøsitet og livssyn) følger de samme reglene, men med et tre som vokser i stedet for muren. Hvert nivå i `src/programmer/pa-jakt-etter-svar/nivaa-N/index.html` er en liste med steg (`lop`). Hva et steg kan inneholde, står nederst i `krle.js`.
 - Spillet «Spor overalt» (KRLE, Kristendom og kulturarv) følger de samme reglene, men bygger en stavkirke (`bilde: "kirke"`). I tillegg til de andre stegene bruker det `finn` (let i en tegning) og `rekke` (riktig rekkefølge). Tegningene hentes fra `src/_includes` når siden bygges: skriv `<template data-tegning="navn"></template>` i nivåfilen. Endres en tegning, må stedene i `finn` sjekkes.
-- Spillet «En god gjest» (KRLE, Hellige hus, steder og tekster) følger de samme reglene, men lager et glassvindu (`bilde: "vindu"`), som ikke hører til én religion. Eleven er gjest: beskriv, forstå, vis respekt, og ranger aldri. Bønnerommet i moskeen (`tegning-rom-moske.svg`) har ingen dyr eller mennesker, heller ikke ugla.
-- Spillet «Hva ville du gjort?» (KRLE, Filosofi og etikk) følger de samme reglene, men ugla går over en bro (`bilde: "bro"`). Det bruker også `skala` (fem punkter mellom to ytterpunkter). Valg uten fasit får spørsmål tilbake, ikke dom. Når et valg handler om noen som har det vondt eller blir mobbet, viser svaret alltid til en trygg voksen.
+- Spillet «En god gjest» (KRLE, Hellige hus, steder og tekster) følger de samme reglene, men lager et glassvindu (`bilde: "vindu"`), som ikke hører til én religion. Eleven er gjest: beskriv, forstå, vis respekt, og ranger aldri. Bønnerommet i moskeen (`tegning-rom-moske.svg`) har ingen dyr eller mennesker, heller ikke Professor Storm.
+- Spillet «Hva ville du gjort?» (KRLE, Filosofi og etikk) følger de samme reglene, men professoren går over en bro (`bilde: "bro"`). Det bruker også `skala` (fem punkter mellom to ytterpunkter). Valg uten fasit får spørsmål tilbake, ikke dom. Når et valg handler om noen som har det vondt eller blir mobbet, viser svaret alltid til en trygg voksen.
 - Spillet «Plass til alle» (KRLE, Mangfold og bærekraft) følger de samme reglene, men bygger en bygd (`bilde: "bygd"`). Det bruker også `bytt` (ta på alle brillene og se den samme tegningen på nytt). Ingen av partene i en sak er skurken. Fosen-saken er ekte: Skill mellom det dommen sier, og det noen mener. Bruk ikke tegningen `skog` her, for den har en runebomme fra et annet emne.
 - Spillet «Lys i mørket» (KRLE, Høytider og tradisjoner) følger de samme reglene, men tenner lykter på en snor (`bilde: "lykter"`). Det bruker også `dekk` (dekk bordet og finn ut hva tingene betyr). Nye ting tegnes i `BORDTING` i `krle.js`. Eleven er gjest hos dem som feirer, og blir aldri spurt om sin egen tro.
 - Spillet «Uten merkelapp» (KRLE, Identitet og samfunn) følger de samme reglene, men syr et lappeteppe (`bilde: "teppe"`). Det bruker også `lapper` (snu merkelappene og se hva som står på baksiden). Eleven blir aldri spurt om egen familie, tro eller hvem man blir glad i, og trenger aldri å fortelle det. Folk i samme religion er uenige, og det skal synes.
@@ -76,7 +76,20 @@ Uten en slik beskjed skal ingenting inn i `main`.
   - Kommentarene står i eierens navn og er offentlige.
 - Send aldri elevnavn, elevtekster eller vurderinger til noen av dem.
 
+## Professor Storm (KRLE)
+
+KRLE er bygget om etter eierens design «Professor John Storm» (designmanualen ligger på eierens Google Disk). De andre fagene har fortsatt det vanlige utseendet.
+
+- Utseendet ligger i `src/storm.css` (lastes bare på KRLE-sidene, også Religiøs geografi) og nederst i `src/programmer/krle.css` for spillene. Mørkt tre og lanternelys rundt, pergament der det leses, messing på knapper, vinrøde bøker på hovedemnene, læringsmålet på tavle, og kaldt blått bare på kaninhullet («Gå dypere» og dybdeartiklene).
+- Rommene: tavla (fag, trinn, hovedemner), lesekroken (artikler), scenen (spill) og kaninhullet (dybdeartikler). Forsiden til KRLE er selve rommet: `src/_includes/storm-rom.njk`, med lenker på skiltene og tre ting man kan trykke på.
+- Figuren: 36 uttrykk i `src/bilder/storm/` (`01.webp`, og `01-liten.webp` til tegninger). Aldri speilvendt. I tegningene skrives han `<image class="storm" href="storm:05-liten.webp" …>`, og riktig vei settes når siden bygges.
+- Det han sier, ligger i `src/_data/storm.js` (sidene) og øverst i `krle.js` (`RETT` og `IGJEN` i spillene). Han tar elevene og faget på alvor, og spøker bare med sin egen distraksjon. Høyst én spøk om gangen.
+- Tunge temaer: rolig professor uten spøk. Hele «Liv og død» får det av seg selv, andre artikler står i `stille` i `storm.js`, og spillnivåer får `rolig: true`. Ingen professor på sidene om bønnerommet i moskeen (`uten`).
+- I tegningen `dele-skog` er ugla en ekte skogsugle som hører til saken. Den skal ikke byttes ut.
+
 ## Design
+
+Gjelder alle fag unntatt KRLE, og oppsettet (menyer, rekkefølge, fart) gjelder også KRLE.
 
 Eieren har valgt et utseende etter bilskjermen i CarPlay/Spotify, med de fargerike appikonene fra retningen «Ikoner»:
 

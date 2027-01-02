@@ -5,7 +5,7 @@ ikon: verktoy
 date: 2027-01-01
 under: religionskritikere
 nr: 5
-tegning: timeglass
+tegning: tidens-gang
 ingress: "«Opium for folket» er et av verdens mest kjente sitater. Hvem var folket, og hvor hadde de vondt?"
 ---
 

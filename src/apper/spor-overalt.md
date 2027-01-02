@@ -15,7 +15,7 @@ nivaaer: true
 slik:
   - [lupe, Let først, Finn sporet i bildet eller ta et valg med en gang.]
   - [skjold, Forstå hvorfor, "Forklaringen kommer etterpå, og du får bruke den."]
-  - [kirke, Bygg en stavkirke, Hvert steg gir en ny del. Ugla flyr opp når taket er lagt.]
+  - [kirke, Bygg en stavkirke, Hvert steg gir en ny del. Professoren klatrer opp når taket er lagt.]
 timen:
   - [tid, 10–20 minutter, Gjør hvert nivå ferdig i samme økt.]
   - [gruppe, Snakk sammen, Hvert nivå slutter med en samtale i klassen.]

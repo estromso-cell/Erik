@@ -125,6 +125,20 @@ for (const o of document.querySelectorAll(".ovelse")) {
   vis();
 }
 
+// Rommet til Professor Storm (KRLE): trykk på en ting, så sier han noe om den
+const ting = document.querySelectorAll(".ting");
+if (ting.length) {
+  const figur = document.querySelector(".rommet .professor img");
+  const sier = document.querySelector(".rommet .sier");
+  const forst = [figur.src, sier.textContent];
+  for (const t of ting) t.addEventListener("click", () => {
+    const igjen = t.getAttribute("aria-pressed") === "true";
+    for (const x of ting) x.setAttribute("aria-pressed", x === t && !igjen);
+    figur.src = igjen ? forst[0] : figur.src.replace(/\d\d\.webp/, `${t.dataset.u}.webp`);
+    sier.textContent = igjen ? forst[1] : t.dataset.sier;
+  });
+}
+
 // Søk
 const felt = document.getElementById("sokefelt");
 if (felt) {

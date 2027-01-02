@@ -36,7 +36,7 @@ Alle nivåene og artiklene er bygget. Presentasjonen gjenstår. Den tas til slut
 
 - Læringsmålet står tydelig, med samme ordlyd i spill, artikkel og presentasjon.
 - Korte avsnitt og direkte tiltale, slik Erik snakker til elevene: «Se her, dette er viktig.»
-- Lilla er fargen for KRLE. Skrift, kort og knapper er som på resten av nettsiden. Ugla og muren går igjen.
+- KRLE foregår i klasserommet til Professor Storm. Professor Storm og muren går igjen.
 - Egne eksempler. Læreboka er forlagets, så den kopieres ikke. Vis til sidetall.
 - Alle fakta har en kilde.
 

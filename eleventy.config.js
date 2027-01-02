@@ -1,6 +1,6 @@
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
-import { dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import side from "./src/_data/side.js";
 
 // Appene i src/programmer er ferdige HTML-sider. Etter byggingen får de samme fagmeny og fagnavn som appsiden sin,
@@ -31,10 +31,10 @@ async function religiosGeografi(ut) {
   const krle = side.fag.find((f) => f.navn === "KRLE");
   const html = (await readFile(`${ut}/programmer/kartquiz/index.html`, "utf8"))
     .replace(/(href|src)="(kartquiz\.css|innhold\.js|steder\.js|kartquiz\.js)"/g, '$1="../kartquiz/$2"')
-    .replace('<body class="app">', `<body class="app" data-tema="religios-geografi" style="--fag:${krle.farge};--paa:${krle.paa}">`)
+    .replace('<body class="app">', `<body class="app storm" data-tema="religios-geografi" style="--fag:${krle.farge};--paa:${krle.paa}">`)
     .replace('data-lys="Samfunnsfag" class="paa" style="--lys:#ffc917"', `data-lys="KRLE" class="paa" style="--lys:${krle.farge}"`)
     .replace("apper/kartquiz.html", "apper/religios-geografi.html").replace("<b>Kartquiz</b>", "<b>Religiøs geografi</b>")
-    .replace("<title>Kartquiz</title>", "<title>Religiøs geografi</title>");
+    .replace(/(<link rel="stylesheet" href="\.\.\/)kartquiz\/kartquiz\.css">/, '$&\n<link rel="stylesheet" href="../../storm.css">').replace("<title>Kartquiz</title>", "<title>Religiøs geografi</title>");
   await mkdir(`${ut}/programmer/religios-geografi`, { recursive: true });
   await writeFile(`${ut}/programmer/religios-geografi/index.html`, html);
 }
@@ -48,6 +48,16 @@ async function tegningerIProgrammer(ut) {
     const steder = [...html.matchAll(/<template data-tegning="([\w-]+)"><\/template>/g)];
     for (const [hele, navn] of steder) html = html.replace(hele, `<template data-tegning="${navn}">${await readFile(`src/_includes/tegning-${navn}.svg`, "utf8")}</template>`);
     if (steder.length) await writeFile(fil, html);
+  }
+}
+
+// Professor Storm i tegningene er et bilde (href="storm:05-liten.webp"). Her får det riktig vei fra hver side.
+async function stormITegninger(ut) {
+  for (const f of await readdir(ut, { recursive: true })) {
+    if (!f.endsWith(".html")) continue;
+    const fil = join(ut, f);
+    const html = await readFile(fil, "utf8");
+    if (html.includes('href="storm:')) await writeFile(fil, html.replaceAll('href="storm:', `href="${relative(dirname(fil), join(ut, "bilder/storm"))}/`));
   }
 }
 
@@ -71,6 +81,9 @@ async function merkFiler(ut) {
   }
 }
 
+// Filnavnene på hovedartiklene i «Liv og død», så dybdeartiklene under dem også blir rolige
+const LIV_OG_DOD = ["nar-livet-snur", "hva-skjer-etter-doden", "filosofene-og-doden", "ved-livets-begynnelse", "meningen-med-livet", "ritualer-ved-liv-og-dod", "aktiv-dodshjelp", "ulike-tanker-om-liv-og-dod"];
+
 export default function (cfg) {
   for (const variant of ["19-single", "19-lite-single"]) {
     for (const ext of ["js", "wasm"]) {
@@ -93,6 +106,7 @@ export default function (cfg) {
     await tegningerIProgrammer(directories.output);
     await religiosGeografi(directories.output);
     await fagIProgrammer(directories.output);
+    await stormITegninger(directories.output);
     await merkFiler(directories.output);
   });
   cfg.addCollection("fagsider", () => side.fag.filter((f) => !f.ikkeFag));
@@ -100,6 +114,7 @@ export default function (cfg) {
 
   // Skriften ligger på vår egen side, så ingen besøksdata sendes til Google.
   cfg.addPassthroughCopy({ "node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2": "skrift.woff2" });
+  cfg.addPassthroughCopy({ "node_modules/@fontsource-variable/alegreya/files/alegreya-latin-wght-normal.woff2": "storm.woff2", "src/storm.css": "storm.css" });
   cfg.addPassthroughCopy({ "src/stil.css": "stil.css", "src/skjerm.js": "skjerm.js", "src/bilder": "bilder" });
   // Hele apper: src/programmer/navn/index.html blir til /programmer/navn/
   cfg.addPassthroughCopy({ "src/programmer": "programmer" });
@@ -134,6 +149,15 @@ export default function (cfg) {
   cfg.addFilter("iTema", (liste, tema) => liste.filter((a) => tema && a.data.tema === tema).sort((a, b) => (a.data.del ?? 0) - (b.data.del ?? 0)));
 
   // Dybdeartikler ligger under en annen artikkel (under = filnavnet på den)
+  // Hva Professor Storm sier nederst i en artikkel, og uttrykket hans øverst. Tunge temaer får den rolige utgaven.
+  cfg.addFilter("avslutning", (storm, fil, tema, under) => {
+    if (storm.uten.includes(fil)) return null;
+    const tall = [...fil].reduce((n, t) => (n * 31 + t.charCodeAt(0)) >>> 0, 7);
+    const liv = (t) => t === "Liv og død" || LIV_OG_DOD.includes(fil) || LIV_OG_DOD.includes(under);
+    const rolig = liv(tema) || storm.stille.includes(fil);
+    const liste = rolig ? storm.avslutningStille : storm.avslutning;
+    return { sier: liste[tall % liste.length], u: rolig ? "03" : ["01", "02", "05", "06", "07"][tall % 5] };
+  });
   cfg.addFilter("finnFilosof", (liste, fil) => liste.find((f) => f.fil === fil));
   cfg.addFilter("dybde", (liste, fil) => liste.filter((a) => fil && a.data.under === fil).sort((a, b) => a.data.nr - b.data.nr));
 

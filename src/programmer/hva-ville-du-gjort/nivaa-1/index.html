@@ -22,7 +22,7 @@ const EM = [["e", "Etikk"], ["m", "Moral"]];
 lagSpill({ nokkel: "gjort1", bilde: "bro", mal: "Jeg kan forklare hva filosofi er, og forskjellen på etikk og moral.", lop: [
   { type: "velg", husk: "venn", h: "Et enkelt spørsmål?", kort: { t: "Hva er det viktigste ved en god venn?" }, p: "Du får bare velge én ting.", valg: [["l", "Er til å stole på"], ["m", "Får meg til å le"], ["a", "Sier sannheten"]],
     etter: { l: "Ville en venn som aldri sier deg imot, også vært god?", m: "Hva om hen er kjempemorsom, men lar deg stå alene?", a: "Også når sannheten sårer?" } },
-  { type: "tekst", h: "Du har allerede begynt", p: ["Nå tenkte du over noe som ingen kan slå opp. Slik er hele spillet: Du velger først og får forklaringen etterpå. For hvert steg får broen en ny planke, og ugla kommer lenger ut.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva filosofi er, og forskjellen på etikk og moral."], knapp: "Ut på broen" },
+  { type: "tekst", h: "Du har allerede begynt", p: ["Nå tenkte du over noe som ingen kan slå opp. Slik er hele spillet: Du velger først og får forklaringen etterpå. For hvert steg får broen en ny planke, og Professor Storm kommer lenger ut.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva filosofi er, og forskjellen på etikk og moral."], knapp: "Ut på broen" },
   { type: "prove", h: "Finnes det en fasit?", p: "Kan svaret slås opp, eller må det tenkes over?", linjer: [
     { t: "Hvor høyt er Galdhøpiggen?", rett: "s", valg: HVOR, hint: "Kan noen måle det?" },
     { t: "Er det rettferdig at noen eier mer enn andre?", rett: "t", valg: HVOR, hint: "Ville alle svart det samme?" },
@@ -36,7 +36,7 @@ lagSpill({ nokkel: "gjort1", bilde: "bro", mal: "Jeg kan forklare hva filosofi e
     ["Boblen", 522, 110, 96, true, "Ja, et spørsmål!"],
     ["Personen", 332, 260, 72, false, "Uten en som tenker, går det ikke. Men hva er det personen har?"],
     ["Stjernene til høyre", 830, 52, 34, false, "Fint å se på når man tenker. Men hva er det personen har?"],
-    ["Ugla", 712, 310, 44, false, "Ugla er klok, men hun svarer bare «uhu»."]] },
+    ["Professor Storm", 710, 286, 61, false, "Han har et svar. Han har bare glemt hvor han la det."]] },
   { type: "sp", h: "Et gammelt ord", t: "Ordet filosofi er gresk og satt sammen av to ord.", sp: "Hva betyr det?", rett: "v", valg: [["v", "Kjærlighet til visdom"], ["f", "Frykt for svar"], ["l", "Lange bøker"]],
     hint: "Hva liker en filosof?", ros: "<b>Filosofi</b> er å undersøke livet og virkeligheten med fornuften, ved hjelp av spørsmål og argumenter." },
   { type: "prove", h: "Hvem spør?", p: "Før var naturvitenskap en del av filosofien. I dag jobber de ulikt.", linjer: [

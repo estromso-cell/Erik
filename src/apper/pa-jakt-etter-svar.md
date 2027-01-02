@@ -15,7 +15,7 @@ nivaaer: true
 slik:
   - [tanke, Velg først, Du havner i en situasjon og må bestemme deg med en gang.]
   - [skjold, Forstå hvorfor, "Forklaringen kommer etterpå, og du får bruke den."]
-  - [tre, Få treet til å vokse, Hvert steg gir nye blader. Ugla flyr opp når treet er stort nok.]
+  - [tre, Få treet til å vokse, Hvert steg gir nye blader. Professoren klatrer opp når treet er stort nok.]
 timen:
   - [tid, 10–20 minutter, Gjør hvert nivå ferdig i samme økt.]
   - [gruppe, Snakk sammen, Hvert nivå slutter med en samtale i klassen.]

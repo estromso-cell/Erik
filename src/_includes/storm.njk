@@ -1,0 +1,3 @@
+{# Professor John Storm. Replikkene står i src/_data/storm.js. #}
+{% macro professor(r, s, stor) %}{% if s %}<div class="professor{{ ' taus' if not s[1] }}">{% if s[1] %}<p class="replikk"><span class="skjult">Professor Storm: </span><span class="sier">{{ s[1] }}</span></p>{% endif %}<img src="{{ r }}bilder/storm/{{ s[0] }}.webp" alt="" width="324" height="424"></div>{% endif %}{% endmacro %}
+{% macro avslutning(r, s) %}{% if s %}<aside class="avslutning" aria-label="Professor Storm"><img src="{{ r }}bilder/storm/{{ s[0] }}-liten.webp" alt="" width="162" height="212" loading="lazy"><p class="replikk">{{ s[1] }}</p></aside>{% endif %}{% endmacro %}

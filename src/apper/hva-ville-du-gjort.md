@@ -15,7 +15,7 @@ nivaaer: true
 slik:
   - [kompass, Velg først, Ta stilling med en gang. Mange valg har ingen fasit.]
   - [tanke, Tenk etterpå, "Møt filosofene, og bruk det de fant ut."]
-  - [veier, Kom deg over, Hvert steg gir en ny planke i broen. Til slutt er ugla over.]
+  - [veier, Kom deg over, Hvert steg gir en ny planke i broen. Til slutt er professoren over.]
 timen:
   - [tid, 10–20 minutter, Gjør hvert nivå ferdig i samme økt.]
   - [gruppe, Snakk sammen, Hvert nivå slutter med en samtale i klassen.]

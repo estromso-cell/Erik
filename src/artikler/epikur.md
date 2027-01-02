@@ -5,7 +5,7 @@ ikon: blad
 date: 2027-01-01
 under: filosofene-og-doden
 nr: 1
-tegning: timeglass
+tegning: tidens-gang
 ingress: "«Døden er ingenting for oss», sa Epikur. Han hadde en hage, noen venner og svært vondt i magen."
 ---
 

@@ -19,7 +19,7 @@ const TEMPEL = [["h", "Hindutempel"], ["b", "Buddhisttempel"]];
 
 lagSpill({ nokkel: "gjest5", bilde: "vindu", mal: "Jeg kan beskrive hindutempler og buddhisttempler og forklare symbolene i dem.", lop: [
   { type: "velg", husk: "gave", h: "Du er bedt på besøk", kort: { t: "Verten er en gud, og huset er hjemmet hans." }, p: "Hva tar du med?", valg: [["b", "Blomster"], ["f", "Frukt"], ["i", "Ingenting, jeg blir for nervøs"]],
-    etter: { b: "Godt valg. Mange hinduer tar med akkurat det.", f: "Godt valg. Mange hinduer gir guden mat eller frukt.", i: "Det går bra. Du får låne en blomst av ugla." } },
+    etter: { b: "Godt valg. Mange hinduer tar med akkurat det.", f: "Godt valg. Mange hinduer gir guden mat eller frukt.", i: "Det går bra. Du får låne en blomst av Professor Storm." } },
   { type: "tekst", h: "Når guden bor i huset", p: ["Du skal til to slags templer. De kan ligne på hverandre, men tanken bak er ulik.", "<b>Målet på dette nivået:</b> Du skal kunne beskrive hindutempler og buddhisttempler og forklare symbolene i dem."], knapp: "Til hindutempelet" },
   { type: "rekke", h: "Slik kan et besøk begynne", p: "Trykk på kortene i riktig rekkefølge.", hint: "Hva gjør du med en gang du kommer til døra?", ledd: ["Ta av skoene ved inngangen", "Ringe i klokka", "Gå inn og gi guden blomstene"], ros: "I hinduismen er tempelet <b>gudens bolig på jorden</b>. Den som kommer, er gjest." },
   { type: "sp", h: "Puja", t: "Statuen av guden blir vasket. Den får mat, lys og røkelse.", sp: "Hva ligner det mest på?", rett: "g", valg: [["g", "Å ta godt imot en gjest"], ["s", "Å gjøre rent på et museum"], ["l", "Å pynte til bursdag"]],
@@ -36,12 +36,12 @@ lagSpill({ nokkel: "gjest5", bilde: "vindu", mal: "Jeg kan beskrive hindutempler
     ["Det hvite bygget", 622, 225, 98, true, "Ja, den hvite kuppelen!"],
     ["Det oransje tårnet", 270, 215, 92, false, "Det er høyt og spisst. Se etter noe rundt."],
     ["Den store blomsten", 442, 335, 48, false, "Det er en blomst. Du får bruk for den snart."],
-    ["Ugla", 788, 275, 30, false, "Hun er rund, men ikke en stupa."]] },
+    ["Professor Storm", 785, 262, 48, false, "Han er rund, men ikke en stupa."]] },
   { type: "sp", t: "Noen steder har stupaen utviklet seg til et tårn i flere etasjer.", sp: "Hva heter tårnet?", rett: "p", valg: [["p", "Pagode"], ["m", "Minaret"], ["k", "Klokketårn"]],
     hint: "Minareter hører til moskeer, og klokketårn til kirker.", ros: "Både stupa og <b>pagode</b> er symboler på Buddhas vei til <b>nirvana</b>." },
   { type: "finn", h: "Ren midt i søla", p: "Dette symbolet vokser opp fra gjørme uten å bli skittent. Trykk på det.", bilde: "tempel", ros: "<b>Lotusen</b> står for renhet.", steder: [
     ["Den store blomsten", 442, 332, 60, true, "Ja, lotusblomsten!"],
-    ["Den lille blomsten", 800, 338, 44, true, "Ja, lotusblomsten! Ugla lånte en."],
+    ["Den lille blomsten", 800, 338, 44, true, "Ja, lotusblomsten! Professor Storm lånte en."],
     ["Det hvite bygget", 622, 210, 88, false, "Hvitt og rent, men det vokser ikke."],
     ["Det oransje tårnet", 270, 215, 92, false, "Det er bygd, ikke grodd."]] },
   { type: "sp", h: "Hjulet", t: "På veggen ser du et hjul med åtte eiker.", sp: "Hva minner det buddhister om?", rett: "v", valg: [["v", "Den åttedelte veien"], ["d", "De åtte dagene i uka"], ["r", "Den åttende reisen til Buddha"]],
@@ -56,7 +56,7 @@ lagSpill({ nokkel: "gjest5", bilde: "vindu", mal: "Jeg kan beskrive hindutempler
     { t: "Hindutempelet er boligen til en gud, og i puja får guden mat, lys og blomster. I buddhisttempelet minnes man Buddha, som viste veien. Hjulet står for den åttedelte veien og lotusen for renhet. Svastikaen er et gammelt lykketegn som nazistene misbrukte.", rett: true, ros: "Du viser <b>forskjellen</b> på templene og <b>forklarer symbolene</b>, også det vanskelige." }] },
   { type: "snakk", h: "Et tegn, to historier", verktoy: [["En i klassen", "har vært på ferie i India og vil vise et bilde av et tempel med svastika på veggen."], ["Bli enige om", "hva hen bør si før bildet vises, og hvorfor."]], p: "Kan et ødelagt symbol bli fint igjen?" },
   { type: "slutt", laert: [
-    ["Hindutempelet", "Gudens bolig på jorden. Den som kommer, er gjest.", (s) => ({ b: "Du ville ta med blomster.", f: "Du ville ta med frukt.", i: "Du fikk låne en blomst av ugla." }[s.gave] ?? "Besøket hos en gud.")],
+    ["Hindutempelet", "Gudens bolig på jorden. Den som kommer, er gjest.", (s) => ({ b: "Du ville ta med blomster.", f: "Du ville ta med frukt.", i: "Du fikk låne en blomst av Professor Storm." }[s.gave] ?? "Besøket hos en gud.")],
     ["Puja", "Tilbedelse med mat, lys, røkelse og blomster.", () => "Å ta godt imot en gjest."],
     ["Buddhisttempelet", "Et sted for å minnes Buddha og lære om veien hans.", () => "Mennesket som våknet opp."],
     ["Stupa og pagode", "Kuppel og tårn. Symboler på veien til nirvana.", () => "Det hvite bygget."],

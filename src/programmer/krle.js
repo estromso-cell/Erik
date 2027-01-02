@@ -3,7 +3,8 @@
 // og leser aldri noe fra et annet nivå. Svarene ligger bare i fanen og forsvinner når den lukkes.
 // mer = [overskrift, tekst]: hvem som mener hva, og hvorfor. Vises under svaret.
 let mer;
-const lagSpill = ({ nokkel, ny, lop, mal, forste = lop && "n0", bygg = stegFra(lop, mal), bilde = "mur" }) => {
+const STORM = new URL("../bilder/storm/", document.currentScript.src).href;
+const lagSpill = ({ nokkel, ny, lop, mal, forste = lop && "n0", bygg = stegFra(lop, mal), bilde = "mur", rolig = bilde === "eng" }) => {
 const $ = (e) => document.querySelector(e);
 const scene = $("#scene"), mur = $("#mur");
 const NY = () => ({ steg: forste, i: 0, stein: 0, ...ny });
@@ -11,11 +12,11 @@ const s = NY();
 try { Object.assign(s, JSON.parse(sessionStorage.getItem(nokkel) || "{}")); } catch {}
 const lagre = () => { try { sessionStorage.setItem(nokkel, JSON.stringify(s)); } catch {} };
 
-/* Bildet nederst: muren, treet, stavkirken, glassvinduet, broen eller bygda, og ugla */
+/* Bildet nederst: muren, treet, stavkirken, glassvinduet, broen eller bygda, og Professor Storm */
 const FARGER = ["#c9a56f", "#b98f5b", "#d6b683", "#a98252"];
 const RADER = [5, 4, 5];
-const steiner = RADER.flatMap((n, r) => Array.from({ length: n }, (_, k) => ({ x: 450 - n * 48 + k * 96, y: 122 - r * 28, r })).sort((a, b) => Math.abs(a.x - 402) - Math.abs(b.x - 402))); // midten først, så ugla får stå
-const BAKKE = `<path d="M0 150v-9q225-14 450-6t450-4v19z" fill="#8a7391" opacity=".35"/>`;
+const steiner = RADER.flatMap((n, r) => Array.from({ length: n }, (_, k) => ({ x: 450 - n * 48 + k * 96, y: 122 - r * 28, r })).sort((a, b) => Math.abs(a.x - 402) - Math.abs(b.x - 402))); // midten først, så professoren får stå
+const BAKKE = `<ellipse cx="450" cy="149" rx="330" ry="9" fill="#2b190d" opacity=".35"/>`;
 const LOV = [[452, 6, 30], [404, 26, 27], [500, 24, 28], [370, 50, 24], [540, 48, 25], [428, -16, 24], [480, -18, 25], [576, 66, 21], [384, 2, 22], [524, 2, 23], [456, 34, 24], [336, 34, 20], [566, 30, 22], [452, -24, 20]];
 const GRONT = ["#5f8f58", "#4f7a4a", "#76a368", "#c98a2b"];
 // Stavkirken, i den rekkefølgen den bygges: grunnmur, vegger, tak, tårn, drager og kors
@@ -42,19 +43,19 @@ const GLASS = [
   ["M416.0 141.0A34 34 0 0 1 484.0 141.0z", "#efc14a"],
   ["M416.0 141.0L354.0 141.0A96 96 0 0 1 372.3 84.6L422.5 121.0A34 34 0 0 0 416.0 141.0z", "#2f8a86"],
   ["M422.5 121.0L372.3 84.6A96 96 0 0 1 420.3 49.7L439.5 108.7A34 34 0 0 0 422.5 121.0z", "#e08a1e"],
-  ["M439.5 108.7L420.3 49.7A96 96 0 0 1 479.7 49.7L460.5 108.7A34 34 0 0 0 439.5 108.7z", "#6b2a86"],
+  ["M439.5 108.7L420.3 49.7A96 96 0 0 1 479.7 49.7L460.5 108.7A34 34 0 0 0 439.5 108.7z", "#27435c"],
   ["M460.5 108.7L479.7 49.7A96 96 0 0 1 527.7 84.6L477.5 121.0A34 34 0 0 0 460.5 108.7z", "#c04400"],
   ["M477.5 121.0L527.7 84.6A96 96 0 0 1 546.0 141.0L484.0 141.0A34 34 0 0 0 477.5 121.0z", "#5b8fb5"],
   ["M354.0 141.0L290.0 141.0A160 160 0 0 1 302.2 79.8L361.3 104.3A96 96 0 0 0 354.0 141.0z", "#c04400"],
-  ["M361.3 104.3L302.2 79.8A160 160 0 0 1 336.9 27.9L382.1 73.1A96 96 0 0 0 361.3 104.3z", "#6b2a86"],
+  ["M361.3 104.3L302.2 79.8A160 160 0 0 1 336.9 27.9L382.1 73.1A96 96 0 0 0 361.3 104.3z", "#27435c"],
   ["M382.1 73.1L336.9 27.9A160 160 0 0 1 388.8 -6.8L413.3 52.3A96 96 0 0 0 382.1 73.1z", "#5b8fb5"],
   ["M413.3 52.3L388.8 -6.8A160 160 0 0 1 450.0 -19.0L450.0 45.0A96 96 0 0 0 413.3 52.3z", "#8a9e6c"],
   ["M450.0 45.0L450.0 -19.0A160 160 0 0 1 511.2 -6.8L486.7 52.3A96 96 0 0 0 450.0 45.0z", "#efc14a"],
   ["M486.7 52.3L511.2 -6.8A160 160 0 0 1 563.1 27.9L517.9 73.1A96 96 0 0 0 486.7 52.3z", "#2f8a86"],
   ["M517.9 73.1L563.1 27.9A160 160 0 0 1 597.8 79.8L538.7 104.3A96 96 0 0 0 517.9 73.1z", "#e08a1e"],
-  ["M538.7 104.3L597.8 79.8A160 160 0 0 1 610.0 141.0L546.0 141.0A96 96 0 0 0 538.7 104.3z", "#6b2a86"],
+  ["M538.7 104.3L597.8 79.8A160 160 0 0 1 610.0 141.0L546.0 141.0A96 96 0 0 0 538.7 104.3z", "#27435c"],
 ];
-// Broen: 14 planker fra land til land. Ugla står alltid på den siste planken.
+// Broen: 14 planker fra land til land. Professoren står alltid på den siste planken.
 const PLANKE = Array.from({ length: 14 }, (_, n) => ({ x: 268 + n * 26, y: 118 - Math.sin(((n + .5) / 14) * Math.PI) * 34 }));
 // Bygda: ulike hus, trær og folk som får plass sammen
 const hus = (x, b, h, f, tak) => `<path d="M${x} ${144 - h}h${b}v${h}h${-b}z" fill="${f}"/><path d="M${x - 5} ${145 - h}l${b / 2 + 5}-20 ${b / 2 + 5} 20z" fill="${tak}"/><path d="M${x + b / 2 - 5} 144v-16h10v16z" fill="#3a2a1c"/><path d="M${x + 6} ${152 - h}h8v8h-8zM${x + b - 14} ${152 - h}h8v8h-8z" fill="#fdf3d8"/>`;
@@ -63,17 +64,17 @@ const BYGD = [
   hus(212, 46, 38, "#c0492f", "#4a2c1d"), gran(280), hus(302, 42, 34, "#efc14a", "#5a3420"),
   `<path d="M430 82l26 62h-52z" fill="#e9dcc2"/><path d="M430 104l9 40h-18z" fill="#3a2a1c"/><path d="M430 84l-6-13M430 84l1-15M430 84l7-12" stroke="#5a3420" stroke-width="3" stroke-linecap="round"/><path d="M412 125l36 0" stroke="#c04400" stroke-width="3"/>`,
   `<path d="M468 90v54" stroke="#f4f0e6" stroke-width="7"/><path d="M465 112h5M466 128h5" stroke="#1c1b1a" stroke-width="2"/><circle cx="468" cy="84" r="17" fill="#76a368"/><circle cx="458" cy="96" r="11" fill="#5f8f58"/><circle cx="479" cy="97" r="11" fill="#5f8f58"/>`,
-  `<path d="M492 64h48v80h-48z" fill="#d9cfe0"/><path d="M489 60h54v7h-54z" fill="#6b2a86"/><path d="M499 74h9v11h-9zM524 74h9v11h-9zM499 94h9v11h-9zM524 94h9v11h-9zM499 114h9v11h-9zM524 114h9v11h-9z" fill="#5b8fb5"/><path d="M511 128h10v16h-10z" fill="#3a2a1c"/>`,
+  `<path d="M492 64h48v80h-48z" fill="#e6d5b4"/><path d="M489 60h54v7h-54z" fill="#27435c"/><path d="M499 74h9v11h-9zM524 74h9v11h-9zM499 94h9v11h-9zM524 94h9v11h-9zM499 114h9v11h-9zM524 114h9v11h-9z" fill="#5b8fb5"/><path d="M511 128h10v16h-10z" fill="#3a2a1c"/>`,
   `<path d="M552 144l7-40h22l7 40M559 104h22" fill="none" stroke="#c04400" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M566 104v26M574 104v26" stroke="#3a2a1c" stroke-width="1.500"/><path d="M563 130h14" stroke="#e08a1e" stroke-width="5" stroke-linecap="round"/>`,
   hus(598, 46, 40, "#2f5f8a", "#4a2c1d"), gran(664),
   `<g fill="#5f8f58"><ellipse cx="282" cy="144" rx="17" ry="8"/><ellipse cx="478" cy="145" rx="13" ry="6"/><ellipse cx="655" cy="145" rx="13" ry="6"/></g><g fill="#c0392b"><circle cx="274" cy="142" r="3"/><circle cx="283" cy="139" r="3"/><circle cx="291" cy="143" r="3"/><circle cx="474" cy="143" r="2.500"/><circle cx="482" cy="144" r="2.500"/><circle cx="652" cy="143" r="2.500"/><circle cx="660" cy="144" r="2.500"/></g>`,
-  `<path d="M323 90Q410 92 492 68" fill="none" stroke="#3a2a1c" stroke-width="1.500"/>` + [[350, 90, "#c04400"], [376, 89, "#efc14a"], [402, 87, "#2f8a86"], [428, 83, "#6b2a86"], [454, 78, "#e08a1e"], [475, 73, "#5b8fb5"]].map(([x, y, f]) => `<path d="M${x - 7} ${y}h14l-7 13z" fill="${f}"/>`).join(""),
+  `<path d="M323 90Q410 92 492 68" fill="none" stroke="#3a2a1c" stroke-width="1.500"/>` + [[350, 90, "#c04400"], [376, 89, "#efc14a"], [402, 87, "#2f8a86"], [428, 83, "#27435c"], [454, 78, "#e08a1e"], [475, 73, "#5b8fb5"]].map(([x, y, f]) => `<path d="M${x - 7} ${y}h14l-7 13z" fill="${f}"/>`).join(""),
   `<path d="M354 128h40M354 119h40" stroke="#8a6236" stroke-width="6" stroke-linecap="round"/><path d="M360 128v16M388 128v16" stroke="#5a3420" stroke-width="4"/>`,
   `<path d="M300 30q9-9 16 0q7-9 16 0M352 8q7-7 13 0q6-7 13 0" fill="none" stroke="#3a2a1c" stroke-width="3" stroke-linecap="round"/>`,
   `<circle cx="602" cy="12" r="22" fill="#efc14a"/><path d="M602-22v-9M602 46v9M568 12h-9M636 12h9M578-12l-6-6M626-12l6-6M578 36l-6 6M626 36l6 6" stroke="#efc14a" stroke-width="5" stroke-linecap="round"/>`,
 ];
 // Lyktene: 14 lykter på en snor. Snoren henger der fra starten, og én lykt tennes for hvert steg.
-const LYKTER = Array.from({ length: 14 }, (_, n) => ({ x: 252 + n * 30.5, y: Math.sin(((n + .5) / 14) * Math.PI) * 22 - 14, f: ["#c04400", "#e08a1e", "#2f8a86", "#6b2a86"][n % 4] }));
+const LYKTER = Array.from({ length: 14 }, (_, n) => ({ x: 252 + n * 30.5, y: Math.sin(((n + .5) / 14) * Math.PI) * 22 - 14, f: ["#c04400", "#e08a1e", "#2f8a86", "#27435c"][n % 4] }));
 const lykt = (x, y, f, glass) => `<path d="M${x} ${y - 6}v8" stroke="#3a2a1c" stroke-width="2"/><path d="M${x - 6} ${y + 2}h12l4 6v18l-4 6h-12l-4-6v-18z" fill="${f}"/><path d="M${x - 5} ${y + 9}h10v16h-10z" fill="${glass}"/>`;
 // Lappeteppet: 14 lapper med ulike farger og mønstre, sydd sammen til ett teppe
 const MONSTER = [
@@ -85,53 +86,67 @@ const MONSTER = [
   (f) => `<path d="M24 6l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z" fill="${f}"/>`,
   (f) => `<path d="M24 5l17 18-17 18L7 23z" fill="${f}"/>`,
 ];
-const STOFF = [["#c04400", "#f0c14b"], ["#2f8a86", "#dcebe6"], ["#f0c14b", "#c0492f"], ["#2f5f8a", "#bdd3e6"], ["#e7d3ee", "#6b2a86"], ["#41644f", "#f0c14b"], ["#e08a1e", "#fdf3d8"]];
-// Enga: 14 blomster med ulik høyde, farge og form. Midten er ledig, for der sitter ugla.
+const STOFF = [["#c04400", "#f0c14b"], ["#2f8a86", "#dcebe6"], ["#f0c14b", "#c0492f"], ["#2f5f8a", "#bdd3e6"], ["#efd9ae", "#27435c"], ["#41644f", "#f0c14b"], ["#e08a1e", "#fdf3d8"]];
+// Enga: 14 blomster med ulik høyde, farge og form. Midten er ledig, for der sitter professoren.
 const ENG = [[300, 62], [610, 70], [352, 48], [556, 50], [254, 46], [662, 44], [326, 88], [584, 96], [382, 76], [520, 74], [276, 92], [636, 90], [232, 74], [684, 72]].map(([x, h], n) => {
-  const f = ["#c04400", "#f0c14b", "#7d3a99", "#fdfcfa", "#d45a84", "#2f5f8a", "#e08a1e"][n % 7], y = 142 - h, k = n % 2 ? 7 : -7;
+  const f = ["#c04400", "#f0c14b", "#8a3140", "#fdfcfa", "#d45a84", "#2f5f8a", "#e08a1e"][n % 7], y = 142 - h, k = n % 2 ? 7 : -7;
   const blad = n % 3 === 2 ? `<path d="M${x - 13} ${y + 8}q-2-20 2-24l7 9 4-13 4 13 7-9q4 4 2 24-13 9-26 0z" fill="${f}"/>` : // tulipan
     Array.from({ length: n % 3 ? 5 : 8 }, (_, i, a = (i * 360) / (n % 3 ? 5 : 8)) => `<ellipse cx="${x}" cy="${y - 11}" rx="${n % 3 ? 8 : 5}" ry="10" fill="${f}" transform="rotate(${a} ${x} ${y})"/>`).join("") + `<circle cx="${x}" cy="${y}" r="6" fill="${f === "#f0c14b" ? "#8a4a2c" : "#f0c14b"}"/>`;
   return `<path d="M${x} 145q${k}-${h / 2} 0-${h}" fill="none" stroke="#41644f" stroke-width="4" stroke-linecap="round"/><path d="M${x + k / 2} 124q${k * 2}-4 ${k * 2.5}-16-${Math.abs(k)} 0-${k * 2.5} 16z" fill="#5f8f58"/>${blad}`;
 });
 const BILDE = {
-  eng: { navn: "Blomsterenga di", ord: "blomster", ugle: () => [0, -4], tegn: () => BAKKE + `<path d="M204 146q246-16 492 0z" fill="#7f9468"/>` + ENG.map((d) => `<g class="stein">${d}</g>`).join("") },
-  // Ugla står ved siden av teppet og flyr opp på stanga når halve teppet er sydd
-  teppe: { navn: "Lappeteppet ditt", ord: "lapper", ugle: (n) => (n > 7 ? [0, -106] : [-204, -4]),
+  eng: { navn: "Blomsterenga di", ord: "blomster", storm: () => [0, -4], tegn: () => BAKKE + `<path d="M204 146q246-16 492 0z" fill="#7f9468"/>` + ENG.map((d) => `<g class="stein">${d}</g>`).join("") },
+  // Professoren står ved siden av teppet og klatrer opp på stanga når halve teppet er sydd
+  teppe: { navn: "Lappeteppet ditt", ord: "lapper", storm: (n) => (n > 7 ? [0, -106] : [-204, -4]),
     tegn: () => BAKKE + `<path d="M268 146V36M632 146V36" stroke="#5a3420" stroke-width="7" stroke-linecap="round"/><path d="M262 38h376" stroke="#8a6236" stroke-width="7" stroke-linecap="round"/><path d="M282 42h336v92H282z" fill="#fff" opacity=".35"/>` +
       Array.from({ length: 14 }, (_, n) => { const rad = n > 6 ? 1 : 0, [bunn, f] = STOFF[(n * 3 + rad * 2) % 7]; return `<g class="stein"><g transform="translate(${282 + (n % 7) * 48} ${42 + rad * 46})"><path d="M0 0h48v46H0z" fill="${bunn}"/>${MONSTER[(n + rad * 3) % 7](f)}<path d="M2.500 2.500h43v41h-43z" fill="none" stroke="#fdfcfa" stroke-width="1.500" stroke-dasharray="4 3"/></g></g>`; }).join("") },
-  // Ugla går under snoren og tenner lyktene
-  lykter: { navn: "Lyktene dine", ord: "lykter", ugle: (n) => [n ? LYKTER[n - 1].x - 450 : -204, -4],
+  // Professoren går under snoren og tenner lyktene
+  lykter: { navn: "Lyktene dine", ord: "lykter", storm: (n) => [n ? LYKTER[n - 1].x - 450 : -204, -4],
     tegn: () => BAKKE + `<path d="M236 146V-22M664 146V-22" stroke="#5a3420" stroke-width="6" stroke-linecap="round"/><path d="M236-20Q450 32 664-20" fill="none" stroke="#3a2a1c" stroke-width="2"/>` + LYKTER.map(({ x, y }) => lykt(x, y, "#9a92a3", "#7a7284")).join("") +
       LYKTER.map(({ x, y, f }) => `<g class="stein"><circle cx="${x}" cy="${y + 17}" r="21" fill="#f6c84c" opacity=".4"/>${lykt(x, y, f, "#ffe9a8")}</g>`).join("") },
-  // Ugla står midt i bygda og flyr opp på taket når blokka er bygget
-  bygd: { navn: "Bygda din", ord: "deler", ugle: (n) => (n > 5 ? [66, -86] : [-76, -4]), tegn: () => BAKKE + BYGD.map((d) => `<g class="stein">${d}</g>`).join("") },
-  bro: { navn: "Broen din", ord: "planker", ugle: (n) => (n > 13 ? [204, -22] : n ? [PLANKE[n - 1].x + 13 - 450, PLANKE[n - 1].y - 148] : [-204, -22]),
+  // Professoren står midt i bygda og klatrer opp på taket når blokka er bygget
+  bygd: { navn: "Bygda din", ord: "deler", storm: (n) => (n > 5 ? [66, -86] : [-76, -4]), tegn: () => BAKKE + BYGD.map((d) => `<g class="stein">${d}</g>`).join("") },
+  bro: { navn: "Broen din", ord: "planker", storm: (n) => (n > 13 ? [204, -22] : n ? [PLANKE[n - 1].x + 13 - 450, PLANKE[n - 1].y - 148] : [-204, -22]),
     tegn: () => `<path d="M0 150v-6q225-10 450-4t450-2v12z" fill="#5b8fb5" opacity=".7"/><path d="M0 150v-20q130-10 268-8l-8 28zM900 150v-20q-130-10-268-8l8 28z" fill="#7f9468"/>` +
       PLANKE.map(({ x, y }, n) => `<g class="stein">${n % 3 === 1 ? `<path d="M${x + 13} ${y}V148" stroke="#5a3420" stroke-width="6"/>` : ""}<path d="M${x + 13} ${y}v-30" stroke="#8a6236" stroke-width="4"/><path d="M${x} ${y - 28}h26" stroke="#c04400" stroke-width="4" stroke-linecap="round"/><rect x="${x + 1}" y="${y}" width="24" height="9" rx="3" fill="${n % 2 ? "#8a6236" : "#a87a45"}"/></g>`).join("") },
-  // Ugla ser på fra den ene siden og bytter side halvveis
-  vindu: { navn: "Glassvinduet ditt", ord: "glassbiter", ugle: (n) => (n > 6 ? [204, -4] : [-204, -4]),
+  // Professoren ser på fra den ene siden og bytter side halvveis
+  vindu: { navn: "Glassvinduet ditt", ord: "glassbiter", storm: (n) => (n > 6 ? [204, -4] : [-204, -4]),
     tegn: () => BAKKE + `<path d="M284 145V141a166 166 0 0 1 332 0v4z" fill="#3a2a1c" opacity=".18"/>` + GLASS.map(([d, f]) => `<g class="stein"><path d="${d}" fill="${f}" stroke="#3a2a1c" stroke-width="4" stroke-linejoin="round"/></g>`).join("") + `<path d="M280 141h340v9H280z" fill="#3a2a1c"/>` },
-  // Ugla står ved kirken og flyr opp på taket når det er lagt
-  kirke: { navn: "Stavkirken din", ord: "deler", ugle: (n) => (n > 7 ? [-108, -46] : [-178, -4]), tegn: () => BAKKE + KIRKE.map((d) => `<g class="stein">${d}</g>`).join("") },
-  mur: { navn: "Muren din", ord: "steiner", ugle: (n) => [0, n > 9 ? -84 : n > 5 ? -58 : n > 0 ? -30 : -2],
+  // Professoren står ved kirken og klatrer opp på taket når det er lagt
+  kirke: { navn: "Stavkirken din", ord: "deler", storm: (n) => (n > 7 ? [-108, -46] : [-178, -4]), tegn: () => BAKKE + KIRKE.map((d) => `<g class="stein">${d}</g>`).join("") },
+  mur: { navn: "Muren din", ord: "steiner", storm: (n) => [0, n > 9 ? -84 : n > 5 ? -58 : n > 0 ? -30 : -2],
     tegn: () => BAKKE + steiner.map((b, n) => `<g class="stein"><rect x="${b.x + 1.500}" y="${b.y}" width="93" height="26" rx="6" fill="${FARGER[(n * 3 + b.r) % 4]}"/><path d="M${b.x + 7} ${b.y + 3}h80" stroke="#fff" stroke-opacity=".5" stroke-width="2.500" stroke-linecap="round"/><path d="M${b.x + 7} ${b.y + 23.500}h80" stroke="#5a3d1c" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/></g>`).join("") },
-  // Ugla står ved treet og flyr opp på greina når treet er halvferdig
-  tre: { navn: "Treet ditt", ord: "blader", ugle: (n) => (n > 6 ? [-172, -62] : [-172, -6]),
+  // Professoren står ved treet og klatrer opp på greina når treet er halvferdig
+  tre: { navn: "Treet ditt", ord: "blader", storm: (n) => (n > 6 ? [-172, -62] : [-172, -6]),
     tegn: () => BAKKE + `<g fill="none" stroke="#8a6236" stroke-linecap="round"><path d="M452 146V20" stroke-width="20"/><path d="M450 96Q360 92 238 88" stroke-width="10"/><path d="M452 80Q520 66 566 60M452 56Q410 40 384 26M452 50Q490 30 514 14" stroke-width="9"/></g>` +
       LOV.map(([x, y, r], n) => `<g class="stein lopp"><circle cx="${x}" cy="${y}" r="${r}" fill="${GRONT[n % 4]}"/><path d="M${x - r * .5} ${y - r * .35}q${r * .4}-${r * .4} ${r * .9}-${r * .2}" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/></g>`).join("") },
 }[bilde];
 mur.innerHTML = BILDE.tegn() +
-  `<g class="ugle"><g transform="translate(-157.500 -53) scale(1.350)"><g class="kropp"><path d="M430 148v-24q0-26 20-26t20 26v24q-20 7-40 0z" fill="#6b2a86"/><path d="M439 146v-14q0-14 11-14t11 14v14q-11 4-22 0z" fill="#e7d3ee"/><path d="M442 150v3M450 151v3M458 150v3" stroke="#e08a1e" stroke-width="4" stroke-linecap="round"/>
-  <g class="hode"><path d="M428 86l5 9q17-10 34 0l5-9q4 34-22 34t-22-34z" fill="#7d3a99"/><circle cx="441" cy="101" r="8.500" fill="#fff"/><circle cx="459" cy="101" r="8.500" fill="#fff"/><circle cx="442.500" cy="101" r="4" fill="#1c1b1a"/><circle cx="457.500" cy="101" r="4" fill="#1c1b1a"/><path d="M446.500 107h7l-3.500 6z" fill="#e08a1e"/></g></g></g></g>`;
-const ugle = mur.querySelector(".ugle");
+  `<g class="storm"><image class="kropp" href="${STORM}01.webp" x="412" y="57" width="76" height="99"/></g>`;
+const storm = mur.querySelector(".storm"), figur = storm.firstChild;
+// Det han roper ut. Boblen står ved siden av ham en liten stund. I «Mens vi er her», og i nivåer med rolig: true, er han stille.
+const rop = document.createElement("p");
+rop.className = "rop"; rop.setAttribute("aria-hidden", "true"); mur.after(rop);
+let gjem, tur = 0;
+const si = (t) => { clearTimeout(gjem); rop.textContent = t || rop.textContent; rop.classList.toggle("vis", !!t && !rolig); if (t) gjem = setTimeout(() => rop.classList.remove("vis"), 3200); };
+const neste = (liste) => liste[tur++ % liste.length];
+const RETT = ["Der var den!", "Sammenhengen!", "Å! Den så jeg ikke selv.", "Den må jeg skrive ned.", "Nettopp!", "Nå fikk jeg et nytt spørsmål."];
+const IGJEN = rolig ? ["Tenk en gang til."] : ["Vent litt. Se en gang til.", "Vi tar det én gang til.", "Der gikk jeg meg også vill.", "Hm. Hva la du merke til der?"];
+// Uttrykkene hans. Tallene er bildene i bilder/storm.
+const ANSIKT = rolig ? { "": ["03"], glad: ["29", "03"], lurer: ["02"], ferdig: ["31"] } : { "": ["01", "05", "02"], glad: ["07", "04", "35"], lurer: ["02", "05", "09"], ferdig: ["36"] };
+for (const u of new Set(Object.values(ANSIKT).flat())) new Image().src = `${STORM}${u}.webp`;
 const tegnMur = () => {
   mur.querySelectorAll(".stein").forEach((e, n) => e.classList.toggle("paa", n < s.stein));
-  const [x, y] = BILDE.ugle(s.stein);
-  ugle.setAttribute("style", `transform:translate(${x}px,${y}px)`);
+  const [x, y] = BILDE.storm(s.stein);
+  mur.parentNode.style.setProperty("--x", x); mur.parentNode.style.setProperty("--y", y); rop.classList.toggle("venstre", x > 60);
+  storm.setAttribute("style", `transform:translate(${x}px,${y}px)`);
   mur.setAttribute("aria-label", `${BILDE.navn}: ${s.stein} av ${steiner.length} ${BILDE.ord}`);
 };
-const humor = (h) => { ugle.classList.remove("glad", "lurer"); void ugle.getBoundingClientRect(); if (h) ugle.classList.add(h); };
-const stein = () => { s.stein = Math.min(s.stein + 1, steiner.length); humor("glad"); tegnMur(); lagre(); };
+const humor = (h = "") => {
+  storm.classList.remove("glad", "lurer", "ferdig"); void storm.getBoundingClientRect(); if (h) storm.classList.add(h);
+  figur.setAttribute("href", `${STORM}${neste(ANSIKT[h])}.webp`);
+};
+const stein = () => { s.stein = Math.min(s.stein + 1, steiner.length); humor("glad"); tegnMur(); si(neste(RETT)); lagre(); };
 
 /* Byggeklosser */
 const vis = (html) => {
@@ -139,7 +154,7 @@ const vis = (html) => {
   $("#nytt").hidden = s.steg === forste;
   if (s.stein || s.steg !== forste) { const h = scene.querySelector("h1,.kort p"); h.tabIndex = -1; h.focus({ preventScroll: true }); scrollTo(0, 0); }
 };
-const til = (steg, i = 0) => { s.steg = steg; s.i = i; lagre(); humor(); STEG[steg](); };
+const til = (steg, i = 0) => { s.steg = steg; s.i = i; lagre(); humor(); si(); STEG[steg](); };
 const knapp = (tekst, gjor) => {
   const b = document.createElement("button");
   b.className = "videre"; b.textContent = tekst; b.onclick = gjor;
@@ -164,7 +179,7 @@ const sporsmal = (p, sporsmalet, valg, videre, foran = kort(p)) => {
   for (const b of alle) b.onclick = () => {
     if (b.dataset.v !== p.rett) {
       b.disabled = true; humor("lurer");
-      svar.innerHTML = `<p>Tenk en gang til. ${p.hinter?.[b.dataset.v] ?? p.hint}</p>`;
+      svar.innerHTML = `<p>${neste(IGJEN)} ${p.hinter?.[b.dataset.v] ?? p.hint}</p>`;
       alle.find((x) => !x.disabled).focus();
       return;
     }
@@ -220,7 +235,7 @@ const forklar = (mal, svarene, videre) => {
 // Oppsummeringen: læringsmålet, hva hver del betyr, og hvor eleven møtte det i spillet
 const slutt = ({ mal, laert, kan, kilder }) => {
   vis(`<h1>Dette har du lært</h1><div class="verktoy mal"><span>Læringsmålet</span><p>${mal}</p></div><dl>${laert.map(([n, t, e]) => `<div><dt>${n}</dt><dd>${t}<small>I spillet: ${e(s)}</small></dd></div>`).join("")}</dl><p class="stor"><b>Kan du forklare dette nå?</b></p><div class="valg">${[["nei", "Ikke ennå"], ["vei", "På vei"], ["ja", "Ja"]].map(([v, n]) => `<button data-v="${v}" aria-pressed="false">${n}</button>`).join("")}</div>${SVAR}<details><summary>Hvordan vet spillet dette?</summary><ul>${kilder.map(([n, k, u]) => `<li>${n}: ${u ? `<a href="${u}" target="_blank" rel="noopener">${k}</a>` : k}</li>`).join("")}</ul></details>`);
-  humor("glad");
+  humor("ferdig"); si("Applaus! Den er din.");
   const alle = [...scene.querySelectorAll(".valg button")], svar = scene.querySelector(".svar");
   alle.forEach((b) => (b.onclick = () => {
     alle.forEach((x) => { x.classList.toggle("rett", x === b); x.setAttribute("aria-pressed", x === b); });
@@ -231,7 +246,7 @@ const slutt = ({ mal, laert, kan, kilder }) => {
 
 const STEG = bygg({ s, scene, lagre, vis, til, humor, stein, knapp, nederst, etter, kort, knapper, velg, SVAR, sporsmal, prove, forklar, slutt });
 $("#nytt").onclick = () => { for (const k in s) delete s[k]; Object.assign(s, NY()); lagre(); tegnMur(); humor(); STEG[forste](); };
-tegnMur();
+tegnMur(); humor();
 (STEG[s.steg] || STEG[forste])();
 };
 
@@ -248,7 +263,7 @@ return {
   kake: FAT + `<path d="M16 48h68v28q-34 12-68 0z" fill="#8a4a2c"/><path d="M16 48q0-10 34-10t34 10v8q-6 9-12 0-6 11-12 2-5 9-11 0-6 10-12-2-6 8-12 0-9 6-9-8z" fill="#f4c6d4"/><path d="M50 40V24" stroke="#2f5f8a" stroke-width="5"/>${flamme(50, 4)}`,
   lys: `<path d="M26 40h12v48H26zM62 30h12v58H62z" fill="#fdfcfa" stroke="#c9bda9" stroke-width="2"/>${flamme(32, 14)}${flamme(68, 4)}`,
   gave: `<path d="M16 42h68v46H16z" fill="#2f8a86"/><path d="M10 32h80v14H10z" fill="#246e6b"/><path d="M44 32h12v56H44z" fill="#f0c14b"/><path d="M50 32Q24 30 28 16t22 16q16-30 22-16T50 32z" fill="none" stroke="#f0c14b" stroke-width="6" stroke-linejoin="round"/>`,
-  bok: `<path d="M50 30Q32 18 10 24v56q22-6 40 6 18-12 40-6V24q-22-6-40 6z" fill="#fdfcfa" stroke="#6b2a86" stroke-width="5" stroke-linejoin="round"/><path d="M50 30v54M20 40q12-2 20 3M20 54q12-2 20 3M60 43q8-5 20-3M60 57q8-5 20-3" fill="none" stroke="#9a86a8" stroke-width="3" stroke-linecap="round"/>`,
+  bok: `<path d="M50 30Q32 18 10 24v56q22-6 40 6 18-12 40-6V24q-22-6-40 6z" fill="#fdfcfa" stroke="#27435c" stroke-width="5" stroke-linejoin="round"/><path d="M50 30v54M20 40q12-2 20 3M20 54q12-2 20 3M60 43q8-5 20-3M60 57q8-5 20-3" fill="none" stroke="#8a9aa3" stroke-width="3" stroke-linecap="round"/>`,
   daddel: FAT + `<g fill="#6b3a1e"><ellipse cx="32" cy="68" rx="17" ry="10"/><ellipse cx="67" cy="69" rx="17" ry="10"/><ellipse cx="50" cy="54" rx="17" ry="10"/></g><path d="M40 51q8-4 16-1M22 65q8-4 14-1M57 66q8-4 14-1" fill="none" stroke="#a8673c" stroke-width="3" stroke-linecap="round"/>`,
   vann: `<path d="M24 18h52l-6 70H30z" fill="#eef6fa" stroke="#8fb3c8" stroke-width="3" stroke-linejoin="round"/><path d="M27 40h46l-4 45H31z" fill="#8cc0dc"/>`,
   suppe: SKAAL("#e08a1e") + `<path d="M36 36q-6-8 0-14t0-14M54 36q-6-8 0-14t0-14" fill="none" stroke="#b9ada0" stroke-width="4" stroke-linecap="round"/>`,
@@ -264,7 +279,7 @@ return {
   lykt: `<path d="M50 4v12" stroke="#3a2a1c" stroke-width="4"/><ellipse cx="50" cy="48" rx="32" ry="33" fill="#e08a1e"/><path d="M50 15q-20 33 0 66M50 15q20 33 0 66" fill="none" stroke="#c04400" stroke-width="3"/><path d="M36 14h28v7H36zM36 76h28v7H36z" fill="#5a3420"/><path d="M50 83v12" stroke="#c04400" stroke-width="4"/>`,
   ris: SKAAL("#fdfcfa") + `<path d="M18 52q8-26 32-26t32 26q-32 10-64 0z" fill="#fdfcfa" stroke="#d9cfbf" stroke-width="2"/><path d="M36 42h5M50 35h5M60 44h5M46 47h5" stroke="#c9bda9" stroke-width="3" stroke-linecap="round"/>`,
   farger: `<g><path d="M8 78q16-34 32 0z" fill="#d45a84"/><path d="M34 78q16-44 32 0z" fill="#f0c14b"/><path d="M60 78q16-34 32 0z" fill="#2f8a86"/></g><path d="M6 78h88v8H6z" fill="#8a6236"/><g fill="#d45a84"><circle cx="24" cy="44" r="4"/><circle cx="74" cy="36" r="4" fill="#2f8a86"/><circle cx="50" cy="28" r="4" fill="#e08a1e"/></g>`,
-  note: `<path d="M34 74V22l44-10v50" fill="none" stroke="#6b2a86" stroke-width="7" stroke-linejoin="round"/><ellipse cx="24" cy="76" rx="13" ry="10" fill="#6b2a86"/><ellipse cx="68" cy="64" rx="13" ry="10" fill="#6b2a86"/>`,
+  note: `<path d="M34 74V22l44-10v50" fill="none" stroke="#27435c" stroke-width="7" stroke-linejoin="round"/><ellipse cx="24" cy="76" rx="13" ry="10" fill="#27435c"/><ellipse cx="68" cy="64" rx="13" ry="10" fill="#27435c"/>`,
   jord: `<path d="M8 84q12-38 42-38t42 38z" fill="#6b4428"/><path d="M50 48V26" stroke="#41644f" stroke-width="4" stroke-linecap="round"/><path d="M50 32q-18 0-20-16 18-2 20 16zM50 28q2-16 20-16-2 16-20 16z" fill="#5f8f58"/><g fill="#4a2c1d"><circle cx="34" cy="68" r="3"/><circle cx="56" cy="60" r="3"/><circle cx="70" cy="74" r="3"/></g>`,
   kors: `<path d="M43 10h14v22h20v14H57v42H43V46H23V32h20z" fill="#8a6236"/>`,
 };
@@ -426,7 +441,7 @@ const stegFra = (lop, mal) => (api) => {
         skaaler.forEach((g, side) => {
           g.style.transform = `translateY(${(side ? 1 : -1) * tipp * 25}px)`;
           let x = side ? 394 : 114;
-          g.querySelector(".lodd").innerHTML = q.grunner.map(([v], i) => { if (v !== side || !tall[i]) return ""; const d = 9 + tall[i] * 5; x += d + 4; return `<circle cx="${x - d / 2}" cy="${104 - d / 2}" r="${d / 2}" fill="#6b2a86"/>`; }).join("");
+          g.querySelector(".lodd").innerHTML = q.grunner.map(([v], i) => { if (v !== side || !tall[i]) return ""; const d = 9 + tall[i] * 5; x += d + 4; return `<circle cx="${x - d / 2}" cy="${104 - d / 2}" r="${d / 2}" fill="#27435c"/>`; }).join("");
         });
         ferdig.disabled = tall.includes(0);
       })));

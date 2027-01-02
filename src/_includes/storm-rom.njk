@@ -1,0 +1,11 @@
+{# Rommet til Professor Storm øverst på KRLE-siden. Skiltene går til de samme stedene som knappene under.
+   Plasseringen er i prosent av bildet rom-tavle.webp. #}
+<header class="rommet"><div class="ramme">
+<img class="rom" src="{{ r }}bilder/storm/rom-tavle.webp" alt="" width="1600" height="800">
+<div class="tavla"><h1>{{ fag }}</h1><p>Kristendom, religion, livssyn og etikk</p></div>
+<nav class="skilt" aria-label="Skiltene i rommet">{% for s in samlinger %}<a href="{{ r }}{{ s.url | replace('/', '', 1) }}">{{ s.data.title }}</a>{% endfor %}{% for a in apper %}{% if loop.first %}<a href="{{ r }}{{ a.url | replace('/', '', 1) }}">{{ a.data.title }}</a>{% endif %}{% endfor %}</nav>
+<button class="ting klokka" type="button" data-u="10" data-sier="Kontortid etter avtale. Avtaler etter hukommelse." aria-label="Klokka på veggen"></button>
+<button class="ting vekta" type="button" data-u="05" data-sier="Likt eller rettferdig? To vil øve på skolens gitar, men bare den ene har gitar hjemme. Hvem bør få øve lengst?" aria-label="Vekta"></button>
+<button class="ting kruset" type="button" data-u="08" data-sier="Det står «Verdens beste far» på kruset. Og under, med små bokstaver: «når alle de andre er på landet»." aria-label="Kruset på kateteret"></button>
+<div class="professor"><p class="replikk" aria-live="polite"><span class="skjult">Professor Storm: </span><span class="sier">{{ storm.hilsen[fag][1] }}</span></p><img src="{{ r }}bilder/storm/{{ storm.hilsen[fag][0] }}.webp" alt="Professor John Storm, en blanding av ugle og kanin med brokadefrakk og monokkel" width="324" height="424"></div>
+</div></header>

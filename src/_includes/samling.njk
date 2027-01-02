@@ -4,7 +4,7 @@ layout: base.njk
 {# En samling i et fag: hovedemnene på et trinn (feltet trinn i src/tema), eller filosofene med dilemmaene. #}
 {% from "biter.njk" import farge, flis, emne, knapp, knagger, portretter %}{% set r = page.url | rot %}
 <article style="{{ farge(fag, side.fag) }}">
-<header class="sidehode faghode">{{ flis({ ikon: ikon, title: title }) }}<div><h1>{{ title }}</h1><p class="ingress">{{ "Tre hovedemner med artikler og spill" if trinn else ingress }}</p>{{ knagger({ fag: fag, emneord: emneord }, side.fag) }}</div></header>
+<header class="sidehode faghode rom-tavle">{{ flis({ ikon: ikon, title: title }) }}<div><h1>{{ title }}</h1><p class="ingress">{{ "Tre hovedemner med artikler og spill" if trinn else ingress }}</p>{{ knagger({ fag: fag, emneord: emneord }, side.fag) }}</div>{% from "storm.njk" import professor %}{{ professor(r, storm.hilsen[title]) }}</header>
 {% if trinn %}<ul class="rader">{% for t in collections.emner | iFag(fag) %}{% if t.data.trinn == trinn %}{{ emne(t, collections.apper, r, side.fag) }}{% endif %}{% endfor %}</ul>{% endif %}
 {% if visFilosofer %}<h2 class="neste">Etiske dilemmaer</h2><ul class="rader">{% for a in collections.artikler %}{% if a.fileSlug == "ov-pa-dilemmaer" %}{{ knapp(a, r, side.fag) }}{% endif %}{% endfor %}</ul>
 {{ portretter(filosofer, r) }}{% endif %}

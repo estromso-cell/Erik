@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width">
 <title>{% if title %}{{ title }} – {% endif %}{{ side.navn }}</title>
 <meta name="description" content="{{ ingress or side.tittel }}">
-<link rel="stylesheet" href="{{ r }}stil.css">
+<link rel="stylesheet" href="{{ r }}stil.css">{% if fag == "KRLE" %}
+<link rel="stylesheet" href="{{ r }}storm.css">{% endif %}
 <script src="{{ r }}skjerm.js" defer></script>
 </head>
-<body>
+<body{% if fag == "KRLE" %} class="storm"{% endif %}>
 <div class="lys" aria-hidden="true">{# Ett lyslag per fag. Det første er det vanlige lyset. #}<i data-lys=""{% if not fag %} class="paa"{% endif %} style="--lys:#f2a65a"></i>{% for f in side.fag %}<i data-lys="{{ f.navn }}"{% if f.navn == fag %} class="paa"{% endif %} style="--lys:{{ f.farge }}"></i>{% endfor %}</div>
 <a class="hopp" href="#innhold">Hopp til innholdet</a>
 <header class="topp">
@@ -24,6 +25,7 @@
 <a class="hjem" href="{{ r }}index.html" aria-label="Hjem" title="Hjem"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="3"/></svg></a></nav>
 <main id="innhold">
 {{ content | safe }}
-</main>
+</main>{% if fag == "KRLE" %}
+<footer class="forlagt">© Professor John Storm. Alle rettigheter reservert. Noen av dem er dessverre forlagt.</footer>{% endif %}
 </body>
 </html>

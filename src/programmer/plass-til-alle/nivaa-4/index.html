@@ -20,7 +20,7 @@ const RETT = [["b", "Brudd"], ["i", "Ikke brudd"]];
 const TRA = [["t", "Toleranse"], ["r", "Respekt"], ["a", "Anerkjennelse"]];
 const HVEM = [["j", "Jødedom og kristendom"], ["i", "Islam"], ["h", "Humanisme"]];
 
-lagSpill({ nokkel: "plass4", bilde: "bygd", mal: "Jeg kan forklare hva menneskeverd er, og hvordan religioner og livssyn begrunner det.", lop: [
+lagSpill({ nokkel: "plass4", rolig: true, bilde: "bygd", mal: "Jeg kan forklare hva menneskeverd er, og hvordan religioner og livssyn begrunner det.", lop: [
   { type: "velg", husk: "salg", h: "Til salgs", kort: { t: "En fotballspiller blir solgt for en milliard kroner." }, p: "Hva er du verdt?", valg: [["m", "Mindre enn det"], ["l", "Like mye"], ["u", "Det går ikke an å si"]],
     etter: { m: "I kroner, kanskje. Men var det kroner jeg spurte om?", l: "Selv om ingen klubb har ringt? Hvordan begrunner du det?", u: "Hvorfor ikke? Hva er det tallet ikke får med seg?" } },
   { type: "tekst", h: "Et vanskelig regnestykke", p: ["Hvis et menneske ikke kan måles i penger, hva er det da som gjør oss verdifulle?", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva menneskeverd er, og hvordan religioner og livssyn begrunner det."], knapp: "Pris eller verdi?" },
