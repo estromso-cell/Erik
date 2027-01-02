@@ -69,7 +69,7 @@ async function stormITegninger(ut) {
     if (!f.endsWith(".html")) continue;
     const fil = join(ut, f);
     const html = await readFile(fil, "utf8");
-    if (/(href|src)="(storm|krle|apper|symboler):/.test(html)) await writeFile(fil, html.replace(/(href|src)="(storm|krle|apper|symboler):/g, (_, felt, mappe) => `${felt}="${relative(dirname(fil), join(ut, "bilder", mappe))}/`));
+    if (/(href|src)="(storm|krle|apper|symboler|ting):/.test(html)) await writeFile(fil, html.replace(/(href|src)="(storm|krle|apper|symboler|ting):/g, (_, felt, mappe) => `${felt}="${relative(dirname(fil), join(ut, "bilder", mappe))}/`));
   }
 }
 
@@ -129,6 +129,7 @@ export default function (cfg) {
     const navn = d.symbol ?? (d.page?.inputPath?.includes("/apper/") ? d.page.fileSlug : "");
     return navn && existsSync(`src/bilder/symboler/${navn}.webp`) ? navn : "";
   });
+  cfg.addFilter("harTing", (navn) => existsSync(`src/bilder/ting/${navn}.webp`));
   cfg.addFilter("iFag", (liste, fag) => liste.filter((a) => a.data.fag === fag));
 
   // Skriften ligger på vår egen side, så ingen besøksdata sendes til Google.

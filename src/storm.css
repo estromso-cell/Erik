@@ -22,6 +22,12 @@ html:has(body.storm){background:#1a100a}
 .storm .fagknapp .flis{background:none;box-shadow:none}
 /* Malte symboler på appene: bildet har egen skinnrute og gullkant */
 .storm .flis.malt{background:none;border-radius:13%;box-shadow:0 2px 3px #0005,0 8px 14px -8px #000c}
+/* Malte ting på skinn: fag, hovedemner, artikler og faktakort */
+.flis.maltting img{display:block;width:82%;height:82%;object-fit:contain}
+.fagknapp .flis.maltting img{width:100%;height:100%}
+@media(hover:hover) and (min-width:761px) and (min-height:621px){.storm .fagknapp .flis{width:48px}}
+.storm .dokk .full{color:#f3cb80}
+.storm .dokk .hjem img{width:44px;height:44px;object-fit:contain}
 .flis.malt img{display:block;width:100%;height:100%;object-fit:contain}
 
 /* Papiret: alt som skal leses, ligger på det */

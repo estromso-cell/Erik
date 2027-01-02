@@ -21,7 +21,7 @@
 {% for f in [mittFag] if mittFag else collections.fagsider %}<a class="fagknapp" href="{{ r }}fag/{{ f.navn | slugify }}.html" data-fag="{{ f.navn }}" aria-label="{{ f.navn }}" title="{{ f.navn }}"{% if erFagside %} aria-current="page"{% endif %} style="--fag:{{ f.farge }};--paa:{{ f.paa }}">{{ flis({ ikon: f.ikon, title: f.navn }) }}<small>{{ f.kort or f.navn }}</small></a>{% endfor %}
 {% if mittFag %}{% set egne = collections.apper | iFag(fag) %}<div class="fagapper" style="--antall:{{ egne.length }};--fag:{{ mittFag.farge }};--paa:{{ mittFag.paa }}">{% for a in egne %}<a href="{{ r }}{% if a.data.lenke %}{{ a.data.lenke | replace('../', '', 1) }}{% else %}{{ a.url | replace('/', '', 1) }}{% endif %}" aria-label="{{ a.data.title }}" title="{{ a.data.title }}"{% if a.url == page.url %} aria-current="true"{% endif %}>{{ flis(a.data) }}</a>{% endfor %}</div>{% endif %}
 <!--/fagmeny-->
-<a class="hjem" href="{{ r }}index.html" aria-label="Hjem" title="Hjem"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="3"/></svg></a></nav>
+<a class="hjem" href="{{ r }}index.html" aria-label="Hjem" title="Hjem"><img src="ting:dor.webp" alt="" width="224" height="224"></a></nav>
 <main id="innhold">
 {{ content | safe }}
 </main>

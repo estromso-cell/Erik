@@ -6,24 +6,12 @@ const EGET = document.body.dataset.tema ?? "";
 
 // ---- Quizene. Hver verdensdel har de samme fire, og Europa har Norden i tillegg. ----
 // flagg: "navn" viser flagget sammen med navnet, "alene" viser bare flagget
+// Symbolene er malte ting i src/bilder/ting
 const IKON = {
-  norden: '<path d="M14 26h72v48H14z"/><path class="f" d="M14 26h20v18H14zM50 26h36v18H50zM14 58h20v16H14zM50 58h36v16H50z"/><path d="M34 26v48M50 26v48M14 44h72M14 58h72"/>',
-  land: '<path class="f" d="M50 12a38 38 0 1 0 0 76 38 38 0 0 0 0-76z"/><path d="M50 12a38 38 0 1 0 0 76 38 38 0 0 0 0-76zM12 50h76M50 12c-24 22-24 54 0 76M50 12c24 22 24 54 0 76"/>',
-  hovedsteder: '<path class="f" d="M34 86V34l16-18 16 18v52z"/><path d="M34 86V34l16-18 16 18v52M34 54H14v32h72V54H66M50 44v2M50 60v2M44 86V74h12v12"/>',
-  flagg: '<path d="M22 12v78"/><path class="f" d="M22 18c20-10 34 12 58 0v38c-24 12-38-10-58 0z"/><path d="M22 18c20-10 34 12 58 0v38c-24 12-38-10-58 0"/>',
-  elver: '<path class="f" d="M36 12c30 18-22 32 4 48 16 10 10 20 0 28h32c12-12 10-28-6-38-20-12 22-22-4-38z"/><path d="M36 12c30 18-22 32 4 48 16 10 10 20 0 28M62 12c26 16-16 26 4 38 16 10 18 26 6 38"/>',
+  norden: "kart", land: "globus", hovedsteder: "radhus", flagg: "oppdrag", elver: "elv",
+  alle: "globus", betydning: "tanke", flere: "gruppe", andre: "tre",
+  jodedom: "davidsstjerne", kristendom: "kors", islam: "maane", hinduisme: "lotus", buddhisme: "hjul",
 };
-Object.assign(IKON, {
-  alle: IKON.land,
-  betydning: '<path class="f" d="M14 18h72v50H50L32 84V68H14z"/><path d="M14 18h72v50H50L32 84V68H14zM41 36c2-9 18-8 18 1 0 7-9 6-9 13M50 58v.100"/>',
-  flere: '<circle class="f" cx="50" cy="34" r="20"/><circle cx="50" cy="34" r="20"/><circle cx="34" cy="62" r="20"/><circle cx="66" cy="62" r="20"/>',
-  jodedom: '<path class="f" d="M50 10 84 68H16z"/><path d="M50 10 84 68H16zM50 90 16 32h68z"/>',
-  kristendom: '<path class="f" d="M42 12h16v22h20v16H58v38H42V50H22V34h20z"/><path d="M42 12h16v22h20v16H58v38H42V50H22V34h20z"/>',
-  islam: '<path class="f" d="M62 14a37 37 0 1 0 22 54A31 31 0 1 1 62 14z"/><path d="M62 14a37 37 0 1 0 22 54A31 31 0 1 1 62 14zM74 30l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/>',
-  hinduisme: '<path class="f" d="M50 24c14 14 14 38 0 54-14-16-14-40 0-54z"/><path d="M50 24c14 14 14 38 0 54-14-16-14-40 0-54zM50 78c-20 4-36-8-38-30 14 0 26 6 32 16M50 78c20 4 36-8 38-30-14 0-26 6-32 16"/>',
-  buddhisme: '<path class="f" d="M50 14a36 36 0 1 0 .1 0z"/><path d="M50 14a36 36 0 1 0 .1 0zM50 14v72M14 50h72M24.500 24.500l51 51M75.500 24.500l-51 51"/>',
-  andre: '<path class="f" d="M10 82 40 28l18 30 10-14 22 38z"/><path d="M10 82 40 28l18 30 10-14 22 38z"/><circle cx="74" cy="24" r="8"/>',
-});
 // Antall elver, så lista kan vises før kartet er hentet. Elvene selv ligger i kartet.
 const ELVER = { europa: 17, asia: 16, afrika: 10, "nord-amerika": 11, "sor-amerika": 10, oseania: 6 };
 const QUIZER = Object.entries(VERDEN).flatMap(([del, { navn, land }]) => {
@@ -85,8 +73,7 @@ const lagre = () => {
 };
 
 // ---- Velg verdensdel og quiz ----
-const tegnIkon = (d) => `<span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>`;
-const FLAMME = "M50 10c4 20 26 26 26 48a26 26 0 0 1-52 0c0-12 6-20 12-26 1 8 4 12 8 14 2-12 0-24 6-36z";
+const tegnIkon = (navn) => `<span class="flis maltting"><img src="../../bilder/ting/${navn}.webp" alt="" width="224" height="224"></span>`;
 const full = (q) => rekorder[q.id]?.poeng >= makspoeng(q.antall);
 const visVerden = () => {
   const kort = ([del, v]) => {
@@ -119,7 +106,7 @@ const visListe = (del) => {
     const farge = !r ? "" : `--rekord:${full(q) ? "#12a84a" : "#ffc917"}`;
     const linje = !r ? "" : `<small class="rekord">${full(q) ? `Full streak! ${maks} poeng` : `Rekord: ${r.poeng} av ${maks} poeng`}</small>`;
     return `<li><a class="rad" href="#${q.id}" style="${farge}">${tegnIkon(IKON[q.slag])}<span><b>${q.navn}</b><small>${q.tekst}</small>${linje}</span></a></li>`;
-  }).join("") + `<li><div class="rad fast">${tegnIkon(`<path class="f" d="${FLAMME}"/><path d="${FLAMME}"/>`)}<span><b>Hold streaken</b><small>Første riktige gir 1 poeng, neste 2, så 3. Bommer du, begynner streaken på nytt. Alt riktig gir makspoeng.</small></span></div></li>`;
+  }).join("") + `<li><div class="rad fast">${tegnIkon("flamme")}<span><b>Hold streaken</b><small>Første riktige gir 1 poeng, neste 2, så 3. Bommer du, begynner streaken på nytt. Alt riktig gir makspoeng.</small></span></div></li>`;
 };
 
 // ---- Kartet ----
