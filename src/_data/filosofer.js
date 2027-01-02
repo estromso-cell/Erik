@@ -154,7 +154,7 @@ const liste = [
     fil: "philippa-foot", navn: "Philippa Foot", levde: "1920–2010", steg: 7, ide: "Å skade er noe annet enn å la være å hjelpe.",
     dilemma: {
       tittel: "Sporvogna",
-      alt: "Illustrasjon: En person i lang frakk står med hånda på en spak ved jernbaneskinner som deler seg. En sporvogn kommer i tåka. Fem arbeidere står på det ene sporet, én på det andre.Professor Storm er med og ser på.",
+      alt: "Illustrasjon: Vi ser skinnene fra førerplassen i sporvogna. Foran oss deler sporet seg i to. Fem arbeidere står på det venstre sporet, én på det høyre. En person i lang frakk holder i spaken.Professor Storm er med og ser på.",
       sak: "Sporvogna har mistet bremsene og ruller mot fem arbeidere. Du står ved en spak. Drar du i den, svinger vogna inn på et annet spor. Der står det én. Ingen hører deg rope.",
       sporsmal: "Hva gjør du?",
       a: "Drar i spaken", b: "Lar spaken være",
