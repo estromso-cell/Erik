@@ -21,7 +21,7 @@ Jøder feirer på ulike måter, der noen lever svært strengt etter gamle regler
 
 ## Pesach: frihet på bordet
 
-Pesach er en vårfest som feires til minne om da israelittene slapp ut fra slaveri i Egypt med hjelp fra Moses. Festen markeres med et eget festmåltid hjemme som kalles **sedermåltidet**.
+Pesach er en vårfest som feires til minne om da israelittene slapp ut fra slaveri i Egypt med hjelp fra Moses ([2. Mosebok 12](https://bibel.no/nettbibelen/les/nb-2024/EXO/EXO.12)). Festen markeres med et eget festmåltid hjemme som kalles **sedermåltidet**.
 
 Under måltidet spises det spesielle mat som betyr noe bestemt. **Matza** er brød uten gjær, for israelittene måtte skynde seg da de rømte og hadde ikke tid til å la deigen heve. Bitre urter minner om slaveriet, og saltvann om tårene.
 

@@ -17,7 +17,7 @@ Boka han gir ut det året, er på over 700 sider. Den handler om frihet.
 
 Sartre fortalte om en student som kom til ham under krigen. Broren var drept av tyskerne. Studenten ville dra til England og slåss. Men moren bodde alene, og han var alt hun hadde.
 
-Hva skulle han gjøre? Kirken sa: Elsk din neste. Men hvem er det, moren eller kameratene? Kant sa: Bruk aldri noen bare som et middel. Men uansett hva han valgte, ville noen bli forlatt.
+Hva skulle han gjøre? Kirken sa: Elsk din neste. Men hvem er det, moren eller kameratene? Filosofen [Kant](kants-etikk.html) sa: Bruk aldri noen bare som et middel. Men uansett hva han valgte, ville noen bli forlatt.
 
 Sartre ga ham ikke svaret. Han sa: **Du er fri. Velg.**
 

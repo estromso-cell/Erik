@@ -33,6 +33,8 @@ Forsvareren **Clarence Darrow** gjorde noe uvanlig. Han kalte Bryan selv som vit
 
 *Ble Jona virkelig slukt av en stor fisk? Hvor fant Kain kona si? Var dagene i skapelsen på 24 timer?*
 
+Alt dette handler om fortellinger i Bibelen. Profeten Jona var tre dager i magen på en fisk ([Jona 2](https://bibel.no/nettbibelen/les/nb-2024/JON/JON.2)). Kain var sønnen til Adam og Eva, de første menneskene, og likevel fant han en kone ([1. Mosebok 4](https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.4)). Gud skapte verden på seks dager ([1. Mosebok 1](https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.1)).
+
 Til det siste svarte Bryan at dagene kunne ha vært lange perioder. Mange av tilhengerne ble overrasket. Ikke engang han leste alt bokstavelig.
 
 <p class="viktig">Spørsmålet i retten var om en lærer hadde brutt en lov. Spørsmålet alle snakket om, var hvordan man skal lese en gammel tekst.</p>

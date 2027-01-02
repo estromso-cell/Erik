@@ -58,7 +58,7 @@ Han solgte en filosofi der du skal være ærlig om hvem du er. Samtidig diktet h
 ## Snakk sammen
 
 1. Hva om han hadde kalt det «Kirken for å tro på deg selv»? Hadde noen hørt om den?
-2. «Vær bare snill mot dem som fortjener det.» Sammenlign med den gylne regel. Hva velger dere?
+2. «Vær bare snill mot dem som fortjener det.» Sammenlign med [den gylne regel](den-gylne-regel.html): Gjør mot andre det du vil at de skal gjøre mot deg. Hva velger dere?
 3. Når er det greit å spille en rolle, og når blir det løgn?
 
 ## Kilder

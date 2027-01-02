@@ -51,7 +51,7 @@ Mange hundre år senere levde den danske filosofen Søren Kierkegaard. Han var o
 
 Kierkegaard mente at denne uvissheten gir livet alvor. Fordi vi skal dø, blir valgene våre viktige. Han blir ofte kalt for den første **eksistensialisten**. Dette er en tenker som er opptatt av menneskets frihet og valg i et usikkert liv. Kierkegaard mente at døden rammer alle, men at kjærligheten er sterkere enn døden.
 
-Før Kierkegaard hadde den tyske filosofen Immanuel Kant sagt at vi ikke kan bevise et liv etter døden. Likevel mente han at vi har lov til å håpe på det.
+Før Kierkegaard hadde den tyske filosofen [Immanuel Kant](kant.html) sagt at vi ikke kan bevise et liv etter døden. Likevel mente han at vi har lov til å håpe på det.
 
 ## Hvem overbeviser deg?
 

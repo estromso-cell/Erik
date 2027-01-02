@@ -77,12 +77,12 @@ Nei. Evolusjonsteorien beskriver hvordan naturen **er**. Den sier ikke hvordan v
 
 ## Hvorfor hører dette til i KRLE?
 
-Fordi så mye begynner her. Noen sluttet å tro. Noen holdt hardere fast ved hvert ord i Bibelen. Noen fant en måte å forene tro og evolusjon på. Og noen lette etter noe helt nytt. Seksten år etter Darwins bok ble Teosofisk samfunn stiftet.
+Fordi så mye begynner her. Noen sluttet å tro. Noen holdt hardere fast ved hvert ord i Bibelen. Noen fant en måte å forene tro og evolusjon på. Og noen lette etter noe helt nytt. Seksten år etter Darwins bok ble [Teosofisk samfunn](teosofi.html) stiftet, en gruppe som mente at alle religioner har den samme skjulte kjernen.
 
 ## Snakk sammen
 
 1. Ville du ventet, slik Darwin gjorde? Når er det riktig å si noe du vet vil såre?
-2. Hvilken reaksjon fra 1860 kjenner du igjen i dag?
+2. Da boka til Darwin kom, ble noen prester rasende, andre syntes at ideen var vakker, og noen forskere tvilte. Hvilken av reaksjonene kjenner du igjen i dag?
 3. Hva er forskjellen på «slik er det» og «slik bør det være»? Finn et eksempel.
 
 ## Kilder

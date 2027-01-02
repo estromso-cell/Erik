@@ -33,7 +33,7 @@ De syntes at annen metal var blitt for pen. Musikken skulle være rå og kald. G
 
 ## Var de satanister?
 
-De sa det. Men tenk på de tre typene fra [forrige artikkel](satanisme.html). De ville ikke ha Satan som et symbol på frihet, slik LaVey hadde. De ville ha den onde Satan, han kirken selv hadde advart mot. Forskerne kaller slikt **reaktiv satanisme**: Man snur kristendommen på hodet.
+De sa det. Men [satanisme er flere ting](satanisme.html). Amerikaneren [Anton LaVey](anton-lavey.html), som startet Church of Satan, brukte Satan som et symbol på frihet. Det ville ikke de norske musikerne. De ville ha den onde Satan, han kirken selv hadde advart mot. Forskerne kaller slikt **reaktiv satanisme**: Man snur kristendommen på hodet.
 
 Flere har siden sagt at mye var en rolle. De ville være farligst i rommet, og drev hverandre lenger og lenger.
 

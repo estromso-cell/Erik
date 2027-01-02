@@ -36,7 +36,7 @@ Ikke alle lo. Islands biskop skrev at loven bare kunne gjelde religioner med én
 
 Ministeren svarte at grunnloven gir religionsfrihet. I mai 1973 ble **Ásatrúarfélagið** godkjent.
 
-{{ se("07", "Spøken var ingen spøk", "Det som så ut som en spøk, ble en godkjent religion. Husk det når du kommer til spaghettimonsteret.") }}
+{{ se("07", "Spøken var ingen spøk", "Det som så ut som en spøk, ble en godkjent religion. Andre ganger er det motsatt: <a href='spaghettimonsteret.html'>Kirken til spaghettimonsteret</a> begynte som en protest med humor.") }}
 
 ## Hva skjedde videre?
 

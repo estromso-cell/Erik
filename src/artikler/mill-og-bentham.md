@@ -37,7 +37,7 @@ I 1859 kom *Om friheten*. Der står det at du skal få leve som du vil så lenge
 
 <details><summary>Tenk først: Hvis flest mulig skal ha det best mulig, kan vi da ofre én person?</summary>
 
-Det er den hardeste innvendingen mot konsekvensetikken. Mill svarte at et samfunn der hvem som helst kan bli ofret, blir et utrygt samfunn for alle. Derfor trenger vi rettigheter. **Andre svarer at det er galt uansett regnestykke.** Det er omtrent der Kant begynner.
+Det er den hardeste innvendingen mot konsekvensetikken. Mill svarte at et samfunn der hvem som helst kan bli ofret, blir et utrygt samfunn for alle. Derfor trenger vi rettigheter. **Andre svarer at det er galt uansett regnestykke.** Det mente filosofen [Kant](kants-etikk.html): Et menneske kan aldri bare brukes som et middel for andre.
 
 </details>
 

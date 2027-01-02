@@ -43,7 +43,7 @@ Forskere har lagt merke til det samme mange steder: De som hjalp, hadde ofte **�
 
 <details><summary>Tenk først: De løy, og de brøt loven. Var det greit?</summary>
 
-Kant mente at man aldri skal lyve. Mange vil si at plikten til å beskytte et liv er større. Flere i bygda syntes faktisk at det var vanskelig med de falske papirene, for de var opplært til å være ærlige. **Verdier kan krasje.** Da må du vite hvilken som veier tyngst for deg.
+Filosofen [Kant](kants-etikk.html) mente at man aldri skal lyve. Mange vil si at plikten til å beskytte et liv er større. Flere i bygda syntes faktisk at det var vanskelig med de falske papirene, for de var opplært til å være ærlige. **Verdier kan krasje.** Da må du vite hvilken som veier tyngst for deg.
 
 </details>
 

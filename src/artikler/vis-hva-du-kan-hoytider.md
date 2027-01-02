@@ -32,14 +32,14 @@ Dette er kjernen i hele emnet:
 
 ## Fire verktøy
 
-1. **Bruk de fem spørsmålene fra steg 1.** Hva minnes de? Hva gjør de? Hva spiser de? Hvilke symboler bruker de? Hva betyr det for dem?
+1. **Still [fem spørsmål om høytiden](hvorfor-feirer-vi.html).** Hva minnes de? Hva gjør de? Hva spiser de? Hvilke symboler bruker de? Hva betyr det for dem?
 2. **Se saken både innenfra og utenfra.** Hvordan oppleves feiringen for en som tror? Hvordan ser den ut for en som bare ser på?
 3. **Finn både likhet og forskjell.** Hva er felles for disse dagene? Hva er det som gjør hver av dem spesiell?
 4. **Skill mellom hva feiringen handler om, og hva hver enkelt tror.** Hva er det felles innholdet i tradisjonen? Hva velger den enkelte deltakeren å tro på i sitt eget liv?
 
 ## Tilbake til saken
 
-- **Bruk de fem spørsmålene:** Når vi spør hva de minnes, ser vi at advent, hanukka og divali har helt ulike historiske røtter. En felles lysfest må ta stilling til om den skal fortelle alle disse historiene eller lage en helt ny fortelling.
+- **Still de fem spørsmålene:** Når vi spør hva de minnes, ser vi at advent, hanukka og divali har helt ulike historiske røtter. En felles lysfest må ta stilling til om den skal fortelle alle disse historiene eller lage en helt ny fortelling.
 - **Se saken både innenfra og utenfra:** For en som feirer divali, kan lyset være et symbol på at det gode vinner over det onde. For en som ser det utenfra, kan en felles fest virke praktisk, men den som er troende, kan føle at det religiøse innholdet blir borte i mengden.
 - **Finn både likhet og forskjell:** Likheten er bruken av lys i en mørk årstid. Forskjellen er at advent er en ventetid for kristne, mens hanukka minnes en historisk hendelse i tempelet for jøder.
 - **Skill mellom hva feiringen handler om, og hva hver enkelt tror:** En skolefest kan markere at disse høytidene finnes, uten at alle elevene trenger å dele troen bak dem. Utfordringen er å vise respekt for det faglige innholdet i hver tradisjon selv om man feirer sammen.

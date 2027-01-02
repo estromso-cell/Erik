@@ -35,7 +35,7 @@ Det finnes ingen felles lære. Men tre tanker går igjen:
 
 ## Arven fra teosofene
 
-Kjenner du igjen tankene? Blavatsky sa omtrent det samme hundre år før. Teosofene ventet til og med på en ny verdenslærer. De fant en gutt på en strand i India og bestemte at det var ham. Han var uenig.
+Tankene er eldre enn New Age. Helena Blavatsky startet [teosofien](teosofi.html) i 1875. Hun mente at alle religioner har den samme skjulte kjernen. Teosofene ventet til og med på en ny verdenslærer. De fant en gutt på en strand i India og bestemte at det var ham. Han var uenig.
 
 <a class="dypere" href="krishnamurti.html">Krishnamurti: gutten som skulle bli verdensfrelser og sa nei</a>
 

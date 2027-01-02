@@ -57,15 +57,15 @@ Finn flere steder i jødedomsquizen i [Religiøs geografi](../programmer/religio
 
 ## Jødedommen med ROMMELS
 
-Her er de sju bokstavene igjen. Trykk for å hoppe.
+ROMMELS er en huskeregel for sju sider du kan lete etter i *alle* religioner. Trykk på en bokstav for å hoppe dit. <a href="rommels.html">Les mer om ROMMELS</a>.
 
 {{ rommels() }}
 
 {{ rom("r", "Ritualer", "Hva gjør de?") }}
 
-- **Sabbat (shabbat):** fra solnedgang fredag til stjernene er framme lørdag. Den minner om at Gud hvilte den sjuende dagen, og om friheten etter slaveriet. En slave får aldri fri.
+- **Sabbat (shabbat):** fra solnedgang fredag til stjernene er framme lørdag. Den minner om at Gud hvilte den sjuende dagen, og om at israelittene ble fri fra slaveriet i Egypt ([5. Mosebok 5](https://bibel.no/nettbibelen/les/nb-2024/DEU/DEU.5)). En slave får aldri fri.
 - **Bønn:** Den viktigste kalles **Shema**: «Hør, Israel! Herren er vår Gud, Herren er én» ([5. Mosebok 6](https://bibel.no/nettbibelen/les/nb-2024/DEU/DEU.6)).
-- **Omskjæring:** Gutter blir vanligvis omskåret åtte dager gamle, som et tegn på pakten med Abraham.
+- **Omskjæring:** Gutter blir vanligvis omskåret åtte dager gamle, som et tegn på **pakten**, avtalen mellom Gud og stamfaren Abraham ([1. Mosebok 17](https://bibel.no/nettbibelen/les/nb-2024/GEN/GEN.17)).
 - **Bar mitzva og bat mitzva:** Rundt 12–13 år blir du regnet som ansvarlig selv. Mange leser fra Tora foran alle i synagogen. Øvingen tar gjerne et helt år.
 - **Høytider:** pesach, jom kippur, hanukka og flere. <a href="hoytider-i-jodedommen.html">Les om høytidene</a>.
 
@@ -73,7 +73,7 @@ Her er de sju bokstavene igjen. Trykk for å hoppe.
 
 Moses gjeter sauer i ørkenen da han ser en busk som brenner uten å brenne opp. En stemme ber ham ta av seg skoene, for stedet er hellig. Han blir redd og sier at de må finne en annen. Det får han ikke lov til ([2. Mosebok 3](https://bibel.no/nettbibelen/les/nb-2024/EXO/EXO.3)).
 
-Mange jøder forteller om en annen opplevelse: kvelden rundt pesach-bordet, når den yngste spør hvorfor denne natten er annerledes. Da er du ikke bare deg. Du er et ledd i en kjede som går tre tusen år tilbake.
+Mange jøder forteller om en annen opplevelse: kvelden rundt bordet i **pesach**, høytiden som minner om at israelittene slapp ut av Egypt. Det er kvelden når den yngste spør hvorfor denne natten er annerledes. Da er du ikke bare deg. Du er et ledd i en kjede som går tre tusen år tilbake.
 
 {{ rom("m1", "Myter", "Hva forteller de?") }}
 
@@ -85,15 +85,15 @@ Mange jøder forteller om en annen opplevelse: kvelden rundt pesach-bordet, når
 
 **Sinai.** I ørkenen får Moses **de ti bud** og resten av Tora. Nå gjelder pakten hele folket ([2. Mosebok 20](https://bibel.no/nettbibelen/les/nb-2024/EXO/EXO.20)).
 
-Skjedde det? Mange arkeologer tviler på en stor utvandring, for de har ikke funnet spor etter den i Egypt. Andre forskere mener at en mindre gruppe kan ha flyktet, og at minnet om det vokste. Ortodokse jøder holder fast ved at det skjedde slik Tora forteller, fordi Tora er gitt av Gud. Fortellingen har uansett formet folket. Slavegjorte i USA sang om Moses, og det gjorde borgerrettsbevegelsen også.
+Skjedde det? Mange arkeologer tviler på en stor utvandring, for de har ikke funnet spor etter den i Egypt. Andre forskere mener at en mindre gruppe kan ha flyktet, og at minnet om det vokste. Ortodokse jøder holder fast ved at det skjedde slik Tora forteller, fordi Tora er gitt av Gud. Fortellingen har uansett formet folket. <a href="spirituals.html">Slavegjorte i USA sang om Moses</a>, og det gjorde også de som kjempet for like rettigheter for svarte der på 1950- og 1960-tallet.
 
-{{ se("20", "Fra slaveri til frihet", "Exodus er hjertet i jødedommen. Pesach, sabbaten og mange av budene viser tilbake dit: «Husk at du selv var slave.»", "h") }}
+{{ se("20", "Fra slaveri til frihet", "Exodus, fortellingen om flukten fra Egypt, er hjertet i jødedommen. Høytiden pesach, sabbaten og mange av budene viser tilbake dit: «Husk at du selv var slave.»", "h") }}
 
 {{ rom("m2", "Materielt", "Hva kan du se og ta på?") }}
 
 {{ symboler([
 ["davidsstjerne", "Davidsstjernen", "To trekanter flettet sammen. Den ble et felles jødisk symbol først på 1800-tallet. Nazistene tvang jøder til å bære den. I dag står den på Israels flagg."],
-["menora", "Menoraen", "Den sjuarmede lysestaken sto i tempelet og er mye eldre som symbol. Til hanukka brukes en med plass til åtte lys og et hjelpelys."],
+["menora", "Menoraen", "Den sjuarmede lysestaken sto i tempelet i Jerusalem, som ble ødelagt i år 70. Den er mye eldre som symbol. Til lysfesten hanukka brukes en med plass til åtte lys og et hjelpelys."],
 ["skriftrull", "Tora-rullen", "De fem Mosebøkene, skrevet for hånd på pergament. Du peker med en stav, så ingen tar på bokstavene."],
 ["dor", "Mezuza", "En liten beholder på dørkarmen med ord fra Tora inni. Noen berører den når de går inn."]
 ]) }}
@@ -111,13 +111,13 @@ Det er også et viktig ideal å *reparere verden* (tikkun olam). Mange jøder br
 {{ rom("l", "Lære", "Hva tror de?") }}
 
 - Det finnes bare **én Gud**, som har skapt alt.
-- Gud har inngått en **pakt** med det jødiske folket.
-- **Tora** viser hvordan man skal leve.
-- **Messias** har ikke kommet ennå. Her skiller jøder og kristne lag. Ortodokse jøder venter på en person. Mange andre jøder tenker heller på en framtid med fred og rettferdighet.
+- Gud har inngått en **pakt** med det jødiske folket. Det er en avtale der begge sider har lovet noe.
+- **Tora**, de fem Mosebøkene, viser hvordan man skal leve.
+- **Messias**, den salvede som skal komme med fred, har ikke kommet ennå. Her skiller jøder og kristne lag, for kristne mener at det var Jesus. Ortodokse jøder venter på en person. Mange andre jøder tenker heller på en framtid med fred og rettferdighet.
 
 Jødedommen har få faste trossetninger. Det viktigste er ofte hva du *gjør*, ikke nøyaktig hva du tenker. Om livet etter døden finnes det mange meninger og lite som er bestemt.
 
-{{ se("16", "Å være uenig er en del av troen", "I Talmud står rabbinerne og krangler side opp og side ned, og de som tapte diskusjonen, er også skrevet ned. Et godt spørsmål er like mye verdt som et godt svar.") }}
+{{ se("16", "Å være uenig er en del av troen", "I Talmud, den store samlingen av jødiske diskusjoner, står rabbinerne og krangler side opp og side ned, og de som tapte diskusjonen, er også skrevet ned. Et godt spørsmål er like mye verdt som et godt svar.") }}
 
 {{ rom("s", "Sosialt", "Hvem hører sammen?") }}
 
@@ -134,7 +134,7 @@ Jøder har blitt forfulgt gjennom store deler av historien. Hat mot jøder kalle
 ## Snakk sammen
 
 1. Hvordan hadde et døgn helt uten skjerm og lekser vært for deg?
-2. Hvorfor tror du noen tar vare på meningene til dem som tapte diskusjonen?
+2. Talmud er en samling av diskusjoner mellom jødiske lærde. Der står også meningene til dem som tapte. Hvorfor tror du noen tar vare på dem?
 3. Hvorfor er det viktig å skille mellom jøder i Norge og det staten Israel gjør?
 
 ## Kan du dette nå?

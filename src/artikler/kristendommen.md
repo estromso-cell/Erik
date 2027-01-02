@@ -61,7 +61,7 @@ Vil du finne flere hellige steder? Prøv kristendomsquizen i [Religiøs geografi
 
 ## Kristendommen med ROMMELS
 
-ROMMELS er en huskeregel for sju sider du kan lete etter i *alle* religioner. Trykk på en bokstav for å hoppe dit.
+ROMMELS er en huskeregel for sju sider du kan lete etter i *alle* religioner. Trykk på en bokstav for å hoppe dit. <a href="rommels.html">Les mer om ROMMELS</a>.
 
 {{ rommels() }}
 
@@ -100,7 +100,7 @@ En **myte** er i religionsfaget en hellig fortelling som sier noe viktig om live
 
 <details><summary>Tenk først: Hvorfor tror du Jesus lot en samaritan være helten?</summary>
 
-Fordi det sved. Hadde helten vært «en av våre», kunne alle ha nikket og gått hjem. Nå måtte de tenke: Kan en jeg ikke liker, være bedre enn meg? Og hvem teller som min neste?
+I fortellingen om [den barmhjertige samaritan](https://bibel.no/nettbibelen/les/nb-2024/LUK/LUK.10) er det en fra en folkegruppe tilhørerne ikke likte, som stopper og hjelper en skadet mann. Det sved. Hadde helten vært «en av våre», kunne alle ha nikket og gått hjem. Nå måtte de tenke: Kan en jeg ikke liker, være bedre enn meg? Og hvem teller som min neste?
 
 </details>
 
@@ -117,14 +117,14 @@ Fordi det sved. Hadde helten vært «en av våre», kunne alle ha nikket og gåt
 
 Jesus ble spurt om hvilket bud som er det største. Han svarte med to: Elsk Gud, og **elsk din neste som deg selv** ([Matteus 22](https://bibel.no/nettbibelen/les/nb-2024/MAT/MAT.22)). Ingen av dem var nye. Begge står i de jødiske tekstene. Det uvante var hvor langt han trakk dem: helt til å be for fiendene sine ([Matteus 5](https://bibel.no/nettbibelen/les/nb-2024/MAT/MAT.5)).
 
-**De ti bud** og **den gylne regel** er også viktige. Kristne har fulgt idealene på svært ulike måter. Kristne startet sykehus, skoler og kampen mot slaveriet. Kristne førte også korstog og eide slaver, og noen brukte Bibelen til å forsvare det. Det finnes begge deler i historien, og begge deler må fortelles. <a href="den-gylne-regel.html">Mer om den gylne regel</a>.
+**De ti bud** er regler Gud ga til Moses, ifølge Bibelen ([2. Mosebok 20](https://bibel.no/nettbibelen/les/nb-2024/EXO/EXO.20)). De er også viktige. Det samme er **den gylne regel**: Gjør mot andre det du vil at de skal gjøre mot deg. Kristne har fulgt idealene på svært ulike måter. Kristne startet sykehus, skoler og kampen mot slaveriet. Kristne førte også korstog og eide slaver, og noen brukte Bibelen til å forsvare det. Det finnes begge deler i historien, og begge deler må fortelles. <a href="den-gylne-regel.html">Mer om den gylne regel</a>.
 
 {{ rom("l", "Lære", "Hva tror de?") }}
 
 - **Treenigheten:** Kristne tror på *én* Gud, som møter menneskene på tre måter: som Faderen, Sønnen (Jesus) og Den hellige ånd. Ikke tre guder, men én.
 - **Inkarnasjon:** Gud ble menneske i Jesus. Det er dette kristne feirer i julen.
 - **Synd:** det som ødelegger forholdet til Gud, til andre og til deg selv.
-- **Nåde:** å få noe godt du ikke har gjort deg fortjent til. Tenk på faren som løp imot sønnen sin.
+- **Nåde:** å få noe godt du ikke har gjort deg fortjent til. Jesus fortalte om en sønn som sløste bort alle pengene faren ga ham. Da han kom hjem igjen, løp faren imot ham og ga ham en klem, uten å kreve noe. Fortellingen heter *Den bortkomne sønnen* og står i [Lukas 15](https://bibel.no/nettbibelen/les/nb-2024/LUK/LUK.15). For kristne er faren et bilde på Gud.
 - **Oppstandelse:** Jesus sto opp fra de døde, og derfor håper kristne på et liv etter døden.
 
 {{ se("34", "Nåde er det motsatte av å betale tilbake", "Er du sen med en innlevering og læreren sier «du får en uke til», har du fått noe du ikke hadde krav på. Kristne tror at Gud gjør slik med mennesker.") }}
@@ -135,7 +135,7 @@ Det finnes tre store familier av kirker:
 
 - **Den katolske kirken** er størst. Paven i Roma er leder. I dag heter han Leo 14.
 - **De ortodokse kirkene** er store i Hellas, Russland, Serbia og Etiopia. Ikoner, hellige bilder, er viktige der.
-- **De protestantiske kirkene** kom etter reformasjonen. Den norske kirke, baptister, metodister og pinsevenner hører hit.
+- **De protestantiske kirkene** kom etter <a href="luther-og-reformasjonen.html">reformasjonen</a> på 1500-tallet, da Martin Luther og andre brøt med paven. Den norske kirke, baptister, metodister og pinsevenner hører hit.
 
 De er uenige om viktige ting. Et eksempel er hvem som kan bli prest. Den norske kirke har hatt kvinnelige prester siden 1961, fordi den mener at Gud kan kalle alle. Den katolske kirken sier nei, fordi Jesus valgte tolv menn til apostler og kirken ikke mener at den kan endre på det. <a class="dypere" href="ingrid-bjerkas.html">Norges første kvinnelige prest</a>
 
@@ -145,8 +145,8 @@ Mange i Norge er medlem av kirken uten å tro på alt den lærer. De blir kanskj
 
 ## Snakk sammen
 
-1. Faren løp imot sønnen uten å kreve noe. Var det rettferdig mot storebroren?
-2. Hvem ville vært «samaritanen» hvis Jesus fortalte historien i dag?
+1. I fortellingen om den bortkomne sønnen ([Lukas 15](https://bibel.no/nettbibelen/les/nb-2024/LUK/LUK.15)) sløser en sønn bort arven sin. Likevel tar faren imot ham med fest. Storebroren, som har arbeidet hjemme hele tiden, blir sint. Var det rettferdig mot ham?
+2. I fortellingen om den barmhjertige samaritan ([Lukas 10](https://bibel.no/nettbibelen/les/nb-2024/LUK/LUK.10)) kommer hjelpen fra en som folk så ned på. Hvem ville det ha vært hvis Jesus fortalte den i dag?
 3. Kristendommen gikk fra å være forfulgt til å ha makten. Hva kan makt gjøre med en religion?
 
 ## Kan du dette nå?

@@ -39,7 +39,7 @@ Det er folk uenige om. Noen hinduer synes at det viktigste er borte, og at andre
 
 På 1960-tallet dro unge fra Vesten til India for å finne noe de savnet hjemme. The Beatles var blant dem. Etterpå ble yoga en del av [New Age](new-age.html). Senere ble den trening. I 2014 bestemte FN at 21. juni skal være verdens yogadag, etter forslag fra India.
 
-Tilbake til Sara og Noah på mattene sine. Hun har vondt i ryggen, og han søker noe større. Begge har fått en gave fra India. Det kan være greit å vite hvem som ga den.
+Se for deg to som gjør yoga ved siden av hverandre. Den ene har vondt i ryggen, og den andre søker noe større. Begge har fått en gave fra India. Det kan være greit å vite hvem som ga den.
 
 ## Snakk sammen
 

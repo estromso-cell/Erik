@@ -43,7 +43,7 @@ Ikke så enkelt. På begge sider sto det troende mennesker. Galilei manglet dess
 
 I 1758 tok kirken bort det generelle forbudet mot bøker om at jorda går rundt sola. I 1992 sa pave Johannes Paul 2. at dommerne hadde tatt feil.
 
-Se på saken med begge brillene. **Innenfra** var det en krangel mellom katolikker om hvordan Bibelen skal leses. **Utenfra** var det en mektig organisasjon som stoppet en idé den var redd for. Du trenger begge for å forstå.
+Se på saken med [to par briller](to-par-briller.html): innenfra, slik de som tror, ser den, og utenfra, slik en forsker ser den. **Innenfra** var det en krangel mellom katolikker om hvordan Bibelen skal leses. **Utenfra** var det en mektig organisasjon som stoppet en idé den var redd for. Du trenger begge for å forstå.
 
 ## Snakk sammen
 

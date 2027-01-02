@@ -54,7 +54,7 @@ Voltaire var nesten 70 år da han hørte om Calas. Han kunne latt det ligge. I s
 
 I 1765 ble Jean Calas erklært uskyldig. Han hadde vært død i tre år, men familien fikk navnet sitt tilbake.
 
-Året etter ble unge La Barre henrettet. Voltaires egen ordbok ble kastet på bålet sammen med ham. Denne gangen klarte ikke Voltaire å få dommen omgjort. Først i 1787 kunne franske protestanter gifte seg lovlig, og først etter revolusjonen i 1789 fikk de fulle rettigheter.
+Året etter ble den unge adelsmannen François-Jean de la Barre henrettet. Han var anklaget for å ha hånet Gud og for ikke å ha tatt av seg hatten da en religiøs prosesjon gikk forbi. Voltaires egen ordbok ble kastet på bålet sammen med ham. Denne gangen klarte ikke Voltaire å få dommen omgjort. Først i 1787 kunne franske protestanter gifte seg lovlig, og først etter revolusjonen i 1789 fikk de fulle rettigheter.
 
 <details><summary>Tenk først: Var Voltaire imot Gud?</summary>
 

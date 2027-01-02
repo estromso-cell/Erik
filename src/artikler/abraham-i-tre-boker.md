@@ -19,7 +19,7 @@ Fortellingen står i [1. Mosebok 22](https://bibel.no/nettbibelen/les/nb-2024/GE
 
 **Jøder** kaller fortellingen *Akeda*, «bindingen». Den leses i synagogen ved nyttår. Hornet som blåses da, er laget av et værhorn.
 
-**Kristne** har de samme ordene, men mange leser dem sammen med fortellingen om Jesus. En far som ikke sparer sønnen sin. Et lam som dør i stedet for en annen.
+**Kristne** har de samme ordene, men mange leser dem sammen med fortellingen om Jesus. De tror at Gud ga sønnen sin, og at Jesus døde for menneskene. Derfor kalles Jesus «Guds lam» ([Johannes 1](https://bibel.no/nettbibelen/les/nb-2024/JHN/JHN.1)).
 
 ## I Koranen
 

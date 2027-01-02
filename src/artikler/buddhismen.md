@@ -59,6 +59,8 @@ Finn dem selv i buddhismequizen i [Religiøs geografi](../programmer/religios-ge
 
 ## Buddhismen med ROMMELS
 
+ROMMELS er en huskeregel for sju sider du kan lete etter i *alle* religioner. Trykk på en bokstav for å hoppe dit. <a href="rommels.html">Les mer om ROMMELS</a>.
+
 {{ rommels() }}
 
 {{ rom("r", "Ritualer", "Hva gjør de?") }}
@@ -71,7 +73,7 @@ Mange buddhister bøyer seg foran en buddhastatue og legger ned blomster, lys og
 
 {{ rom("o", "Opplevelser", "Hva kjenner de?") }}
 
-Hele religionen springer ut av én opplevelse: natten under treet. Andre buddhister søker sin egen, mindre erfaring av ro og klarhet. Den som mediterer, oppdager gjerne først hvor mye bråk det er i hodet. Det er ikke å mislykkes. Det er å legge merke til det.
+Hele religionen springer ut av én opplevelse: natten da Siddhartha satt under et tre og mediterte til han våknet opp og ble Buddha. <a href="#m1">Les fortellingen</a>. Andre buddhister søker sin egen, mindre erfaring av ro og klarhet. Den som mediterer, oppdager gjerne først hvor mye bråk det er i hodet. Det er ikke å mislykkes. Det er å legge merke til det.
 
 {{ rom("m1", "Myter", "Hva forteller de?") }}
 
@@ -118,7 +120,7 @@ I den første talen sin forklarte Buddha **de fire edle sannhetene**. Tenk på h
 
 Talen finnes på norsk, oversatt av Kåre A. Lie: [Den første talen](https://suttacentral.net/sn56.11/no/lie).
 
-- **Karma og gjenfødelse:** Buddhister tror på begge deler, slik hinduer gjør.
+- **Karma og gjenfødelse:** Karma betyr at det du gjør, får følger. Gjenfødelse betyr at et nytt liv følger etter dette. Buddhister tror på begge deler, slik <a href="hinduismen.html">hinduer</a> gjør.
 - **Anatta (ikke-selv):** Her er de *uenige* med hinduer. Det finnes ingen evig sjel. Du er mer som en flamme. Den kan tenne et nytt lys, men ingenting fast hopper over.
 - **Nirvana:** målet. Ordet betyr å slokne. Det er begjæret, hatet og uvitenheten som slokner.
 
@@ -144,9 +146,9 @@ Retningene er uenige om for eksempel nonner. I theravada og i den tibetanske tra
 
 ## Snakk sammen
 
-1. Var det riktig av Siddhartha å forlate familien sin for å finne et svar for alle?
+1. Siddhartha, som ble Buddha, dro fra kone og barn for å finne en vei ut av lidelsen for alle (<a href="buddhas-reise.html">les fortellingen</a>). Var det riktig?
 2. Hva klamrer vi oss fast til i dag?
-3. Hvorfor tror du Buddha sendte moren ut for å lete, i stedet for bare å forklare?
+3. En mor ba Buddha vekke det døde barnet hennes. Han sendte henne ut for å finne et frø fra et hus der ingen hadde dødd (<a href="sennepsfroet.html">les fortellingen</a>). Hvorfor forklarte han det ikke bare?
 
 ## Trenger du å snakke med noen?
 

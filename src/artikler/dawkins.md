@@ -48,7 +48,7 @@ Svarene kom fra mange kanter, også fra folk som ikke tror på Gud:
 
 - **Han slår alle sammen.** Terroristen og bestemoren som tenner et lys, havner i samme boks.
 - **Religion er mer enn påstander.** Den er også fellesskap, sang, høytider og trøst.
-- **Gud er ikke en ting du kan måle.** Det hadde Kant sagt over to hundre år tidligere.
+- **Gud er ikke en ting du kan måle.** Filosofen [Kant](kant.html) hadde sagt over to hundre år tidligere at fornuften verken kan bevise eller motbevise Gud.
 - **Vitenskap og tro kan gå sammen.** Den kjente genforskeren Francis Collins er kristen.
 
 Dawkins har også fått kritikk for ting han har skrevet om islam og muslimer. Mange mente at det gikk fra kritikk av en tro til å ramme mennesker.
@@ -61,7 +61,7 @@ Nei. Om religion **gjør** folk gode eller onde, er ett spørsmål. Om Gud **fin
 
 ## Hva er annerledes enn på Voltaires tid?
 
-Voltaire måtte bo nær grensen i tilfelle han måtte rømme. Dawkins kunne selge boka si på flyplassen.
+[Voltaire](voltaire.html) var en fransk forfatter på 1700-tallet som kritiserte makta til kirken. Han måtte bo nær grensen i tilfelle han måtte rømme. Dawkins kunne selge boka si på flyplassen.
 
 Også i Norge har dette forandret seg. Forfatteren Arnulf Øverland ble stilt for retten for **blasfemi** i 1933, etter et foredrag mot kristendommen. Han ble frikjent. I 2015 ble forbudet mot blasfemi fjernet fra loven.
 

@@ -59,7 +59,7 @@ Finn en sak som handler om bruk av ny teknologi eller overvåking i samfunnet. D
 1. Hvilken sak har du valgt å undersøke?
 2. Hvilke fordeler kan denne teknologien gi for menneskene den gjelder?
 3. Hvilke ulemper eller farer ser du ved å bruke denne teknologien?
-4. Hvordan ville saken sett ut hvis du brukte «brillene» til pliktetikken?
+4. Hvordan ville saken sett ut hvis du brukte [pliktetikken](pliktetikk.html), som spør: Hva hvis alle gjorde det?
 5. Hva mener du selv er den beste løsningen i denne saken?
 
 ## Tynt, greit eller sterkt svar?

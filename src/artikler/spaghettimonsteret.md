@@ -102,7 +102,7 @@ Her er tre svar. Alle har gode grunner.
 
 {{ se("16", "Alle religioner har vært nye en gang", "Spaghettimonsteret er den eneste her der alle vet nøyaktig når, hvor og hvorfor guden ble funnet på.", "h") }}
 
-**Likt:** Som New Age er den uten prester som bestemmer. Som åsatro er det viktigere hva du gjør, enn hva du tror. Som The Satanic Temple bruker den loven til å spørre hvem som får særfordeler.
+**Likt:** Som [New Age](new-age-i-norge.html) er den uten prester som bestemmer. Som [åsatro](nypaganisme.html) er det viktigere hva du gjør, enn hva du tror. Som [The Satanic Temple](satanisme.html), en gruppe i USA som bruker Satan som symbol, bruker den loven til å spørre hvem som får særfordeler.
 
 **Ulikt:** De andre vil gi deg et svar. Spaghettimonsteret vil gi deg et spørsmål.
 
@@ -110,7 +110,7 @@ Her er tre svar. Alle har gode grunner.
 
 Pastafarianere i Norge har søkt om å bli registrert trossamfunn, og fått nei. Det samme fikk **Den hattolske kirke**, som dyrker hatten, og **Juledommen**, som tror på julenissen.
 
-Tenk på [sauebonden på Island](sveinbjorn-beinteinsson.html). Ministeren trodde at han også tullet. Forskjellen er at han mente det. Men hvordan skal en som sitter på et kontor, vite det?
+På Island søkte [sauebonden Sveinbjörn Beinteinsson](sveinbjorn-beinteinsson.html) om å få åsatro godkjent som religion. Ministeren trodde at også han tullet. Forskjellen er at han mente det. Men hvordan skal en som sitter på et kontor, vite det?
 
 ### Veganerne som gikk til sak
 

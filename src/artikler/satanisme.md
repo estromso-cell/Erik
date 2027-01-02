@@ -45,7 +45,7 @@ Hinduismen og buddhismen har ingen Satan. Men buddhistene forteller om **Mara**,
 
 <details><summary>Tenk først: Hva har Job, Jesus, Adam og Buddha felles her?</summary>
 
-Alle blir prøvd. Motstanderen er den som får fram hvem de egentlig er. **Kanskje er det derfor fortellingene trenger ham.**
+Job mister alt han eier. Jesus blir fristet i ørkenen. Adam blir lokket til å bryte Guds forbud. Mara prøver å skremme Buddha. Alle blir prøvd. Motstanderen er den som får fram hvem de egentlig er. **Kanskje er det derfor fortellingene trenger ham.**
 
 </details>
 
@@ -71,7 +71,7 @@ Siden har det kommet flere. Her er tre typer:
 
 - **Den fornuftige.** Gud og Satan er symboler. Du er din egen gud, og har ansvar for ditt eget liv. Church of Satan hører til her.
 - **Den åndelige.** Satan, eller den egyptiske guden Set, er en virkelig kraft man kan lære av. Temple of Set brøt ut av LaVeys kirke i 1975.
-- **Den som speiler.** Her gjør man alt kirken advarer mot, nettopp fordi kirken advarer mot det. Det er mest opprør, og ofte ungdommer. Du møter den i neste artikkel.
+- **Den som speiler.** Her gjør man alt kirken advarer mot, nettopp fordi kirken advarer mot det. Det er mest opprør, og ofte ungdommer. Du møter den i [artikkelen om norsk black metal](norsk-black-metal.html).
 
 **The Satanic Temple** ble startet i USA i 2012. De tror ikke på Satan, men driver politikk. Når en delstat vil ha de ti bud foran rettsbygningen, kommer de med sin egen statue med bukkehode og sier: Da vil vi også. Poenget er at staten ikke skal velge én religion. Det første budet deres handler om medfølelse.
 
@@ -81,7 +81,7 @@ Siden har det kommet flere. Her er tre typer:
 
 På 1980- og 90-tallet spredte det seg et rykte, først i USA: Hemmelige satanister ofret barn. TV-programmene fortalte om det. Uskyldige mennesker ble dømt. Det ble aldri funnet bevis for at en slik bevegelse fantes.
 
-Sammenlign med Vardø. Det var det samme mønsteret 300 år senere.
+Det hadde skjedd før. I Vardø ble kvinner dømt til døden på 1600-tallet fordi folk trodde at de hadde gjort en avtale med Djevelen ([trolldomsprosessene](trolldomsprosessene.html)). Det var det samme mønsteret, 300 år senere.
 
 ## Hva sier folk om satanisme?
 
@@ -89,19 +89,19 @@ Sammenlign med Vardø. Det var det samme mønsteret 300 år senere.
 - **Satanister** sier at det er poenget: å få folk til å tenke over hva de er redde for, og hvem som har bestemt det.
 - **Andre kritikere** sier at tanken om å sette seg selv først kan bli kald overfor dem som er svake.
 
-I Norge er det få satanister. De fleste forbinder ordet med det du skal lese om nå.
+I Norge er det få satanister. De fleste forbinder ordet med [black metal og kirkebrannene på 1990-tallet](norsk-black-metal.html).
 
 ## Snakk sammen
 
 1. Hvem blir kalt «onde» i dag av folk som aldri har snakket med dem?
 2. Hvorfor er opprøreren ofte den mest spennende i en fortelling?
-3. The Satanic Temple og spaghettimonsteret bruker samme triks. Hva er det? Virker det?
+3. The Satanic Temple setter opp en statue av Satan for å vise at staten ikke skal velge én religion. [Det flygende spaghettimonsteret](spaghettimonsteret.html) ble funnet på for å protestere mot religion i naturfagtimen. Hva er likt med de to protestene? Virker det?
 
 ## Kan du dette nå?
 
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
-Et godt svar sammenligner Satan i to religioner, og viser forskjellen på kvinnen i Vardø og mannen i San Francisco.
+Et godt svar sammenligner Satan i to religioner, og viser forskjellen på kvinnen i Vardø, som ble tvunget til å si at hun tjente Djevelen, og Anton LaVey i San Francisco, som selv valgte Satan som symbol.
 
 ## Kilder
 

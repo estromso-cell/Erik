@@ -31,7 +31,7 @@ Helt nytt er det likevel ikke. Bondesønnen **Hans Nielsen Hauge** reiste rundt 
 
 Du møter religiøse ideer uten å lete etter dem:
 
-- I **Avatar** henger alt liv på planeten sammen. Det ligner på holisme.
+- I **Avatar** henger alt liv på planeten sammen. Det ligner på [holisme](verdensbilde-og-energi.html), tanken om at alt i verden henger sammen.
 - Marvel har gjort den norrøne guden **Tor** til superhelt.
 - **Karma** er et ord mange kjenner bedre fra sosiale medier enn fra hinduismen.
 

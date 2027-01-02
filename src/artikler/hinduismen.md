@@ -60,6 +60,8 @@ Finn flere steder i hinduismequizen i [Religiøs geografi](../programmer/religio
 
 ## Hinduismen med ROMMELS
 
+ROMMELS er en huskeregel for sju sider du kan lete etter i *alle* religioner. Trykk på en bokstav for å hoppe dit. <a href="rommels.html">Les mer om ROMMELS</a>.
+
 {{ rommels() }}
 
 {{ rom("r", "Ritualer", "Hva gjør de?") }}
@@ -109,7 +111,7 @@ Gudene tegnes ofte med mange armer. Det betyr ikke at de ser slik ut. Det viser 
 
 **Ahimsa** betyr å ikke skade noe levende. Derfor er mange hinduer vegetarianere, men langt fra alle. Kua har en spesiell plass, og de fleste hinduer spiser ikke storfekjøtt.
 
-**Kastesystemet** er en gammel inndeling av samfunnet i grupper du blir født inn i. Nederst sto folk som ble kalt «urørbare». Selv bruker mange ordet **dalit**, som betyr «de undertrykte». Mange hinduer har kjempet mot kasteskillet, blant dem Gandhi, som krevde bedre vilkår for de laveste kastene. Dalit-lederen **Ambedkar** mente at det ikke var nok. Han sa at kasteskillet satt så dypt i hinduismen at han selv forlot den og ble buddhist. I dag er diskriminering på grunn av kaste forbudt i India, men den skjer fortsatt.
+**Kastesystemet** er en gammel inndeling av samfunnet i grupper du blir født inn i. Nederst sto folk som ble kalt «urørbare». Selv bruker mange ordet **dalit**, som betyr «de undertrykte». Mange hinduer har kjempet mot kasteskillet, blant dem Gandhi, som ledet kampen for et fritt India og krevde bedre vilkår for de laveste kastene. Dalit-lederen **Ambedkar** mente at det ikke var nok. Han sa at kasteskillet satt så dypt i hinduismen at han selv forlot den og ble buddhist. I dag er diskriminering på grunn av kaste forbudt i India, men den skjer fortsatt.
 
 {{ rom("l", "Lære", "Hva tror de?") }}
 
@@ -147,9 +149,9 @@ Mange hinduer i Norge har bakgrunn fra Sri Lanka. De er tamiler, og mange kom so
 
 ## Snakk sammen
 
-1. Arjuna måtte velge mellom plikten og menneskene han var glad i. Har du sett noen stå i en slik klemme?
+1. I <a href="bhagavadgita.html">Bhagavadgita</a> skal krigeren Arjuna kjempe mot sine egne slektninger. Han må velge mellom plikten og menneskene han er glad i. Har du sett noen stå i en slik klemme?
 2. Hva er fint og hva er vanskelig med en religion uten én leder?
-3. Hvorfor holder det ikke alltid å forby noe som er urettferdig?
+3. Å behandle folk dårlig på grunn av kaste, gruppen de er født inn i, er forbudt i India. Likevel skjer det. Hvorfor holder det ikke alltid å forby noe som er urettferdig?
 
 ## Kan du dette nå?
 

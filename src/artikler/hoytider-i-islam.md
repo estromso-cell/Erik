@@ -53,7 +53,7 @@ Den islamske kalenderen er en månekalender. Siden måneåret er kortere enn sol
 
 Den andre store årlige festen i islam er **id al-adha**, som er offerfesten. Denne høytiden henger sammen med **hajj**, som er pilegrimsreisen til Mekka.
 
-Offerfesten er til minne om Abraham, som var villig til å ofre sønnen sin, men ble stanset av Gud. Under denne høytiden blir kjøtt delt med familie, naboer og trengende.
+Offerfesten er til minne om Abraham, som var villig til å ofre sønnen sin, men ble stanset av Gud. <a href="abraham-i-tre-boker.html">Les fortellingen</a>. Under denne høytiden blir kjøtt delt med familie, naboer og trengende.
 
 <a class="dypere" href="malcolm-x-i-mekka.html">Malcolm X i Mekka: reisen som forandret ham</a>
 

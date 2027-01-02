@@ -58,6 +58,8 @@ Finn flere steder i islamquizen i [Religiøs geografi](../programmer/religios-ge
 
 ## Islam med ROMMELS
 
+ROMMELS er en huskeregel for sju sider du kan lete etter i *alle* religioner. Trykk på en bokstav for å hoppe dit. <a href="rommels.html">Les mer om ROMMELS</a>.
+
 {{ rommels() }}
 
 {{ rom("r", "Ritualer", "Hva gjør de?") }}
@@ -74,7 +76,7 @@ Fem plikter bærer hele religionen, som søyler under et tak. De kalles **de fem
 
 {{ rom("o", "Opplevelser", "Hva kjenner de?") }}
 
-På hajj går millioner av mennesker rundt Kaba. Menn bærer to enkle, hvite tøystykker. Ingen kan se hvem som er direktør og hvem som er vaskehjelp. Malcolm X skrev hjem at han aldri hadde opplevd noe lignende. <a class="dypere" href="malcolm-x-i-mekka.html">Brevet fra Mekka</a>
+På **hajj**, pilegrimsreisen til Mekka, går millioner av mennesker rundt **Kaba**, den firkantede bygningen som muslimer vender seg mot når de ber. Menn bærer to enkle, hvite tøystykker. Ingen kan se hvem som er direktør og hvem som er vaskehjelp. Malcolm X, som kjempet for svartes rettigheter i USA, skrev hjem at han aldri hadde opplevd noe lignende. <a class="dypere" href="malcolm-x-i-mekka.html">Brevet fra Mekka</a>
 
 **Sufier** er muslimer som leter etter nærhet til Gud gjennom musikk, dikt og bønn. I Tyrkia er noen kjent for å snurre rundt og rundt i lange, hvite kjortler.
 
@@ -84,7 +86,7 @@ Myte betyr hellig fortelling, ikke løgn. Muslimer tror at disse hendelsene virk
 
 <div class="tegning">{% include "tegning-hira.svg" %}</div>
 
-**Natten i hulen.** De første ordene Muhammad fikk, står i [sure 96](https://surahquran.com/surah-96-no.html): «Les i din Herres navn, han som skapte.» Natten kalles **skjebnenatten** (laylat al-qadr). Muslimer minnes den i ramadan. Muslimer lager vanligvis ikke bilder av Muhammad, og derfor har vi ikke tegnet ham her.
+**Natten i hulen.** Muhammad satt alene og ba i en hule ved Mekka da engelen Gabriel kom til ham. Det tror muslimer. De første ordene Muhammad fikk, står i [sure 96](https://surahquran.com/surah-96-no.html): «Les i din Herres navn, han som skapte.» Natten kalles **skjebnenatten** (laylat al-qadr). Muslimer minnes den i ramadan. Muslimer lager vanligvis ikke bilder av Muhammad, og derfor har vi ikke tegnet ham her.
 
 **Hijra.** Muhammad snakket mot urett og mot å tilbe mange guder. Det likte ikke de rike i Mekka. I 622 måtte han flykte om natten. I Medina ble han leder for et nytt fellesskap. Der skulle troen holde folk sammen, og ikke bare slekten.
 
@@ -92,9 +94,9 @@ Myte betyr hellig fortelling, ikke løgn. Muslimer tror at disse hendelsene virk
 
 **Ibrahim og sønnen.** Ibrahim (Abraham) er villig til å ofre sønnen sin, men Gud stopper ham og gir ham et dyr i stedet ([sure 37](https://surahquran.com/surah-37-no.html)). Det er dette muslimer minnes på id al-adha. <a class="dypere" href="abraham-i-tre-boker.html">Abraham i tre bøker</a>
 
-<details><summary>Tenk først: Hvorfor begynner kalenderen med en flytting og ikke med en fødsel?</summary>
+<details><summary>Tenk først: Hvorfor begynner den muslimske kalenderen med en flytting og ikke med en fødsel?</summary>
 
-Fordi det var i Medina muslimene ble et fellesskap, en **umma**. Det viktigste var ikke én persons fødselsdag, men dagen de begynte å leve sammen etter det de trodde på.
+Kalenderen begynner i 622, da Muhammad og de første muslimene flyttet fra Mekka til Medina. Det var i Medina de ble et fellesskap, en **umma**. Det viktigste var ikke én persons fødselsdag, men dagen de begynte å leve sammen etter det de trodde på.
 
 </details>
 
@@ -119,12 +121,12 @@ Mennesket er Guds **khalifa**, en forvalter som skal ta vare på jorda ([sure 2]
 
 **Hijab** er et annet tema muslimer tolker ulikt. Mange lærde mener at kvinner skal dekke håret, ut fra [sure 24](https://surahquran.com/surah-24-no.html). Andre muslimer mener at verset handler om å kle seg sømmelig, og at Koranen ikke sier noe klart om håret. I Norge velger noen kvinner hijab og andre ikke. Det er også noen som opplever press, både for å bruke den og for å la være.
 
-{{ se("27", "Zakat er ikke en gave", "Det er en plikt. Tanken er at en del av det du har, egentlig tilhører dem som trenger det. Du gir ikke bort noe. Du leverer det tilbake.", "h") }}
+{{ se("27", "Zakat er ikke en gave", "Zakat er pengene muslimer som har nok, skal gi til dem som trenger det. Det er en plikt. Tanken er at en del av det du har, egentlig tilhører dem som trenger det. Du gir ikke bort noe. Du leverer det tilbake.", "h") }}
 
 {{ rom("l", "Lære", "Hva tror de?") }}
 
 - **Tawhid:** Gud er én. Ingenting kan sidestilles med Gud. [Sure 112](https://surahquran.com/surah-112-no.html) sier dette på fire korte linjer.
-- **Profeter:** Gud har sendt mange, blant dem Ibrahim, Musa (Moses) og **Isa (Jesus)**. Muhammad er den siste.
+- **Profeter:** Gud har sendt mange, blant dem Ibrahim (Abraham), Musa (Moses) og **Isa (Jesus)**. Muhammad er den siste.
 - **Dommedag:** Alle skal stå til ansvar for det de har gjort.
 
 Jesus er altså viktig i islam, men som profet, ikke som Guds sønn. Mor hans, Maria, har fått sin egen sure, [sure 19](https://surahquran.com/surah-19-no.html).
@@ -147,7 +149,7 @@ De har samme Koran og samme Gud, og de fleste steder lever de fredelig side om s
 ## Snakk sammen
 
 1. Hva kan det gjøre med et fellesskap at alle faster samtidig?
-2. På hajj er alle kledd likt. Når er det fint å være like, og når er det viktig å få være ulik?
+2. På hajj, pilegrimsreisen til Mekka, går alle mennene i like, hvite tøystykker. Når er det fint å være like, og når er det viktig å få være ulik?
 3. Hvordan kan man finne ut hva en muslim i klassen mener, uten å gjette?
 
 ## Kan du dette nå?

@@ -57,7 +57,7 @@ Når vi tenker over dette temaet, kan vi se saken gjennom ulike etiske retninger
 
 -   **Pliktetikk** handler om å følge faste regler. En pliktetiker vil ofte si at livet er ukrenkelig, og at det er galt å ta liv, også når det er godt ment. Mange religioner har dette synet fordi de tror at livet er en gave fra Gud som mennesket ikke skal råde over.
 -   **Konsekvensetikk** ser på hva som gir det beste resultatet. Her vurderer man om pasienten får mindre smerte, men også om samfunnet blir et mer utrygt sted for andre syke.
--   **Dydsetikk** handler om å være et menneske med god karakter. Her bruker man praktisk klokskap, som Aristoteles kalte **fronesis**, for å vurdere hva som er den rette handlingen i akkurat denne situasjonen.
+-   **Dydsetikk** handler om å være et menneske med god karakter. Her bruker man praktisk klokskap, som den greske filosofen [Aristoteles](aristoteles.html) kalte **fronesis**, for å vurdere hva som er den rette handlingen i akkurat denne situasjonen.
 
 ## Drøft med omtanke
 

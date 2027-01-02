@@ -55,21 +55,28 @@ De fem religionene er født i to områder: **Midtøsten** og **India**. Det fork
 To familier kommer til syne:
 
 - **De abrahamittiske religionene:** jødedom, kristendom og islam. Alle tre regner Abraham som sin far i troen, tror på én Gud og ser tiden som en linje: skapelse, historie og en dom til slutt. <a href="abraham-i-tre-boker.html">Abraham i tre bøker</a>
-- **De indiske religionene:** hinduisme og buddhisme. Begge snakker om karma og gjenfødelse og ser tiden som et hjul. Sikhismen hører også til her. Den er større enn jødedommen, men er ikke med blant de fem vi går gjennom.
+- **De indiske religionene:** hinduisme og buddhisme. Begge snakker om karma (det du gjør, får følger) og gjenfødelse (et nytt liv følger etter dette), og ser tiden som et hjul. Sikhismen hører også til her. Den er større enn jødedommen, men er ikke med blant de fem vi går gjennom.
 
 {{ rom("r", "Ritualer", "Hva gjør de?") }}
 
 **Likt:** Alle fem har faste handlinger som deler opp dagen, året og livet. Alle har ritualer når noen blir født, og når noen dør.
 
-**Ulikt:** Ritualene har ikke samme mening. Nattverd er ikke bare «kristen puja».
+**Ulikt:** Ritualene har ikke samme mening. Kristne deler brød og vin i nattverden for å minnes Jesus. Hinduer gir mat og blomster til en gud i puja. Mat er med begge steder, men det betyr ikke det samme.
 
-{{ fem(["Dåp og nattverd. Påske er den største høytiden.", "Sabbat hver uke. Bar og bat mitzva. Pesach.", "Bønn fem ganger om dagen. Ramadan og hajj.", "Puja hjemme og i tempelet. Divali.", "Meditasjon og gaver til munkene. Vesak."]) }}
+{{ fem(["Dåp og nattverd. Påske er den største høytiden.", "Sabbat, hviledagen hver uke. Bar og bat mitzva, når ungdommer blir regnet som ansvarlige. Pesach, til minne om flukten fra Egypt.", "Bønn fem ganger om dagen. Faste i ramadan. Hajj, pilegrimsreisen til Mekka.", "Puja, å ta imot guden som en gjest, hjemme og i tempelet. Divali, lysfesten.", "Meditasjon og mat til munkene. Vesak, til minne om livet til Buddha."]) }}
 
 <a class="dypere" href="fem-bonner.html">Fem bønner fra fem religioner</a>
 
 {{ rom("o", "Opplevelser", "Hva kjenner de?") }}
 
-**Likt:** Bak hver religion ligger sterke opplevelser. Moses ved den brennende busken. Paulus på veien til Damaskus. Muhammad i hulen. Siddhartha under treet. Ofte er personen alene, det er stille, og etterpå må han fortelle det til andre.
+**Likt:** Bak hver religion ligger sterke opplevelser. 
+
+- **Moses** hørte Guds stemme fra en busk som brant uten å brenne opp ([2. Mosebok 3](https://bibel.no/nettbibelen/les/nb-2024/EXO/EXO.3)).
+- **Paulus** ble slått i bakken av et lys og hørte stemmen til Jesus ([Apostlenes gjerninger 9](https://bibel.no/nettbibelen/les/nb-2024/ACT/ACT.9)).
+- **Muhammad** var alene i en hule da engelen Gabriel sa «Les!», forteller muslimer ([sure 96](https://surahquran.com/surah-96-no.html)).
+- **Siddhartha** satt under et tre til han våknet opp og ble Buddha ([Prinsen som dro om natten](buddhas-reise.html)).
+
+Ofte er personen alene, det er stille, og etterpå må han fortelle det til andre.
 
 **Ulikt:** *Hva* møtte de? Moses, Paulus og Muhammad møtte noe utenfor seg selv: Gud eller en engel som talte. Siddhartha hørte ingen stemme fra en gud. Han så noe han mente alltid hadde vært sant.
 
@@ -79,7 +86,7 @@ To familier kommer til syne:
 
 **Ulikt:** De samme fortellingene får ulik mening. Ta Jesus:
 
-{{ fem(["Guds Sønn, som døde og sto opp igjen.", "En jødisk lærer, men ikke Messias.", "En viktig profet, men ikke Guds sønn.", "Ikke en del av religionen. Noen hinduer ser ham som en hellig lærer eller en avatar.", "Ikke en del av religionen. Noen buddhister ser ham som en vis og medfølende lærer."]) }}
+{{ fem(["Guds Sønn, som døde og sto opp igjen.", "En jødisk lærer, men ikke Messias, kongen mange jøder venter på.", "En viktig profet, men ikke Guds sønn.", "Ikke en del av religionen. Noen hinduer ser ham som en hellig lærer eller en avatar, en gud i menneskeskikkelse.", "Ikke en del av religionen. Noen buddhister ser ham som en vis og medfølende lærer."]) }}
 
 <a class="dypere" href="skapelsesfortellinger.html">Fire fortellinger om begynnelsen</a>
 
@@ -89,7 +96,7 @@ To familier kommer til syne:
 
 **Ulikt:** Bilder! I et hindutempel er guden til stede i statuen. I ortodokse kirker kysser folk ikonene. I moskeen og synagogen finnes det ingen bilder av Gud i det hele tatt, for Gud skal ikke lages om til en ting.
 
-{{ fem(["<b>Korset:</b> døden ble vunnet over.", "<b>Davidsstjernen og menoraen:</b> folket og tempelet.", "<b>Kalligrafien og Kaba:</b> Guds ord og retningen i bønnen. Månen og stjernen er mest kjent fra flagg.", "<b>Om:</b> den hellige lyden.", "<b>Hjulet:</b> den åttedelte veien."]) }}
+{{ fem(["<b>Korset:</b> Jesus døde på et kors, og kristne tror at han vant over døden.", "<b>Davidsstjernen:</b> det jødiske folket. <b>Menoraen</b>, lysestaken med sju armer: tempelet som en gang sto i Jerusalem.", "<b>Kalligrafi</b>, vakker skrift: Guds ord. <b>Kaba</b>, bygningen i Mekka: retningen i bønnen. Månen og stjernen er mest kjent fra flagg.", "<b>Om:</b> den hellige lyden.", "<b>Hjulet:</b> den åttedelte veien, åtte råd for hvordan man blir fri fra lidelsen."]) }}
 
 {{ se("05", "Samme symbol, ulik betydning", "Lotusen finnes i to religioner, og lys finnes i alle. Ikke gjett på hva det betyr. Spør hva det betyr <em>for dem</em>.", "h") }}
 
@@ -99,7 +106,7 @@ To familier kommer til syne:
 
 **Ulikt:** Begrunnelsen. *Hvorfor* skal du være god?
 
-{{ fem(["Fordi Gud elsket oss først, og nesten er skapt i Guds bilde.", "Fordi det hører til pakten, og fordi dere selv var slaver.", "Fordi mennesket er Guds forvalter og skal stå til ansvar.", "Fordi det er din dharma, og handlinger får følger.", "Fordi alle levende vesener kan lide, og medfølelse gjør oss fri."]) }}
+{{ fem(["Fordi Gud elsket oss først, og nesten er skapt i Guds bilde.", "Fordi det hører til pakten, avtalen med Gud. Og fordi israelittene selv hadde vært slaver i Egypt.", "Fordi mennesket er Guds forvalter og skal stå til ansvar.", "Fordi det er din dharma, det som er rett for deg å gjøre, og handlinger får følger.", "Fordi alle levende vesener kan lide, og medfølelse gjør oss fri."]) }}
 
 Også reglene er ulike. Svin er forbudt mat for de fleste troende jøder og muslimer. De fleste hinduer spiser ikke storfe. Kristne har få matregler.
 
@@ -112,11 +119,11 @@ Også reglene er ulike. Svin er forbudt mat for de fleste troende jøder og musl
 <div class="tabell"><table class="sammenlign">
 <thead><tr><th>Religion</th><th>Gud</th><th>Hva er problemet?</th><th>Hva er målet?</th></tr></thead>
 <tbody>
-<tr><th>Kristendommen</th><td data-h="Gud">Én Gud, tre måter å møte ham på</td><td data-h="Problemet">Synd</td><td data-h="Målet">Frelse og evig liv, av nåde</td></tr>
-<tr><th>Jødedommen</th><td data-h="Gud">Én Gud</td><td data-h="Problemet">Å bryte pakten, og urett i verden</td><td data-h="Målet">Et rett liv og en bedre verden her og nå</td></tr>
+<tr><th>Kristendommen</th><td data-h="Gud">Én Gud, tre måter å møte ham på</td><td data-h="Problemet">Synd</td><td data-h="Målet">Frelse og evig liv, av nåde (en gave du ikke har gjort deg fortjent til)</td></tr>
+<tr><th>Jødedommen</th><td data-h="Gud">Én Gud</td><td data-h="Problemet">Å bryte pakten (avtalen med Gud), og urett i verden</td><td data-h="Målet">Et rett liv og en bedre verden her og nå</td></tr>
 <tr><th>Islam</th><td data-h="Gud">Én Gud</td><td data-h="Problemet">Å glemme Gud</td><td data-h="Målet">Fred med Gud, og paradis</td></tr>
 <tr><th>Hinduismen</th><td data-h="Gud">Det ene (brahman), én gud eller mange</td><td data-h="Problemet">Uvitenhet om hvem vi er</td><td data-h="Målet">Moksha: fri fra gjenfødelsen</td></tr>
-<tr><th>Buddhismen</th><td data-h="Gud">Ingen skapergud</td><td data-h="Problemet">Lidelse som kommer av begjær</td><td data-h="Målet">Nirvana</td></tr>
+<tr><th>Buddhismen</th><td data-h="Gud">Ingen skapergud</td><td data-h="Problemet">Lidelse som kommer av begjær</td><td data-h="Målet">Nirvana: begjæret slokner, og lidelsen tar slutt</td></tr>
 </tbody></table></div>
 
 Tabellen er forenklet. Inni hver rute finnes det mennesker som ville sagt det annerledes. <a href="hva-skjer-etter-doden.html">Hva skjer etter døden?</a>
@@ -131,9 +138,9 @@ Tabellen er forenklet. Inni hver rute finnes det mennesker som ville sagt det an
 
 {{ se("28", "Forskjellene går også på innsiden", "To kristne kan være mer uenige enn en kristen og en muslim. Derfor sier vi «noen», «mange» og «de fleste», og så forteller vi hvem det er og hvorfor de mener det.") }}
 
-<details><summary>Tenk først: Hvem hadde rett i friminuttet?</summary>
+<details><summary>Tenk først: Er religionene like eller helt forskjellige?</summary>
 
-Ingen av dem alene. Religionene ligner mest når vi ser på etikk og på at alle har ritualer. De er mest ulike når vi ser på læren: om Gud finnes, hva et menneske er, og hva målet med livet er. Et presist svar sier *hva* som er likt, og *hva* som er ulikt.
+To elever krangler om det i begynnelsen av artikkelen. Ingen av dem har rett alene. Religionene ligner mest når vi ser på etikk og på at alle har ritualer. De er mest ulike når vi ser på læren: om Gud finnes, hva et menneske er, og hva målet med livet er. Et presist svar sier *hva* som er likt, og *hva* som er ulikt.
 
 </details>
 

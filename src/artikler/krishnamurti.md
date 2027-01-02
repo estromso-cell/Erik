@@ -12,7 +12,7 @@ ingress: "De fant ham på en strand da han var 13. De kledde ham, lærte ham opp
 {{ stil() }}
 En strand i Sør-India, våren 1909. Noen gutter bader. En av dem er tynn, og han får ofte høre på skolen at han er dum.
 
-En engelskmann stopper. Han heter Charles Leadbeater og er teosof. Han sier at han kan se lyset rundt mennesker, og at ingen han har sett, har et så vakkert lys som denne gutten. *Her er han*, tenker mannen. *Her er den nye verdenslæreren.*
+En engelskmann stopper. Han heter Charles Leadbeater og er **teosof**. Det vil si at han tror at alle religioner har den samme skjulte kjernen ([les om teosofien](teosofi.html)). Han sier at han kan se lyset rundt mennesker, og at ingen han har sett, har et så vakkert lys som denne gutten. *Her er han*, tenker mannen. *Her er den nye verdenslæreren.*
 
 Gutten het **Jiddu Krishnamurti**. Ingen hadde spurt ham.
 

@@ -47,7 +47,7 @@ Et «betrengt kreatur» er et menneske som er presset og har det vondt. Oversatt
 
 At smerten ble lindret uten at årsaken ble borte. Hører du at det blir bedre i himmelen, holder du kanskje ut litt lenger. Da slipper eieren av fabrikken å endre noe.
 
-Feuerbach hadde sagt at mennesket lager bildet av Gud. Marx ville vite hvorfor folk trengte det. Svaret hans var samfunnet. Får folk et godt liv, vil de ikke trenge trøsten lenger, mente han. Han ville at arbeiderne skulle gå sammen og ta over fabrikkene.
+Filosofen [Feuerbach](feuerbach.html) hadde sagt at mennesket lager bildet av Gud. Marx ville vite hvorfor folk trengte det. Svaret hans var samfunnet. Får folk et godt liv, vil de ikke trenge trøsten lenger, mente han. Han ville at arbeiderne skulle gå sammen og ta over fabrikkene.
 
 <details><summary>Tenk først: Hva er «opium» i dag?</summary>
 

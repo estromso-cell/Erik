@@ -38,7 +38,7 @@ Et menneske har ikke en pris, mente Kant. Det har **verdighet**.
 
 <details><summary>Tenk først: Er dette det samme som den gylne regel?</summary>
 
-Det ligner, men Kant syntes ikke at den gylne regel var god nok. Den starter med hva *du* vil ha. En som ikke vil ha hjelp av noen, kunne da si at han slipper å hjelpe andre. **Kant ville ha en regel som ikke er avhengig av hva du tilfeldigvis liker.**
+[Den gylne regel](den-gylne-regel.html) sier: Gjør mot andre det du vil at de skal gjøre mot deg. Det ligner, men Kant syntes ikke at den gylne regel var god nok. Den starter med hva *du* vil ha. En som ikke vil ha hjelp av noen, kunne da si at han slipper å hjelpe andre. **Kant ville ha en regel som ikke er avhengig av hva du tilfeldigvis liker.**
 
 </details>
 

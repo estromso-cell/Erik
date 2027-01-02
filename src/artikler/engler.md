@@ -77,7 +77,7 @@ Men i september hadde en avis trykt en novelle av forfatteren Arthur Machen. Der
 
 <details><summary>Tenk først: Hvorfor ville folk så gjerne tro det?</summary>
 
-Tusenvis av familier hadde sønner i krigen. Tanken på at noen passet på dem, var god å ha. Kjenner du igjen **bekreftelsestendensen**? Vi tror lettest på det vi håper er sant.
+Tusenvis av familier hadde sønner i krigen. Tanken på at noen passet på dem, var god å ha. Det finnes et ord for dette: **bekreftelsestendens**. Vi legger mest merke til det som passer med det vi tror eller håper fra før. [Les mer om det](kildesjekk.html).
 
 </details>
 

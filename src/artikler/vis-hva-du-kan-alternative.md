@@ -47,6 +47,8 @@ Hvem får ja? Og hva er regelen din?
 <tr><th>Sosialt</th><td data-h="Åsatro">små blotlag</td><td data-h="Scientologi">stor og stramt styrt</td><td data-h="Pastafarianisme">løst nettverk</td></tr>
 </tbody></table></div>
 
+Er noen av ordene nye? Les om [åsatro](nypaganisme.html), [scientologi](nye-trossamfunn.html) og [pastafarianisme](spaghettimonsteret.html).
+
 Alle tre har noe på hver bokstav. Likevel er de svært ulike. Hvilken rad viser forskjellen best?
 
 ## Slik henger de sammen
@@ -58,7 +60,13 @@ Ingen av dem falt ned fra himmelen. De er svar på de samme spørsmålene: Hvem 
 - **De vil samle alle:** bahá'í og teosofi.
 - **De vil gjøre opprør:** satanisme, black metal, spaghettimonsteret.
 
-Og menneskene møttes. Krishnamurti ble oppdaget av teosofer. Steiner brøt med dem. Gardner besøkte Crowley. Harner gikk på festene til LaVey, og Ailo Gaup studerte hos Harner.
+Og menneskene møttes. 
+
+- [Krishnamurti](krishnamurti.html) ble oppdaget av [teosofene](teosofi.html), som trodde at han skulle bli verdens nye lærer.
+- Rudolf Steiner brøt med teosofene og startet [antroposofien](antroposofi.html).
+- Gerald Gardner, som laget [wicca](wicca-blir-til.html), besøkte magikeren [Aleister Crowley](aleister-crowley.html).
+- Forskeren Michael Harner gikk på foredragene til [Anton LaVey](anton-lavey.html), som startet Church of Satan.
+- Den samiske forfatteren [Ailo Gaup](ailo-gaup.html) lærte sjamanisme hos Harner.
 
 {{ se("32", "Religioner er som familier", "De arver, krangler, flytter ut og starter noe eget.") }}
 
