@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Kan du dette? – nivå 5: Buddhismen</title>
+<meta name="description" content="Et spill om de fem store verdensreligionene. Nivå 5: Buddhismen.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 5: Buddhismen</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Bokhylla di"></svg></footer>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const MAL = "Jeg kan fortelle hvordan Siddhartha ble Buddha, og forklare de fire edle sannhetene og veien ut av lidelsen.";
+const VEI = [["v", "Visdom"], ["h", "Gode handlinger"], ["s", "Samling"]];
+const RET = [["t", "Theravada"], ["m", "Mahayana"]];
+
+lagSpill({ nokkel: "kan5", bilde: "hylle", rolig: true, mal: MAL, lop: [
+  { type: "velg", husk: "slott", h: "Palasset", kort: { t: "Du har alt: god mat, musikk og vakre klær. Men faren din har sperret porten. «Det er ikke noe å se der ute», sier han." }, p: "Hva gjør du?", valg: [["u", "Sniker meg ut og ser"], ["s", "Spør ham hva han skjuler"], ["b", "Blir. Jeg har det jo fint."]],
+    etter: { u: "Det gjorde Siddhartha også.", s: "Siddhartha fikk ikke noe godt svar. Til slutt dro han ut for å se selv.", b: "Mange ville blitt. Siddhartha klarte det ikke i lengden." } },
+  { type: "rekke", h: "De fire møtene", p: "Utenfor porten møter Siddhartha fire mennesker. Trykk i den rekkefølgen fortellingen har.", hint: "Det blir mer og mer alvorlig. Det siste møtet gir håp.", ledd: ["En gammel mann", "En syk mann", "En død mann", "En hellig mann som er rolig"], ros: "Tre møter viste at livet gjør vondt. Det fjerde viste at noen hadde funnet <b>ro</b>." },
+  { type: "tekst", h: "Buddhismen", p: ["Samme natt dro Siddhartha. Det han fant, ble en verdensreligion uten noen skapergud.", "<b>Målet på dette nivået:</b> " + MAL], knapp: "Videre" },
+  { type: "sp", h: "Strengen", t: "Først levde han i luksus. Så sultet han seg i flere år, til han nesten døde. Ingen av delene hjalp.", sp: "Hva lærte han?", rett: "m", valg: [["m", "At veien går i midten, mellom for mye og for lite"], ["l", "At luksus var best likevel"], ["h", "At han måtte sulte enda hardere"]],
+    hint: "En gitarstreng kan være for stram og for slakk.", ros: "<b>Middelveien</b>. Han spiste, satte seg under et tre og ble sittende til han forsto." },
+  { type: "sp", h: "Under treet", t: "Ved soloppgang hadde han våknet opp. Fra nå av kalte folk ham <b>Buddha</b>.", sp: "Hva er Buddha for de fleste buddhister?", rett: "l", valg: [["l", "Et menneske som fant veien og viste den til andre"], ["g", "Guden som skapte verden"], ["e", "En engel"]],
+    hint: "Ordet betyr «den oppvåknede».", ros: "Buddha er en <b>tittel</b>. Andre kan også våkne opp." },
+  { type: "rekke", h: "Legen", p: "Buddha forklarte læren sin omtrent som en lege. Sett <b>de fire edle sannhetene</b> i rekkefølge.", hint: "Hva gjør en lege først? Finner ut hva som feiler deg.", ledd: ["Livet rommer lidelse", "Lidelsen kommer av at vi klamrer oss fast", "Lidelsen kan ta slutt", "Den åttedelte veien fører dit"], ros: "Sykdom, årsak, håp og medisin. Han holdt denne talen i <b>Sarnath</b>." },
+  { type: "sp", h: "Siste feriekveld", t: "Det har vært den beste uka i hele ditt liv. I morgen er det over, og du kjenner en klump i magen.", sp: "Hva ville en buddhist kunne si?", rett: "k", valg: [["k", "Klumpen kommer av at du vil holde fast på noe som ikke varer"], ["a", "Du burde aldri reist på ferie"], ["g", "Gud prøver deg"]],
+    hint: "Det er ikke ferien som er problemet.", ros: "Ordet er <b>dukkha</b>. Poenget er ikke å slutte å glede seg, men å glede seg <b>uten å klamre seg fast</b>." },
+  { type: "prove", h: "Den åttedelte veien", p: "De åtte delene hører til tre grupper. Hvilken passer?", linjer: [
+    { t: "Å tenke seg om før du sprer et rykte", rett: "h", valg: VEI, hint: "Å snakke er også å gjøre noe." },
+    { t: "Å følge pusten i ti minutter", rett: "s", valg: VEI, hint: "Hva gjør tankene dine da?" },
+    { t: "Å forstå at alt forandrer seg", rett: "v", valg: VEI, hint: "Det er noe du innser." }], ros: "<b>Visdom</b>, <b>gode handlinger</b> og <b>samling</b>. Hjulet med åtte eiker minner om veien." },
+  { type: "sp", h: "Flammen", t: "Du tenner et nytt lys med et gammelt. Er det samme flamme?", sp: "Hva bruker buddhister bildet til å forklare?", rett: "s", valg: [["s", "At livet går videre uten en fast og evig sjel"], ["b", "At man må brenne lys hver dag"], ["d", "At alt er slutt når man dør"]],
+    hint: "Noe går videre, men ingen ting hopper over.", ros: "Det heter <b>anatta</b>, ikke-selv. Her er buddhister uenige med hinduer, som mener at det finnes et evig atman." },
+  { type: "sp", h: "Sennepsfrøet", t: "En mor har mistet barnet sitt. Buddha ber henne hente et sennepsfrø fra et hus der ingen har dødd. Hun går fra dør til dør.", sp: "Hva oppdager hun?", rett: "a", valg: [["a", "At alle har mistet noen, og at hun ikke er alene"], ["f", "At sennepsfrø er dyrt"], ["t", "At Buddha kan trylle"]],
+    hint: "Hva svarer de i hvert eneste hus?", ros: "Buddha tok ikke sorgen fra henne. Han hjalp henne å se at hun delte den med alle. Det er <b>medfølelse</b>." },
+  { type: "prove", h: "To idealer", p: "Theravada eller mahayana?", linjer: [
+    { t: "«Jeg vil våkne opp selv, slik Buddha gjorde.»", rett: "t", valg: RET, hint: "Denne retningen kalles «de eldstes lære»." },
+    { t: "«Jeg venter med målet til alle er med.»", rett: "m", valg: RET, hint: "Hun er en bodhisattva." },
+    { t: "Størst i Thailand og på Sri Lanka", rett: "t", valg: RET, hint: "Den eldste av de to." },
+    { t: "Størst i Kina, Japan og Vietnam", rett: "m", valg: RET, hint: "Navnet betyr «den store vognen»." }], ros: "Begge følger Buddha og de fire sannhetene. <b>Idealet</b> er litt ulikt." },
+  { type: "prove", h: "ROMMELS på buddhismen", p: "Hvilken side av religionen er dette?", linjer: [
+    { t: "Å legge blomster foran statuen", rett: "R", valg: [["R", "Ritual"], ["L", "Lære"], ["S", "Sosialt"]], hint: "Det er noe man gjør." },
+    { t: "Munker, nonner og de som gir dem mat", rett: "S", valg: [["S", "Sosialt"], ["M", "Myte"], ["L", "Lære"]], hint: "Hvem hører sammen?" },
+    { t: "Dharmahjulet og stupaen", rett: "T", valg: [["E", "Etikk"], ["O", "Opplevelse"], ["T", "Materielt"]], hint: "Du kan se dem." },
+    { t: "Alt forandrer seg", rett: "L", valg: [["R", "Ritual"], ["L", "Lære"], ["T", "Materielt"]], hint: "Det er noe man mener er sant." }], ros: "En religion uten skapergud har likevel alle de sju sidene." },
+  { type: "forklar", svar: [
+    { t: "Siddhartha var en prins som satt under et tre og ble en gud.", hint: "Ble han en gud? Og hva forsto han?" },
+    { t: "De fire sannhetene handler om lidelse, årsaken, at den kan ta slutt, og veien.", hint: "Sannhetene sitter. Hvordan kom han fram til dem?" },
+    { t: "Siddhartha så alder, sykdom og død, forlot palasset og fant middelveien. Under treet våknet han opp og ble Buddha. Han lærte at livet rommer lidelse, at den kommer av at vi klamrer oss fast, at den kan ta slutt, og at den åttedelte veien fører dit.", rett: true, ros: "Du forteller <b>hvordan</b> han ble Buddha, og forklarer <b>alle fire</b> sannhetene." }] },
+  { type: "snakk", h: "Å slippe taket", verktoy: [["Snakk om", "noe folk flest har vanskelig for å gi slipp på, for eksempel mobilen, å vinne eller å ha rett."], ["Spør", "Hva hadde blitt lettere uten det? Hva hadde blitt tommere?"]], p: "Er det alltid bra å ikke klamre seg fast? Trenger du å snakke med noen om noe vondt, si fra til en voksen du stoler på, eller ring 116 111." },
+  { type: "slutt", laert: [
+    ["Siddhartha", "Prinsen som forlot alt og ble Buddha, den oppvåknede.", (s) => ({ u: "Du ville snike deg ut.", s: "Du ville spørre faren.", b: "Du ville bli i palasset." }[s.slott] ?? "Porten i palasset.")],
+    ["Middelveien", "Ikke for mye og ikke for lite.", () => "Strengen som var for stram."],
+    ["De fire edle sannhetene", "Lidelse, årsak, slutt og vei.", () => "Legen som stilte diagnosen."],
+    ["Den åttedelte veien", "Visdom, gode handlinger og samling.", () => "Ryktet, pusten og forandringen."],
+    ["Anatta", "Ikke noe evig selv.", () => "Flammen fra lys til lys."],
+    ["Theravada og mahayana", "Å våkne selv, eller å hjelpe alle til å våkne.", () => "Hun som ventet på de andre."]],
+    kan: { nei: "Det er greit. Les artikkelen en gang til, og spill nivået på nytt.", vei: "Si de fire sannhetene med ordene sykdom, årsak, håp og medisin.", ja: "Test deg selv: Forklar hva hinduer og buddhister er uenige om når det gjelder sjelen." },
+    kilder: [["Buddha", "Store norske leksikon", "https://snl.no/Buddha"], ["Buddhisme", "Store norske leksikon", "https://snl.no/buddhisme"], ["De fire edle sannheter", "Store norske leksikon", "https://snl.no/De_fire_edle_sannheter"], ["Den første talen", "oversatt av Kåre A. Lie", "https://suttacentral.net/sn56.11/no/lie"], ["Bodhisattva", "Store norske leksikon", "https://snl.no/bodhisattva"], ["Alarmtelefonen for barn og unge", "116 111", "https://www.116111.no/"]] },
+] });
+</script>
+</body>
+</html>

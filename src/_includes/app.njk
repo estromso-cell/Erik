@@ -7,7 +7,7 @@ layout: base.njk
 {% if lenke %}<a class="apne" href="{{ lenke }}">{{ knapp or "Åpne appen" }}</a>{% elif side.eksempel %}<p class="dus">Dette er et eksempel. Her kommer en knapp som åpner appen.</p>{% endif %}</div>{% from "storm.njk" import professor %}{{ professor(page.url | rot, storm.hilsen[title]) }}</header>
 {% if tegning %}<div class="bilde stort">{% include "tegning-" + tegning + ".svg" %}</div>{% endif %}
 {% if slik %}<section><h2 class="neste">{{ slikTittel or "Slik spiller du" }}</h2>{{ fakta(slik) }}</section>{% endif %}
-{% if nivaaer %}<section><h2 class="neste">Velg nivå</h2><ol class="trinn">{% for a in collections.artikler | iTema(tema) %}{{ steg(a, page.url | rot, true, side.fag) }}{% endfor %}</ol></section>{% endif %}
+{% if nivaaer %}<section><h2 class="neste">Velg nivå</h2><ol class="trinn">{% for a in collections.artikler | iTema(tema) %}{{ steg(a, page.url | rot, true, side.fag, nivaafelt) }}{% endfor %}</ol></section>{% endif %}
 {% if timen %}<section><h2 class="neste">I timen</h2>{{ fakta(timen) }}</section>{% endif %}
 {% if content | trim %}<div class="tekst">{{ content | safe }}</div>{% endif %}
 </article>

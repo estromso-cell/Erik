@@ -68,11 +68,16 @@ export const hilsen = {
   "Uten merkelapp": ["05", "Merkelapper er fine på syltetøy. Mennesker er mer innviklet."],
   "Mens vi er her": ["03", "Vi går rolig fram. Du kan ta pause når du vil."],
   "Religiøs geografi": ["11", "Jeg vet nøyaktig hvor vi er. Det er bare kartet som er opp ned."],
+  "De fem store verdensreligionene": ["33", "Fem religioner og milliarder av mennesker. Vi begynner med én fortelling, så tar vi resten derfra."],
+  "Kan du dette?": ["02", "Velg først. Jeg forklarer etterpå, og jeg lover å stoppe når det ringer. Nesten."],
+  "Begrepsjakten": ["27", "Jeg satte merkelapper på alt. Så glemte jeg hva de betydde. Hjelper du meg?"],
   "Øv på dilemmaer": ["05", "Velg først. Tenk høyt. Det er lov å skifte mening."],
 };
 
 // Nederst i hver app (mappenavnet i src/programmer). Et lite råd med hans stemme. De engelske appene får det på engelsk.
 export const iApp = {
+  "kan-du-dette": ["07", "Stopper det opp? Les artikkelen som hører til, og kom tilbake. Boka står der fortsatt."],
+  "begrepsjakten": ["05", "Lurer et ord deg? Se på hva som skjer i scenen, ikke bare på ordet."],
   "just-talk": ["04", "Stuck? Start with “I think …” and see where you end up. That is how I do all my lectures."],
   "the-wild-excuse": ["23", "Start with “Where were you?” or “Who was with you?”. Small questions find big secrets."],
   "thunks": ["28", "Say what you think first. Then say why. The “why” is the good part."],

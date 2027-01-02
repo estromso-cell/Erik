@@ -9,8 +9,9 @@
 7. **Høytider og tradisjoner**: hovedemnet, artiklene og spillet «Lys i mørket» er bygget. Presentasjonen gjenstår.
 8. **Identitet og samfunn**: hovedemnet, artiklene og spillet «Uten merkelapp» er bygget. Presentasjonen gjenstår.
 9. **Liv og død**: hovedemnet, artiklene og spillet «Mens vi er her» er bygget. Presentasjonen gjenstår.
+10. **De fem store verdensreligionene**: hovedemnet, seks artikler og spillene «Kan du dette?» og «Begrepsjakten» er bygget. Presentasjonen gjenstår.
 
-Alle er egne hovedemner under KRLE og følger samme grunnprinsipp og designlest. På fagsiden er de samlet etter trinn: 3, 4 og 5 på 8. trinn, 6, 7 og 8 på 9. trinn, 1, 2 og 9 på 10. trinn.
+Alle er egne hovedemner under KRLE og følger samme grunnprinsipp og designlest. På fagsiden er de samlet etter trinn: 3, 4 og 5 på 8. trinn, 6, 7 og 8 på 9. trinn, 1, 2 og 9 på 10. trinn. Nummer 10 står rett på fagsiden og gjelder alle trinn.
 
 # Hovedemne 1: Kritisk tenkning
 
@@ -284,6 +285,23 @@ Bygger på Unibok 10, kapittel 3. Hovedemnet, artiklene og spillet «Mens vi er 
 **De fire verktøyene:** Finn menneskesynet bak meningen. Prøv pliktetikk, konsekvensetikk og dydsetikk. Skill mellom det vi vet, det vi tror og det vi håper. Snakk om vanskelige ting med omtanke.
 
 Kontrollpunktene står i `src/tema/liv-og-dod.md`.
+
+# Hovedemne 10: De fem store verdensreligionene
+
+Bestilt av eieren: en artikkel om hver religion og en sjette om likheter og ulikheter. Hver artikkel har to spillnivåer: «Kan du dette?» (forståelse) og «Begrepsjakten» (begreper). Steget har samme nummer og navn i alle tre.
+
+| Steg | Navn (likt i alle ressursene) | Fortellingene | Kan du dette? | Begrepsjakten |
+|---|---|---|---|---|
+| 1 | Kristendommen | skapelsen, samaritanen, den bortkomne sønnen, påsken | nivå 1 | nivå 1 |
+| 2 | Jødedommen | Abraham, utgangen fra Egypt, Sinai | nivå 2 | nivå 2 |
+| 3 | Islam | hulen Hira, hijra, nattreisen, Ibrahim | nivå 3 | nivå 3 |
+| 4 | Hinduismen | Ganesha, Rama og Sita, Arjuna, avatarene | nivå 4 | nivå 4 |
+| 5 | Buddhismen | de fire møtene, bodhitreet, sennepsfrøet | nivå 5 | nivå 5 |
+| 6 | Likheter og ulikheter | Jesus i tre religioner, samme symbol med ulik betydning | nivå 6 | nivå 6 |
+
+**Rekkefølgen inni hver artikkel:** scene → kort fortalt → historien med tidslinje → kartet → ROMMELS → det viktigste → snakk sammen → kan du dette nå → kilder.
+
+**ROMMELS:** Ritualer (hva gjør de?), Opplevelser (hva kjenner de?), Myter (hva forteller de?), Materielt (hva kan du se og ta på?), Etikk (hvordan vil de leve?), Lære (hva tror de?), Sosialt (hvem hører sammen?). Bygger på de sju dimensjonene til Ninian Smart.
 
 # Dybdeartikler i alle hovedemnene
 

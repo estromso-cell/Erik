@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Kan du dette? – nivå 3: Islam</title>
+<meta name="description" content="Et spill om de fem store verdensreligionene. Nivå 3: Islam.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 3: Islam</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Bokhylla di"></svg></footer>
+<template data-tegning="hira"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const MAL = "Jeg kan forklare de fem søylene, fortelle hvordan islam oppsto, og vise at muslimer lever ulikt med troen.";
+const STEDER = [["Hulen med lys", 290, 168, 42, true, "Der lyser det fra en liten hule."], ["Byen i dalen", 745, 312, 74, false, "Det er Mekka. Han gikk opp hit for å få stillhet fra byen."]];
+
+lagSpill({ nokkel: "kan3", bilde: "hylle", mal: MAL, lop: [
+  { type: "velg", husk: "leder", h: "Lederen er borte", kort: { t: "Dere er tusenvis som har fulgt én mann i over tjue år. Nå er han død. I kveld må dere bestemme hvem som skal lede." }, p: "Hva er det viktigste?", valg: [["v", "At fellesskapet velger en de stoler på"], ["f", "At lederen kommer fra familien hans"], ["i", "Kan vi ikke klare oss uten?"]],
+    etter: { v: "Slik tenkte de som senere ble kalt <b>sunni</b>.", f: "Slik tenkte de som senere ble kalt <b>sjia</b>.", i: "Noen må likevel ta avgjørelsene. Muslimene ble uenige om hvem." } },
+  { type: "tekst", h: "Islam", p: ["Året er 632, og mannen er <b>Muhammad</b>. Valget fra den kvelden deler fortsatt verdens muslimer i to hovedretninger.", "<b>Målet på dette nivået:</b> " + MAL], knapp: "Til begynnelsen" },
+  { type: "finn", h: "Natten i fjellet", p: "Omtrent i år 610 satt Muhammad alene et sted over Mekka. Finn stedet.", bilde: "hira", nok: 1, ros: "Hulen heter <b>Hira</b>. Muslimer tror at engelen Gabriel kom hit med de første ordene i Koranen.", steder: STEDER },
+  { type: "sp", h: "Det første ordet", t: "Muhammad kunne trolig ikke lese. Likevel var det første ordet fra engelen en ordre.", sp: "Hvilken?", rett: "l", valg: [["l", "Les!"], ["k", "Kjemp!"], ["f", "Flykt!"]],
+    hint: "Ordet «Koran» betyr noe i samme retning.", ros: "«<b>Les</b> i din Herres navn.» Slik begynner sure 96. Koran betyr <b>opplesning</b>." },
+  { type: "rekke", h: "Fra hule til verdensreligion", p: "Sett hendelsene i rekkefølge.", hint: "De ble forfulgt i Mekka før de flyttet.", ledd: ["Den første åpenbaringen i hulen", "Reisen til Medina (hijra)", "Muhammad vender tilbake til Mekka", "Muhammad dør", "Koranen samles til én bok"], ros: "610, <b>622</b>, 630, 632 og omtrent 650. Den muslimske kalenderen begynner med hijra." },
+  { type: "prove", h: "Fem søyler", p: "Hva heter det de gjør?", linjer: [
+    { t: "Yusuf vender seg mot Mekka fem ganger om dagen.", rett: "b", valg: [["b", "Bønn (salah)"], ["h", "Reise (hajj)"], ["f", "Faste (sawm)"]], hint: "Hva gjør han fem ganger?" },
+    { t: "Amina regner ut 2,5 prosent og gir det bort.", rett: "z", valg: [["z", "Avgift (zakat)"], ["t", "Trosbekjennelse"], ["h", "Reise (hajj)"]], hint: "Hvem får pengene?" },
+    { t: "Hele familien venter på solnedgangen for å spise.", rett: "f", valg: [["b", "Bønn (salah)"], ["f", "Faste (sawm)"], ["z", "Avgift (zakat)"]], hint: "Hvilken måned er det?" },
+    { t: "Bestefar har spart hele livet for å se Kaba.", rett: "h", valg: [["h", "Reise (hajj)"], ["t", "Trosbekjennelse"], ["f", "Faste (sawm)"]], hint: "Hvor står Kaba?" }], ros: "Den femte, og egentlig den første, er <b>trosbekjennelsen</b>: «Det finnes ingen gud uten Gud, og Muhammad er Guds sendebud.»" },
+  { type: "sp", h: "Treneren spør", t: "Det er ramadan, og det er cup. Samir faster. Treneren vil være grei.", sp: "Hva er det klokeste treneren kan gjøre?", rett: "s", valg: [["s", "Spørre Samir hva som fungerer for ham"], ["t", "Si at han må drikke, ellers blir han satt ut av laget"], ["l", "La være å nevne det, for det er pinlig"]],
+    hint: "Hvem vet best hvordan Samir faster?", ros: "Syke, reisende, gravide og barn kan la være å faste. Folk gjør ulike valg. <b>Å spørre</b> er bedre enn å gjette." },
+  { type: "sp", h: "En kjent person", t: "I Koranen heter han <b>Isa</b>. Mor hans heter Maryam og har fått sin egen sure.", sp: "Hvem er han i islam?", rett: "p", valg: [["p", "En viktig profet, men ikke Guds sønn"], ["g", "Guds sønn, akkurat som i kristendommen"], ["u", "En fiende av Muhammad"]],
+    hint: "I islam er Gud én, og ingen kan sidestilles med ham.", ros: "<b>Jesus</b> er profet i islam. Troen på at Gud er én, heter <b>tawhid</b>." },
+  { type: "sp", h: "Sunni og sjia", t: "I 680 ble Husayn, barnebarnet til Muhammad, drept ved Karbala. Hvert år sørger mange over ham.", sp: "For hvem er Karbala aller viktigst?", rett: "j", valg: [["j", "Sjiamuslimer"], ["s", "Sunnimuslimer"], ["a", "Like viktig for alle religioner i Irak"]],
+    hint: "Hvem mente at lederen måtte komme fra familien til profeten?", ros: "Sunni og sjia har samme Gud og samme Koran.", mer: [["Sunnimuslimer (ca. 85 %)", "mente at fellesskapet kunne velge lederen."], ["Sjiamuslimer (ca. 15 %)", "mente at lederen måtte være fra familien til profeten, og at Ali skulle vært den første."]] },
+  { type: "lapper", h: "Hva står bak merkelappen?", p: "Fire ord som ofte blir misforstått. Snu dem.", ros: "Ordene er ikke farlige i seg selv. Det er viktig å vite hva <b>den som bruker dem</b>, mener.", lapper: [["Jihad", "Betyr anstrengelse. Brukes om kampen for å bli et bedre menneske, og også om krig."], ["Sharia", "Betyr vei. Regler for hele livet, tolket ulikt av lærde."], ["Allah", "Det arabiske ordet for Gud. Arabiske kristne bruker det også."], ["Islam", "Betyr å overgi seg til Gud."]] },
+  { type: "sp", h: "To søstre", t: "Søstrene Leila og Noor er begge troende muslimer. Leila bruker hijab. Noor gjør det ikke.", sp: "Hvordan kan begge mene at de følger Koranen?", rett: "t", valg: [["t", "De tolker de samme versene ulikt"], ["n", "Noor har ikke lest den"], ["f", "Hijab har ikke noe med religion å gjøre"]],
+    hint: "De leser samme bok. Hva kan da være ulikt?", ros: "Ingen av dem er mindre muslim. Ulik tolkning finnes i alle religioner.", mer: [["Mange lærde", "mener at sure 24 betyr at kvinner skal dekke håret."], ["Andre muslimer", "mener at verset handler om å kle seg sømmelig, og at håret ikke er nevnt tydelig."]] },
+  { type: "prove", h: "ROMMELS på islam", p: "Hvilken side av religionen er dette?", linjer: [
+    { t: "Nattreisen til Jerusalem", rett: "M", valg: [["M", "Myte"], ["E", "Etikk"], ["S", "Sosialt"]], hint: "Den blir fortalt." },
+    { t: "Bønneteppet og kalligrafien", rett: "T", valg: [["T", "Materielt"], ["L", "Lære"], ["O", "Opplevelse"]], hint: "Du kan ta på dem." },
+    { t: "Umma: fellesskapet av alle muslimer", rett: "S", valg: [["R", "Ritual"], ["S", "Sosialt"], ["T", "Materielt"]], hint: "Hvem hører sammen?" },
+    { t: "Gud er én", rett: "L", valg: [["R", "Ritual"], ["O", "Opplevelse"], ["L", "Lære"]], hint: "Det er noe man tror." }], ros: "Myte betyr hellig fortelling, ikke løgn. Muslimer tror at nattreisen virkelig skjedde." },
+  { type: "forklar", svar: [
+    { t: "Muslimer ber, faster og reiser til Mekka, og alle gjør det likt.", hint: "Du mangler to søyler. Og gjør alle det likt?" },
+    { t: "De fem søylene er trosbekjennelse, bønn, avgift, faste og pilegrimsreise.", hint: "Alle fem er med! Men hvordan begynte det, og hva er ulikt?" },
+    { t: "Islam begynte da Muhammad fikk åpenbaringer i hulen Hira, og flyttingen til Medina gjorde muslimene til et fellesskap. De fem søylene er trosbekjennelse, bønn, avgift, faste og pilegrimsreise. Sunni og sjia er uenige om hvem som skulle lede, og muslimer tolker regler ulikt.", rett: true, ros: "Du har med <b>søylene</b>, <b>historien</b> og <b>mangfoldet</b>." }] },
+  { type: "snakk", h: "Overskriften", verktoy: [["Tenk dere", "en avis med overskriften «Muslimer mener at …»."], ["Lag sammen", "tre spørsmål dere ville stilt journalisten."]], p: "Hvordan kunne overskriften blitt mer presis?" },
+  { type: "slutt", laert: [
+    ["Åpenbaringen", "Muslimer tror at Koranen er Guds ord til Muhammad.", () => "Lyset fra hulen Hira."],
+    ["Hijra", "Flyttingen til Medina i 622. Kalenderen begynner her.", () => "Andre ledd i rekken."],
+    ["De fem søylene", "Trosbekjennelse, bønn, avgift, faste og pilegrimsreise.", () => "Yusuf, Amina, familien og bestefar."],
+    ["Tawhid", "Gud er én. Jesus er profet.", () => "Isa og Maryam."],
+    ["Sunni og sjia", "Uenige om hvem som skulle lede.", (s) => ({ v: "Du ville la fellesskapet velge.", f: "Du ville velge en fra familien.", i: "Du lurte på om de trengte en leder." }[s.leder] ?? "Kvelden i 632.")],
+    ["Ulike tolkninger", "Muslimer lever ulikt med den samme boka.", () => "Leila og Noor."]],
+    kan: { nei: "Det er greit. Les artikkelen en gang til, og spill nivået på nytt.", vei: "Tell søylene på fingrene uten å se på skjermen.", ja: "Test deg selv: Forklar forskjellen på sunni og sjia uten å si hvem du synes hadde rett." },
+    kilder: [["Islam", "Store norske leksikon", "https://snl.no/islam"], ["Islams fem søyler", "Store norske leksikon", "https://snl.no/islams_fem_søyler"], ["Sunniislam", "Store norske leksikon", "https://snl.no/sunniislam"], ["Sjiaislam", "Store norske leksikon", "https://snl.no/sjiaislam"], ["Hijab", "Store norske leksikon", "https://snl.no/hijab"], ["Jihad", "Store norske leksikon", "https://snl.no/jihad"], ["Sure 96", "surahquran.com", "https://surahquran.com/surah-96-no.html"], ["Personene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

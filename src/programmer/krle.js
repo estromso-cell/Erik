@@ -1,4 +1,4 @@
-// Felles spillregler for KRLE-spillene («Ikke la deg lure», «På jakt etter svar», «Spor overalt», «En god gjest», «Hva ville du gjort?», «Plass til alle», «Lys i mørket», «Uten merkelapp» og «Mens vi er her»).
+// Felles spillregler for KRLE-spillene («Ikke la deg lure», «På jakt etter svar», «Spor overalt», «En god gjest», «Hva ville du gjort?», «Plass til alle», «Lys i mørket», «Uten merkelapp», «Mens vi er her», «Kan du dette?» og «Begrepsjakten»).
 // Et nivå kaller lagSpill({...}) med sitt eget innhold: enten med bygg (egne steg), eller med lop (en liste med steg, se nederst). Hvert nivå har sitt eget navn på lagringen,
 // og leser aldri noe fra et annet nivå. Svarene ligger bare i fanen og forsvinner når den lukkes.
 // mer = [overskrift, tekst]: hvem som mener hva, og hvorfor. Vises under svaret.
@@ -94,7 +94,19 @@ const ENG = [[300, 62], [610, 70], [352, 48], [556, 50], [254, 46], [662, 44], [
     Array.from({ length: n % 3 ? 5 : 8 }, (_, i, a = (i * 360) / (n % 3 ? 5 : 8)) => `<ellipse cx="${x}" cy="${y - 11}" rx="${n % 3 ? 8 : 5}" ry="10" fill="${f}" transform="rotate(${a} ${x} ${y})"/>`).join("") + `<circle cx="${x}" cy="${y}" r="6" fill="${f === "#f0c14b" ? "#8a4a2c" : "#f0c14b"}"/>`;
   return `<path d="M${x} 145q${k}-${h / 2} 0-${h}" fill="none" stroke="#41644f" stroke-width="4" stroke-linecap="round"/><path d="M${x + k / 2} 124q${k * 2}-4 ${k * 2.5}-16-${Math.abs(k)} 0-${k * 2.5} 16z" fill="#5f8f58"/>${blad}`;
 });
+// Bokhylla: 14 bøker i fargene til de fem religionene, sju på hver hylle
+const BOKFARGE = ["#8a2f3c", "#2f5f8a", "#41704f", "#d9822b", "#e0b13c"];
+const BOKHYLLE = Array.from({ length: 14 }, (_, n) => { const rad = n > 6 ? 1 : 0, h = [66, 58, 70, 62, 54, 68, 60][(n * 3 + rad) % 7]; return { x: 288 + (n % 7) * 47, y: (rad ? 44 : 138) - h, h, f: BOKFARGE[(n + rad * 2) % 5] }; });
+// Skuffene: 14 skuffer med messinghåndtak. Merkelappene får de sju bokstavene i ROMMELS.
+const SKUFF = Array.from({ length: 14 }, (_, n) => ({ x: 284 + (n % 7) * 48, y: n > 6 ? -14 : 62, b: "ROMMELS"[n % 7] }));
 const BILDE = {
+  // Professoren står ved hylla og går over på den andre siden når den nederste rekka er full
+  hylle: { navn: "Bokhylla di", ord: "bøker", storm: (n) => (n > 6 ? [204, -4] : [-204, -4]),
+    tegn: () => BAKKE + `<path d="M270-36h360v182H270z" fill="#3b2414"/><path d="M280 44h340v8H280zM280 138h340v8H280z" fill="#8a6236"/><path d="M264-42h372v10H264zM264-36h12v182h-12zM624-36h12v182h-12z" fill="#6a4324"/>` +
+      BOKHYLLE.map(({ x, y, h, f }) => `<g class="stein"><rect x="${x}" y="${y}" width="41" height="${h}" rx="3" fill="${f}"/><path d="M${x + 4} ${y + 9}h33M${x + 4} ${y + 14}h33M${x + 4} ${y + h - 10}h33" stroke="#f0cf85" stroke-width="2"/><path d="M${x + 5} ${y + 3}v${h - 6}" stroke="#fff" stroke-opacity=".3" stroke-width="3"/></g>`).join("") },
+  skuffer: { navn: "Skuffene dine", ord: "skuffer", storm: (n) => (n > 6 ? [-204, -4] : [204, -4]),
+    tegn: () => BAKKE + `<path d="M270-28h360v174H270z" fill="#5a3420"/><path d="M264-34h372v10H264z" fill="#8a6236"/>` + SKUFF.map(({ x, y }) => `<rect x="${x}" y="${y}" width="44" height="70" rx="4" fill="#3b2414"/><circle cx="${x + 22}" cy="${y + 50}" r="4" fill="#1a100a"/>`).join("") +
+      SKUFF.map(({ x, y, b }) => `<g class="stein"><rect x="${x}" y="${y}" width="44" height="70" rx="4" fill="#a87a45" stroke="#f0cf85" stroke-width="2"/><path d="M${x + 6} ${y + 8}h32v26h-32z" fill="#fff4dc" stroke="#c79a56" stroke-width="2"/><text x="${x + 22}" y="${y + 29}" text-anchor="middle" font-family="Alegreya,Georgia,serif" font-weight="800" font-size="22" fill="#7b2438">${b}</text><path d="M${x + 13} ${y + 46}q9 12 18 0" fill="none" stroke="#f0cf85" stroke-width="4" stroke-linecap="round"/></g>`).join("") },
   eng: { navn: "Blomsterenga di", ord: "blomster", storm: () => [0, -4], tegn: () => BAKKE + `<path d="M204 146q246-16 492 0z" fill="#7f9468"/>` + ENG.map((d) => `<g class="stein">${d}</g>`).join("") },
   // Professoren står ved siden av teppet og klatrer opp på stanga når halve teppet er sydd
   teppe: { navn: "Lappeteppet ditt", ord: "lapper", storm: (n) => (n > 7 ? [0, -106] : [-204, -4]),
@@ -140,6 +152,8 @@ const REAKSJON = {
   bygd: [["Nå fikk én til plass.", "Du hørte etter!", "Slik så det ut derfra, ja.", "Godt sett fra begge sider."], ["02", "27", "01"], ["04", "32", "35"], ["16", "05", "13"]],
   lykter: [["En lykt til!", "Se, det ble lysere!", "Det var derfor de gjør det!", "Takk, nå forstår jeg mer."], ["27", "02", "01"], ["04", "07", "32"], ["05", "09", "33"]],
   teppe: [["Den lappen passer!", "Det sto ikke på merkelappen.", "Godt sett!", "Et menneske er mer enn ett ord."], ["02", "30", "28"], ["32", "04", "35"], ["17", "05", "16"]],
+  hylle: [["En bok til i hylla!", "Den kan du.", "Der sto det, ja!", "Det måtte jeg slå opp selv."], ["06", "02", "33"], ["35", "04", "07"], ["05", "18", "09"]],
+  skuffer: [["Det ordet kan du nå!", "Rett skuff!", "Nå vet du hva det betyr.", "Et ord mindre å lure på."], ["05", "27", "34"], ["07", "32", "35"], ["17", "09", "02"]],
 }[bilde] ?? [["Nettopp."], [], [], []];
 const RETT = REAKSJON[0];
 const IGJEN = rolig ? ["Tenk en gang til."] : ["Vent litt. Se en gang til.", "Vi tar det én gang til.", "Der gikk jeg meg også vill.", "Hm. Hva la du merke til der?"];

@@ -1,0 +1,77 @@
+/* Artiklene i «De fem store verdensreligionene»: «Se her!», tidslinjer, kart, symboler og ROMMELS. Byggeklossene ligger i _includes/religion.njk. */
+.tekst>:is(.se,.fakta,.tidslinje,.rommels,.symboler,.kartet,.fem,.felles,.rom,.tospill){max-width:none}
+.tekst>:is(.fakta,.tidslinje,.rommels,.symboler,.kartet,.fem,.felles){margin-top:20px}
+/* «Se her! Dette er viktig» */
+.se{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:0 20px;margin-top:2em!important;padding:0 24px 0 16px;border-radius:12px;background:radial-gradient(120% 120% at 0 0,#fff6dd,#f6dfae);box-shadow:0 0 0 2px #d9a54e,0 14px 26px -16px #000c}
+.se img{width:clamp(96px,13vw,142px);height:auto;margin-top:-22px;border-radius:0!important}
+.se.hoyre{grid-template-columns:1fr auto;padding:0 16px 0 24px}.se.hoyre img{order:2}
+.se>div{align-self:center;padding:18px 0}
+.se small{display:inline-block;padding:3px 12px;border-radius:99px;background:var(--fag);color:#fff1d6;font-weight:650;font-size:15px}
+.se b{display:block;margin-top:8px;font:800 clamp(23px,2.5vw,29px)/1.12 Alegreya,Georgia,serif}
+.se p{margin:6px 0 0;max-width:60ch}
+/* Kort fortalt */
+.fakta{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border-radius:10px;overflow:hidden;background:#dfc793;box-shadow:0 0 0 1px #c79a56}
+.fakta.fire{grid-template-columns:1fr 1fr}
+.fakta div{padding:12px 18px;background:#fdf1d5}
+.fakta dt{font-size:15px;color:var(--dus)}
+.fakta dd{margin:0;font-weight:600;line-height:1.35}
+/* ROMMELS */
+.rommels{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;padding:14px;border-radius:10px;background:linear-gradient(#5b3a23,#331e10);box-shadow:inset 0 0 0 1px #b98a45}
+.tekst .rommels a{display:grid;justify-items:center;gap:6px;padding:10px 2px;border-radius:8px;background:#fdf1d5;color:var(--blekk);font-size:15px;font-weight:600;line-height:1.1;text-align:center;text-decoration:none}
+.rommels i,.rom i{display:grid;place-items:center;border-radius:8px;background:radial-gradient(110% 100% at 30% 0,#a23a52,#7b2438 55%,#56121f);color:#ffe2a8;box-shadow:inset 0 0 0 1.5px #dcae5f;font:800 28px/1 Alegreya,Georgia,serif}
+.rommels i{width:42px;height:42px}
+.tekst .rom{display:flex;align-items:center;gap:16px;margin-top:2em;padding-top:1.1em;border-top:1px solid #dfc793;font-size:29px;line-height:1.05;scroll-margin-top:90px}
+.rom i{flex:none;width:58px;height:58px;font-size:38px}
+.rom small{display:block;margin-top:5px;color:var(--dus);font:500 17px/1.3 Onest,sans-serif}
+/* Tidslinje */
+.tekst .tidslinje{list-style:none;padding:0}
+.tidslinje li{position:relative;display:grid;grid-template-columns:minmax(92px,132px) 1fr;gap:0 42px;margin:0!important;padding:0 0 18px}
+.tidslinje li::before{content:"";position:absolute;left:clamp(92px,100% - 40px,132px);margin-left:20px;top:10px;bottom:-10px;width:2px;background:#c79a56}
+.tidslinje li:last-child::before{display:none}
+.tidslinje li::after{content:"";position:absolute;left:clamp(92px,100% - 40px,132px);margin-left:13px;top:6px;width:16px;height:16px;box-sizing:border-box;border:3px solid #fffaf0;border-radius:50%;background:var(--fag);box-shadow:0 0 0 2px #c79a56}
+.tidslinje b{text-align:right;font:800 20px/1.35 Alegreya,Georgia,serif;color:var(--fag)}
+.tidslinje strong{display:block;line-height:1.35}
+/* Kart */
+.kartet{margin-inline:0;border-radius:12px;overflow:hidden;background:#fdf1d5;box-shadow:0 0 0 1px #c79a56}
+.kartet svg{display:block;width:100%;height:auto;background:#2c475c}
+.kartet circle{fill:#7b2438;stroke:#ffe2a8;stroke-width:3}
+.kartet .punkt{stroke-width:2}
+.kartet path{stroke:#3a1a10;stroke-width:2.5;fill:none}
+.kartet text{font:700 25px Onest,sans-serif;fill:#fff1d6;text-anchor:middle}
+.kartet .navn{text-anchor:start;font-size:24px;fill:#2a1608;stroke:#fff6e0;stroke-width:6px;paint-order:stroke;stroke-linejoin:round}
+.kartet .navn.v{text-anchor:end}
+.kartet .hav{font:italic 500 20px Onest,sans-serif;fill:#dcebf5}
+.kartet figcaption{padding:16px 24px 18px}
+.kartet ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 32px;margin:0}
+.kartet li{margin:0!important;line-height:1.4}
+.kartet li::marker{font-weight:800;color:var(--fag)}
+/* Symboler og de fem side om side */
+.tekst :is(.symboler,.fem){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;padding:0;list-style:none}
+:is(.symboler,.fem) li{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;margin:0!important;padding:14px;border-radius:12px;background:#fdf1d5;box-shadow:0 0 0 1px #dfc793}
+:is(.symboler,.fem) .flis{width:76px}
+:is(.symboler,.fem) .flis img{border-radius:0}
+:is(.symboler,.fem) b{font:700 22px/1.15 Alegreya,Georgia,serif}
+:is(.symboler,.fem) p{margin:4px 0 0;font-size:17px;line-height:1.42}
+.fem .flis{width:52px!important}
+.tekst .symboler{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+/* Felles tidslinje */
+.felles{padding:16px 20px 8px;border-radius:12px;background:#fdf1d5;box-shadow:0 0 0 1px #dfc793}
+.felles .ar{position:relative;height:28px;margin-left:150px;font-size:14px;color:var(--dus)}
+.felles .ar span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.felles .linje{display:grid;grid-template-columns:150px 1fr;align-items:center;padding:10px 0 12px;border-top:1px solid #dfc793}
+.felles .linje>div{position:relative;height:18px;border-radius:9px;background:#0000000f}
+.felles .linje i{position:absolute;inset-block:0;right:0;border-radius:9px;background:var(--f)}
+.felles .linje span{position:absolute;top:3px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff6dd;box-shadow:0 0 0 1.5px #2a1a10}
+.felles p{grid-column:2;margin:6px 0 0;font-size:16px;line-height:1.4}
+.tospill{display:flex;flex-wrap:wrap;gap:0 14px}
+@media(max-width:700px){
+.rommels{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px}.tekst .rommels a{font-size:12px}.fakta,.fakta.fire{grid-template-columns:1fr}
+.felles .ar{margin-left:0}.felles .ar span:nth-child(even){display:none}.felles .ar span:first-child{transform:none}.felles .ar span:last-child{transform:translateX(-90%)}
+.felles .linje{grid-template-columns:1fr;gap:6px}.felles p{grid-column:1}
+.tidslinje li{grid-template-columns:1fr;padding-left:34px}.tidslinje b{text-align:left}
+.tidslinje li::before{left:0;margin-left:9px}.tidslinje li::after{left:0;margin-left:2px}
+.kartet .navn{display:none}.kartet circle{r:27px}.kartet .punkt{r:7px}.kartet text{font-size:36px}.kartet g text{transform:translateY(4px)}.kartet .hav{font-size:28px}
+.se{grid-template-columns:1fr;padding:0 18px}.se.hoyre{grid-template-columns:1fr;padding:0 18px}.se img,.se.hoyre img{order:0;width:96px;margin:-20px 0 0}.se>div{padding:4px 0 18px}
+}
+/* Tabellen på mobil: én rute per religion i stedet for smale kolonner */
+@media (max-width:640px){.sammenlign thead{display:none}.sammenlign tr{display:block;padding:12px 0;border-bottom:1px solid #dfc793}.sammenlign :is(td,th){display:block;border:0;padding:2px 0;text-align:left}.sammenlign td::before{content:attr(data-h) ": ";font-weight:700}}

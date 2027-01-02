@@ -8,6 +8,8 @@ layout: base.njk
 <div class="tekst">{% if under and tegning %}<div class="tegning">{% include "tegning-" + tegning + ".svg" %}</div>
 {% endif %}{{ content | safe }}</div>
 {% if slutt %}{{ avslutning(r, slutt.sier) }}{% endif %}
+{# Artikler som henger sammen, begge veier. Redigeres i src/_data/slektninger.js. #}
+{% if slektninger[page.fileSlug] %}<h2 class="neste">Henger sammen med</h2><ul class="rader">{% for fil in slektninger[page.fileSlug] %}{% for a in collections.artikler %}{% if a.fileSlug == fil %}{{ knapp(a, r, side.fag) }}{% endif %}{% endfor %}{% endfor %}</ul>{% endif %}
 {% if filosof %}<section class="tekst" id="ovelse"><h2>Dilemma: {{ filosof.dilemma.tittel }}</h2>{{ ovelse(filosof, r) }}<p><a href="ov-pa-dilemmaer.html">Øv på alle dilemmaene</a></p><p class="dus">Personene er oppdiktet, og bildene er laget med KI.</p></section>{% endif %}
 {% if person %}{% from "personer.njk" import dilemma %}{{ dilemma(person, r) }}{% endif %}
 {% for a in collections.artikler | iTema(tema) %}{% if a.data.del == del + 1 %}<h2 class="neste">Neste artikkel</h2><ul class="rader">{{ knapp(a, page.url | rot, side.fag, a.data.del) }}</ul>{% endif %}{% endfor %}

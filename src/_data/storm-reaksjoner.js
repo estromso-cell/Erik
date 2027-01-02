@@ -73,6 +73,14 @@ export default {
   "spirituals": ["29", "31", "De sang om frihet før de hadde den. Hør en av sangene, og hør på ordene."],
   "vis-hva-du-kan-kristendom-og-kulturarv": ["06", "36", "Kors, øks og drage. Du så sporene! Nå finner du dem overalt."],
 
+  // De fem store verdensreligionene
+  "kristendommen": ["02", "32", "Han løp imot sønnen før han rakk å si unnskyld. Hvem ville du ha løpt imot?"],
+  "jodedommen": ["27", "31", "Tempelet brant, men fredagen kom likevel. Hva er det i familien din som alltid kommer tilbake?"],
+  "islam": ["03", "28", "Ett ord i en stille hule: «Les!» Hva ville du spurt en muslim om, nå som du vet mer?"],
+  "hinduismen": ["31", "35", "Én elv og mange bekker! Hvilken fortelling vil du fortelle videre?"],
+  "buddhismen": ["28", "03", "Strengen må verken være for stram eller for slakk. Hvordan er din i dag?"],
+  "likheter-og-ulikheter": ["09", "02", "Jeg åpnet sju dører og glemte å lukke dem. Hvilken vil du gå inn gjennom først?"],
+
   // Hellige hus, steder og tekster
   "hva-er-hellig": ["31", "03", "Noe er så viktig at vi går stille rundt det. Hva er det for andre?"],
   "uluru": ["16", "32", "Fjellet fikk hvile. Hvorfor tok det så lang tid å høre på dem som bodde der?"],
