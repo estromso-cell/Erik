@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "start": "eleventy --serve",
-    "build": "eleventy"
+    "build": "eleventy",
+    "sjekk": "node verktoy/sjekk.mjs"
   },
   "dependencies": {
     "@11ty/eleventy": "^3.2.0",

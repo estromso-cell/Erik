@@ -6,11 +6,22 @@ Nettside med apper og artikler for ungdomsskolen, bygget med Eleventy og publise
 
 Når eieren sier «få det ut», «publiser» eller lignende, skal endringen helt ut på nettsiden:
 
-1. Kjør `npm run build` og se over sidene som er endret.
-2. Commit, push grenen og få den inn i `main`. Finnes ikke `main` ennå, opprettes den fra grenen og settes som standardgren.
-3. Følg arbeidsflyten «Publiser nettsiden» til den er ferdig, og sjekk at den gikk bra. Si fra med adressen, eller med hva som gikk galt.
+1. Hent siste `main` inn i grenen (`git fetch origin main`, så `git merge origin/main`). Andre chatter kan ha publisert i mellomtiden. Behold deres endringer.
+2. Kjør `npm run build` og `npm run sjekk`, og se over sidene som er endret.
+3. Commit, push grenen og få den inn i `main`. Blir pushen avvist, begynn på nytt fra 1. Tving aldri en push. Finnes ikke `main` ennå, opprettes den fra grenen og settes som standardgren.
+4. Følg arbeidsflyten «Publiser nettsiden» til den er ferdig, og sjekk at den gikk bra. Si fra med adressen, eller med hva som gikk galt.
 
 Uten en slik beskjed skal ingenting inn i `main`.
+
+`npm run sjekk` (`verktoy/sjekk.mjs`) leter etter døde lenker, manglende bilder, skrivefeil i skript og ting som hentes fra andre nettsider. Den kjører også i arbeidsflyten og stopper publiseringen ved feil. Rett feilen, aldri sjekken, for å komme videre.
+
+## Flere chatter samtidig
+
+Eieren har flere chatter som alle kan publisere. Derfor:
+
+- Hent siste `main` og les denne filen på nytt før du begynner på en ny oppgave, også i en gammel chat. Design og regler kan være endret siden sist. Stol på filene, ikke på det du husker fra tidligere i chatten.
+- Hold deg til appen eller artikkelen oppgaven gjelder. Må du endre noe felles (`stil.css`, `storm.css`, `skjerm.js`, `krle.css`, `krle.js`, `base.njk`, `biter.njk`, `side.js`, `storm.js`, `eleventy.config.js`, forsiden eller menyen), si fra til eieren før du gjør det, med mindre det er nettopp det eieren ba om.
+- Er to chatter uenige om det samme, spør eieren. Ikke fjern det en annen chat har laget.
 
 ## Innhold
 
