@@ -1,13 +1,13 @@
 /* Sudoku. Grunnutseendet kommer fra stil.css, brettfargene velger spilleren selv under «Utseende». */
-body{--fag:#0f7f54;--paa:#fff}
+body{--fag:#1c6240;--paa:#fff1d6}
 #innhold{max-width:1200px;margin-inline:auto}
 /* ── Temaer: styrer både brett og resten av flaten ── */
 .wrap.t-light{
-  --bg:#F6F2EC;--panel:#FDFCFA;--hair:#E8E1D6;--line:#D8CFC1;--text:#1C1B1A;--mute:#4A4540;--dim:#5F5850;
-  --cell:#FFFFFF;--cell2:#F4F8FE;--celline:rgba(70,95,160,.32);--gthin:#A9BCDD;--gsoft:#D8E1F1;--gthick:#151F44;
-  --num:#0E1530;--myink:var(--accInk);--peer:#DFE9FC;--peer2:#D9E4FA;--hover:#CCDDF8;--ring:#151F44;
+  --bg:#FFF4DC;--panel:#FFFAF0;--hair:#DFC793;--line:#D0AB6C;--text:#2A1A10;--mute:#5B4230;--dim:#5B4230;
+  --cell:#FFFCF4;--cell2:#FBF1D9;--celline:rgba(122,82,40,.32);--gthin:#CDA96A;--gsoft:#E8D5A8;--gthick:#3B2414;
+  --num:#2A1A10;--myink:var(--accInk);--peer:#F8E7BD;--peer2:#F4DFAE;--hover:#F0D595;--ring:#3B2414;
   --selbg:rgba(var(--mkInkRGB),.26);--samebg:rgba(var(--mkInkRGB),.15);--mkuse:var(--mkInk);
-  --notec:#4A5C86;--hatch:rgba(20,28,60,.38);--accUse:var(--accInk);
+  --notec:#6B4A2A;--hatch:rgba(59,36,20,.38);--accUse:var(--accInk);
 }
 .wrap.t-cream{
   --bg:#F3EDE0;--panel:#FCF8F0;--hair:#E4DCCA;--line:#DCD2BC;--text:#332A1E;--mute:#7A6C56;--dim:#6E604B;
@@ -315,10 +315,9 @@ body{--fag:#0f7f54;--paa:#fff}
 
 /* ── Tilpasset nettsiden ── */
 .wrap{min-height:0;padding:0;font-size:16px}
-.wrap.t-light{background:none}
-.wrap:not(.t-light){border-radius:28px;padding:20px}
+.wrap{border-radius:20px;padding:20px;border:1px solid #c79a56;box-shadow:var(--svev)}
 .settings,.levelbar,.hintbar,.stats>div,.key,.tool{border-radius:18px}
-.wrap.t-light :is(.settings,.levelbar,.hintbar,.key,.tool){border-color:#fffc;box-shadow:0 2px 4px #2a1f1014,0 10px 22px -14px #2a1f1066}
+.wrap.t-light :is(.settings,.levelbar,.hintbar,.key,.tool){box-shadow:0 1px 2px #2a1f1026}
 .board{border-radius:14px;overflow:hidden}
 .ghost,.solid,.chip{min-height:44px}
 .cell{aspect-ratio:1}
@@ -336,22 +335,22 @@ body{--fag:#0f7f54;--paa:#fff}
 }
 
 /* ── Lær sudoku ── */
-#laer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(20px,4vw,56px);align-items:center;max-width:960px;margin:8px auto 0}
+#laer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(20px,4vw,56px);align-items:center;max-width:1040px;margin:8px auto 0;padding:clamp(16px,3vw,36px);border:1px solid #c79a56;border-radius:20px;background:#fff4dc;color:#2a1a10}
 #laer .prikker{display:flex;gap:6px;margin-bottom:18px}
-#laer .prikker i{flex:1;height:8px;border-radius:9px;background:#5b544a30}
-#laer .prikker .ok{background:#0f7f54}
+#laer .prikker i{flex:1;height:8px;border-radius:9px;background:#8a5f2c30}
+#laer .prikker .ok{background:#1c6240}
 #laer h2{font-size:clamp(26px,3vw,38px)}
 #laer p{font-size:19px;line-height:1.45;margin-top:12px;min-height:5.8em}
-#laerbrett{display:grid;width:min(100%,calc(100dvh - 260px),440px);min-width:min(100%,260px);aspect-ratio:1;margin-inline:auto;gap:2px;padding:4px;border-radius:18px;background:#151f44;overflow:hidden}
-#laerbrett span{display:grid;place-items:center;background:#fff;font-size:clamp(17px,3.4vw,34px);font-weight:700;color:#0e1530}
-#laerbrett .omr{background:#d3f0e2}#laerbrett .rute{background:#ffe49a;box-shadow:inset 0 0 0 4px #0f7f54}
-#laerbrett .hoyre{border-right:3px solid #151f44}#laerbrett .under{border-bottom:3px solid #151f44}
-#laerbrett .ny{color:#0f7f54}#laerbrett .smaa{font-size:clamp(12px,1.7vw,18px);font-weight:600;color:#35322e}
+#laerbrett{display:grid;width:min(100%,calc(100dvh - 260px),440px);min-width:min(100%,260px);aspect-ratio:1;margin-inline:auto;gap:2px;padding:4px;border-radius:18px;background:#3b2414;overflow:hidden}
+#laerbrett span{display:grid;place-items:center;background:#fffaf0;font-size:clamp(17px,3.4vw,34px);font-weight:700;color:#2a1a10}
+#laerbrett .omr{background:#dfe8cc}#laerbrett .rute{background:#ffe49a;box-shadow:inset 0 0 0 4px #1c6240}
+#laerbrett .hoyre{border-right:3px solid #3b2414}#laerbrett .under{border-bottom:3px solid #3b2414}
+#laerbrett .ny{color:#1c6240}#laerbrett .smaa{font-size:clamp(12px,1.7vw,18px);font-weight:600;color:#5b4230}
 #laer .svar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-#laer button{min-width:56px;min-height:56px;padding:0 24px;border:1px solid #fff;border-bottom-color:#0002;border-radius:18px;background:linear-gradient(#fff,#fbf7f1);box-shadow:0 2px 3px #2a1f101f,0 10px 20px -12px #2a1f1080;font-weight:650;font-size:19px;cursor:pointer}
+#laer button{min-width:56px;min-height:56px;padding:0 24px;border:1px solid #b98a45;border-radius:18px;background:var(--tast);box-shadow:0 2px 3px #2a1f101f,0 10px 20px -12px #2a1f1080;font-weight:650;font-size:19px;cursor:pointer}
 #laer .svar button{font-size:25px;padding:0 18px}
 #laer .svar .feil{opacity:.4;text-decoration:line-through}
-#laer .hoved{background:linear-gradient(#ffffff2e,#0000 60%),#0f7f54;color:#fff;border-color:#0000}
+#laer .hoved{background:linear-gradient(#ffffff2e,#0000 60%),#1c6240;color:#fff;border-color:#0000}
 @media(max-width:760px){#laer{grid-template-columns:1fr;gap:16px}#laer p{min-height:0}#laerbrett{width:min(100%,330px)}}
 @media(max-width:999px){.levelbar{order:2}}
 @media(max-width:560px){.wrap .top{gap:8px}.wrap .ghost{padding:7px 12px}}

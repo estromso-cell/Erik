@@ -37,7 +37,7 @@ Uten en slik beskjed skal ingenting inn i `main`.
   - Videoripperen (`src/programmer/videoripper/`): henter lyd (MP3), klipp (MP4) og stillbilde ut av en videofil på maskinen. Alt skjer i nettleseren med Mediabunny, og filen sendes aldri noe sted. Den henter ikke video fra lenker, og det skal den ikke gjøre.
 - **Spill** er et eget område ved siden av fagene (egen knapp i menyen og på forsiden, side `fag/spill.html`), med Hnefatafl, Sudoku, Sjakk og Texas Hold'em. De to første er hentet fra eierens egne artifacts og begynner med opplæring steg for steg første gang. Nye spill får `fag: Spill`.
   - Hnefatafl (`src/programmer/hnefatafl/`): regler og motstander i `motor.js`, leksjoner, oppgaver og historie i `hnefatafl.js`. Siden skiller mellom funn og rekonstruksjon, og det skal den fortsette med.
-  - Texas Hold'em (`src/programmer/texas-holdem/`) lærer sannsynlighet: de ni stegene redigeres i `laer.js`, kortregningen ligger i `motor.js`, resten i `texas.js`. Bare poeng, aldri penger. Eleven gjetter før svaret vises, og spillet belønner gode valg, ikke flaks. I spillet setter eleven opp tre regnestykker per runde og får 3 stjerner for hvert uten hjelp. Bare hint koster stjerner, aldri oppsett, merking av kort eller gale forsøk (bestemt av eieren). Ugla ser aldri på kortene sine og satser tilfeldig, for ellers stemmer ikke regnestykkene.
+  - Texas Hold'em (`src/programmer/texas-holdem/`) lærer sannsynlighet: de ni stegene redigeres i `laer.js`, kortregningen ligger i `motor.js`, resten i `texas.js`. Bare poeng, aldri penger. Eleven gjetter før svaret vises, og spillet belønner gode valg, ikke flaks. I spillet setter eleven opp tre regnestykker per runde og får 3 stjerner for hvert uten hjelp. Bare hint koster stjerner, aldri oppsett, merking av kort eller gale forsøk (bestemt av eieren). Motstanderen er Professor Storm. Han ser aldri på kortene sine og satser tilfeldig, for ellers stemmer ikke regnestykkene.
   - Sudoku (`src/programmer/sudoku/`): opplæringen i `laer.js`, spillet i `sudoku.js` (bruker React, som ligger i samme mappe). Fremdrift lagres bare i elevens egen nettleser.
 - **Grunnprinsipp for alle temaer:** Spill, artikler og presentasjon har samme rekkefølge, nummer og navn, også inni hvert steg. Rekkefølgen følger den opprinnelige læringsstien og står i `PLAN.md`. Presentasjonen lages til slutt og er den røde tråden på storskjermen. Endres rekkefølgen ett sted, endres den overalt.
 - Planen for KRLE-opplegget (nivåer, artikler, presentasjon) står i `PLAN.md`. Oppdater den når noe er ferdig.
@@ -76,11 +76,14 @@ Uten en slik beskjed skal ingenting inn i `main`.
   - Kommentarene står i eierens navn og er offentlige.
 - Send aldri elevnavn, elevtekster eller vurderinger til noen av dem.
 
-## Professor Storm (KRLE)
+## Professor Storm (hele nettsiden)
 
-KRLE er bygget om etter eierens design «Professor John Storm» (designmanualen ligger på eierens Google Disk). De andre fagene har fortsatt det vanlige utseendet.
+Hele nettsiden følger eierens design «Professor John Storm» (designmanualen ligger på eierens Google Disk). Først KRLE, så alt annet, bestemt av eieren. Storm er med på alle sider og i alle appene.
 
-- Utseendet ligger i `src/storm.css` (lastes bare på KRLE-sidene, også Religiøs geografi) og nederst i `src/programmer/krle.css` for spillene. Mørkt tre og lanternelys rundt, pergament der det leses, messing på knapper, vinrøde bøker på hovedemnene, læringsmålet på tavle, og kaldt blått bare på kaninhullet («Gå dypere» og dybdeartiklene).
+- Utseendet ligger i `src/storm.css` (lastes på alle sider etter `stil.css`) og nederst i `src/programmer/krle.css` for KRLE-spillene. Mørkt tre og lanternelys rundt, pergament der det leses, messing på knapper, læringsmålet på tavle, og kaldt blått bare på kaninhullet («Gå dypere» og dybdeartiklene). Alltid lys tekst på tre og mørk tekst på pergament.
+- **Farger og symboler:** Alle fagene er samme materiale, skinn med gullkant og gullsymbol. Bare fargen på skinnet skiller dem. Hvert fag har også en ting fra klasserommet til Storm: lommeur (Klasserommet), grammofon (Engelsk), vekt (KRLE), gitar (Musikk), applausskilt (Scene), globus (Samfunnsfag), spillkort (Spill) og forsterker (Verktøykasse). Farge, `ting` og `rom` (bakgrunnen øverst på fagsiden) står i `src/_data/side.js`, bildene i `src/bilder/storm/` (`ting-*.webp`, `rom-*.webp`). Nytt fag trenger alle tre.
+- På forsiden står fagene som ting på hylla i klasserommet.
+- Nye apper i `src/programmer` får utseendet, fagfargen, portrettet øverst og replikken nederst av seg selv når siden bygges (`stormIApp` i `eleventy.config.js`). Replikken skrives i `iApp` i `src/_data/storm.js` og hilsenen på appsiden i `hilsen`. Engelske apper har engelsk replikk. Timeglass har sitt eget utseende i egen fil, med Storm nederst til høyre.
 - Rommene: tavla (fag, trinn, hovedemner), lesekroken (artikler), scenen (spill) og kaninhullet (dybdeartikler). Forsiden til KRLE er selve rommet: `src/_includes/storm-rom.njk`, med lenker på skiltene og tre ting man kan trykke på.
 - Figuren: 36 uttrykk i `src/bilder/storm/` (`01.webp`, og `01-liten.webp` til tegninger). Aldri speilvendt. I tegningene skrives han `<image class="storm" href="storm:05-liten.webp" …>`, og riktig vei settes når siden bygges.
 - Det han sier, ligger i `src/_data/storm.js` (sidene) og øverst i `krle.js` (`RETT` og `IGJEN` i spillene). Han tar elevene og faget på alvor, og spøker bare med sin egen distraksjon. Høyst én spøk om gangen.
@@ -89,9 +92,9 @@ KRLE er bygget om etter eierens design «Professor John Storm» (designmanualen 
 
 ## Design
 
-Gjelder alle fag unntatt KRLE, og oppsettet (menyer, rekkefølge, fart) gjelder også KRLE.
+Oppsettet under (menyer, rekkefølge, fart) gjelder alle sider. Farger og stemning kommer fra Professor Storm over.
 
-Eieren har valgt et utseende etter bilskjermen i CarPlay/Spotify, med de fargerike appikonene fra retningen «Ikoner»:
+Oppsettet er etter bilskjermen i CarPlay/Spotify:
 
 - Fast snarveislinje til venstre (nederst på mobil) med klokke øverst og hjem-knapp nederst. Mellom dem:
   - Forsiden og fellessidene (Fag, Apper, Artikler, Søk): alle fagene. Hvert fag er én blank knapp i fagets farge med bare symbolet. Navnet kommer fram i en hvit lapp ved siden av når man peker med mus (gjelder også appene). På mobil og nettbrett, der man ikke kan peke, står navnet i knappen. Ingen apper her.
@@ -101,14 +104,10 @@ Eieren har valgt et utseende etter bilskjermen i CarPlay/Spotify, med de fargeri
 - Stil og skript får et merke i adressen ved bygging, så ingen ser nye sider med gammel stil. Gjelder alle HTML-sider, også appene.
 - Menyen og fagnavnet lages bare i `base.njk` og legges inn i appene i `src/programmer` når siden bygges (`eleventy.config.js`). Skriv dem aldri inn i appene for hånd.
 - Forsiden har denne rekkefølgen, bestemt av eieren: Fag (alle fagene på en linje, også på mobil), Nyeste apper, Nyeste artikler. Bare de fire nyeste av hver, og ingen hovedemner. Alt ligger på sidene Apper og Artikler. Ingen overskrift eller slagord over. Fagene er kort laget av `fagkort` i `biter.njk`, som også brukes på siden Fag (`src/fagoversikt.njk`).
-- Faner i en hvit, rund linje øverst: Hjem, Fag, Apper, Artikler, Søk. Nyeste artikkel vises øverst til høyre.
+- Faner i en rund linje øverst: Hjem, Fag, Apper, Artikler, Søk. Nyeste artikkel vises øverst til høyre.
 - Avlange knapper i to kolonner, og rader som blas sidelengs.
-- Dybde og glans, valgt av eieren som en blanding av tre forslag:
-  - Silke: varmt lys som glir over i kjølig.
-  - Fargelys: bakgrunnen tar farge fra faget til det man peker på eller har åpnet (ett lyslag per fag i `base.njk`, tent av `skjerm.js`).
-  - Klarlakk: et diskret, buet gjenskinn på knapper og ikoner. Det skal være et lite preg, ikke dominere.
-- Alle undersider følger forsiden: ikonfliser, glassaktige kort, runde knapper og egne tegninger med ugla. Lange tekster ligger bare i artikler.
+- Alle undersider følger forsiden: ikonfliser, kort av pergament, runde knapper og egne tegninger med Professor Storm. Lange tekster ligger bare i artikler.
 - Roen skal beholdes: samme oppsett overalt, og bakgrunnen ligger stille til man peker på noe.
 - Siden skal være rask på trege skolemaskiner: ikke animer farger eller store flater, og ikke bruk `backdrop-filter`. Bare `opacity` og `transform` skal bevege seg.
 
-Alt utseende ligger i `src/stil.css`, og klokke, rader og søk i `src/skjerm.js`. Gjenbrukte biter ligger i `src/_includes/biter.njk`.
+Oppsettet ligger i `src/stil.css`, utseendet i `src/storm.css`, og klokke, rader og søk i `src/skjerm.js`. Gjenbrukte biter ligger i `src/_includes/biter.njk`.

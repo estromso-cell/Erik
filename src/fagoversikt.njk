@@ -4,5 +4,5 @@ permalink: fag.html
 title: Fag
 ---
 {% from "biter.njk" import fagkort %}
-<h1>Fag</h1>
+{% from "storm.njk" import professor %}<header class="sidehode lav rom-tavle"><div><h1>Fag</h1></div>{{ professor("", storm.hilsen["Fag"]) }}</header>
 {{ fagkort(collections, "", side.fag) }}

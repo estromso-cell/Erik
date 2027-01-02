@@ -7,16 +7,18 @@ export default {
   eksempel: true,
 
   // Fagene og fargene deres, i den rekkefølgen de vises i venstremenyen.
+  // Hvert fag er en skinnbok i professorens hylle: samme gull og samme lær, men egen innfarging (farge).
+  // «ting» er gjenstanden fra klasserommet (src/bilder/storm/ting-navn.webp), og «rom» er hjørnet øverst på fagsiden.
   // «paa» er tekstfargen oppå fagfargen. «emneord» er knaggene på alle lenker i faget (ellers brukes navnet).
   // «kort» er navnet under ikonet når fagnavnet er for langt. «ikkeFag» holder området utenfor menyen.
   fag: [
-    { navn: "Klasserommet", kort: "Klasse", ikon: "tavle", farge: "#ffb0cd", paa: "#14161a", ingress: "Verktøy til timen" },
-    { navn: "Engelsk", ikon: "unionjack", farge: "#2455e6", paa: "#ffffff", emneord: ["Engelsk", "Engelsk fordypning"] },
-    { navn: "KRLE", ikon: "stearinlys", farge: "#6b2a86", paa: "#ffffff" },
-    { navn: "Musikk", ikon: "note", farge: "#ff8a1f", paa: "#14161a" },
-    { navn: "Produksjon for scene", kort: "Scene", ikon: "scene", farge: "#c4213a", paa: "#ffffff" },
-    { navn: "Samfunnsfag", kort: "Samfunn", ikon: "globus", farge: "#ffc917", paa: "#14161a" },
-    { navn: "Spill", ikon: "spill", farge: "#0f7f54", paa: "#ffffff", ingress: "Brettspill og hjernetrim" },
-    { navn: "Verktøykasse", kort: "Verktøy", ikon: "verktoy", farge: "#14b8c4", paa: "#14161a", ingress: "Tekniske verktøy for lyd, bilde og video" },
+    { navn: "Klasserommet", kort: "Klasse", ikon: "tavle", ting: "klasserommet", rom: "tavle", farge: "#46525a", paa: "#fff1d6", ingress: "Verktøy til timen" },
+    { navn: "Engelsk", ikon: "unionjack", ting: "engelsk", rom: "krok", farge: "#22477a", paa: "#fff1d6", emneord: ["Engelsk", "Engelsk fordypning"] },
+    { navn: "KRLE", ikon: "stearinlys", ting: "krle", rom: "tavle", farge: "#7b2438", paa: "#fff1d6" },
+    { navn: "Musikk", ikon: "note", ting: "musikk", rom: "musikk", farge: "#8f4710", paa: "#fff1d6" },
+    { navn: "Produksjon for scene", kort: "Scene", ikon: "scene", ting: "scene", rom: "scene", farge: "#5b2f6e", paa: "#fff1d6" },
+    { navn: "Samfunnsfag", kort: "Samfunn", ikon: "globus", ting: "samfunnsfag", rom: "krok", farge: "#775a0c", paa: "#fff1d6" },
+    { navn: "Spill", ikon: "spill", ting: "spill", rom: "krok", farge: "#1c6240", paa: "#fff1d6", ingress: "Brettspill og hjernetrim" },
+    { navn: "Verktøykasse", kort: "Verktøy", ikon: "verktoy", ting: "verktoykasse", rom: "urverk", farge: "#17656b", paa: "#fff1d6", ingress: "Tekniske verktøy for lyd, bilde og video" },
   ],
 };

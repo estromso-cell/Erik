@@ -19,7 +19,7 @@
 #no.help li{padding-left:.9em;border-radius:.6em;background:var(--lyseblaa);clip-path:none;transform:none}
 #no.help svg{display:none}
 #hello{display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,56px);width:100%}
-#hello svg{flex:none;width:min(36%,250px);max-height:42vh}
+#hello img{flex:none;height:min(42vh,320px);max-width:40%;object-fit:contain}
 #hello ol{padding:0;list-style:none;text-align:left;font-weight:700;font-size:clamp(21px,min(3.2vw,5.2vh),36px);line-height:1.2;letter-spacing:-.02em}
 #hello li+li{margin-top:.6em}
 #sum{width:100%}#sum h2{font-size:clamp(28px,4.4vw,48px)}#sum p{margin:.3em 0 1em}
@@ -27,7 +27,7 @@
 #log .got{background:var(--fag);color:#fff}#log .oops{background:#ffdf3d}
 #clockrow{display:flex;align-items:center;gap:14px}
 #clock{min-width:2.3em;font-weight:700;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
-#bar{flex:1;height:16px;border-radius:99px;background:#5b544a26;overflow:hidden}
+#bar{flex:1;height:16px;border-radius:99px;background:#8a5f2c26;overflow:hidden}
 #bar i{display:block;height:100%;transform-origin:left;border-radius:99px;background:var(--fag)}
 .velg{display:flex;gap:8px}
 #score span{padding:8px 16px;border:2px solid #0000;border-radius:99px}#score b{margin-left:.3em;font-size:24px;font-weight:700}
@@ -40,7 +40,6 @@
 <script src="forbidden-words.js" defer></script>
 </head>
 <body class="app">
-<div class="lys" aria-hidden="true"><i data-lys="Engelsk" class="paa" style="--lys:#2455e6"></i></div>
 <a class="hopp" href="#innhold">Skip to the content</a>
 <header class="topp">
 <nav id="modes" class="faner" aria-label="Game"><a href="#one-card">One card</a><a href="#beat-the-clock">Beat the clock</a></nav>
@@ -53,18 +52,7 @@
 <main id="innhold">
 <h1 class="skjult">Forbidden Words</h1>
 <div id="deck" class="bunke"><div id="card" class="blad">
-  <div id="hello"><svg viewBox="0 0 220 270" aria-hidden="true"><g stroke="#08202e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M88 196L72 262l22-12 10 16 18-64z" fill="#1577c9"/>
-      <path d="M108 16C54 16 34 62 38 118c4 60 30 98 72 98 46 0 74-40 74-92C184 56 160 16 108 16z" fill="#ff7a2e"/>
-      <path d="M96 18C92 2 76 0 70 6c8 2 10 8 12 16M110 16c2-16 16-18 24-12-8 2-10 8-10 16" fill="#ff7a2e"/>
-      <path d="M184 112c14 34 2 84-40 98-18-26-16-72 8-96 8-8 26-12 32-2z" fill="#1577c9"/>
-      <path d="M160 132c-12 18-14 40-8 58M174 136c-4 16-6 30-8 42" fill="none"/>
-      <ellipse cx="84" cy="74" rx="26" ry="28" fill="#fff"/><ellipse cx="138" cy="74" rx="22" ry="25" fill="#fff"/>
-      <path d="M112 84c-28 0-36 20-32 40 4 18 18 26 30 34 10-8 26-18 28-36 2-20-6-38-26-38z" fill="#3a4a54"/>
-      <path d="M92 212v16M116 214v16M82 230h18M108 232h18" fill="none"/>
-      <path d="M66 98l82 34-6 16-82-34z" fill="#ffdf3d"/><path d="M150 94l-86 40 7 16 86-40z" fill="#ffdf3d"/></g>
-      <circle cx="90" cy="70" r="10" fill="#08202e"/><circle cx="133" cy="70" r="10" fill="#08202e"/><circle cx="93" cy="66" r="3.5" fill="#fff"/><circle cx="136" cy="66" r="3.5" fill="#fff"/>
-    </svg>
+  <div id="hello"><img class="storm-figur" src="../../bilder/storm/25.webp" alt="" width="324" height="424">
     <ol><li>Explain the word.</li><li id="rule">Don’t say the yellow words.</li><li>The others guess.</li></ol>
   </div>
   <p id="word" class="stortekst" hidden></p>

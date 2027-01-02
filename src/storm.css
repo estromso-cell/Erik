@@ -1,19 +1,24 @@
-/* KRLE: klasserommet til Professor John Storm. Lastes etter stil.css, bare på KRLE-sidene.
+/* Klasserommet til Professor John Storm: utseendet på hele nettsiden. Lastes rett etter stil.css, også i appene.
    Mørkt tre og varmt lanternelys rundt, pergament der det skal leses, messing på knapper, og kaldt blått bare fra kaninhullet. */
 @font-face{font-family:Alegreya;src:url(storm.woff2);font-weight:400 900;font-display:swap}
 html:has(body.storm){background:#1a100a}
 .storm{--papir:#fff4dc;--lys:#fff1d6;--sand:#e9d2a6;--blekk2:#2a1a10;--dus2:#5b4230;--gull:#d9a54e;--vin:#7b2438;--brokade:#27435c;--natt:#142834;
 --tre:linear-gradient(#5b3a23,#3b2414 70%,#331e10);--messing:linear-gradient(#f8dc9f,#e2ae55 55%,#c48a35);
 --loft:0 1px 0 #fff8 inset,0 2px 4px #0006,0 14px 26px -12px #000c;--svev:0 1px 0 #fff3 inset,0 3px 6px #0005,0 18px 36px -14px #000c;--gjenskinn:linear-gradient(#0000,#0000)}
-.storm,.storm [style*="--fag:#6b2a86"]{--fag:#7b2438!important;--paa:#fff1d6!important}
+/* Hvert fag har samme lær og samme gull, men egen innfarging (--fag fra src/_data/side.js) */
+.storm{--fag:#7b2438;--paa:#fff1d6;--hvit:#fffaf0;--gjenskinn:linear-gradient(#0000,#0000);--tast:linear-gradient(#fffaf0,#f1dcae)}
+:where(.storm) :is(.flis,.fagknapp,.hoved,.fagbok .ting-bilde){--laer:radial-gradient(120% 130% at 30% 0,color-mix(in srgb,var(--fag) 80%,#fff),var(--fag) 50%,color-mix(in srgb,var(--fag) 66%,#000))}
 .storm::before{background:linear-gradient(#1a100a66,#1a100ab3),url(bilder/storm/rom-uskarp.webp) center/cover #1a100a}
-.storm .lys{display:none}
 .storm{color:var(--lys);--dus:var(--sand)}
+/* Knapper og felt er lyse, så teksten på dem er mørk. I menyen og på bøkene er det motsatt. */
+:where(.storm) :where(button,select,input,textarea){color:#2a1a10}
+:where(.storm) :is(button,select,input){color:#2a1a10}
+.storm :is(.dokk,.topp) button{color:inherit}
 .storm :is(h1,h2,h3,.fagnavn,.rad b,.kort b,.replikk,.viktig,.mal){font-family:Alegreya,Georgia,serif;letter-spacing:-.005em}
 .storm :focus-visible{outline-color:#ffd88c}
 .storm{font-variant-numeric:lining-nums}
-/* Ikonene er vinrøde lakksegl med gullkant */
-.storm :is(.flis,.dokk .fagknapp){color:#ffe2a8;background:radial-gradient(110% 100% at 30% 0,#a23a52,#7b2438 55%,#56121f);box-shadow:inset 0 0 0 1.5px #dcae5f,inset 0 1px 0 #ffffff59,0 2px 3px #0005,0 8px 14px -8px #000c}
+/* Ikonene er lakksegl i fagets farge, med gullkant */
+.storm :is(.flis,.dokk .fagknapp){color:#ffe2a8;background:var(--laer);box-shadow:inset 0 0 0 1.5px #dcae5f,inset 0 1px 0 #ffffff59,0 2px 3px #0005,0 8px 14px -8px #000c}
 .storm .fagknapp .flis{background:none;box-shadow:none}
 
 /* Papiret: alt som skal leses, ligger på det */
@@ -28,8 +33,8 @@ html:has(body.storm){background:#1a100a}
 .storm .kort :is(.bilde,.flis){border-radius:8px}
 
 /* Hovedemnene er skinnbøker med gulltrykk */
-.storm .rad.hoved{--dus:#f5dfb4;color:#ffe9bd;border:1px solid #2d0a12;border-radius:6px 14px 14px 6px;padding-left:34px;
-background:linear-gradient(90deg,#0006 0,#fff1 10px,#0005 20px,#0000 24px),radial-gradient(120% 140% at 30% 0,#9a3148,#7b2438 45%,#56121f);
+.storm .rad.hoved{--dus:#f5dfb4;color:#ffe9bd;border:1px solid #1a0b06;border-radius:6px 14px 14px 6px;padding-left:34px;
+background:linear-gradient(90deg,#0006 0,#fff1 10px,#0005 20px,#0000 24px),var(--laer);
 box-shadow:inset 0 0 0 6px #0000,inset 0 1px 0 #ffffff3d,0 2px 4px #0006,0 16px 28px -12px #000d}
 .storm .rad.hoved::before{content:"";position:absolute;inset:8px 8px 8px 28px;border:1.5px solid #dcae5f;border-radius:4px 8px 8px 4px;pointer-events:none}
 .storm .hoved b{font-size:clamp(25px,2.7vw,36px);letter-spacing:0}
@@ -40,8 +45,8 @@ box-shadow:inset 0 0 0 6px #0000,inset 0 1px 0 #ffffff3d,0 2px 4px #0006,0 16px 
 
 /* Menyen og fanene er av tre og messing */
 .storm .topp>*:not(.fagnavn),.storm .dokk{border:1px solid #8f6a3a;background:var(--tre);color:var(--lys);--dus:var(--sand);box-shadow:0 1px 0 #ffe2a84d inset,0 3px 6px #0006,0 16px 30px -12px #000c}
-.storm .faner a:hover,.storm .fagapper a:hover,.storm .dokk .hjem:hover{background:#ffe2a826}
-.storm .faner a[aria-current]{background:var(--messing);color:#2a1608;box-shadow:0 1px 0 #fff9 inset}
+.storm .faner :is(a,button):hover,.storm .dokk button:hover,.storm .fagapper a:hover,.storm .dokk .hjem:hover{background:#ffe2a826}
+.storm .faner :is(a[aria-current],button[aria-pressed=true]){background:var(--messing);color:#2a1608;box-shadow:0 1px 0 #fff9 inset}
 .storm .fagapper a[aria-current]{background:#f3cb8066}
 .storm .klokke{background:var(--natt);color:#ffe2a8;box-shadow:0 0 0 2px #c79a56}
 .storm .fagnavn{color:var(--lys);text-shadow:0 2px 6px #000}
@@ -49,17 +54,19 @@ box-shadow:inset 0 0 0 6px #0000,inset 0 1px 0 #ffffff3d,0 2px 4px #0006,0 16px 
 /* Knapper i messing */
 .storm .apne{color:#2a1608;background:var(--messing);border:1px solid #8a5f22;box-shadow:0 1px 0 #fffb inset,0 3px 8px -2px #0008}
 .storm .lys-knapp.apne{color:var(--blekk2);background:#fffaf0;border:1px solid #b98a45}
-.storm .ovelse button[aria-pressed=true]{background:var(--vin);color:var(--lys);border-color:var(--vin)}
+.storm .ovelse button[aria-pressed=true]{background:var(--fag);color:var(--lys);border-color:var(--fag)}
 
 /* Toppen på hver side: et hjørne av rommet, og professoren */
 .storm .sidehode{position:relative;min-height:clamp(260px,27vw,330px);padding:clamp(20px,2.6vw,36px);border:1px solid #8f6a3a;border-radius:16px;background:var(--morkt,linear-gradient(90deg,#150c07f2 20%,#150c0799 55%,#150c0726)),var(--rom) center 38%/cover #1a100a;box-shadow:inset 0 0 0 5px #2b190d,inset 0 0 0 6px #b98a45,0 18px 36px -14px #000c}
 .rom-tavle{--rom:url(bilder/storm/rom-tavle.webp)}
 .rom-krok{--rom:url(bilder/storm/rom-krok.webp)}
 .rom-scene{--rom:url(bilder/storm/rom-scene.webp)}
+.rom-musikk{--rom:url(bilder/storm/rom-musikk.webp)}
+.rom-urverk{--rom:url(bilder/storm/rom-urverk.webp)}
 .rom-hull{--rom:url(bilder/storm/rom-hull.webp)}
 .storm .sidehode h1{font-weight:800;font-size:clamp(32px,4.4vw,56px);line-height:1;text-shadow:0 2px 10px #000}
 .storm .sidehode>div:not(.professor){flex:1 1 46%;align-self:center}
-.storm .sidehode>.flis{width:clamp(84px,9vw,124px);align-self:center;color:#f3cb80;--fag:#7b2438}
+.storm .sidehode>.flis{width:clamp(84px,9vw,124px);align-self:center;color:#f3cb80}
 .storm .sidehode .dus a{display:inline-block;padding-block:3px}
 .storm .professor{flex:0 1 auto;max-width:50%;display:flex;align-items:flex-end;gap:16px;align-self:flex-end;margin-bottom:calc(clamp(20px,2.6vw,36px)*-1 + 8px)}
 .professor img{flex:none;width:auto;height:clamp(190px,22vw,270px);filter:drop-shadow(0 8px 8px #000a)}
@@ -67,7 +74,9 @@ box-shadow:inset 0 0 0 6px #0000,inset 0 1px 0 #ffffff3d,0 2px 4px #0006,0 16px 
 .replikk::after{content:"";position:absolute;right:-10px;bottom:22px;width:20px;height:20px;background:inherit;box-shadow:1px -1px 0 #c79a56;transform:rotate(45deg)}
 .storm .sidehode:has(.portrett){--morkt:linear-gradient(90deg,#150c07f2 50%,#150c0799)}
 /* Dybdeartiklene: professoren står ved kaninhullet, og teksten er på den andre siden */
-.storm .sidehode.rom-hull{flex-direction:row-reverse;background-position:0 72%;--morkt:linear-gradient(270deg,#150c07f2 30%,#150c0799 58%,#150c0700 82%)}
+.storm .sidehode.rom-musikk{--rom:url(bilder/storm/rom-musikk.webp)}
+.rom-urverk{--rom:url(bilder/storm/rom-urverk.webp)}
+.rom-hull{flex-direction:row-reverse;background-position:0 72%;--morkt:linear-gradient(270deg,#150c07f2 30%,#150c0799 58%,#150c0700 82%)}
 .storm .rom-hull .professor{margin-left:clamp(150px,20vw,260px)}
 .storm .sidehode.rom-hull>.flis{display:none}
 
@@ -114,7 +123,7 @@ box-shadow:inset 0 0 0 6px #0000,inset 0 1px 0 #ffffff3d,0 2px 4px #0006,0 16px 
 .storm .tekst .dypere{position:relative;padding:12px 24px 12px 74px;min-height:60px;border:1px solid #2f6f95;border-radius:30px;background:radial-gradient(circle at 34px 50%,#050d13 0 7px,#3fa9df 8px 10px,#0d2c40 11px 14px,#3fa9df 15px 17px,#0d2c40 18px 21px,#7ccdf2 22px 23px,#0000 24px),var(--natt);color:#eaf6fd}
 .storm .tekst .dypere::before{background:none;padding:0;color:#8fd3f5;font-size:16px}
 .storm .teller,.storm .trinn3{background:#f6dfae}
-.storm .teller.alt{background:var(--vin);color:var(--lys)}
+.storm .teller.alt{background:var(--fag);color:var(--lys)}
 /* Tegningene henger i ramme */
 .storm .tegning svg,.storm .bilde.stort{border:6px solid #4a2d18;border-radius:8px;box-shadow:0 0 0 1px #b98a45,0 8px 16px -8px #000a}
 .storm .bilde::after{background:none;box-shadow:inset 0 0 26px #3b241466}
@@ -161,9 +170,70 @@ box-shadow:inset 0 0 0 6px #0000,inset 0 1px 0 #ffffff3d,0 2px 4px #0006,0 16px 
 .storm .rad.hoved{padding-left:32px}
 }
 
-/* Religiøs geografi (Kartquiz med KRLE-utseende) */
+/* Gjenstandene fra klasserommet er symbolene til fagene */
+.ting-stor{flex:none;width:clamp(110px,15vw,200px);height:auto;align-self:center;filter:drop-shadow(0 10px 10px #000c)}
+.ting-bilde{position:relative;display:grid;place-items:center;aspect-ratio:16/10;border-radius:8px;background:var(--laer);box-shadow:inset 0 0 0 1.5px #dcae5f,inset 0 0 0 5px #0003,inset 0 0 0 6px #dcae5f66}
+.ting-bilde img{position:absolute;inset:9% 14%;width:72%;height:82%;object-fit:contain;filter:drop-shadow(0 5px 5px #0009)}
+.storm .faghode:has(.ting-stor) h1{overflow-wrap:normal;hyphens:manual}
+@media(min-width:821px){.storm .faghode:has(.ting-stor)>div:not(.professor){flex:1 1 30%;min-width:min-content}.storm .faghode:has(.ting-stor) h1{font-size:clamp(36px,4.2vw,60px)}.storm .faghode:has(.ting-stor) .replikk{min-width:min(12.5em,18vw)}}
+/* Forsiden: fagene står på hylla */
+.hyllerom{position:relative;padding:20px clamp(12px,1.8vw,24px) 18px;border:1px solid #8f6a3a;border-radius:18px;background:linear-gradient(#150c07b3,#150c0780 60%,#150c07e6),var(--rom) 50% 30%/cover #1a100a;box-shadow:inset 0 0 0 5px #2b190d,inset 0 0 0 6px #b98a45,0 18px 36px -14px #000c}
+.hyllerom-topp{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;min-height:150px;padding:0 10px}
+.storm .hyllerom h2{align-self:flex-start;font-size:clamp(30px,3.4vw,44px);text-shadow:0 2px 8px #000}
+.storm .hyllerom .professor{max-width:70%;margin:0}
+.storm .hyllerom .professor img{height:clamp(150px,15vw,190px);margin-bottom:-6px}
+.storm .hyllerom .replikk{margin-bottom:56px;max-width:20em}
+.storm .hyllerom .fagkort{position:relative;margin:0;align-items:start}
+.storm .hyllerom .kort{display:flex;flex-direction:column;padding:0;border:0;border-radius:10px;background:none;box-shadow:none;overflow:visible;text-align:center}
+.storm .hyllerom .kort::after{content:none}
+.storm .hyllerom .ting-bilde{aspect-ratio:auto;height:clamp(74px,9vw,118px);border-radius:0;background:none;box-shadow:none}
+.storm .hyllerom .ting-bilde img{inset:0 4%;width:92%;height:100%;object-position:50% 100%;transition:transform .16s ease-out}
+/* Hyllebrettet går bak alle skiltene */
+.storm .hyllerom .fagkort::before{content:"";position:absolute;left:-6px;right:-6px;top:clamp(74px,9vw,118px);height:14px;margin-top:-4px;border-radius:3px;background:linear-gradient(#a06c3c,#5b3a23 40%,#2c190c);box-shadow:0 8px 12px #000b}
+.storm .hyllerom .kort b{position:relative;display:grid;place-items:center;width:100%;min-height:44px;margin:18px 0 0;padding:5px 4px;border:1px solid #b98a45;border-radius:7px;background:var(--fag);color:#fff1d6;font-size:clamp(15px,1.45vw,18px);line-height:1.05;letter-spacing:-.01em;white-space:normal}
+.storm .hyllerom .kort small{margin-top:5px;padding:0;font-size:14px;color:var(--sand)}
+@media(hover:hover){.storm .hyllerom .kort:hover{transform:none}.storm .hyllerom .kort:hover .ting-bilde img{transform:translateY(-8px)}}
+@media(max-width:1180px){.storm .hyllerom .langt:has(+.kortnavn){display:none}.storm .hyllerom .kort b{font-size:clamp(10px,2vw,18px)}}
+@media(max-width:760px){.storm .hyllerom{padding:16px 10px 14px}.storm .hyllerom-topp{min-height:0;padding:0 4px;flex-wrap:wrap;gap:0}.storm .hyllerom h2{flex:1 0 100%}
+.storm .hyllerom .professor{margin:-14px 0 0 auto;max-width:96%}.storm .hyllerom .professor img{height:126px}.storm .hyllerom .replikk{margin-bottom:34px;padding:10px 13px;font-size:15.5px}
+.storm .hyllerom .fagkort.linje{gap:3px}.storm .hyllerom .ting-bilde{height:clamp(40px,11vw,80px)}.storm .hyllerom .fagkort::before{top:clamp(40px,11vw,80px);height:9px}
+.storm .hyllerom .kort b{min-height:28px;margin-top:11px;padding:3px 0;font-size:clamp(9.5px,2.75vw,17px);letter-spacing:-.03em;border-radius:4px}}
+/* Lavere topp på fellessidene */
+.storm .sidehode.lav{min-height:clamp(190px,19vw,230px)}
+.storm .sidehode.lav .professor img{height:clamp(170px,17vw,205px)}
+.storm .sidehode.lav .replikk{margin-bottom:66px;max-width:17em}
+.storm .sidehode #sokefelt{max-width:520px}
+.storm #sokefelt{color:#2a1a10}
+.storm .fagvalg button{color:#2a1a10;background:var(--tast);border:1px solid #b98a45}
+.storm .fagvalg button[aria-pressed=true]{background:var(--messing);box-shadow:0 0 0 2px #2b190d,0 0 0 4px #f3cb80}
+.storm .piler button{background:var(--messing)}
+.storm .faggruppe h2 .pil{opacity:.9}
+.storm .grener{--dus:var(--dus2)}
+.storm .emne .grener::before,.storm .emne .grener li::before{--fag:#dcae5f}
+
+/* ---- Appene ---- */
+.storm :is(.flate,.blad,dialog,.boks,.t-panel,.t-stokk,.t-graf,.t-tall div,.t-hender li,.t-poeng,#historie,.tavle,.sj .panel){color:var(--blekk2);--blekk:var(--blekk2);--dus:var(--dus2);--hvit:#fffaf0}
+.storm :is(.flate,.blad,dialog,.boks,.t-panel,.t-stokk,.t-graf,.t-hender li,#historie,.tavle){border:1px solid #c79a56;background-color:#fffaf0;box-shadow:var(--loft)}
+.storm :is(.flate,.blad,dialog,.boks,.t-panel,.t-stokk,.t-graf,.t-hender li,#historie,.panel) :focus-visible{outline-color:var(--brokade)}
+.storm :is(.flate,.blad,dialog,#historie){background:radial-gradient(120% 120% at 20% 0,#fffaf0,#fdf1d3 75%,#f6e0b2)}
+.storm :is(.stortekst,.abrand,#status,#navn,#lesTekst){font-family:Alegreya,Georgia,serif;letter-spacing:-.01em}
+.storm .bunke::before{background:linear-gradient(#ffffff1f,#0000 60%),var(--fag);box-shadow:inset 0 0 0 1.5px #dcae5f}
+.storm .bunke::after{background:#e3c78f}
+/* Professoren på knappen øverst til høyre, og nederst i appen */
+.nyest .hode{flex:none;width:46px;height:46px;margin:0;border-radius:50%;object-fit:cover;object-position:50% 4%;background:var(--papir);box-shadow:0 0 0 2px #d9a54e}
+.avslutning.iapp{width:100%;max-width:1200px;margin:18px auto 0;gap:18px}
+.avslutning.iapp img{height:96px}
+.avslutning.iapp .replikk{max-width:44em;margin-bottom:20px;padding:10px 18px;font-size:17px}
+body.spiller .avslutning,:fullscreen .avslutning{display:none}
+/* Professoren inne i appene: på startkort, i dialoger og ved spillbordet */
+.storm-figur{display:block;width:auto;height:clamp(150px,30vh,260px);filter:drop-shadow(0 8px 8px #2a1a1066)}
+@media(max-width:760px){.avslutning.iapp img{height:84px}.avslutning.iapp .replikk{margin-bottom:12px;font-size:16px}}
+
+/* Kartquiz */
 body.app.storm{--morkt:#142834}
-.storm .tavle{color:var(--blekk2);--dus:var(--dus2);background:var(--papir);border-color:#c79a56}
 .storm #stedliste details{color:var(--blekk2);--dus:var(--dus2);background:#fffaf0}
 .storm .hopp{background:#fff4dc;color:#2a1a10}
+.storm #svar{color:var(--blekk2)}
 @media(max-width:600px){.storm .dypere{display:flex;flex-wrap:wrap;max-width:100%;box-sizing:border-box;white-space:normal;border-radius:22px}}
+
+@media(max-width:560px){.storm .hyllerom .fagbok b{font-size:10.5px;letter-spacing:-.02em}}

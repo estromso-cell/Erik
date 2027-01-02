@@ -1,4 +1,4 @@
-// Professor John Storm i KRLE: hva han sier, og hvilket uttrykk han har (01–36, bildene i src/bilder/storm).
+// Professor John Storm: hva han sier, og hvilket uttrykk han har (01–36, bildene i src/bilder/storm).
 // Regler: Han spøker bare med sin egen distraksjon, aldri med elevene eller noens tro. Maks én spøk om gangen.
 // Ved tunge temaer er han stille og rolig, uten spøk.
 // Uttrykk: 01 velkommen, 02 lytter, 03 rolig, 04 klapper, 05 undrer, 06 konsentrert, 07 «Der var den!», 08 ler,
@@ -6,6 +6,42 @@
 
 // Øverst på siden. Nøkkelen er tittelen på siden.
 export const hilsen = {
+  // Fellessidene
+  "Hjem": ["01", "Velkommen inn! Ta noe ned fra hylla. Jeg fant kaffekoppen min bak globusen i går."],
+  "Fag": ["16", "Åtte hyller, og alt henger sammen. Det er det jeg prøver å si når jeg snakker for lenge."],
+  "Apper": ["36", "Her er alt du kan trykke på! Jeg skulle bare teste én. Nå er det tirsdag."],
+  "Artikler": ["06", "Kom og sett deg. Det er god plass i vinduet hvis du flytter bøkene mine."],
+  "Søk": ["05", "Hva leter du etter? Selv leter jeg etter monokkelen. Ja, den på nesa."],
+  // Fagene
+  "Klasserommet": ["10", "Timen begynner nå! Eller begynte den? Uansett: Her er det du trenger."],
+  "Engelsk": ["04", "Repeat after me. Nei, forresten: Si det med dine egne ord. Det er mye bedre."],
+  "Musikk": ["30", "Gitaren er stemt. Forsterkeren står på innestemme. Hva skal vi spille?"],
+  "Produksjon for scene": ["36", "Applausskiltet lyser før teppet har gått opp. Det er optimisme!"],
+  "Samfunnsfag": ["09", "Verden er stor. Jeg gikk meg bort i den ved Belgia. Skal vi se etter sammen?"],
+  "Spill": ["08", "Regel nummer én: Den som taper, får forklare hva som skjedde. Jeg har øvd mye på det."],
+  "Verktøykasse": ["20", "Hver ting på sin plass. Det er det eneste rommet der jeg klarer det."],
+  // Appene
+  "Timeglass": ["10", "Sanden er mer pålitelig enn meg. Sett tiden, så passer den på."],
+  "Just Talk": ["16", "Draw a card and talk. Mistakes are welcome. I bring my own."],
+  "Thunks": ["05", "Is a question still a question when nobody asks it? Sorry. Your turn."],
+  "Forbidden Words": ["25", "Ikke si ordet! Jeg sa det høyt i går. Tre ganger."],
+  "Ask It": ["02", "Lytt først. Spør etterpå. Jeg gjør det ofte i feil rekkefølge."],
+  "Solo Mission": ["20", "Et oppdrag bare for deg. Lytt, bygg og snakk. Jeg holder pusten imens."],
+  "Solo Mission: Listening": ["02", "Jeg har to store ører til akkurat dette. Du klarer deg fint med dine."],
+  "Short Stories": ["31", "Jeg skrev den korte versjonen. Det tok lang tid."],
+  "Trommevenn 2.0": ["33", "Metronomen på pulten sier «vent på meg». Det sier jeg også."],
+  "Akkordbilder": ["07", "Prikk betyr finger. Da jeg skjønte det, ble alt enklere."],
+  "Gripebrettet": ["06", "Seks strenger og mange toner. Vi tar én om gangen."],
+  "Akkordkart": ["35", "Akkorder har naboer! Finn hjem, gå en tur, og kom tilbake."],
+  "Akkordvinduet": ["05", "Jeg fant et grep jeg ikke visste navnet på. Det kan gitaren svare på."],
+  "Akkordjakten": ["07", "Den samme akkorden gjemmer seg flere steder. Der var den!"],
+  "Lydopptaker": ["25", "Hysj. Den lytter til rommet først. Opptaket blir på maskinen din."],
+  "Kartquiz": ["09", "Jeg peker alltid på riktig land. Det er bare fingeren som bommer."],
+  "Videoripperen": ["20", "Dra inn en film og ta ut det du trenger. Ingenting forlater maskinen."],
+  "Hnefatafl": ["12", "Kongen må ut i et hjørne. Det kjenner jeg meg igjen i."],
+  "Sudoku": ["06", "Ni ruter, ni tall, ingen gjetting. Kaffen min ble kald for lenge siden."],
+  "Texas Hold'em": ["17", "Jeg ser aldri på kortene mine. Det høres dumt ut, men det gjør regnestykkene ærlige."],
+  "Sjakk": ["13", "Jeg tenkte tre trekk fram og glemte det første. Din tur."],
   "KRLE": ["01", "Der er du! Kom inn. Jeg skulle bare sjekke én ting. Nå har jeg to spørsmål."],
   "8. trinn": ["05", "Et kors, en kirke, et vanskelig valg. Hva la du merke til på veien hit?"],
   "9. trinn": ["07", "Tre venner ser på den samme skogen og ser tre ulike ting. Det er ikke et problem. Det er timen!"],
@@ -33,6 +69,31 @@ export const hilsen = {
   "Øv på dilemmaer": ["05", "Velg først. Tenk høyt. Det er lov å skifte mening."],
 };
 
+// Nederst i hver app (mappenavnet i src/programmer). Et lite råd med hans stemme. De engelske appene får det på engelsk.
+export const iApp = {
+  "just-talk": ["04", "Stuck? Start with “I think …” and see where you end up. That is how I do all my lectures."],
+  "thunks": ["05", "Say what you think first. Then say why. The “why” is the good part."],
+  "forbidden-words": ["25", "Think of what it looks like, where you find it, or what it is not."],
+  "ask-it": ["02", "Listen for the answer first. Then ask the question that fits."],
+  "solo-mission": ["20", "One mission at a time. I am listening, but I will not interrupt. Probably."],
+  "solo-mission-listening": ["02", "Read the questions first. Then you know what your ears are looking for."],
+  "short-stories": ["06", "You do not need to understand every word. Follow the story and keep going."],
+  "trommevenn": ["33", "Begynn sakte. Tempoet kommer når hendene har skjønt det."],
+  "akkordbilder": ["07", "Streng 6 er den tykkeste og står til venstre. Da er resten bare å telle."],
+  "gripebrettet": ["06", "Finn én tone to steder. Da har du begynt å se mønsteret."],
+  "akkordkart": ["35", "Prøv å gå hjemmefra, til spenning, og hjem igjen. Hør hva som skjer i magen."],
+  "akkordvinduet": ["05", "Flytt én finger og hør om akkorden skifter navn."],
+  "akkordjakten": ["07", "Står du fast? Let etter grunntonen på en annen streng."],
+  "lydopptaker": ["02", "Spill det inn én gang til. Opptak nummer to er nesten alltid bedre."],
+  "videoripper": ["20", "Husk å si hvem som har laget filmen når du bruker et klipp."],
+  "kartquiz": ["09", "Bommer du, så se hva landet ligger ved siden av. Naboer er lettere å huske."],
+  "religios-geografi": ["05", "Hvorfor er akkurat dette stedet hellig? Det er et bedre spørsmål enn hvor det ligger."],
+  "hnefatafl": ["12", "Angriperne trenger ikke å skynde seg. Steng hjørnene først."],
+  "sudoku": ["06", "Se etter tallet det er flest av. Der er det ofte bare én plass igjen."],
+  "texas-holdem": ["17", "Gjett først og regn etterpå. Da merker du når magefølelsen bommer."],
+  "sjakk": ["13", "Spør deg selv hva motstanderen vil, før du flytter. Jeg glemmer det hver gang."],
+};
+
 // Nederst i artiklene. Hver artikkel får alltid den samme.
 export const avslutning = [
   ["09", "Jeg hadde et poeng til. Det var her nettopp. Har du et?"],
@@ -55,4 +116,4 @@ export const stille = ["abraham-i-tre-boker", "alta-saken", "ander", "anders-pou
 // Uten professoren: sider om bønnerommet i moskeen, der det er vanlig å unngå bilder av dyr og mennesker
 export const uten = ["bilal", "moskeen"];
 
-export default { hilsen, avslutning, avslutningStille, stille, uten };
+export default { hilsen, iApp, avslutning, avslutningStille, stille, uten };

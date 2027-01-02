@@ -6,15 +6,15 @@ main .flate{padding:16px 22px}
 #navn.toner{font-size:26px;letter-spacing:0;max-width:220px;white-space:normal;line-height:1.2}
 .hva{flex:1;min-width:0}.hva h2{font-size:21px;line-height:1.25}.hva p{margin:4px 0 0;font-size:16px;line-height:1.35}
 #toner{list-style:none;padding:0;margin:5px 0 0;display:flex;flex-wrap:wrap;gap:6px}
-#toner li{padding:3px 11px;border-radius:999px;background:#5b544a17;font-size:15px}#toner b{margin-right:4px}
+#toner li{padding:3px 11px;border-radius:999px;background:#8a5f2c17;font-size:15px}#toner b{margin-right:4px}
 #toner .rot{background:var(--fag);color:var(--paa)}
 .styr{display:grid;grid-template-columns:auto auto;gap:8px;flex:none}.styr button{padding:0 16px}
 .skyv{overflow-x:auto}
 .brett .finger{fill:var(--blekk)}.finger+text{fill:#fff!important}
 .brett .rot{fill:var(--fag);stroke:var(--blekk);stroke-width:2.5}
-.stang{fill:#1c1b1a;opacity:.32}.stang.kan{fill:var(--fag);opacity:.45}
+.stang{fill:#2a1a10;opacity:.32}.stang.kan{fill:var(--fag);opacity:.45}
 .brett .mutet{font-size:24px;font-weight:700;fill:var(--feil)}
-.kan{fill:#fff;stroke:var(--fag);stroke-width:3;stroke-dasharray:5 4}
-.tallpille{fill:#5b544a17}.tallpille.paa{fill:var(--fag)}
+.kan{fill:#fffaf0;stroke:var(--fag);stroke-width:3;stroke-dasharray:5 4}
+.tallpille{fill:#8a5f2c17}.tallpille.paa{fill:var(--fag)}
 #tips{margin:12px 0 0;padding:9px 16px;min-height:44px;line-height:1.5}
 @media(max-width:760px){main .flate{padding:12px 14px;display:flex;flex-direction:column}.vindu{display:contents}#navn{font-size:44px;min-width:0;min-height:48px}.hva{flex:none;min-height:106px}.styr{order:3;margin-top:12px;justify-content:start}#tips{min-height:68px}}

@@ -13,14 +13,14 @@
 #q{font-size:clamp(30px,min(5.4vw,9vh),66px);padding-top:28px}
 #q.spin{opacity:.5}
 #hei{display:grid;justify-items:center;gap:14px}
-#hei svg{height:clamp(130px,26vh,240px)}
+#hei img{height:clamp(150px,32vh,290px)}
 #hei p{font-size:clamp(24px,3.4vw,40px)}
 #timer{min-width:2.4em;font-weight:700;font-size:30px;font-variant-numeric:tabular-nums}
 #timer:empty{display:none}
 .regler{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}
-.regler p{margin:0;padding:16px 18px;border-radius:18px;background:#f3ede4}
+.regler p{margin:0;padding:16px 18px;border-radius:18px;background:#f8e6bf}
 .start{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px;margin-bottom:20px;padding:0;list-style:none;font-size:20px}
-.start li{padding:12px 18px;border-radius:18px;background:#f3ede4}
+.start li{padding:12px 18px;border-radius:18px;background:#f8e6bf}
 @media(max-width:760px){.app .faner button{font-size:15px}.linje{gap:2px}}
 </style>
 <script src="../../skjerm.js" defer></script>
@@ -28,7 +28,6 @@
 <script src="thunks.js" defer></script>
 </head>
 <body class="app">
-<div class="lys" aria-hidden="true"><i data-lys="Engelsk" class="paa" style="--lys:#2455e6"></i></div>
 <a class="hopp" href="#innhold">Skip to the content</a>
 <header class="topp">
 <nav class="faner" aria-label="Menu"><button id="bTopics" type="button">Topics</button><button id="bAbout" type="button">What is a thunk?</button><button id="bSay" type="button">Say it in English</button></nav>
@@ -42,8 +41,7 @@
 <h1 class="skjult">Thunks</h1>
 <div id="deck" class="bunke"><div id="card" class="blad" aria-live="polite">
   <span id="cat" class="tag" hidden></span>
-  <div id="hei"><svg viewBox="0 0 230 180" aria-hidden="true"><g transform="translate(20 64) scale(1.7) translate(-428 -86)"><path d="M430 148v-24q0-26 20-26t20 26v24q-20 7-40 0z" fill="#6b2a86"/><path d="M439 146v-14q0-14 11-14t11 14v14q-11 4-22 0z" fill="#e7d3ee"/><path d="M442 150v3M450 151v3M458 150v3" stroke="#e08a1e" stroke-width="4" stroke-linecap="round"/><path d="M428 86l5 9q17-10 34 0l5-9q4 34-22 34t-22-34z" fill="#7d3a99"/><circle cx="441" cy="101" r="8.5" fill="#fff"/><circle cx="459" cy="101" r="8.5" fill="#fff"/><circle cx="442.5" cy="101" r="4" fill="#1c1b1a"/><circle cx="457.5" cy="101" r="4" fill="#1c1b1a"/><path d="M446.5 107h7l-3.5 6z" fill="#e08a1e"/></g>
-    <circle cx="112" cy="70" r="6" fill="#d5dffb"/><circle cx="128" cy="56" r="9" fill="#d5dffb"/><circle cx="178" cy="42" r="40" fill="#d5dffb"/><path d="M165 33c0-9 6-14 14-14s14 5 14 13c0 10-14 10-14 20M179 64v1" fill="none" stroke="#2455e6" stroke-width="7" stroke-linecap="round"/></svg>
+  <div id="hei"><img class="storm-figur" src="../../bilder/storm/05.webp" alt="" width="324" height="424">
     <p class="stortekst">No right answer. Only good reasons.</p></div>
   <p class="stortekst" id="q" hidden></p>
 </div></div>

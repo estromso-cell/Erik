@@ -515,6 +515,7 @@ const svarMed = (k) => {
 const slutt = () => {
   lagre();
   const maks = makspoeng(koe.length), alt = poeng === maks;
+  $("sluttFigur").src = `../../bilder/storm/${alt ? "36" : oving ? "04" : "05"}.webp`;
   $("sluttTittel").textContent = oving ? (alt ? "Nå sitter de!" : "Øvingen er ferdig") : alt ? "Full streak!" : "Hele kartet er ferdig";
   $("sluttPoeng").textContent = poeng;
   $("sluttMaks").textContent = `av ${maks} poeng`;

@@ -259,8 +259,8 @@ function tegn() {
       let r = 0, c = 0; // få søyler på smale skjermer: ta den høyeste
       for (let j = Math.floor((i * 220) / n); j < Math.floor(((i + 1) * 220) / n); j++) { r = Math.max(r, soyler[0][j]); c = Math.max(c, soyler[1][j]); }
       const x = (i * b) / n, w = (b / n) * 0.66;
-      soyle(x, w, form(r), "#d8d0c4");
-      soyle(x, w, form(original ? r : d * r + (1 - d) * c), "#ff8a1f");
+      soyle(x, w, form(r), "#dcc08c");
+      soyle(x, w, form(original ? r : d * r + (1 - d) * c), "#8f4710");
     }
   }
 }

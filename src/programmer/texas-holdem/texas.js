@@ -49,7 +49,7 @@ function visLaer(fokus) {
 <div><small>Steg ${steg + 1} av ${LAER.length}</small><h2>${o.t}</h2></div><p>${tekst(o.f)}</p>${s}
 <div>${L.ferdig ? `<div class="t-melding rett"><strong>${L.vist ? "Slik blir det" : "Riktig!"}</strong>${tekst(o.ok)}</div>` : L.melding ? `<div class="t-melding">${tekst(L.melding)}</div>` : ""}</div>
 ${L.ferdig && o.husk ? `<p class="t-husk">${o.husk}</p>` : ""}
-<div class="t-knapper">${L.ferdig ? (steg < LAER.length - 1 ? '<button type="button" class="kn full" data-neste>Neste steg</button>' : '<a class="kn full" href="#spill">Spill mot Ugla</a>') : L.feil > 1 ? '<button type="button" class="kn" data-vis>Vis svaret</button>' : ""}</div></div>`;
+<div class="t-knapper">${L.ferdig ? (steg < LAER.length - 1 ? '<button type="button" class="kn full" data-neste>Neste steg</button>' : '<a class="kn full" href="#spill">Spill mot professoren</a>') : L.feil > 1 ? '<button type="button" class="kn" data-vis>Vis svaret</button>' : ""}</div></div>`;
   si($(".t-melding", laer));
   if (fokus) $(fokus, laer)?.focus({ preventScroll: true });
 }
@@ -101,23 +101,23 @@ const INNSATS = [10, 20, 40, 60];
 let G;
 function nyRunde() {
   const k = Motor.trekk(Motor.resten([]), 9);
-  // Ugla ser aldri på kortene sine, og innsatsen er helt tilfeldig. Derfor er regnestykket ærlig.
-  G = { meg: k.slice(0, 2), ugla: k.slice(2, 4), bord: k.slice(4, 9), fase: 0, svar: null, gjett: 50, regn: null, faatt: [], sats: INNSATS[Math.floor(Math.random() * 4)] };
+  // professoren ser aldri på kortene sine, og innsatsen er helt tilfeldig. Derfor er regnestykket ærlig.
+  G = { meg: k.slice(0, 2), storm: k.slice(2, 4), bord: k.slice(4, 9), fase: 0, svar: null, gjett: 50, regn: null, faatt: [], sats: INNSATS[Math.floor(Math.random() * 4)] };
 }
 const apent = () => G.bord.slice(0, G.fase === 0 ? 0 : G.fase === 1 ? 3 : G.fase < 4 ? 4 : 5);
 function visBordet(ny = 5) {
-  const b = apent(), slutt = G.fase === 4, v = slutt && [Motor.verdi([...G.meg, ...b]), Motor.verdi([...G.ugla, ...b])];
-  const best = slutt ? (v[0] >= v[1] ? Motor.besteFem([...G.meg, ...b]) : Motor.besteFem([...G.ugla, ...b])) : [];
+  const b = apent(), slutt = G.fase === 4, v = slutt && [Motor.verdi([...G.meg, ...b]), Motor.verdi([...G.storm, ...b])];
+  const best = slutt ? (v[0] >= v[1] ? Motor.besteFem([...G.meg, ...b]) : Motor.besteFem([...G.storm, ...b])) : [];
   const m = (k) => kort(k, slutt ? (best.includes(k) ? "best" : "svak") : "");
   const pott = 20 + (G.fase >= 3 ? G.sats : 0) + (slutt && G.med ? G.sats : 0);
-  return `<div class="t-bord"><span class="t-potte"><small>Potten</small>${pott}</span><div class="t-spiller"><span class="t-hvem"><svg class="t-ugle" aria-hidden="true"><use href="#ugle"/></svg><b>Ugla</b>${slutt ? HENDER[v[1] >> 20] : ""}</span>${slutt ? G.ugla.map(m).join("") : bakside + bakside}</div>
+  return `<div class="t-bord"><span class="t-potte"><small>Potten</small>${pott}</span><div class="t-spiller"><span class="t-hvem"><img class="t-storm" src="../../bilder/storm/${!slutt ? "17" : v[0] > v[1] ? "11" : v[0] < v[1] ? "08" : "16"}.webp" alt="" width="324" height="424"><b>Storm</b>${slutt ? HENDER[v[1] >> 20] : ""}</span>${slutt ? G.storm.map(m).join("") : bakside + bakside}</div>
 ${felles(b, best, ny)}<div class="t-spiller"><span class="t-hvem"><b>Du</b>${b.length ? HENDER[Motor.type([...G.meg, ...b])] : ""}</span>${G.meg.map(m).join("")}</div></div>`;
 }
 const maaler = (g, p) => { const plass = (x) => (x > 70 ? `right:${100 - x}%` : `left:${x}%`); return `<div class="t-maaler" style="--p:${p}%" aria-hidden="true"><small class="o" style="${plass(p)}">Riktig: ${Math.round(p)} %</small><i style="left:${g}%"></i><small class="u" style="${plass(g)}">Du: ${g} %</small></div>`; };
 function hvorfor() {
   const b = apent(), s = G.svar;
   const mate = b.length === 4
-    ? `<p>46 kort kan komme til slutt, og Ugla kan da ha 990 ulike par av kort. Det blir 46 · 990 = ${tall(s.alle)} muligheter. Du vinner ${tall(s.vinn)} av dem${s.likt ? ` og får uavgjort i ${tall(s.likt)}. Uavgjort teller halvt` : ""}.</p>`
+    ? `<p>46 kort kan komme til slutt, og professoren kan da ha 990 ulike par av kort. Det blir 46 · 990 = ${tall(s.alle)} muligheter. Du vinner ${tall(s.vinn)} av dem${s.likt ? ` og får uavgjort i ${tall(s.likt)}. Uavgjort teller halvt` : ""}.</p>`
     : `<p>Her er det svært mange muligheter. Derfor har maskinen spilt hånden din ${tall(s.alle)} ganger mot tilfeldige kort. Du vant ${tall(s.vinn)} av dem${s.likt ? ` og fikk uavgjort i ${tall(s.likt)}. Uavgjort teller halvt` : ""}.</p>`;
   return mate;
 }
@@ -130,7 +130,7 @@ function nyttRegnestykke() {
   if (G.fase === 3) {
     const etter = 20 + 2 * G.sats;
     G.regn = { svar: [G.sats, etter], over: "Det du må betale", under: "Hele potten etterpå",
-      tittel: `Ugla legger ${G.sats} poeng i potten`, tekst: `Nå ligger det <b>${20 + G.sats} poeng</b> der. Det koster deg <b>${G.sats}</b> å bli med til siste kort. Hvor ofte må du vinne for at det skal lønne seg? Sett opp regnestykket.`,
+      tittel: `Professoren legger ${G.sats} poeng i potten`, tekst: `Nå ligger det <b>${20 + G.sats} poeng</b> der. Det koster deg <b>${G.sats}</b> å bli med til siste kort. Hvor ofte må du vinne for at det skal lønne seg? Sett opp regnestykket.`,
       hint: ["Over streken skriver du prisen din. Under streken skriver du hvor stor potten blir når du også har betalt.", `Potten blir ${20 + G.sats} + ${G.sats} = ${etter}. Hvor mye av dette er det du som betaler?`] };
   } else {
     const u = Motor.uts(G.meg, b), typer = {};
@@ -144,11 +144,11 @@ function nyttRegnestykke() {
   Object.assign(G.regn, { tall: ["", ""], hjelp: 0, merket: [], melding: "", ferdig: false });
 }
 const utregnet = () => { const [a, b] = G.regn.tall; return /^\d+$/.test(a) && /^\d+$/.test(b) && +b ? `= ${pst(a / b, 1)}` : "= ? %"; };
-const regnPanel = () => { const o = G.regn, igjen = 3 - o.hjelp; return `<div><small>${G.fase === 3 ? "Ugla satser uten å se på kortene sine" : ["", "Tre kort på bordet", "Fire kort på bordet"][G.fase]}</small><h2 tabindex="-1">${o.tittel}</h2></div><p>${o.tekst}</p>
+const regnPanel = () => { const o = G.regn, igjen = 3 - o.hjelp; return `<div><small>${G.fase === 3 ? "Professoren satser uten å se på kortene sine" : ["", "Tre kort på bordet", "Fire kort på bordet"][G.fase]}</small><h2 tabindex="-1">${o.tittel}</h2></div><p>${o.tekst}</p>
 <form class="t-inn t-regn"><div>${[o.over, o.under].map((t, i) => `<label><input inputmode="numeric" maxlength="3" autocomplete="off" value="${o.tall[i]}"><span>${t}</span></label>`).join("<i></i>")}</div><output>${utregnet()}</output><button class="kn full">Sjekk regnestykket</button></form>
 ${o.melding ? `<div class="t-melding">${o.melding}</div>` : ""}${o.hint.slice(0, o.hjelp).map((h, i) => `<div class="t-hint"><b>Hint ${i + 1}</b> ${h}</div>`).join("")}
 <div class="t-belonning">${stjerner(igjen)}<button type="button" class="kn" data-gjor="hint">${o.hjelp < 2 ? (o.hjelp ? "Ett hint til" : "Gi meg et hint") : "Vis svaret"}</button></div>
-${G.fase < 3 ? `<details class="t-mer"${G.apen ? " open" : ""}><summary>Hvilke kort teller?</summary><div><p>Et kort teller når det gir deg en bedre type hånd, for eksempel to par i stedet for ett par. Gir bordet alene den samme typen, teller det ikke. Da får Ugla den også.</p><p>Merk gjerne kort i kortstokken mens du teller. Det koster ingen stjerner.</p></div></details>` : ""}`; };
+${G.fase < 3 ? `<details class="t-mer"${G.apen ? " open" : ""}><summary>Hvilke kort teller?</summary><div><p>Et kort teller når det gir deg en bedre type hånd, for eksempel to par i stedet for ett par. Gir bordet alene den samme typen, teller det ikke. Da får professoren den også.</p><p>Merk gjerne kort i kortstokken mens du teller. Det koster ingen stjerner.</p></div></details>` : ""}`; };
 const ferdigRegn = () => { const o = G.regn; return `${stjerner(o.fikk)} ${o.fikk === 3 ? "Uten hjelp!" : o.fikk ? `Riktig, med ${o.hjelp} hint` : "Her fikk du svaret"}`; };
 function regnFerdig() {
   const o = G.regn;
@@ -160,13 +160,13 @@ function regnFerdig() {
   if (G.faatt.length === 3 && G.faatt.every((f) => f === 3)) S.stjerner += BONUS;
   lager("spill", S);
 }
-const VIDERE = ["Legg ut tre kort", "Legg ut ett kort til", "Se hva Ugla satser"];
+const VIDERE = ["Legg ut tre kort", "Legg ut ett kort til", "Se hva professoren satser"];
 function visSpill({ ny, fokus } = {}) {
   let p;
   const pris = G.sats / (20 + 2 * G.sats);
   const regner = G.regn && !G.regn.ferdig;
   if (regner) p = regnPanel();
-  else if (G.fase < 3 && !G.svar) p = `<div><small>${G.fase ? ferdigRegn() : "To kort på hånden"}</small><h2>Hvor stor er sjansen for at du vinner?</h2></div><p>${["Ugla har to kort du ikke ser. Fem kort skal komme på bordet.", "", ""][G.fase]}${G.fase ? `${brok(...G.regn.svar)} ≈ <b>${pst(G.regn.svar[0] / G.regn.svar[1])}</b> er sjansen for at neste kort gir deg en bedre hånd. Kanskje har du allerede den beste. Hva tror du?` : ""}</p>
+  else if (G.fase < 3 && !G.svar) p = `<div><small>${G.fase ? ferdigRegn() : "To kort på hånden"}</small><h2>Hvor stor er sjansen for at du vinner?</h2></div><p>${["Professoren har to kort du ikke ser. Fem kort skal komme på bordet.", "", ""][G.fase]}${G.fase ? `${brok(...G.regn.svar)} ≈ <b>${pst(G.regn.svar[0] / G.regn.svar[1])}</b> er sjansen for at neste kort gir deg en bedre hånd. Kanskje har du allerede den beste. Hva tror du?` : ""}</p>
 <div class="t-gjett"><output for="gj">${G.gjett} %</output><input type="range" id="gj" min="0" max="100" value="${G.gjett}" aria-label="Sjansen for at du vinner, i prosent"><span><i>Umulig</i><i>Helt sikkert</i></span></div><div class="t-knapper"><button type="button" class="kn full" data-gjor="svar">Vis svaret</button></div>`;
   else if (G.fase < 3) {
     const d = Math.abs(G.gjett - Math.round(G.svar.p * 100));
@@ -175,7 +175,7 @@ function visSpill({ ny, fokus } = {}) {
   } else if (G.fase === 3) p = `<div><small>${ferdigRegn()}</small><h2>Lønner det seg å bli med?</h2></div><p>Du må vinne minst ${brok(G.sats, 20 + 2 * G.sats)} = <b>${pst(pris)}</b> av gangene. Sjansen din er omtrent <b>${pst(G.svar.p)}</b>.</p>
 <div class="t-knapper"><button type="button" class="kn full" data-gjor="med">Bli med</button><button type="button" class="kn full" data-gjor="kast">Kast kortene</button></div>`;
   else {
-    const e = G.svar.p * (20 + 2 * G.sats) - G.sats, v = Math.sign(Motor.verdi([...G.meg, ...G.bord]) - Motor.verdi([...G.ugla, ...G.bord]));
+    const e = G.svar.p * (20 + 2 * G.sats) - G.sats, v = Math.sign(Motor.verdi([...G.meg, ...G.bord]) - Motor.verdi([...G.storm, ...G.bord]));
     const utfall = G.med ? ["Du tapte runden.", "Runden ble uavgjort.", "Du vant runden!"][v + 1] : ["Du ville ha tapt.", "Det ville blitt uavgjort.", "Du ville ha vunnet."][v + 1];
     const flaks = G.jevnt || G.godt === (G.med ? v >= 0 : v <= 0) ? "" : G.godt ? " Et godt valg kan gå galt én gang, men lønner seg i lengden." : " Denne gangen gikk det bra, men det var flaks. Gjør du det ofte, taper du på det.";
     p = `<div><small>${utfall}</small><h2>${G.jevnt ? "Begge valgene var omtrent like gode" : G.godt ? "Du tok et godt valg" : "Valget lønner seg ikke i lengden"}</h2></div>
@@ -190,7 +190,7 @@ function visSpill({ ny, fokus } = {}) {
   const snitt = S.avvik.length ? S.avvik.reduce((a, b) => a + b, 0) / S.avvik.length : null;
   spillet.innerHTML = `<div class="t-venstre">${visBordet(ny)}${visStokk ? stokk([...G.meg, ...apent()], u, regner, regner ? `Trykk på kortene du vil telle. Du har merket <b>${u.length}</b>.` : `Gule kort gir deg en bedre hånd: <b>${u.length} av ${52 - 2 - apent().length}</b>`) : ""}</div>
 <div class="t-hoyre"><div class="t-panel">${p}</div><div class="t-poeng"><b>★ ${S.stjerner}</b><span>${S.rekke ? `${S.rekke} på rad uten hjelp` : "3 stjerner for hvert regnestykke uten hjelp"}${S.best > S.rekke ? `<small>Beste rekke: ${S.best}</small>` : ""}</span></div><div class="t-tall"><div><b>${snitt === null ? "–" : des(snitt, 0)}</b><small>prosentpoeng bom i snitt, siste ti</small></div><div><b>${S.gode} av ${S.runder}</b><small>gode valg</small></div><div><b>${S.vunnet} av ${S.med}</b><small>runder vunnet når du ble med</small></div></div>
-<details class="t-mer" style="margin-top:12px"><summary>Regler</summary><div><p>Begge legger inn 10 poeng. Ugla satser én gang, etter det fjerde kortet på bordet. Den beste hånden av fem kort vinner.</p><p>Hvert regnestykke gir 3 stjerner når du klarer det uten hjelp. Hvert hint koster én. Å sette opp, merke kort og prøve på nytt er gratis. Klarer du hele runden uten hjelp, får du 3 ekstra.</p><p>Det handler om å gjette nær og velge klokt, ikke om å vinne flest runder. I vanlig Texas Hold'em satser spillerne fire ganger, og de ser på kortene sine.</p></div></details></div>`;
+<details class="t-mer" style="margin-top:12px"><summary>Regler</summary><div><p>Begge legger inn 10 poeng. Professoren satser én gang, etter det fjerde kortet på bordet. Den beste hånden av fem kort vinner.</p><p>Hvert regnestykke gir 3 stjerner når du klarer det uten hjelp. Hvert hint koster én. Å sette opp, merke kort og prøve på nytt er gratis. Klarer du hele runden uten hjelp, får du 3 ekstra.</p><p>Det handler om å gjette nær og velge klokt, ikke om å vinne flest runder. I vanlig Texas Hold'em satser spillerne fire ganger, og de ser på kortene sine.</p></div></details></div>`;
   if (fokus) { si($(".t-panel>div", spillet)); $(fokus, spillet)?.focus({ preventScroll: true }); }
 }
 spillet.addEventListener("input", (e) => { if (e.target.closest(".t-regn")) { G.regn.tall = $$(".t-regn input", spillet).map((i) => i.value.trim()); $(".t-regn output", spillet).textContent = utregnet(); } else if (e.target.id === "gj") { G.gjett = +e.target.value; $("output", spillet).textContent = `${G.gjett} %`; e.target.setAttribute("aria-valuetext", `${G.gjett} prosent`); } });
@@ -238,7 +238,7 @@ spillet.addEventListener("click", (e) => {
     G.jevnt = Math.abs(G.svar.p - pris) < 0.005;
     G.godt = G.jevnt || G.svar.p > pris === G.med;
     S.runder++; S.gode += G.godt;
-    if (G.med) { S.med++; S.vunnet += Motor.verdi([...G.meg, ...G.bord]) > Motor.verdi([...G.ugla, ...G.bord]); }
+    if (G.med) { S.med++; S.vunnet += Motor.verdi([...G.meg, ...G.bord]) > Motor.verdi([...G.storm, ...G.bord]); }
     lager("spill", S);
   }
   visSpill({ ny, fokus: G.regn && !G.regn.ferdig ? ".t-panel h2" : "input,[data-gjor]" });
@@ -254,7 +254,7 @@ const HENDELSER = [
   { n: "Du får to kort i samme farge", p: 12 / 51, k: 2, treff: (k) => (k[0] & 3) === (k[1] & 3), r: "Det første kortet kan være hva som helst. Av de 51 som er igjen, har 12 samme farge: {12/51} ≈ 23,5 %." },
   { n: "Du får minst ett ess på hånden", p: 1 - (48 * 47) / (52 * 51), k: 2, treff: (k) => k[0] >> 2 === 12 || k[1] >> 2 === 12, r: "Regn ut at det ikke kommer noe ess, og trekk fra: 1 − {48/52} · {47/51} ≈ 14,9 %." },
   { n: "Fire hjerter blir til flush med to kort igjen", p: 1 - (38 * 37) / (47 * 46), k: 2, uten: [...FH, ...FB], treff: (k) => (k[0] & 3) === 2 || (k[1] & 3) === 2, r: "Samme oppgave som i steg 7: 1 − {38/47} · {37/46} ≈ 35 %." },
-  { n: "To ess slår Ugla", p: 0.8495, k: 7, uten: AA, treff: (k) => { const b = k.slice(0, 5); return Motor.verdi([...AA, ...b]) > Motor.verdi([k[5], k[6], ...b]); }, r: "Her finnes det ingen kort utregning. Man må telle over to milliarder muligheter. Derfor er det nyttig å simulere. Svaret er omtrent 85 %." },
+  { n: "To ess slår professoren", p: 0.8495, k: 7, uten: AA, treff: (k) => { const b = k.slice(0, 5); return Motor.verdi([...AA, ...b]) > Motor.verdi([k[5], k[6], ...b]); }, r: "Her finnes det ingen kort utregning. Man må telle over to milliarder muligheter. Derfor er det nyttig å simulere. Svaret er omtrent 85 %." },
 ];
 let H = 0, sum, n, kjor = 0, tips = 50, fasit = false;
 const nullstill = () => { cancelAnimationFrame(kjor); kjor = 0; sum = new Int32Array(MAKS + 1); n = 0; fasit = false; };
@@ -266,11 +266,11 @@ function graf() {
   for (let j = 0, forrige = 0; j <= 300 && n; j++) { const i = Math.max(1, Math.round((n * j) / 300)); if (i !== forrige) d.push(`${d.length ? "L" : "M"}${x(i).toFixed(1)} ${y(sum[i] / i).toFixed(1)}`); forrige = i; }
   const deler = [0, 0.25, 0.5, 0.75, 1];
   return `<svg viewBox="0 0 ${B} ${HO}" role="img" aria-label="${n ? `Etter ${n} forsøk har det skjedd i ${pst(sum[n] / n, 1)} av dem.` : "Ingen forsøk ennå."}">
-${deler.map((q) => `<path d="M${V} ${y(q * maks)}H${B - 12}" stroke="#e4dccf"/><text x="${V - 8}" y="${y(q * maks) + 5}" text-anchor="end">${des(q * maks * 100, 0)} %</text>`).join("")}
+${deler.map((q) => `<path d="M${V} ${y(q * maks)}H${B - 12}" stroke="#e3cb97"/><text x="${V - 8}" y="${y(q * maks) + 5}" text-anchor="end">${des(q * maks * 100, 0)} %</text>`).join("")}
 ${[0, 0.5, 1].map((q) => `<text x="${x(q * N)}" y="${HO - 10}" text-anchor="${q === 1 ? "end" : q ? "middle" : "start"}">${tall(Math.round(q * N))}${q === 1 ? " forsøk" : ""}</text>`).join("")}
-${fasit ? `<path d="M${V} ${y(p)}H${B - 12}" stroke="#1c1b1a" stroke-width="2" stroke-dasharray="7 6"/><text x="${B - 12}" y="${y(p) - 9}" text-anchor="end" style="font-weight:700;fill:#1c1b1a;paint-order:stroke;stroke:#fdfcfa;stroke-width:5px">Utregnet: ${pst(p, 1)}</text>` : ""}
-<path d="${d.join("")}" fill="none" stroke="#0f7f54" stroke-width="2.5" stroke-linejoin="round"/>${n ? `<circle cx="${x(n)}" cy="${y(sum[n] / n)}" r="5" fill="#0f7f54" stroke="#fdfcfa" stroke-width="2"/>` : ""}
-<g class="pek" visibility="hidden"><path stroke="#1c1b1a" stroke-width="1"/><circle r="5" fill="#0f7f54" stroke="#fdfcfa" stroke-width="2"/></g></svg>`;
+${fasit ? `<path d="M${V} ${y(p)}H${B - 12}" stroke="#2a1a10" stroke-width="2" stroke-dasharray="7 6"/><text x="${B - 12}" y="${y(p) - 9}" text-anchor="end" style="font-weight:700;fill:#2a1a10;paint-order:stroke;stroke:#fffaf0;stroke-width:5px">Utregnet: ${pst(p, 1)}</text>` : ""}
+<path d="${d.join("")}" fill="none" stroke="#1c6240" stroke-width="2.5" stroke-linejoin="round"/>${n ? `<circle cx="${x(n)}" cy="${y(sum[n] / n)}" r="5" fill="#1c6240" stroke="#fffaf0" stroke-width="2"/>` : ""}
+<g class="pek" visibility="hidden"><path stroke="#2a1a10" stroke-width="1"/><circle r="5" fill="#1c6240" stroke="#fffaf0" stroke-width="2"/></g></svg>`;
 }
 const visGraf = () => {
   const h = HENDELSER[H], punkter = [10, 100, 1000, 10000, 100000].filter((i) => i <= n);

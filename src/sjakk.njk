@@ -4,7 +4,7 @@ permalink: programmer/sjakk/index.html
 title: Sjakk
 fag: Spill
 ---
-{% from "biter.njk" import flis, farge %}
+{% from "biter.njk" import flis, farge %}{% from "storm.njk" import avslutning %}
 <section class="sj" lang="nn" style="{{ farge(fag, side.fag) }}">
 <div class="sjhead">{{ flis({ikon:"sjakk",title:title}) }}<h1>Sjakk</h1>
 <select id="language" aria-label="Språk"><option value="nn" lang="nn">Nynorsk</option><option value="nb" lang="nb">Bokmål</option></select>
@@ -124,3 +124,4 @@ Nytt parti</button>
 <dialog><form method="dialog"><h2></h2><div></div></form></dialog>
 <script type="module" src="spel.js"></script>
 </section>
+{{ avslutning("../../", storm.iApp.sjakk) }}

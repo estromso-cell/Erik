@@ -9,10 +9,10 @@ main .vindu{min-height:96px}
 .sone{fill:var(--fag);opacity:.2}
 #svar{margin:12px 0 0;padding:9px 16px;min-height:44px;line-height:1.5}
 #funnet{list-style:none;padding:0;margin:12px 0 0;display:flex;gap:10px;overflow-x:auto;min-height:104px;align-items:stretch}
-#funnet button{display:flex;align-items:center;gap:10px;height:100%;padding:8px 14px 8px 8px;border-radius:16px;border:1px solid #1c1b1a2b;background:#fff;text-align:left;white-space:nowrap}
+#funnet button{display:flex;align-items:center;gap:10px;height:100%;padding:8px 14px 8px 8px;border-radius:16px;border:1px solid #5a3a1e55;background:#fffaf0;text-align:left;white-space:nowrap}
 #funnet button:hover{background:var(--myk);border-color:var(--fag)}
 #funnet svg{width:68px;height:84px}#funnet b{display:block;font-size:18px}#funnet small{font-size:15px}
-#funnet .tom{display:grid;place-items:center;flex:1;border:2px dashed #1c1b1a2b;border-radius:16px;padding:0 16px;color:var(--dus);text-align:center}
+#funnet .tom{display:grid;place-items:center;flex:1;border:2px dashed #5a3a1e55;border-radius:16px;padding:0 16px;color:var(--dus);text-align:center}
 .mini path{stroke:var(--strek);stroke-width:1.5}.mini .topp0{stroke:var(--blekk);stroke-width:4}.mini circle{fill:var(--blekk)}.mini text{font:600 11px Onest,sans-serif;text-anchor:middle;fill:var(--blekk)}
 @media(max-width:760px){.akkorder{grid-template-columns:repeat(6,minmax(0,1fr))}#svar{min-height:92px}main .hva{min-height:0}.vindu .styr{order:4}#funnet{order:5}}
 #funnet li{flex:none}#funnet .tom{flex:1 0 auto}

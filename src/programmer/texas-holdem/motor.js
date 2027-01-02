@@ -63,11 +63,11 @@ const Motor = (() => {
   function sjanse(meg, bord, ganger = 20000) {
     const igjen = resten([...meg, ...bord]);
     let vinn = 0, likt = 0, alle = 0;
-    const jeg = [...meg, ...bord], ugla = [0, 0, ...bord];
-    const spill = (a, b, mitt) => { ugla[0] = a; ugla[1] = b; const v = verdi(ugla); alle++; if (mitt > v) vinn++; else if (mitt === v) likt++; };
+    const jeg = [...meg, ...bord], storm = [0, 0, ...bord];
+    const spill = (a, b, mitt) => { storm[0] = a; storm[1] = b; const v = verdi(storm); alle++; if (mitt > v) vinn++; else if (mitt === v) likt++; };
     if (bord.length === 4) {
       for (const siste of igjen) {
-        jeg[6] = ugla[6] = siste;
+        jeg[6] = storm[6] = siste;
         const mitt = verdi(jeg);
         for (let i = 0; i < igjen.length; i++) if (igjen[i] !== siste) for (let j = i + 1; j < igjen.length; j++) if (igjen[j] !== siste) spill(igjen[i], igjen[j], mitt);
       }
@@ -75,7 +75,7 @@ const Motor = (() => {
       const mangler = 5 - bord.length;
       for (let g = 0; g < ganger; g++) {
         trekk(igjen, mangler + 2);
-        for (let i = 0; i < mangler; i++) jeg[2 + bord.length + i] = ugla[2 + bord.length + i] = igjen[i + 2];
+        for (let i = 0; i < mangler; i++) jeg[2 + bord.length + i] = storm[2 + bord.length + i] = igjen[i + 2];
         spill(igjen[0], igjen[1], verdi(jeg));
       }
     }

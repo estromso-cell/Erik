@@ -2,9 +2,22 @@ import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { dirname, join, relative } from "node:path";
 import side from "./src/_data/side.js";
+import storm from "./src/_data/storm.js";
+
+// Professoren står på knappen øverst til høyre og gir et råd nederst (iApp i src/_data/storm.js)
+function stormIApp(html, navn, opp, fagfil) {
+  const fag = side.fag.find((f) => fagfil.includes(f.ting));
+  const s = storm.iApp[navn];
+  const bilde = (klasse = "") => `<img${klasse} src="${opp}bilder/storm/${s[0]}-liten.webp" alt="" width="162" height="212">`;
+  return html
+    .replace(/(<link rel="stylesheet" href="[./]*stil\.css">)/, `$1\n<link rel="stylesheet" href="${opp}storm.css">`)
+    .replace(/<body([^>]*)>/, (_, a) => `<body${/class="/.test(a) ? a.replace('class="', 'class="storm ') : ` class="storm"${a}`} style="--fag:${fag.farge};--paa:${fag.paa}">`)
+    .replace(/(<a class="nyest"[^>]*>)<span class="flis">.*?<\/span>/s, (_, a) => a + bilde(' class="hode"'))
+    .replace("</body>", `<aside class="avslutning iapp" aria-label="Professor Storm">${bilde()}<p class="replikk">${s[1]}</p></aside>\n</body>`);
+}
 
 // Appene i src/programmer er ferdige HTML-sider. Etter byggingen får de samme fagmeny og fagnavn som appsiden sin,
-// så menyen bare lages ett sted (base.njk). Knapper som hører til appen, for eksempel fullskjerm, blir stående.
+// så menyen bare lages ett sted (base.njk). De får også utseendet fra storm.css, fagfargen og Professor Storm. Knapper som hører til appen, for eksempel fullskjerm, blir stående.
 async function fagIProgrammer(ut) {
   for (const navn of await readdir(`${ut}/programmer`)) {
     if (navn === "sjakk") continue; // Bruker allerede base.njk med fagmenyen.
@@ -19,7 +32,7 @@ async function fagIProgrammer(ut) {
       const flytt = (html) => html.replaceAll('href="../', `href="${opp}`);
       const html = await readFile(fil, "utf8");
       const ny = html.includes('class="dokk"')
-        ? html.replace(/(<nav class="dokk".*?<\/time>)/s, (m) => m + flytt(meny)).replace('<a class="nyest"', (m) => `${flytt(fagnavn)}\n${m}`)
+        ? stormIApp(html, navn, opp, fagnavn.match(/fag\/([\w-]+)\.html/)[1]).replace(/(<nav class="dokk".*?<\/time>)/s, (m) => m + flytt(meny)).replace('<a class="nyest"', (m) => `${flytt(fagnavn)}\n${m}`)
         : html.replace("<header>", (m) => m + flytt(fagnavn));
       await writeFile(fil, ny);
     }
@@ -28,13 +41,11 @@ async function fagIProgrammer(ut) {
 
 // «Religiøs geografi» ligger i Kartquiz, men har egen side under KRLE med KRLE-meny og KRLE-farge. Den lages av Kartquiz her.
 async function religiosGeografi(ut) {
-  const krle = side.fag.find((f) => f.navn === "KRLE");
   const html = (await readFile(`${ut}/programmer/kartquiz/index.html`, "utf8"))
     .replace(/(href|src)="(kartquiz\.css|innhold\.js|steder\.js|kartquiz\.js)"/g, '$1="../kartquiz/$2"')
-    .replace('<body class="app">', `<body class="app storm" data-tema="religios-geografi" style="--fag:${krle.farge};--paa:${krle.paa}">`)
-    .replace('data-lys="Samfunnsfag" class="paa" style="--lys:#ffc917"', `data-lys="KRLE" class="paa" style="--lys:${krle.farge}"`)
+    .replace('<body class="app">', `<body class="app" data-tema="religios-geografi">`)
     .replace("apper/kartquiz.html", "apper/religios-geografi.html").replace("<b>Kartquiz</b>", "<b>Religiøs geografi</b>")
-    .replace(/(<link rel="stylesheet" href="\.\.\/)kartquiz\/kartquiz\.css">/, '$&\n<link rel="stylesheet" href="../../storm.css">').replace("<title>Kartquiz</title>", "<title>Religiøs geografi</title>");
+    .replace("<title>Kartquiz</title>", "<title>Religiøs geografi</title>");
   await mkdir(`${ut}/programmer/religios-geografi`, { recursive: true });
   await writeFile(`${ut}/programmer/religios-geografi/index.html`, html);
 }

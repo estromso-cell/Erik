@@ -632,7 +632,7 @@ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setView(b.dat
 // --- loop maker: pad grid step sequencer with a fixed effect chain per channel ---
 const SLABEL={k:'Kick',k2:'Kick myk',s:'Skarp',g:'Skarp ghost',clp:'Klapp',clp2:'Klapp 2',h:'Hi-hat',h2:'Hi-hat 2',o:'Åpen hi-hat',r:'Ride',c:'Crash',t1:'Tom høy',t2:'Tom lav',
   caj1:'Cajon slag',caj2:'Cajon bass',caj3:'Cajon tapp',cgo:'Conga',cgm:'Conga dempet',tum:'Tumba',bgh:'Bongo høy',bgl:'Bongo lav',tmb:'Tamburin',clv:'Claves',shk:'Shaker',shk2:'Shaker 2',wb1:'Woodblock',wb2:'Woodblock 2'};
-const LCOL=['#ff8a1f','#f0525f','#ff9cc2','#1fa674','#4b8df5','#a3cc2f','#ffc917','#a184f0'];
+const LCOL=['#dd8a3c','#d8706a','#dc98a4','#4f9a72','#6a97bd','#a3b455','#e2b544','#a78bb8'];
 const LMET={'4/4':{n:16,beat:4,sd:b=>60/b/4,swing:true},'3/4':{n:12,beat:4,sd:b=>60/b/4,swing:true},'6/8':{n:12,beat:6,sd:b=>60/b/6,swing:false},'12/8':{n:12,beat:3,sd:b=>60/b/3,swing:false}};
 const ROOMS={rom:['Lite rom',.7,.5],plate:['Plate',1.8,.25],hall:['Stor hall',3.4,.6]};
 const FXDEF={vol:.8,tone:0,punch:0,space:0,drive:0,len:1};
@@ -798,7 +798,7 @@ const AV=[ // id, name, short, default tune/decay/tone/level
   ['rs','Rimshot','RS',{tune:0,decay:.3,tone:.5,lvl:.6}],['cp','Klapp','CP',{tune:0,decay:.45,tone:.5,lvl:.7}],['cb','Cowbell','CB',{tune:0,decay:.4,tone:.5,lvl:.5}],
   ['cy','Cymbal','CY',{tune:0,decay:.6,tone:.5,lvl:.45}],['oh','Åpen hi-hat','OH',{tune:0,decay:.45,tone:.6,lvl:.5}],['ch','Lukket hi-hat','CH',{tune:0,decay:.3,tone:.6,lvl:.55}],
   ['cg','Conga','CG',{tune:0,decay:.45,tone:.4,lvl:.6}]];
-const ACOL=['#ff7566','#ffa02e','#ffd54a','#43c497'].flatMap(c=>[c,c,c,c]);
+const ACOL=['#d8695a','#dd9440','#e8c65c','#62ad86'].flatMap(c=>[c,c,c,c]);
 const APRE={ // own starter patterns, 16 steps
   tom:{},
   elektro:{bd:'x.....x...x.....',sd:'....x.......x...',ch:'x.x.x.x.x.x.x.x.',oh:'..............x.',cp:'....x.......x...',ac:'x...x...x...x...'},

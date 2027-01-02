@@ -1077,37 +1077,37 @@ const LEVELS = [{
   name: "Rolig",
   blurb: "Alt ligger åpent",
   rgb: "125,211,252",
-  ink: "3,105,161"
+  ink: "23,101,107"
 }, {
   n: 2,
   name: "Lett",
   blurb: "Ett steg om gangen",
   rgb: "96,165,250",
-  ink: "29,78,216"
+  ink: "34,71,122"
 }, {
   n: 3,
   name: "Middels",
   blurb: "Krever en plan",
   rgb: "167,139,250",
-  ink: "91,33,182"
+  ink: "91,47,110"
 }, {
   n: 4,
   name: "Krevende",
   blurb: "Notater lønner seg",
   rgb: "244,197,66",
-  ink: "133,90,0"
+  ink: "119,90,12"
 }, {
   n: 5,
   name: "Hard",
   blurb: "Ingen enkle trekk igjen",
   rgb: "251,146,60",
-  ink: "154,68,4"
+  ink: "143,71,16"
 }, {
   n: 6,
   name: "Nådeløs",
   blurb: "Bare de tynne trådene",
   rgb: "244,114,182",
-  ink: "157,23,105"
+  ink: "123,36,56"
 }];
 const COMBOS = [{
   id: "level",
