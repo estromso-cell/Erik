@@ -2,7 +2,7 @@
 title: "Solo Mission: Listening"
 fag: Engelsk
 ikon: lyd
-rekke: 7
+rekke: 8
 date: 2026-12-30T18:56:07Z
 ingress: "Hør et kort opptak på engelsk, og finn riktig svar."
 lenke: ../programmer/solo-mission-listening/index.html

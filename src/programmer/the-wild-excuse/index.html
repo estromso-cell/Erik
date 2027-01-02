@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>The Wild Excuse</title>
+<meta name="description" content="One student is late and has a wild excuse. The others ask questions until they find out what happened.">
+<link rel="stylesheet" href="../../stil.css">
+<link rel="stylesheet" href="../engelsk.css">
+<style>
+#deck{cursor:pointer}
+#bee{height:min(42vh,340px)}
+#card:not(.back) #bee{display:none}
+#exc p{font-weight:700;font-size:clamp(26px,min(4.8vw,7.4vh),60px)}
+#exc small{display:block;margin:.7em 0 .15em;font-size:clamp(17px,min(2.2vw,3.2vh),24px)}
+#exc small:first-child{margin-top:0}
+#qn{min-width:6.6em;text-align:center}
+.tell{display:flex;align-items:center;gap:8px}
+.steg{display:grid;gap:10px;margin:0 0 20px;padding-left:28px;font-size:20px}
+#minus,#plus{width:48px;padding:0;font-size:24px}
+@media(max-width:760px){#exc p{font-size:27px}#exc small{margin-top:.45em}}
+</style>
+<script src="../../skjerm.js" defer></script>
+<script src="../engelsk.js" defer></script>
+<script src="the-wild-excuse.js" defer></script>
+</head>
+<body class="app">
+<a class="hopp" href="#innhold">Skip to the content</a>
+<header class="topp">
+<nav class="faner" aria-label="Menu"><button id="rules" type="button">How to play</button><button id="help" type="button">Question help</button></nav>
+<a class="nyest" href="../../apper/the-wild-excuse.html"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M24 12h52v76H24z"/><path d="M24 12h52v76H24zM39 40c0-8 5-12 11-12s11 4 11 11c0 8-11 8-11 17M50 69v1"/></svg></span><span><small>About the app</small><b>The Wild Excuse</b></span></a>
+</header>
+<nav class="dokk" aria-label="Shortcuts"><time class="klokke" hidden></time>
+<!-- Faget og appene legges inn her når nettsiden bygges -->
+<button class="full" type="button" aria-label="Full screen" title="Full screen" hidden><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 16V9h7M24 9h7v7M31 24v7h-7M16 31H9v-7"/></svg></button>
+<a class="hjem" href="../../index.html" aria-label="Home" title="Home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="8" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="3"/></svg></a></nav>
+<main id="innhold">
+<h1 class="skjult">The Wild Excuse</h1>
+<div id="deck" class="bunke"><div id="card" class="blad back">
+  <div id="exc" aria-live="polite" hidden></div>
+  <img class="storm-figur" id="bee" src="../../bilder/storm/14.webp" alt="" width="324" height="424">
+</div></div>
+<div class="acts">
+  <button id="look" type="button" class="go">Draw an excuse</button>
+  <button id="fresh" type="button">New excuse</button>
+  <div class="tell" role="group" aria-label="Questions asked"><button id="minus" type="button" aria-label="One question less">−</button><span id="qn" aria-live="polite"></span><button id="plus" type="button" aria-label="One more question">+</button></div>
+</div>
+<dialog id="how" aria-labelledby="hh">
+  <h2 id="hh">How to play</h2>
+  <ol class="steg"><li>One of you is late. Draw an excuse, and read the card in secret.</li><li>Hide the card and say: “Sorry I’m late!”</li><li>The others ask questions. Where were you? What happened? Press + for every question.</li><li>Can they find out both things? The fewer questions, the better.</li></ol>
+  <p><button type="button" class="go">Done</button></p>
+</dialog>
+<dialog id="tips" aria-labelledby="th">
+  <h2 id="th">Question help</h2>
+  <h3>Where was it?</h3>
+  <ul class="hjelp"><li>Were you inside or outside?</li><li>Were there many people there?</li><li>What could you see or hear?</li><li>Why do people go there?</li></ul>
+  <h3>What happened?</h3>
+  <ul class="hjelp"><li>Was it dangerous, funny or strange?</li><li>Was there an animal?</li><li>Did you lose something?</li><li>Who was there with you?</li><li>What did you do next?</li></ul>
+  <p style="margin-top:18px"><button type="button" class="go">Done</button></p>
+</dialog>
+</main>
+</body>
+</html>

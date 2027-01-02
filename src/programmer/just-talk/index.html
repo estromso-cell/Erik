@@ -17,15 +17,10 @@
 #card.back #bee{position:static;height:min(42vh,340px)}
 #card.story #text{font-size:clamp(27px,min(4.8vw,7.4vh),60px)}
 #card.story #text::before{content:"Just talk!";display:block;margin-bottom:.4em;color:var(--fag);font-size:.6em}
-#exc p{font-weight:700;font-size:clamp(24px,min(4vw,6vh),50px);line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
-#exc small{display:block;margin:.7em 0 .15em;font-size:clamp(17px,min(2.2vw,3.2vh),24px)}
-#exc small:first-child{margin-top:0}
-#qn{min-width:6.6em;text-align:center}
-#minus,#plus{width:48px;padding:0;font-size:24px}
 #clock{min-width:2.6em;font-weight:700;font-size:30px;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
 #bar{height:12px;border-radius:99px;background:#8a5f2c26;overflow:hidden}
 #bar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;border-radius:99px;background:var(--fag)}
-@media(max-width:760px){#exc p{font-size:22px}#exc small{margin-top:.45em}#time>span:nth-child(2),#clock:empty{display:none}#time{flex-wrap:nowrap}#time button{padding:8px 15px}#clock{font-size:26px}}
+@media(max-width:760px){#time>span:nth-child(2),#clock:empty{display:none}#time{flex-wrap:nowrap}#time button{padding:8px 15px}#clock{font-size:26px}}
 </style>
 <script src="../../skjerm.js" defer></script>
 <script src="../engelsk.js" defer></script>
@@ -34,7 +29,7 @@
 <body class="app">
 <a class="hopp" href="#innhold">Skip to the content</a>
 <header class="topp">
-<nav id="modes" class="faner" aria-label="Game"><a href="#cards">Talk cards</a><a href="#wild-excuse">The Wild Excuse</a></nav>
+<nav class="faner" aria-label="Menu"><button id="choose" type="button">Choose cards</button></nav>
 <a class="nyest" href="../../apper/just-talk.html"><span class="flis"><svg class="ikon" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path class="f" d="M12 16h50v34H36L22 62V50H12z"/><path d="M74 36h14v36H78v14L62 72H42v-8"/></svg></span><span><small>About the app</small><b>Just Talk</b></span></a>
 </header>
 <nav class="dokk" aria-label="Shortcuts"><time class="klokke" hidden></time>
@@ -45,24 +40,17 @@
 <h1 class="skjult">Just Talk</h1>
 <div id="deck" class="bunke"><div id="card" class="blad back">
   <p id="text" class="stortekst"></p>
-  <div id="exc" hidden></div>
   <img class="storm-figur" id="bee" src="../../bilder/storm/36.webp" alt="" width="324" height="424">
 </div></div>
 <p id="live" class="skjult" aria-live="polite"></p>
-<div class="acts" id="acts">
+<div class="acts">
   <button id="prev" type="button">Back</button>
   <button id="draw" type="button" class="go">Draw a card</button>
   <button id="swap" type="button">Swap card</button>
 </div>
-<div class="acts" id="xacts" hidden>
-  <button id="help" type="button">Question help</button>
-  <button id="look" type="button" class="go">Draw an excuse</button>
-  <button id="fresh" type="button">New excuse</button>
-</div>
 <div id="bar" aria-hidden="true"><i></i></div>
 <div class="linje">
-  <div><button id="choose" type="button">Choose cards</button><p id="count"></p></div>
-  <div id="asked" role="group" aria-label="Questions asked" hidden><button id="minus" type="button" aria-label="One question less">−</button><span id="qn" aria-live="polite"></span><button id="plus" type="button" aria-label="One more question">+</button></div>
+  <p id="count"></p>
   <div id="time" role="group" aria-label="Talk timer"><span id="clock" role="timer"></span><span>Talk for</span>
     <button type="button" data-s="30" aria-pressed="false">30 sec</button>
     <button type="button" data-s="60" aria-pressed="false">1 min</button>
@@ -73,14 +61,6 @@
   <h2 id="dh">Cards in the deck</h2>
   <div class="rad-knapper"><button id="done" type="button" class="go">Done</button><button id="all" type="button">All cards</button><button id="topics" type="button">Only topics</button><button id="stories" type="button">Only stories</button><button id="reset" type="button">Start the deck again</button></div>
   <div id="list" class="rutenett"></div>
-</dialog>
-<dialog id="tips" aria-labelledby="th">
-  <h2 id="th">Question help</h2>
-  <h3>Where was it?</h3>
-  <ul class="hjelp"><li>Were you inside or outside?</li><li>Were there many people there?</li><li>What could you see or hear?</li><li>Why do people go there?</li></ul>
-  <h3>What happened?</h3>
-  <ul class="hjelp"><li>Was it dangerous, funny or strange?</li><li>Was there an animal?</li><li>Did you lose something?</li><li>Who was there with you?</li><li>What did you do next?</li></ul>
-  <p style="margin-top:18px"><button id="ok" type="button" class="go">Done</button></p>
 </dialog>
 </main>
 </body>

@@ -2,7 +2,7 @@
 title: Solo Mission
 fag: Engelsk
 ikon: oppdrag
-rekke: 5
+rekke: 6
 date: 2026-12-30T18:46:23Z
 ingress: "Et engelskoppdrag du gjør alene: lytt, bygg setninger og snakk."
 lenke: ../programmer/solo-mission/index.html

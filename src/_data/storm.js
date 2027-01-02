@@ -23,6 +23,7 @@ export const hilsen = {
   // Appene
   "Timeglass": ["11", "Sanden er mer pålitelig enn meg. Sett tiden, så passer den på."],
   "Just Talk": ["16", "Draw a card and talk. Mistakes are welcome. I bring my own."],
+  "The Wild Excuse": ["26", "Jeg kom for sent i dag. Grunnen var en gås. Mer sier jeg ikke."],
   "Thunks": ["05", "Is a question still a question when nobody asks it? Sorry. Your turn."],
   "Forbidden Words": ["25", "Ikke si ordet! Jeg sa det høyt i går. Tre ganger."],
   "Ask It": ["11", "Lytt først. Spør etterpå. Jeg gjør det ofte i feil rekkefølge."],
@@ -72,6 +73,7 @@ export const hilsen = {
 // Nederst i hver app (mappenavnet i src/programmer). Et lite råd med hans stemme. De engelske appene får det på engelsk.
 export const iApp = {
   "just-talk": ["04", "Stuck? Start with “I think …” and see where you end up. That is how I do all my lectures."],
+  "the-wild-excuse": ["23", "Start with “Where were you?” or “Who was with you?”. Small questions find big secrets."],
   "thunks": ["28", "Say what you think first. Then say why. The “why” is the good part."],
   "forbidden-words": ["05", "Think of what it looks like, where you find it, or what it is not."],
   "ask-it": ["33", "Listen for the answer first. Then ask the question that fits."],

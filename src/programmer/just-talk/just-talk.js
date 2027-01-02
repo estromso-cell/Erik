@@ -1,7 +1,6 @@
+// The Wild Excuse is its own app now. Old links still find it.
+if(location.hash==="#wild-excuse")location.replace("../the-wild-excuse/index.html");
 {
-// The Wild Excuse: one place and one reason are drawn separately, so every reason must fit every place.
-const PLACES=["at the zoo","on a ferry","at the airport","in a supermarket","at the dentist’s","in a lift","on the roof of the school","at the swimming pool","in a dark forest","at a petrol station","in a castle","at the hairdresser’s","on a farm","at a football stadium","in a museum","on top of a mountain","at a wedding","in the school kitchen","on a beach","at the cinema","in a library","at a bus stop","in a tunnel","at your neighbour’s house"];
-const WHY=["A penguin stole your shoes.","You were in a film by mistake.","Everybody thought you were a famous singer.","You had to help a lost alien.","Your trousers fell into a hole.","A goat ate your homework.","You were glued to a chair.","You had to dance until the music stopped.","A robot would not let you leave.","You found a treasure map.","Your hair turned green.","You had to save a cat from a giant snake.","You fell asleep in a shopping trolley.","A magician made your bag disappear.","You had to hide from an angry goose.","You won a pie-eating contest.","Your clothes started to shrink.","The police thought you were a spy.","A monkey took your phone and called your mum.","You were locked in a toilet with a clown.","You had to fight a ghost with an umbrella.","A very old lady challenged you to a race.","You swallowed a whistle and could not speak.","It started raining spaghetti."];
 // Edit, add or remove cards here. New cards go at the end.
 const CARDS=[
 "Present yourself.","Your favourite song.","Your idol.","A childhood memory.","What makes you sad?","A place you would like to visit.","Something that really hurts.",
@@ -37,36 +36,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state()))}catch(e){}
 const left=()=>CARDS.map((_,i)=>i).filter(i=>!off.has(i)&&!hist.includes(i));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 
-let wild=false,open=false,x={p:[],r:[],q:0,seen:false};
-const XKEY="just-talk-excuse-v1",xsave=()=>{try{localStorage.setItem(XKEY,JSON.stringify(x))}catch(e){}};
-try{const o=JSON.parse(localStorage.getItem(XKEY));if(o&&Array.isArray(o.p)&&Array.isArray(o.r)&&o.p.length&&o.r.length&&PLACES[o.p.at(-1)]&&WHY[o.r.at(-1)])x={p:o.p,r:o.r,q:+o.q||0,seen:!!o.seen}}catch(e){}
-const unused=(all,used)=>{let a=all.map((_,i)=>i).filter(i=>!used.includes(i));if(!a.length){const l=used.at(-1);used.length=0;a=all.map((_,i)=>i).filter(i=>i!==l)}used.push(pick(a))};
-function fresh(){unused(PLACES,x.p);unused(WHY,x.r);x.q=0;x.seen=open=false;stop();show();xsave();land()}
-function look(){if(!x.p.length)return fresh();open=!open;if(open)x.seen=true;show();xsave()}
-function count(d){x.q=Math.max(0,x.q+d);show();xsave()}
-const land=()=>{const k=$("card");k.classList.remove("land");void k.offsetWidth;k.classList.add("land")};
-function showWild(){
-  const has=x.p.length>0;
-  $("card").classList.toggle("back",!has);$("card").classList.remove("story");
-  $("exc").hidden=!has;
-  $("exc").innerHTML=!has?"":open?`<small>You were</small><p>${PLACES[x.p.at(-1)]}</p><small>What happened?</small><p>${WHY[x.r.at(-1)]}</p>`
-    :x.seen?"<p>Sorry I’m late!</p><small>Ask me questions. Where was I? What happened?</small>"
-    :"<p>Top secret!</p><small>Only you can look at this card.</small>";
-  $("look").textContent=!has?"Draw an excuse":open?"Hide my card":"Show my card";
-  $("fresh").disabled=!has;$("minus").disabled=!x.q;$("plus").disabled=!has;
-  $("qn").textContent=x.q+(x.q===1?" question":" questions");
-}
-function route(){
-  if(busy)return setTimeout(route,100);
-  wild=location.hash==="#wild-excuse";open=false;stop();
-  document.querySelectorAll("#modes a").forEach(a=>(a.hash==="#wild-excuse")===wild?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
-  for(const i of["text","acts","count","choose"])$(i).hidden=wild;
-  for(const i of["xacts","asked"])$(i).hidden=!wild;
-  if(!wild)$("exc").hidden=true;
-  $("live").textContent="";show();
-}
 function show(){
-  if(wild)return showWild();
   const c=hist[at],n=left().length;
   $("card").classList.toggle("back",c===undefined);
   put(c===undefined?"":CARDS[c]);
@@ -118,16 +88,12 @@ $("choose").onclick=()=>{if(busy)return;list();$("dlg").showModal()};
 $("done").onclick=()=>$("dlg").close();
 $("all").onclick=()=>only(null);$("topics").onclick=()=>only(false);$("stories").onclick=()=>only(true);
 $("reset").onclick=()=>{hist=[];at=-1;stop();show();save();$("dlg").close()};
-$("draw").onclick=draw;$("deck").onclick=()=>wild?look():draw();$("swap").onclick=swap;$("prev").onclick=back;
+$("draw").onclick=draw;$("deck").onclick=()=>draw();$("swap").onclick=swap;$("prev").onclick=back;
 document.addEventListener("keydown",e=>{
-  if($("dlg").open||$("tips").open||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
-  if(wild){if(e.key===" "&&!e.target.closest("button,a")){e.preventDefault();look()}return}
+  if($("dlg").open||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
   if(e.key==="ArrowRight"||e.key===" "&&!e.target.closest("button,a")){e.preventDefault();draw()}
   if(e.key==="ArrowLeft"){e.preventDefault();back()}
 });
-$("look").onclick=look;$("fresh").onclick=fresh;$("plus").onclick=()=>count(1);$("minus").onclick=()=>count(-1);
-$("help").onclick=()=>$("tips").showModal();$("ok").onclick=()=>$("tips").close();
-addEventListener("hashchange",route);
 try{load(JSON.parse(localStorage.getItem(KEY)))}catch(e){}
-route();
+show();
 }
