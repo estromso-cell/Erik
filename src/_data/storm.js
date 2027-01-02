@@ -84,7 +84,7 @@ export const iApp = {
   "akkordkart": ["33", "Prøv å gå hjemmefra, til spenning, og hjem igjen. Hør hva som skjer i magen."],
   "akkordvinduet": ["02", "Flytt én finger og hør om akkorden skifter navn."],
   "akkordjakten": ["09", "Står du fast? Let etter grunntonen på en annen streng."],
-  "lydopptaker": ["01", "Spill det inn én gang til. Opptak nummer to er nesten alltid bedre."],
+  "lydopptaker": ["04", "Spill det inn én gang til. Opptak nummer to er nesten alltid bedre."],
   "videoripper": ["20", "Husk å si hvem som har laget filmen når du bruker et klipp."],
   "kartquiz": ["05", "Bommer du, så se hva landet ligger ved siden av. Naboer er lettere å huske."],
   "religios-geografi": ["05", "Hvorfor er akkurat dette stedet hellig? Det er et bedre spørsmål enn hvor det ligger."],

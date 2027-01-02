@@ -68,7 +68,7 @@ async function stormITegninger(ut) {
     if (!f.endsWith(".html")) continue;
     const fil = join(ut, f);
     const html = await readFile(fil, "utf8");
-    if (/href="(storm|krle):/.test(html)) await writeFile(fil, html.replace(/href="(storm|krle):/g, (_, mappe) => `href="${relative(dirname(fil), join(ut, "bilder", mappe))}/`));
+    if (/href="(storm|krle|apper):/.test(html)) await writeFile(fil, html.replace(/href="(storm|krle|apper):/g, (_, mappe) => `href="${relative(dirname(fil), join(ut, "bilder", mappe))}/`));
   }
 }
 
