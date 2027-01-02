@@ -12,9 +12,9 @@ function show(){
   const has=x.p.length>0;
   $("card").classList.toggle("back",!has);
   $("exc").hidden=!has;
-  $("exc").innerHTML=!has?"":open?`<small>You were</small><p class="stortekst">${PLACES[x.p.at(-1)]}</p><small>What happened?</small><p class="stortekst">${WHY[x.r.at(-1)]}</p>`
-    :x.seen?"<p class="stortekst">Sorry I’m late!</p><small>Ask me questions. Where was I? What happened?</small>"
-    :"<p class="stortekst">Top secret!</p><small>Only you can look at this card.</small>";
+  $("exc").innerHTML=!has?"":open?`<small>You were</small><p class=stortekst>${PLACES[x.p.at(-1)]}</p><small>What happened?</small><p class=stortekst>${WHY[x.r.at(-1)]}</p>`
+    :x.seen?"<p class=stortekst>Sorry I’m late!</p><small>Ask me questions. Where was I? What happened?</small>"
+    :"<p class=stortekst>Top secret!</p><small>Only you can look at this card.</small>";
   $("look").textContent=!has?"Draw an excuse":open?"Hide my card":"Show my card";
   $("fresh").disabled=!has;$("minus").disabled=!x.q;$("plus").disabled=!has;
   $("qn").textContent=x.q+(x.q===1?" question":" questions");
