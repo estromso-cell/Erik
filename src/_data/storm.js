@@ -52,7 +52,7 @@ export const hilsen = {
   "Nyreligiøsitet og livssyn": ["09", "Jeg hadde et livssyn her et sted. Hvordan finner folk sitt, egentlig?"],
   "Liv og død": ["03", "Her har vi god tid. Vi kan stille store spørsmål uten å ha svar på dem."],
   "Kristendom og kulturarv": ["05", "Du går forbi spor hele dagen. Jeg også, men jeg snubler som regel i dem."],
-  "Hellige hus, steder og tekster": ["02", "Her er vi gjester. Jeg har øvd på å hviske siden tirsdag."],
+  "Hellige hus, steder og tekster": ["25", "Her er vi gjester. Jeg har øvd på å hviske siden tirsdag."],
   "Filosofi og etikk": ["09", "Hva er riktig? Jeg har tenkt på det i tretti år og fått et nytt spørsmål."],
   "Mangfold og bærekraft": ["35", "Hvordan ser det ut fra der du står? Jeg har bare ett brilleglass, så jeg trenger hjelp."],
   "Høytider og tradisjoner": ["04", "Noen tenner lys. Noen faster. Alle har en grunn. Skal vi spørre hva den er?"],
@@ -96,7 +96,7 @@ export const iApp = {
   "sjakk": ["28", "Spør deg selv hva motstanderen vil, før du flytter. Jeg glemmer det hver gang."],
 };
 
-// Nederst i artiklene. Hver artikkel får alltid den samme.
+// Reserve nederst i artiklene, til artikkelen har fått sin egen reaksjon i storm-reaksjoner.js.
 export const avslutning = [
   ["09", "Jeg hadde et poeng til. Det var her nettopp. Har du et?"],
   ["33", "Det var den korte forklaringen. Vi tar den lange i neste skoleår."],

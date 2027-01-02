@@ -130,10 +130,21 @@ rop.className = "rop"; rop.setAttribute("aria-hidden", "true"); mur.after(rop);
 let gjem, tur = 0;
 const si = (t) => { clearTimeout(gjem); rop.textContent = t || rop.textContent; rop.classList.toggle("vis", !!t && !rolig); if (t) gjem = setTimeout(() => rop.classList.remove("vis"), 3200); };
 const neste = (liste) => liste[tur++ % liste.length];
-const RETT = ["Der var den!", "Sammenhengen!", "Å! Den så jeg ikke selv.", "Den må jeg skrive ned.", "Nettopp!", "Nå fikk jeg et nytt spørsmål."];
+// Hvert spill har sine egne reaksjoner som passer til temaet: det han sier når det er riktig, og uttrykkene hans når han venter, er glad og lurer.
+const REAKSJON = {
+  mur: [["Den lot du deg ikke lure av!", "Godt sjekket!", "Der var den!", "Den hadde jeg gått rett på."], ["17", "06", "05"], ["07", "20", "35"], ["18", "09", "21"]],
+  tre: [["Et nytt blad!", "Der var det et svar. Og et nytt spørsmål.", "Nettopp!", "Slik hadde jeg ikke tenkt på det."], ["33", "05", "27"], ["35", "07", "04"], ["09", "34", "02"]],
+  kirke: [["Et spor!", "Der var det!", "Det har jeg gått forbi i alle år.", "Godt sett!"], ["05", "02", "33"], ["07", "35", "14"], ["09", "17", "18"]],
+  vindu: [["Takk for at du så etter.", "Der falt lyset inn.", "Fint lagt merke til.", "Det vil jeg huske til neste besøk."], ["02", "28", "27"], ["32", "04", "31"], ["05", "13", "16"]],
+  bro: [["Godt tenkt!", "En planke til. Den holder!", "Det er en god grunn.", "Nå må jeg tenke om igjen selv."], ["05", "28", "34"], ["30", "35", "04"], ["13", "18", "09"]],
+  bygd: [["Nå fikk én til plass.", "Du hørte etter!", "Slik så det ut derfra, ja.", "Godt sett fra begge sider."], ["02", "27", "01"], ["04", "32", "35"], ["16", "05", "13"]],
+  lykter: [["En lykt til!", "Se, det ble lysere!", "Det var derfor de gjør det!", "Takk, nå forstår jeg mer."], ["27", "02", "01"], ["04", "07", "32"], ["05", "09", "33"]],
+  teppe: [["Den lappen passer!", "Det sto ikke på merkelappen.", "Godt sett!", "Et menneske er mer enn ett ord."], ["02", "30", "28"], ["32", "04", "35"], ["17", "05", "16"]],
+}[bilde] ?? [["Nettopp."], [], [], []];
+const RETT = REAKSJON[0];
 const IGJEN = rolig ? ["Tenk en gang til."] : ["Vent litt. Se en gang til.", "Vi tar det én gang til.", "Der gikk jeg meg også vill.", "Hm. Hva la du merke til der?"];
 // Uttrykkene hans. Tallene er bildene i bilder/storm.
-const ANSIKT = rolig ? { "": ["03"], glad: ["29", "03"], lurer: ["02"], ferdig: ["31"] } : { "": ["01", "05", "02"], glad: ["07", "04", "35"], lurer: ["02", "05", "09"], ferdig: ["36"] };
+const ANSIKT = rolig ? { "": ["03", "28"], glad: ["29", "32"], lurer: ["02", "16"], ferdig: ["31"] } : { "": REAKSJON[1], glad: REAKSJON[2], lurer: REAKSJON[3], ferdig: ["36"] };
 for (const u of new Set(Object.values(ANSIKT).flat())) new Image().src = `${STORM}${u}.webp`;
 const tegnMur = () => {
   mur.querySelectorAll(".stein").forEach((e, n) => e.classList.toggle("paa", n < s.stein));
@@ -142,9 +153,11 @@ const tegnMur = () => {
   storm.setAttribute("style", `transform:translate(${x}px,${y}px)`);
   mur.setAttribute("aria-label", `${BILDE.navn}: ${s.stein} av ${steiner.length} ${BILDE.ord}`);
 };
+let naa;
 const humor = (h = "") => {
+  let u = neste(ANSIKT[h]); if (u === naa) u = neste(ANSIKT[h]); naa = u; // aldri samme positur to ganger på rad
   storm.classList.remove("glad", "lurer", "ferdig"); void storm.getBoundingClientRect(); if (h) storm.classList.add(h);
-  figur.setAttribute("href", `${STORM}${neste(ANSIKT[h])}.webp`);
+  figur.setAttribute("href", `${STORM}${u}.webp`);
 };
 const stein = () => { s.stein = Math.min(s.stein + 1, steiner.length); humor("glad"); tegnMur(); si(neste(RETT)); lagre(); };
 

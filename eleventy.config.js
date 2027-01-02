@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { dirname, join, relative } from "node:path";
 import side from "./src/_data/side.js";
 import storm from "./src/_data/storm.js";
+import reaksjoner from "./src/_data/storm-reaksjoner.js";
 
 // Professoren står på knappen øverst til høyre og gir et råd nederst (iApp i src/_data/storm.js)
 function stormIApp(html, navn, opp, fagfil) {
@@ -180,6 +181,9 @@ export default function (cfg) {
   cfg.addFilter("avslutning", (storm, fil, tema, under) => {
     if (storm.uten.includes(fil)) return null;
     if (storm.egen[fil]) return { sier: storm.egen[fil], u: storm.egen[fil][0] };
+    // Hver artikkel har sin egen reaksjon, tilpasset temaet. Listene under er bare reserve til en ny artikkel har fått sin.
+    const r = reaksjoner[fil];
+    if (r) return { sier: [r[1], r[2]], u: r[0] };
     const tall = [...fil].reduce((n, t) => (n * 31 + t.charCodeAt(0)) >>> 0, 7);
     const liv = (t) => t === "Liv og død" || LIV_OG_DOD.includes(fil) || LIV_OG_DOD.includes(under);
     const rolig = liv(tema) || storm.stille.includes(fil);
