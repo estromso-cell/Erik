@@ -119,7 +119,7 @@ export default {
     tekst: ["Han leser fem bøker samtidig. Det er ikke å anbefale, men det er slik han oppdager ting."],
     tittel: "Bokmerkene står ved", liste: ["en fortelling han ville lese én gang til.", "et ord han måtte slå opp.", "noe som lignet på noe i en annen bok.", "noe som slett ikke lignet.", "et sted han husker godt, i en bok han har forlagt."],
     sporsmal: "Hvor ville du ha satt det første bokmerket?" },
-  "Alternative trosretninger": { fig: "05", navn: "Skjemaet på pulten", under: "«Er dette en religion?» Han kom til rubrikk tre.",
+  "Alternative trosretninger": { fig: "05", navn: "Skjemaet på pulten", under: "«Er dette en religion?» Han kom til rubrikk fire.",
     tekst: ["Han skulle bare krysse av. Så begynte han å lese spørsmålene."],
     tittel: "Utfylt så langt", liste: [["Navn:", "Skrevet på feil linje."], ["Er den gammel nok?", "«Hvor gammelt er nok?»"], ["Er det alvor?", "«Det må jeg spørre dem som er med, om.»"], ["Hvem bestemmer?", "«Godt spørsmål.» Resten står på et eget ark."], ["Sendt inn:", "ikke ennå."]],
     sporsmal: "Hvem bør bestemme hva som er en religion?" },
