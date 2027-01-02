@@ -27,6 +27,8 @@ Begge har litt rett, og begge bommer. Den første har sett på *etikken*. Den an
 
 ROMMELS er en huskeregel. Den bygger på arbeidet til religionsforskeren **Ninian Smart** (1927–2001). Han mente at vi må se på mer enn hva folk *tror*. Derfor delte han religion i sju dimensjoner, eller sider. Da kan vi sammenligne på en rettferdig måte: dør mot dør, og ikke det beste i én religion mot det verste i en annen.
 
+<a class="dypere" href="rommels.html">ROMMELS: mannen bak og eksempler fra hele KRLE</a>
+
 {{ rommels() }}
 
 {{ se("35", "Sammenlign det samme med det samme", "Høytid mot høytid. Lære mot lære. Ideal mot ideal. Setter du idealene i din egen religion opp mot feilene i en annen, har du ikke sammenlignet. Du har jukset.") }}

@@ -16,7 +16,7 @@
 <script>
 /* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
 const INNSIKT = [["1", "Ulik betydning"], ["2", "Det gamle blir med"], ["3", "Mer enn tro"], ["4", "Arv for alle"]];
-const VERKTOY = [["b", "Hva betyr det for deg?"], ["s", "Smarts sju punkter"], ["a", "Arv eller tro?"], ["h", "Hvem er glemt?"]];
+const VERKTOY = [["b", "Hva betyr det for deg?"], ["s", "ROMMELS"], ["a", "Arv eller tro?"], ["h", "Hvem er glemt?"]];
 const AT = [["a", "Arv"], ["t", "Tro"]];
 const SIDE = [["b", "Behold"], ["n", "Lag nytt"]];
 
@@ -32,11 +32,11 @@ lagSpill({ nokkel: "spor9", bilde: "kirke", mal: "Jeg kan bruke det jeg har lær
     { t: "Hva tenker folk i bygda når de ser korset?", rett: "b", valg: VERKTOY, hint: "Du må spørre dem som ser det." },
     { t: "Er det et bilde av historien, eller en bekjennelse?", rett: "a", valg: VERKTOY, hint: "To ord som er lette å blande." },
     { t: "Hvem bor her uten å kjenne seg igjen?", rett: "h", valg: VERKTOY, hint: "Hvem er ikke med i bildet?" },
-    { t: "Er det en ting, en fortelling eller et ritual?", rett: "s", valg: VERKTOY, hint: "Hvilket verktøy deler religion i flere sider?" }], ros: "Verktøykassa er full. Nå skal du ut og undersøke." },
+    { t: "Er det en ting, en fortelling eller et ritual?", rett: "s", valg: VERKTOY, hint: "Hvilket verktøy deler religion i sju sider?" }], ros: "Verktøykassa er full. Nå skal du ut og undersøke." },
   { type: "sp", h: "Spør folk", fra: "En nabo", t: "Jeg er ikke kristen, men det våpenet er hjemme for meg.", sp: "Hva er korset for henne?", rett: "t", valg: [["t", "Tilhørighet"], ["k", "Et tegn på kristen tro"], ["i", "Ingenting"]],
     hint: "Hun sier hva hun ikke er. Hva sier hun at det er?", ros: "Samme tegn, en annen mening. Derfor må du <b>spørre</b>." },
-  { type: "sp", h: "Bruk Smart", t: "Helgenen i våpenet skal ha hjulpet folk i bygda for lenge siden.", sp: "Hvilket av Smarts punkter er det?", rett: "f", valg: [["f", "Fortelling"], ["r", "Ritual"], ["e", "Regel"]],
-    hint: "«For lenge siden …» Hva begynner slik?", ros: "Våpenet er en <b>ting</b> som bærer på en <b>fortelling</b>." },
+  { type: "sp", h: "Bruk ROMMELS", t: "Helgenen i våpenet skal ha hjulpet folk i bygda for lenge siden.", sp: "Hvilken side av ROMMELS er det?", rett: "f", valg: [["f", "Myter"], ["r", "Ritualer"], ["e", "Etikk"]],
+    hint: "«For lenge siden …» Hva begynner slik?", ros: "Våpenet er noe <b>materielt</b> som bærer på en hellig fortelling, en <b>myte</b>. Myte betyr ikke løgn." },
   { type: "prove", h: "Arv eller tro?", p: "Hva handler argumentet mest om?", linjer: [
     { t: "«Bygda fikk navnet sitt etter helgenen.»", rett: "a", valg: AT, hint: "Må du være kristen for å synes at det er interessant?" },
     { t: "«Korset verner oss.»", rett: "t", valg: AT, hint: "Hva må du mene er sant for å si dette?" },

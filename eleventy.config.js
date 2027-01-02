@@ -5,6 +5,7 @@ import { dirname, join, relative } from "node:path";
 import side from "./src/_data/side.js";
 import storm from "./src/_data/storm.js";
 import reaksjoner from "./src/_data/storm-reaksjoner.js";
+import rommels from "./src/_data/rommels.js";
 
 // Professoren står på knappen øverst til høyre og gir et råd nederst (iApp i src/_data/storm.js)
 function stormIApp(html, navn, opp, fagfil) {
@@ -64,6 +65,18 @@ async function tegningerIProgrammer(ut) {
   }
 }
 
+// Spillnivåene i KRLE viser de samme eksemplene på ROMMELS som artikkelen de hører til. Lista ligger i src/_data/rommels.js,
+// og krle.js viser den i oppsummeringen. Koblingen er feltet nivaa i artikkelen.
+async function rommelsIProgrammer(ut) {
+  for (const fil of Object.keys(rommels.artikler)) {
+    const nivaa = (await readFile(`src/artikler/${fil}.md`, "utf8")).match(/^nivaa: (.+)$/m)?.[1].trim();
+    if (!nivaa) continue;
+    const html = await readFile(`${ut}/${nivaa}`, "utf8");
+    const liste = rommels.artikler[fil].map(([s, t]) => [rommels.side[s].b, rommels.side[s].navn, rommels.side[s].spor, t]);
+    await writeFile(`${ut}/${nivaa}`, html.replace(/<script src="[./]*krle\.js"><\/script>/, (m) => `<script>const ROMMELS = ${JSON.stringify(liste)};</script>\n${m}`));
+  }
+}
+
 // Professor Storm i tegningene er et bilde (href="storm:05-liten.webp"), og det er de malte KRLE-bildene også (href="krle:tro.webp"). Her får det riktig vei fra hver side.
 async function stormITegninger(ut) {
   for (const f of await readdir(ut, { recursive: true })) {
@@ -117,6 +130,7 @@ export default function (cfg) {
   });
   cfg.on("eleventy.after", async ({ directories }) => {
     await tegningerIProgrammer(directories.output);
+    await rommelsIProgrammer(directories.output);
     await religiosGeografi(directories.output);
     await fagIProgrammer(directories.output);
     await stormITegninger(directories.output);
@@ -193,6 +207,13 @@ export default function (cfg) {
     return { sier: liste[tall % liste.length], u: rolig ? "03" : ["01", "02", "05", "06", "07"][tall % 5] };
   });
   cfg.addFilter("finnFilosof", (liste, fil) => liste.find((f) => f.fil === fil));
+  // ROMMELS: boksen settes inn foran «Snakk sammen», og på hovedemnet listes stegene som viser hver side
+  cfg.addFilter("settInn", (html, boks) => {
+    const sted = ["Snakk sammen", "Kan du dette nå?", "Kilder"].map((t) => html.indexOf(`<h2>${t}</h2>`)).find((n) => n >= 0) ?? html.length;
+    return html.slice(0, sted) + boks + html.slice(sted);
+  });
+  cfg.addFilter("medRommels", (liste) => liste.filter((a) => rommels.artikler[a.fileSlug]));
+  cfg.addFilter("medSide", (liste, s) => liste.filter((a) => rommels.artikler[a.fileSlug].some((e) => e[0] === s)));
   cfg.addFilter("dybde", (liste, fil) => liste.filter((a) => fil && a.data.under === fil).sort((a, b) => a.data.nr - b.data.nr));
 
   // Relativ vei til roten, så siden virker uansett hvilken adresse den ligger på.

@@ -260,8 +260,10 @@ const forklar = (mal, svarene, videre) => {
 };
 
 // Oppsummeringen: læringsmålet, hva hver del betyr, og hvor eleven møtte det i spillet
+// ROMMELS i nivået: eksemplene legges inn når siden bygges (src/_data/rommels.js). Eleven tenker selv først, og trykker for å se svaret.
+const rommels = () => (typeof ROMMELS === "undefined" ? "" : `<section class="rommels"><h2>Hvilken side av ROMMELS er dette?</h2><p>Tenk først. Trykk for å se.</p>${ROMMELS.map(([b, navn, sp, t]) => `<details><summary>${t}</summary><p><i aria-hidden="true">${b}</i><span><b>${navn}</b> ${sp}</span></p></details>`).join("")}</section>`);
 const slutt = ({ mal, laert, kan, kilder }) => {
-  vis(`<h1>Dette har du lært</h1><div class="verktoy mal"><span>Læringsmålet</span><p>${mal}</p></div><dl>${laert.map(([n, t, e]) => `<div><dt>${n}</dt><dd>${t}<small>I spillet: ${e(s)}</small></dd></div>`).join("")}</dl><p class="stor"><b>Kan du forklare dette nå?</b></p><div class="valg">${[["nei", "Ikke ennå"], ["vei", "På vei"], ["ja", "Ja"]].map(([v, n]) => `<button data-v="${v}" aria-pressed="false">${n}</button>`).join("")}</div>${SVAR}<details><summary>Hvordan vet spillet dette?</summary><ul>${kilder.map(([n, k, u]) => `<li>${n}: ${u ? `<a href="${u}" target="_blank" rel="noopener">${k}</a>` : k}</li>`).join("")}</ul></details>`);
+  vis(`<h1>Dette har du lært</h1><div class="verktoy mal"><span>Læringsmålet</span><p>${mal}</p></div><dl>${laert.map(([n, t, e]) => `<div><dt>${n}</dt><dd>${t}<small>I spillet: ${e(s)}</small></dd></div>`).join("")}</dl>${rommels()}<p class="stor"><b>Kan du forklare dette nå?</b></p><div class="valg">${[["nei", "Ikke ennå"], ["vei", "På vei"], ["ja", "Ja"]].map(([v, n]) => `<button data-v="${v}" aria-pressed="false">${n}</button>`).join("")}</div>${SVAR}<details><summary>Hvordan vet spillet dette?</summary><ul>${kilder.map(([n, k, u]) => `<li>${n}: ${u ? `<a href="${u}" target="_blank" rel="noopener">${k}</a>` : k}</li>`).join("")}</ul></details>`);
   humor("ferdig"); si("Applaus! Den er din.");
   const alle = [...scene.querySelectorAll(".valg button")], svar = scene.querySelector(".svar");
   alle.forEach((b) => (b.onclick = () => {

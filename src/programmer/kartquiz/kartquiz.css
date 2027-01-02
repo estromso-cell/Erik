@@ -120,7 +120,11 @@ body.app{--fag:#775a0c;--paa:#fff1d6;--morkt:#22302c;--riktig:#1fd35f;display:fl
 .steder #svar{font-size:15.5px}
 #svar{margin-top:8px;padding:6px 18px;border-radius:18px;background:#fdfcfa;color:var(--blekk);font-weight:600;line-height:1.35;box-shadow:0 6px 16px -6px #000a}
 #svar:empty{visibility:hidden}
+#svar b{display:block;font-weight:750}#svar.ja b{color:#0a5c2b}
 #svar.ja{background:#c9f7d8}#svar.nei{background:#ffd9d1}
+#neste{min-height:48px;margin-top:10px;padding:0 26px;border:1px solid #fff8;border-radius:99px;background:linear-gradient(#ffffff4d,#0000 60%),var(--fag);color:var(--paa);font-size:18px;font-weight:650;box-shadow:0 8px 18px -6px #000c;cursor:pointer;pointer-events:auto}
+#neste[hidden]{display:none}
+#neste:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .zoom{position:absolute;left:12px;bottom:12px;display:flex;gap:8px}
 .zoom button{display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:var(--hvit);box-shadow:0 4px 12px -4px #000a;font-size:26px;font-weight:600;line-height:1;cursor:pointer}
 .zoom svg{width:28px}
@@ -154,6 +158,8 @@ dialog .valg .go{border-color:#0000;background:linear-gradient(#ffffff4d,#0000 6
 #sporsmal.begge img{height:36px;border-radius:4px}
 #sporsmal.lang{font-size:19px;line-height:1.1;text-align:left}
 #sporsmal.setning{font-size:16px;line-height:1.25}
+#neste{position:absolute;right:12px;bottom:12px;margin:0}
+#svar b{display:inline;margin-right:3px}
 .steder .skilt{height:128px}.steder #svar{font-size:14px;line-height:1.25}
 
 }
