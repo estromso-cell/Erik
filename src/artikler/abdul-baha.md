@@ -8,7 +8,8 @@ nr: 1
 tegning: bro
 ingress: "Han var fange fra han var barn til han var 64 år. Så reiste han ut i verden for å snakke om fred."
 ---
-
+{% from "religion.njk" import stil, se %}
+{{ stil() }}
 Våren 1912. En gammel mann i lang kappe skal reise til Amerika. Vennene hans har samlet inn penger. Han skal få reise med det største og fineste skipet som er bygd.
 
 Han sier nei takk. Gi pengene til noen som trenger dem, sier han. Så tar han en langsommere båt.
@@ -37,7 +38,7 @@ Hva gjør man da? Han reiste. I Europa og Amerika snakket han i kirker, synagoge
 
 To år senere begynte første verdenskrig. Da sørget han for at det ble dyrket og lagret korn, og det ble delt ut da folk sultet.
 
-<p class="viktig">Han kunne ha snakket om hva han selv hadde mistet. Han snakket om hva andre trengte.</p>
+{{ se("16", "Han snakket om de andre", "Han kunne ha snakket om hva han selv hadde mistet. Han snakket om hva andre trengte.") }}
 
 <details><summary>Tenk først: Visste han at Titanic kom til å synke?</summary>
 

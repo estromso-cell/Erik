@@ -9,7 +9,8 @@ tegning: nett
 mal: "Jeg kan forklare hva New Age er, hvordan det har satt spor i Norge, og hva tilhengere og kritikere mener."
 ingress: "I 2007 startet en norsk prinsesse en skole om engler. Halve landet lo. Andre meldte seg på."
 ---
-
+{% from "religion.njk" import stil, se %}
+{{ stil() }}
 <div class="tegning">{% include "tegning-nett.svg" %}</div>
 
 Sommeren 2007 fikk Norge en nyhet folk snakket om i ukevis. Prinsesse Märtha Louise hadde startet et kurssenter sammen med Elisabeth Nordeng. Der kunne du blant annet lære å få kontakt med engler.
@@ -30,7 +31,7 @@ Det finnes ingen felles lære. Men tre tanker går igjen:
 - **Det guddommelige er i deg.** Du skal ikke lete etter Gud i en bok, men i deg selv.
 - **Du kan vokse.** Gjennom kurs, meditasjon eller flere liv kan du bli en bedre utgave av deg selv.
 
-<p class="viktig">I New Age er det ingen prest som bestemmer. Du er din egen autoritet.</p>
+{{ se("17", "Ingen prest bestemmer", "I New Age er du din egen autoritet. Det gir frihet. Det betyr også at ingen andre sier stopp.") }}
 
 ## Arven fra teosofene
 

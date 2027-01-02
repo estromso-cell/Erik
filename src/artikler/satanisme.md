@@ -9,7 +9,8 @@ tegning: speil
 mal: "Jeg kan forklare hvem Satan er i de store religionene, og hva som skiller gamle anklager om djeveldyrkelse fra moderne satanisme."
 ingress: "I nesten to tusen år var en satanist alltid noen andre. Så, en natt i 1966, sa en mann: Det er meg."
 ---
-
+{% from "religion.njk" import stil, se %}
+{{ stil() }}
 <div class="tegning">{% include "tegning-speil.svg" %}</div>
 
 Vardø, vinteren 1663. En kvinne står foran dommerne. De spør om hun har danset med djevelen. Hun sier nei. De spør igjen, på en måte som gjør vondt. Til slutt sier hun ja.
@@ -18,7 +19,7 @@ San Francisco, våren 1966. En mann har barbert hodet og kledd seg i svart. Han 
 
 Hun ble *kalt* djeveldyrker. Han *kalte seg selv* satanist. Mellom de to ligger hele denne historien.
 
-<p class="viktig">Spør alltid: Er dette noe de sier om seg selv, eller noe andre sier om dem?</p>
+{{ se("05", "Hvem er det som sier det?", "Spør alltid: Er dette noe de sier om seg selv, eller noe andre sier om dem?") }}
 
 ## Hvem er Satan?
 
@@ -74,7 +75,7 @@ Siden har det kommet flere. Her er tre typer:
 
 **The Satanic Temple** ble startet i USA i 2012. De tror ikke på Satan, men driver politikk. Når en delstat vil ha de ti bud foran rettsbygningen, kommer de med sin egen statue med bukkehode og sier: Da vil vi også. Poenget er at staten ikke skal velge én religion. Det første budet deres handler om medfølelse.
 
-<p class="viktig">De fleste satanister i dag tror ikke på Satan. Og svært få dyrker ham.</p>
+{{ se("03", "De fleste tror ikke på ham", "De fleste satanister i dag ser Satan som et symbol. Svært få dyrker ham.", "h") }}
 
 ## Panikken
 

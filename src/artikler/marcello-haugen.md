@@ -8,7 +8,8 @@ nr: 1
 tegning: lupe
 ingress: "Marcello Haugen gikk fem år på skolen og ble landets mest kjente synske. To leger kledde seg ut som pasienter for å avsløre ham."
 ---
-
+{% from "religion.njk" import stil, se %}
+{{ stil() }}
 En lege setter seg i stolen hos Marcello Haugen. Året er 1913. Han sier at han er syk. Det er han ikke. Han er journalist også, og han vil finne ut om den berømte mannen er en bløff.
 
 Kort tid etter står det hele i avisa *Tidens Tegn*.
@@ -33,7 +34,7 @@ Legene kalte ham kvakksalver. Han søkte om å bli godkjent, og fikk nei. I 1938
 
 Politiet etterforsket, men sakene ble henlagt. Ingen dom slo fast at han hadde gjort noe galt. Ingen test slo fast at han var synsk heller.
 
-<p class="viktig">Diabetes var dødelig før insulinen kom i 1920-årene. Etterpå kunne den behandles. Da ble det farlig å velge feil hjelp.</p>
+{{ se("03", "Feil hjelp kan være farlig", "Diabetes var dødelig før insulinen kom i 1920-årene. Etterpå kunne den behandles. Da ble det farlig å velge feil hjelp.") }}
 
 <details><summary>Tenk først: Hvordan kan noen gjette navnet ditt?</summary>
 

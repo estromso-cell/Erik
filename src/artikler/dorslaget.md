@@ -8,7 +8,8 @@ nr: 2
 tegning: vektskaal
 ingress: "Du får ikke ha hatt på bildet i førerkortet. Bare hvis det er religiøst. Da tok en østerriker på seg et dørslag."
 ---
-
+{% from "religion.njk" import stil, se %}
+{{ stil() }}
 Østerrike, 2011. En mann åpner en konvolutt og smiler. På førerkortet er det et bilde av ham selv. Han ser alvorlig rett fram. På hodet har han et **dørslag**.
 
 Det tok tre år. Han måtte til og med gjennom en undersøkelse som viste at han var frisk nok til å kjøre bil.
@@ -28,7 +29,7 @@ Han vant på et vis. Myndighetene sa etterpå at de ikke hadde godkjent dørslag
 - **Tyskland:** I byen Templin ville kirken henge opp skilt om «nudelmesse» ved siden av skiltene til de andre kirkene. De tapte i retten. I 2021 sa bystyret likevel ja.
 - **Norge** sa nei til å registrere dem som trossamfunn.
 
-<p class="viktig">Dommerne må svare på noe filosofer har kranglet om i hundrevis av år: Hva er en religion?</p>
+{{ se("33", "Dommerne må svare på det filosofer krangler om", "Hva er en religion? Det har folk vært uenige om i hundrevis av år.") }}
 
 ## Hva ser dommerne etter?
 

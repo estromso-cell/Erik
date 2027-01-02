@@ -9,14 +9,15 @@ tegning: stjernehimmel
 mal: "Jeg kan forklare hva okkult og esoterisk betyr, og hvordan teosofi og antroposofi hører til her."
 ingress: "Ordet betyr bare «skjult». Hvorfor får det oss til å tenke på noe skummelt?"
 ---
-
+{% from "religion.njk" import stil, se %}
+{{ stil() }}
 <div class="tegning">{% include "tegning-stjernehimmel.svg" %}</div>
 
 Stockholm, 1906. En kvinne maler store bilder fulle av sirkler, spiraler og farger ingen har brukt slik før. Hun sier at åndene fører hånden hennes. Så bestemmer hun at bildene må holdes skjult til 20 år etter at hun er død. Verden er ikke klar.
 
 Hun het **Hilma af Klint**. I dag regnes hun som en av de første i verden som malte abstrakt kunst. Og hun var opptatt av teosofi.
 
-<p class="viktig">Okkult betyr skjult. Esoterisk betyr at noe er for de innvidde. Ingen av ordene betyr «ond».</p>
+{{ se("35", "Skjult er ikke det samme som ond", "Okkult betyr skjult. Esoterisk betyr at noe er for de innvidde. Ingen av ordene betyr «ond».") }}
 
 ## Hva tror en okkultist?
 

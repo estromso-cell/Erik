@@ -50,7 +50,7 @@ export const hilsen = {
   "Møt filosofene": ["08", "Seksten mennesker som ikke klarte å la et spørsmål ligge. Jeg føler meg hjemme."],
   "Kritisk tenkning": ["17", "Jeg er ikke sur. Jeg er skeptisk. Det er en mye triveligere følelse."],
   "Nyreligiøsitet og livssyn": ["09", "Jeg hadde et livssyn her et sted. Hvordan finner folk sitt, egentlig?"],
-  "Alternative trosretninger": ["17", "Et monster av spaghetti står på pensum. Jeg sjekket to ganger. Er du klar til å lete etter sporene?"],
+  "Alternative trosretninger": ["17", "Et monster av spaghetti står på pensum. Jeg sjekket to ganger. Har du med deg ROMMELS?"],
   "Liv og død": ["03", "Her har vi god tid. Vi kan stille store spørsmål uten å ha svar på dem."],
   "Kristendom og kulturarv": ["05", "Du går forbi spor hele dagen. Jeg også, men jeg snubler som regel i dem."],
   "Hellige hus, steder og tekster": ["25", "Her er vi gjester. Jeg har øvd på å hviske siden tirsdag."],

@@ -9,7 +9,8 @@ tegning: filter
 mal: "Jeg kan forklare hvorfor Det flygende spaghettimonsteret ble til, hvordan det er religionskritikk, og drøfte om det er en religion."
 ingress: "En mann skrev et tullete brev til noen voksne som bestemte over en skole. Nå har guden hans vært i retten i flere land."
 ---
-
+{% from "religion.njk" import stil, se, rommels, rom %}
+{{ stil() }}
 <div class="tegning">{% include "tegning-filter.svg" %}</div>
 
 USA, januar 2005. Bobby Henderson er 24 år og har studert fysikk. Han leser en nyhet som gjør ham sint.
@@ -22,25 +23,49 @@ Han tror at verden ble skapt av et **flygende monster av spaghetti og kjøttboll
 
 Skolestyret svarte ikke. I mai la han brevet ut på nettet. Det gikk verden rundt.
 
-<p class="viktig">Brevet handlet ikke om spaghetti. Det spurte: Hvis din påstand uten bevis skal inn i naturfag, hvorfor ikke min?</p>
+{{ se("07", "Brevet handlet ikke om spaghetti", "Det spurte: Hvis din påstand uten bevis skal inn i naturfag, hvorfor ikke min?") }}
 
-## Er dette en religion? Vi sjekker sporene
+## Pastafarianismen med ROMMELS
 
-Husker du [de sju sporene](alternativbevegelsen.html)? Tilhengerne kaller seg **pastafarianere**. Se hva vi finner:
+Er dette en religion? Tilhengerne kaller seg **pastafarianere**. Vi undersøker dem akkurat som vi undersøker [kristendommen og islam](likheter-og-ulikheter.html).
 
-1. **Fortellinger:** Monsteret skapte verden, trolig litt fort. Pirater var de første tilhengerne. Det finnes en egen bok fra 2006.
-2. **Lære:** Den eneste faste læren er at ingen lære skal være fast.
-3. **Regler:** En piratkaptein fikk ti steintavler, men mistet to på veien ned. Derfor er det åtte. De begynner med «Jeg skulle helst sett at du lot være …» og sier blant annet at man ikke skal plage andre med troen sin.
-4. **Ritualer:** Fredag er helligdag. Bønner slutter med «ramen», som er en nudelsuppe. Noen har giftet seg i dette livssynet.
-5. **Opplevelser:** Her er det mest latter. Men latter sammen med andre er også en opplevelse.
-6. **Fellesskap:** Det finnes grupper i mange land, og «prester» som vier folk.
-7. **Ting og steder:** Et dørslag på hodet.
+{{ rommels() }}
 
-Alle sju! Da er det vel en religion?
+{{ rom("r", "Ritualer", "Hva gjør de?") }}
+
+Hver fredag er helligdag. Bønner slutter med «ramen», som er en nudelsuppe. I noen land kan en pastafariansk «prest» vie folk.
+
+{{ rom("o", "Opplevelser", "Hva kjenner de?") }}
+
+Mest latter. Men også følelsen av å høre til blant folk som tenker som deg. Kirken sier selv at mye av det sterke i en religion kommer fra fellesskapet.
+
+{{ rom("m1", "Myter", "Hvilke fortellinger har de?") }}
+
+Monsteret skapte verden. Pirater var de første tilhengerne, og de var egentlig fredelige oppdagere. Fortellingene står i en egen bok fra 2006.
+
+{{ rom("m2", "Materielt", "Hvilke ting og klær er viktige?") }}
+
+Et **dørslag** på hodet og piratklær. Bildet av monsteret etterligner et kjent maleri: Gud som skaper Adam, av Michelangelo.
+
+{{ rom("e", "Etikk", "Hvordan bør man leve?") }}
+
+En piratkaptein fikk ti steintavler, men mistet to på veien ned fra fjellet. Derfor er det åtte. De begynner med «Jeg skulle helst sett at du lot være …» og sier blant annet at du ikke skal plage andre med troen din.
+
+{{ rom("l", "Lære", "Hva mener de er sant?") }}
+
+Den eneste faste læren er at ingen lære skal være fast.
+
+{{ rom("s", "Sosialt", "Hvem hører til?") }}
+
+Alle som vil. Det koster ingenting, og ingen sjekker hva du tror. Det finnes grupper i mange land.
+
+### Alle sju bokstavene!
+
+Da er det vel en religion?
 
 <details><summary>Tenk først: Hva mangler?</summary>
 
-Mange vil si: **at noen mener det.** Sporene viser hvordan en religion ser ut utenfra. De viser ikke om noen tror. Men kan vi kreve å få se hva folk tror inni seg? Og hva med kristne som går i kirken på julaften fordi det er koselig?
+Mange vil si: **at noen mener det.** ROMMELS viser hvordan en religion ser ut utenfra. Den viser ikke om noen tror. Men kan vi kreve å få se hva folk tror inni seg? Og hva med kristne som går i kirken på julaften fordi det er koselig?
 
 </details>
 
@@ -75,7 +100,7 @@ Her er tre svar. Alle har gode grunner.
 
 ## Sammenlignet med de andre nye
 
-<p class="viktig">Alle religioner har vært nye en gang. Spaghettimonsteret er den eneste her der alle vet nøyaktig når, hvor og hvorfor guden ble funnet på.</p>
+{{ se("16", "Alle religioner har vært nye en gang", "Spaghettimonsteret er den eneste her der alle vet nøyaktig når, hvor og hvorfor guden ble funnet på.", "h") }}
 
 **Likt:** Som New Age er den uten prester som bestemmer. Som åsatro er det viktigere hva du gjør, enn hva du tror. Som The Satanic Temple bruker den loven til å spørre hvem som får særfordeler.
 
@@ -115,7 +140,7 @@ Husk [forskjellen på kritikk og hets](kritikk-eller-hets.html): Går det mot de
 
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
-Et godt svar forteller om brevet til Kansas, sier hva kritikken gikk ut på, og gir minst ett argument for og ett mot at det er en religion.
+Et godt svar forteller om brevet til Kansas, sier hva kritikken gikk ut på, bruker ROMMELS og gir minst ett argument for og ett mot at det er en religion.
 
 ## Kilder
 
@@ -126,4 +151,4 @@ Et godt svar forteller om brevet til Kansas, sier hva kritikken gikk ut på, og 
 - [Departementet anker dommen om Norsk vegansamfunn](https://www.regjeringen.no/no/aktuelt/departementet-anker-dommen-om-norsk-vegansamfunn-til-hoyesterett/id3197867/), Regjeringen
 - [Norsk vegansamfunn vant i lagmannsretten](https://religioner.no/kort-og-godt/norsk-vegansamfunn-vant-mot-staten-i-lagmannsretten/), Religioner.no
 - [Hail Satan? Oppgaver om «tullereligioner»](https://ndla.no/r/religion-og-etikk/hail-satan/f567985630), NDLA
-- [De sju dimensjonene til Ninian Smart](https://www2.kenyon.edu/Depts/Religion/Fac/Suydam/Reln101/Sevendi.htm), Kenyon College (engelsk)
+- [Ninian Smart og de sju dimensjonene, som ROMMELS bygger på](https://www2.kenyon.edu/Depts/Religion/Fac/Suydam/Reln101/Sevendi.htm), Kenyon College (engelsk)

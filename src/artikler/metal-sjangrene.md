@@ -8,12 +8,13 @@ nr: 1
 tegning: noter
 ingress: "Alt høres ut som bråk til du vet hva du skal lytte etter. Her er seks slags metal, og hvor Norge kommer inn."
 ---
-
+{% from "religion.njk" import stil, se %}
+{{ stil() }}
 Spiller du en black metal-låt for bestemoren din, sier hun kanskje: «Kan du skru av den støvsugeren?»
 
 Hun har ikke helt feil. Gitaren skal høres ut som en storm. Men den som elsker metal, hører med én gang hvilken familie den hører til.
 
-<p class="viktig">Lytt etter tre ting: gitaren, stemmen og hva de synger om.</p>
+{{ se("02", "Lytt etter tre ting", "Gitaren, stemmen og hva de synger om.") }}
 
 ## Familietreet
 

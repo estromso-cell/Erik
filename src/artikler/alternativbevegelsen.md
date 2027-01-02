@@ -6,10 +6,11 @@ date: 2027-01-02
 tema: Alternative trosretninger
 del: 1
 tegning: kompass
-mal: "Jeg kan forklare hva alternativbevegelsen er, hvordan retningene henger sammen, og bruke sju spor til å undersøke en trosretning."
+mal: "Jeg kan forklare hva alternativbevegelsen er, hvordan retningene henger sammen, og bruke ROMMELS til å undersøke en trosretning."
 ingress: "Ingen leder, ingen medlemsliste og ingen hellig bok. Hvordan kan det være en bevegelse?"
 ---
-
+{% from "religion.njk" import stil, se, rommels, rom %}
+{{ stil() }}
 <div class="tegning">{% include "tegning-kompass.svg" %}</div>
 
 Snåsa i Trøndelag. Telefonen ringer hos en eldre mann som har jobbet i landbruket. I den andre enden er det noen han aldri har møtt. De har vondt, og de vil at han skal hjelpe.
@@ -18,7 +19,7 @@ Mannen het **Joralf Gjerstad**, og folk kalte ham Snåsamannen. Omtrent 50 000 m
 
 Var han kristen? Ja. Var han en del av alternativbevegelsen? Mange vil si ja til det også.
 
-<p class="viktig">Alternativbevegelsen er ikke én religion. Det er et nettverk av mennesker, ideer, kurs og behandlinger.</p>
+{{ se("07", "Et nettverk, ikke en religion", "Alternativbevegelsen består av mennesker, ideer, kurs og behandlinger som henger løst sammen.") }}
 
 ## Et nettverk, ikke en kirke
 
@@ -39,23 +40,25 @@ Det ser ut som et rot. Men følg trådene, og du ser at mange av dem møtes.
 - **Tråd 3: De gamle gudene.** Åsatro, wicca og sjamanisme vil hente fram noe som var der før kristendommen.
 - **Tråd 4: Kritikken.** Noen bruker religion til å kritisere religion. Her finner du spaghettimonsteret.
 
-## Sju spor
+## ROMMELS: slik undersøker du
 
-Hvordan undersøker du om noe er en religion? Forskeren **Ninian Smart** fant sju ting som går igjen i religionene. Her er de, som spørsmål:
+Hvordan finner du ut om noe er en religion? Bruk **ROMMELS**. Det er en huskeregel for sju sider som går igjen i religionene. Den bygger på forskeren **Ninian Smart**.
 
-1. **Fortellinger:** Hvilke historier forteller de?
-2. **Lære:** Hva mener de er sant?
-3. **Regler:** Hvordan bør man leve?
-4. **Ritualer:** Hva gjør de sammen?
-5. **Opplevelser:** Hva kjenner de?
-6. **Fellesskap:** Hvem hører til, og hvem bestemmer?
-7. **Ting og steder:** Hva er spesielt eller hellig?
+{{ rommels() }}
 
-Du skal bruke de sju sporene på alle retningene her. Noen etterlater seg tydelige spor overalt. Andre mangler flere av dem.
+- <b id="r">Ritualer:</b> Hva gjør de sammen?
+- <b id="o">Opplevelser:</b> Hva kjenner de?
+- <b id="m1">Myter:</b> Hvilke hellige fortellinger har de? (Myte betyr ikke løgn.)
+- <b id="m2">Materielt:</b> Hvilke ting, klær og steder er viktige?
+- <b id="e">Etikk:</b> Hvordan bør man leve?
+- <b id="l">Lære:</b> Hva mener de er sant?
+- <b id="s">Sosialt:</b> Hvem hører til, og hvem bestemmer?
+
+Du skal bruke ROMMELS på alle retningene her. Noen har mye på hver bokstav. Andre mangler flere. Du kan også sammenligne med [de fem store religionene](likheter-og-ulikheter.html).
 
 <details><summary>Tenk først: Er et fotballag en religion?</summary>
 
-Et fotballag har fortellinger, sanger, drakter, regler og et sted folk samles. Mange får gåsehud. Men de fleste supportere mener ikke at laget forklarer hvorfor verden finnes. **Sporene viser hva du bør se etter. De gir ikke svaret alene.**
+Et fotballag har fortellinger, sanger, drakter, regler og et sted folk samles. Mange får gåsehud. Men de fleste supportere mener ikke at laget forklarer hvorfor verden finnes. **ROMMELS viser hva du bør se etter. Det gir ikke svaret alene.**
 
 </details>
 
@@ -67,7 +70,7 @@ Et fotballag har fortellinger, sanger, drakter, regler og et sted folk samles. M
 
 Hva sier loven? I Norge får andre enn helsepersonell drive alternativ behandling, men de får ikke behandle alvorlige sykdommer på egen hånd.
 
-<p class="viktig">Du kan ta en opplevelse på alvor uten å godta forklaringen. Og er du syk, går du til legen.</p>
+{{ se("03", "Opplevelsen og forklaringen er to ting", "Du kan ta en opplevelse på alvor uten å godta forklaringen. Og er du syk, går du til legen.", "h") }}
 
 <a class="dypere" href="marcello-haugen.html">Marcello Haugen: lokomotivpusseren som så det andre ikke så</a>
 
@@ -75,13 +78,13 @@ Hva sier loven? I Norge får andre enn helsepersonell drive alternativ behandlin
 
 1. Hvorfor tror du at så mange ringte til Snåsamannen?
 2. Hva er fordelen med en bevegelse uten leder? Hva er ulempen?
-3. Prøv de sju sporene på noe dere kjenner godt, for eksempel russetid, skolen eller et band. Hvor mange finner dere?
+3. Prøv ROMMELS på noe dere kjenner godt, for eksempel russetid, skolen eller et band. Hvor mange bokstaver får dere til?
 
 ## Kan du dette nå?
 
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
-Et godt svar forklarer forskjellen på et nettverk og et trossamfunn, og bruker minst tre av de sju sporene på et eksempel.
+Et godt svar forklarer forskjellen på et nettverk og et trossamfunn, og bruker minst tre av bokstavene i ROMMELS på et eksempel.
 
 ## Kilder
 

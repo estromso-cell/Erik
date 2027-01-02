@@ -9,7 +9,8 @@ tegning: skogkant
 mal: "Jeg kan forklare hva åsatro, wicca og sjamanisme er i dag, hva de har felles, og hvordan de er organisert i Norge."
 ingress: "Et bål i skogen, et horn med mjød og en skål for Odin. Dette er ikke år 950. Det er i dag."
 ---
-
+{% from "religion.njk" import stil, se %}
+{{ stil() }}
 <div class="tegning">{% include "tegning-skogkant.svg" %}</div>
 
 Det er korteste dag i året. En gruppe står rundt et bål i snøen. Et drikkehorn går fra hånd til hånd. En skåler for Tor, en annen for bestemoren sin. Noe godt legges på ilden. Etterpå er det mat, og barna vil ha mer kakao.
@@ -47,7 +48,7 @@ En **sjaman** reiser til åndenes verden, ofte til lyden av en tromme. Den moder
 - **Livet her og nå** er viktigere enn livet etter døden.
 - **Ingen misjon.** Dere har deres guder, vi har våre.
 
-<p class="viktig">De henter bilder fra en gammel tid. Men selve religionene er unge. Det er ingen ubrutt linje fra vikingtiden til i dag.</p>
+{{ se("28", "Gamle bilder, unge religioner", "De henter bilder fra en gammel tid. Men selve religionene er unge. Det er ingen ubrutt linje fra vikingtiden til i dag.") }}
 
 ## Situasjonen i Norge
 
@@ -81,7 +82,7 @@ Ikke mye. Han kan være åsatroer, metalfan eller glad i historie, eller ha fåt
 
 1. Kan en religion som var borte i nesten tusen år, komme tilbake? Eller er det en ny religion?
 2. Hva bruker du symboler til å vise om deg selv?
-3. Prøv de [sju sporene](alternativbevegelsen.html) på et blot. Hvilke finner du?
+3. Prøv [ROMMELS](alternativbevegelsen.html) på et blot. Hvilke bokstaver finner du?
 
 ## Kan du dette nå?
 

@@ -408,7 +408,7 @@ Bestemt av Erik 1. januar 2027: Alle stegene 1–8 i KRLE-emnene skal ha dybde o
 
 ## Alternative trosretninger
 
-Eget hovedemne rett på KRLE-siden (uten `trinn`), bestemt av eieren. Ikke spill ennå. Rød tråd: Hvem bestemmer hva som er en religion? «De sju sporene» (Ninian Smart) brukes på alle retningene.
+Eget hovedemne rett på KRLE-siden (uten `trinn`), bestemt av eieren. Ikke spill ennå. Rød tråd: Hvem bestemmer hva som er en religion? **ROMMELS** brukes på alle retningene, som i De fem store verdensreligionene.
 
 - Steg 1, Alternativbevegelsen: kartet: Marcello Haugen
 - Steg 2, Okkult og esoterisk: Teosofi (Blavatsky) → Antroposofi (Steiner) → Aleister Crowley
@@ -422,4 +422,4 @@ Eget hovedemne rett på KRLE-siden (uten `trinn`), bestemt av eieren. Ikke spill
 
 Artiklene om teosofi, antroposofi, New Age og Gardner hører til Nyreligiøsitet og livssyn og gjenbrukes med lenke.
 
-Gjenstår: portretter av de 12 menneskene (`src/bilder/personer/`), egne malte bilder til stegene og presentasjon. Til da brukes tegninger fra andre emner.
+Gjenstår: portretter av de 11 andre menneskene (prøveportrettet av Sveinbjörn Beinteinsson er laget) (`src/bilder/personer/`), egne malte bilder til stegene og presentasjon. Til da brukes tegninger fra andre emner.

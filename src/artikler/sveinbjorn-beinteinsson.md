@@ -8,7 +8,8 @@ nr: 1
 tegning: skip
 ingress: "Ministeren trodde at det var en spøk. Så gikk lyset i hele sentrum."
 ---
-
+{% from "religion.njk" import stil, se %}
+{{ stil() }}
 Reykjavík, rett før jul i 1972. To menn sitter hos ministeren som har ansvar for kirken. Den ene er en sauebonde med langt skjegg. De vil at staten skal godkjenne troen på Odin og Tor.
 
 Ministeren smiler. Dette må være en spøk.
@@ -35,7 +36,7 @@ Ikke alle lo. Islands biskop skrev at loven bare kunne gjelde religioner med én
 
 Ministeren svarte at grunnloven gir religionsfrihet. I mai 1973 ble **Ásatrúarfélagið** godkjent.
 
-<p class="viktig">Det som så ut som en spøk, ble en godkjent religion. Husk det når du kommer til spaghettimonsteret.</p>
+{{ se("07", "Spøken var ingen spøk", "Det som så ut som en spøk, ble en godkjent religion. Husk det når du kommer til spaghettimonsteret.") }}
 
 ## Hva skjedde videre?
 

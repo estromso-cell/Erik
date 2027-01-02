@@ -8,7 +8,8 @@ nr: 1
 tegning: veier
 ingress: "De fant ham på en strand da han var 13. De kledde ham, lærte ham opp og ventet på at han skulle frelse verden."
 ---
-
+{% from "religion.njk" import stil, se %}
+{{ stil() }}
 En strand i Sør-India, våren 1909. Noen gutter bader. En av dem er tynn, og han får ofte høre på skolen at han er dum.
 
 En engelskmann stopper. Han heter Charles Leadbeater og er teosof. Han sier at han kan se lyset rundt mennesker, og at ingen han har sett, har et så vakkert lys som denne gutten. *Her er han*, tenker mannen. *Her er den nye verdenslæreren.*
@@ -35,7 +36,7 @@ I november 1925 døde Nitya likevel. Han var 27 år. Krishnamurti var knust. Og 
 
 «Sannheten er et land uten stier», sier han. Ingen organisasjon kan føre deg dit. Ingen leder heller, ikke engang han. Han ville ikke ha tilhengere.
 
-<p class="viktig">Han kunne ha hatt makt, penger og beundrere. Han ga det fra seg fordi han ikke trodde at det var sant.</p>
+{{ se("32", "Han ga det fra seg", "Han kunne ha hatt makt, penger og beundrere. Han sa nei fordi han ikke trodde at det var sant.") }}
 
 Folk hadde gitt ham penger, jord og til og med et slott. Alt ble levert tilbake. Mange var lettet, og mange var rasende.
 

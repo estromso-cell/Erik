@@ -8,7 +8,8 @@ nr: 1
 tegning: tenkeren
 ingress: "Et sted mellom jorda og Mars svever det en liten tekanne av porselen. Bevis at den ikke gjør det."
 ---
-
+{% from "religion.njk" import stil, se %}
+{{ stil() }}
 Du kan ikke se den i noen kikkert. Den er for liten. Du kan ikke reise dit og lete. Det er for stort. Men den er der, sier jeg. Og siden du ikke kan motbevise det, må du vel tro på meg?
 
 Mannen bak tekanna het **Bertrand Russell**. Han skrev om den i 1952. Femti år senere fikk den selskap av et monster av spaghetti.
@@ -29,7 +30,7 @@ Russell snudde det. **Den som påstår noe, må vise hvorfor.** Det kalles bevis
 
 Så la han til noe lurt. Tenk om tekanna sto omtalt i gamle bøker, ble lært bort hver søndag og ble fortalt til små barn. Da ville folk synes at det var rart å *ikke* tro på den.
 
-<p class="viktig">Den som kommer med en påstand, må begrunne den. Det er ikke din jobb å motbevise alt folk sier.</p>
+{{ se("25", "Den som påstår, må begrunne", "Det er ikke din jobb å motbevise alt folk sier.") }}
 
 ## Hva svarer de som tror?
 

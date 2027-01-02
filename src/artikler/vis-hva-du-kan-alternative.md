@@ -9,7 +9,8 @@ tegning: samtalebord
 mal: "Jeg kan sammenligne ulike alternative trosretninger, forklare hvordan de henger sammen, og begrunne hva jeg mener skal til for at noe er en religion."
 ingress: "Du sitter på kontoret til statsforvalteren. På bordet ligger fire søknader. Hvem får ja?"
 ---
-
+{% from "religion.njk" import stil, se %}
+{{ stil() }}
 <div class="tegning">{% include "tegning-samtalebord.svg" %}</div>
 
 Det er mandag morgen. Du har kaffe og fire tykke konvolutter. Alle vil bli registrert som trossamfunn:
@@ -32,6 +33,22 @@ Hvem får ja? Og hva er regelen din?
 7. **Vi må skille mellom musikk og lovbrudd.** [Les mer](norsk-black-metal.html)
 8. **Den som påstår noe, må begrunne det.** [Les mer](spaghettimonsteret.html)
 
+## ROMMELS side om side
+
+<div class="tabell"><table class="sammenlign">
+<thead><tr><th></th><th>Åsatro</th><th>Scientologi</th><th>Pastafarianisme</th></tr></thead>
+<tbody>
+<tr><th>Ritualer</th><td data-h="Åsatro">blot, navnefest, vielse</td><td data-h="Scientologi">auditering med e-meter</td><td data-h="Pastafarianisme">fredag, «ramen», vielse</td></tr>
+<tr><th>Opplevelser</th><td data-h="Åsatro">nærhet til natur og slekt</td><td data-h="Scientologi">å bli kvitt vonde minner</td><td data-h="Pastafarianisme">latter og fellesskap</td></tr>
+<tr><th>Myter</th><td data-h="Åsatro">Odin, Tor, Ragnarok</td><td data-h="Scientologi">en åndelig forhistorie</td><td data-h="Pastafarianisme">monsteret og piratene</td></tr>
+<tr><th>Materielt</th><td data-h="Åsatro">torshammer, drikkehorn</td><td data-h="Scientologi">e-meter, bøkene til Hubbard</td><td data-h="Pastafarianisme">dørslag, piratklær</td></tr>
+<tr><th>Etikk</th><td data-h="Åsatro">ære, gjestfrihet, eget ansvar</td><td data-h="Scientologi">egne regler for etikk</td><td data-h="Pastafarianisme">åtte «helst ikke»</td></tr>
+<tr><th>Lære</th><td data-h="Åsatro">lite fast lære</td><td data-h="Scientologi">mye, og delt opp i nivåer</td><td data-h="Pastafarianisme">ingen fast lære</td></tr>
+<tr><th>Sosialt</th><td data-h="Åsatro">små blotlag</td><td data-h="Scientologi">stor og stramt styrt</td><td data-h="Pastafarianisme">løst nettverk</td></tr>
+</tbody></table></div>
+
+Alle tre har noe på hver bokstav. Likevel er de svært ulike. Hvilken rad viser forskjellen best?
+
 ## Slik henger de sammen
 
 Ingen av dem falt ned fra himmelen. De er svar på de samme spørsmålene: Hvem skal jeg høre på? Hvem er jeg? Hva er hellig når kirken ikke lenger er selvsagt?
@@ -43,11 +60,11 @@ Ingen av dem falt ned fra himmelen. De er svar på de samme spørsmålene: Hvem 
 
 Og menneskene møttes. Krishnamurti ble oppdaget av teosofer. Steiner brøt med dem. Gardner besøkte Crowley. Harner gikk på festene til LaVey, og Ailo Gaup studerte hos Harner.
 
-<p class="viktig">Religioner er som familier. De arver, krangler, flytter ut og starter noe eget.</p>
+{{ se("32", "Religioner er som familier", "De arver, krangler, flytter ut og starter noe eget.") }}
 
 ## Slik bygger du et godt svar
 
-1. **Bruk de sju sporene.** Hva finner du, og hva mangler?
+1. **Bruk ROMMELS.** Hva finner du, og hva mangler?
 2. **Si hvem du snakker om.** «Noen åsatroere», ikke «åsatroere».
 3. **Vis begge sider.** Hva sier de selv, og hva sier kritikerne?
 4. **Si hva du mener, og hvorfor.**

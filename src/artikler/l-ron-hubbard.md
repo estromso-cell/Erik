@@ -8,7 +8,8 @@ nr: 2
 tegning: bok
 ingress: "Han skrev fortellinger om romskip. Så skrev han en bok om sinnet, og den ble til en kirke med egen flåte."
 ---
-
+{% from "religion.njk" import stil, se %}
+{{ stil() }}
 USA på 1930-tallet. I kioskene ligger billige blader med romvesener og helter på forsiden. En av dem som skriver mest, heter **L. Ron Hubbard**. Betalingen er så dårlig at han må skrive svært fort.
 
 Han kan noe viktig: Han vet hvordan man får folk til å bla om.
@@ -33,7 +34,7 @@ I 1967 dro han til sjøs med sin egen flåte. De mest trofaste ble med. De hadde
 
 Scientologikirken var i konflikt med myndigheter i flere land. På 1970-tallet brøt medlemmer seg inn på offentlige kontorer i USA for å stjele papirer om kirken. Elleve ble dømt, blant dem kona hans. Hubbard ble aldri tiltalt i den saken. I Frankrike ble han dømt for bedrageri mens han selv var borte. De siste årene levde han i skjul. Han døde i 1986.
 
-<p class="viktig">For tilhengerne er han mannen som fant veien til frihet. For kritikerne er han en forteller som ikke klarte å stoppe.</p>
+{{ se("30", "Samme mann, to fortellinger", "For tilhengerne er han mannen som fant veien til frihet. For kritikerne er han en forteller som ikke klarte å stoppe.") }}
 
 <details><summary>Tenk først: Kan en religion være god for noen selv om grunnleggeren pyntet på sannheten?</summary>
 

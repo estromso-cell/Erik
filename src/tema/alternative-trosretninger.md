@@ -10,7 +10,7 @@ kontroll:
   - del: 1
     kan:
       - hva alternativbevegelsen er, og hvorfor den ikke har noen leder eller medlemsliste
-      - hva de sju sporene er, og hvordan jeg bruker dem til å undersøke en retning
+      - hva bokstavene i ROMMELS står for, og hvordan jeg bruker dem til å undersøke en retning
   - del: 2
     kan:
       - hva okkult og esoterisk betyr

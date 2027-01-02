@@ -8,7 +8,8 @@ nr: 1
 tegning: speil
 ingress: "Moren kalte ham Dyret. Han likte det. Slik gikk det med gutten som gjorde skjellsordet til et kunstnernavn."
 ---
-
+{% from "religion.njk" import stil, se %}
+{{ stil() }}
 En streng engelsk familie rundt 1880. Etter frokost leses det høyt fra Bibelen, hver eneste dag. Den lille gutten heter Edward Alexander. Når han er umulig, kaller moren ham «Dyret». Det er navnet på monsteret i [Johannes' åpenbaring](https://bibel.no/nettbibelen/les/nb-2024/REV/REV.13).
 
 Andre barn ville ha grått. Han bestemte seg for å bli det.
@@ -35,7 +36,7 @@ I 1920 startet han et fellesskap i et hus på Sicilia. Det var skittent og dårl
 
 Crowley kranglet, skapte skandaler og likte oppmerksomheten. Til slutt satt han fattig på et pensjonat. Han døde i 1947.
 
-<p class="viktig">Han kalte seg Dyret 666. Men han var ikke satanist. Han mente at den kristne Satan ikke finnes.</p>
+{{ se("05", "Han var ikke satanist", "Han kalte seg Dyret 666. Men han mente at den kristne Satan ikke finnes.") }}
 
 ## Hvorfor snakker vi om ham?
 

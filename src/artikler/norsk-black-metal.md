@@ -9,7 +9,8 @@ tegning: stavkirke
 mal: "Jeg kan forklare hvordan norsk black metal ble til, hva som skjedde med kirkebrannene og drapene på 1990-tallet, og hvorfor musikken likevel ble viktig."
 ingress: "En kirke som hadde stått i 800 år, brant på under en time. Noen få unge menn gjorde Norge kjent over hele verden, på to helt forskjellige måter."
 ---
-
+{% from "religion.njk" import stil, se %}
+{{ stil() }}
 <div class="tegning">{% include "tegning-stavkirke.svg" %}</div>
 
 Bergen, 6. juni 1992. Telefonen ringer hos brannvesenet. Fantoft stavkirke brenner. De er der på to minutter. Det er for sent.
@@ -18,7 +19,7 @@ Kirken ble bygd rundt 1170. Den hadde overlevd svartedauden, reformasjonen og en
 
 Først tror folk at det var lynet.
 
-<p class="viktig">Dette er en fortelling om musikk, om kriminalitet og om mennesker som mistet livet. Vi må holde de tre fra hverandre, og likevel se at de henger sammen.</p>
+{{ se("02", "Tre fortellinger på en gang", "Dette handler om musikk, om kriminalitet og om mennesker som mistet livet. Vi må holde de tre fra hverandre, og likevel se at de henger sammen.") }}
 
 ## En kjeller i Oslo
 

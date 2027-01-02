@@ -8,7 +8,8 @@ nr: 2
 tegning: sami
 ingress: "Ailo Gaup mistet språket, familien og trommen. Så dro han helt til California for å lære om det samene en gang kunne."
 ---
-
+{% from "religion.njk" import stil, se %}
+{{ stil() }}
 Finnmarksvidda, 18. juni 1944. Det er tidlig morgen, og det ligger snø. En ung jente ser at venninnen er borte fra lavvoen. Hun følger sporene opp mot et fjell. Der ligger et nyfødt barn, nakent og sprellende.
 
 Hun bærer ham ned til varmen. Senere blir han syk, og onkelen frakter ham til legen på ryggen av en rein. Det er 70–80 kilometer.
@@ -37,7 +38,7 @@ Misjonærer hadde tatt trommene 250 år tidligere. Det fantes få igjen som kunn
 
 Tilbake i Norge ble Gaup lærer i sjamanisme. Han holdt kurs og skrev bøker, blant annet romanen *Trommereisen*. De fleste samiske sjamanene på 1990-tallet hadde lært av ham.
 
-<p class="viktig">Er det samisk tradisjon når veien går om California? Folk er uenige, og begge sider har gode grunner.</p>
+{{ se("05", "Veien gikk om California", "Er det samisk tradisjon likevel? Folk er uenige, og begge sider har gode grunner.") }}
 
 - **Noen samer og forskere** sier at dette er en ny, amerikansk metode med samiske klær på. Den gamle kunnskapen hørte til i et samfunn, ikke på et helgekurs.
 - **Gaup og elevene hans** mente at kunnskapen ikke var død, bare skjult. Når noen har tatt den fra deg, må du få lov til å lete der du kan.

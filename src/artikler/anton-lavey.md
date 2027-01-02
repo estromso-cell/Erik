@@ -8,7 +8,8 @@ nr: 1
 tegning: tidens-gang
 ingress: "Anton LaVey startet verdens første satanistkirke. Han var også en mann som ikke kunne la en god historie være i fred."
 ---
-
+{% from "religion.njk" import stil, se %}
+{{ stil() }}
 San Francisco på 1960-tallet. Naboene klager. Det er ikke musikken denne gangen. Det er **løven**.
 
 Den heter Togare og bor i et svartmalt hus sammen med Anton LaVey og familien hans. Til slutt må den flytte til dyrehagen.
@@ -40,7 +41,7 @@ I 1969 ga han ut *The Satanic Bible*. Den overrasket mange:
 
 LaVey mente at kirken fikk folk til å skamme seg over helt vanlige ønsker. Ritualene var teater, sa han. De skulle få følelsene ut.
 
-<p class="viktig">Han brukte det skumleste navnet han kunne finne, for å si at du skal tro på deg selv.</p>
+{{ se("09", "Skummelt navn, enkel tanke", "Han brukte det skumleste navnet han kunne finne, for å si at du skal tro på deg selv.") }}
 
 ## Kritikken
 
