@@ -30,9 +30,9 @@ lagSpill({ nokkel: "gjort6", bilde: "bro", mal: "Jeg kan forklare hva konsekvens
   { type: "sp", h: "Klassefesten", t: "20 vil ha pizza. 5 vil ha suppe. Ingen er allergiske.", sp: "Hva gir størst mulig lykke for flest mulig?", rett: "p", valg: [["p", "Pizza"], ["s", "Suppe"], ["i", "Ingen mat, så er alt likt"]],
     hint: "Tell hvor mange som blir glade.", ros: "Det heter <b>utilitarisme</b>: Velg det som gir <b>størst mulig lykke for flest mulig</b>. Alle teller likt." },
   { type: "finn", h: "Hvis du bare teller hoder", p: "Hvilken vektskål veier tyngst?", bilde: "vekt", ros: "Tre mot én. Men se på den som sitter alene i den andre skåla. Hva om det er noe viktig for hen?", steder: [
-    ["Skåla til høyre", 588, 200, 66, true, "Ja, den med flest."],
-    ["Skåla til venstre", 302, 165, 66, false, "Der sitter det bare én. Skåla er oppe."],
-    ["Professor Storm", 230, 286, 61, false, "Han følger med, men sitter ikke på vekta."]] },
+    ["Skåla til høyre", 617, 235, 105, true, "Ja, den med flest."],
+    ["Skåla til venstre", 315, 146, 92, false, "Der sitter det bare én. Skåla er oppe."],
+    ["Professor Storm", 148, 284, 70, false, "Han følger med, men sitter ikke på vekta."]] },
   { type: "flere", husk: "teller", antall: 3, h: "Hvem teller med?", p: "Kommunen vil lage en stor badeplass. Du må tenke på alle som blir berørt, men får bare spørre tre.", valg: [["barn", "Barna i bygda"], ["naboer", "Naboene"], ["dyr", "De som kjenner dyrene i vannet"], ["turister", "Turistene"], ["framtid", "De som tenker på framtida"], ["betaler", "De som betaler"]],
     etter: (s) => { const t = s.teller ?? []; return (!t.includes("dyr") && !t.includes("framtid") ? "Du spurte mennesker som lever nå. Teller dyrene og de som ikke er født ennå?" : "Du tenkte lenger enn til dem som roper høyest.") + " Svaret i konsekvensetikken avhenger av <b>hvem du tar med</b>."; } },
   { type: "sp", h: "En vellykket tur?", t: "24 elever hadde det kjempegøy på tur. Én ble mobbet hele dagen.", sp: "Flertallet var glade. Hva får ikke regnestykket med?", rett: "h", valg: [["h", "Hvor vondt det var for den ene"], ["a", "Hvor mye bussen kostet"], ["v", "At været var bra"]],
