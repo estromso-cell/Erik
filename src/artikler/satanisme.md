@@ -5,13 +5,13 @@ ikon: flamme
 date: 2027-01-02
 tema: Alternative trosretninger
 del: 6
-tegning: speil
+tegning: djevelmaske
 mal: "Jeg kan forklare hvem Satan er i de store religionene, og hva som skiller gamle anklager om djeveldyrkelse fra moderne satanisme."
 ingress: "I nesten to tusen år var en satanist alltid noen andre. Så, en natt i 1966, sa en mann: Det er meg."
 ---
 {% from "religion.njk" import stil, se %}
 {{ stil() }}
-<div class="tegning">{% include "tegning-speil.svg" %}</div>
+<div class="tegning">{% include "tegning-djevelmaske.svg" %}</div>
 
 Vardø, vinteren 1663. En kvinne står foran dommerne. De spør om hun har danset med djevelen. Hun sier nei. De spør igjen, på en måte som gjør vondt. Til slutt sier hun ja.
 

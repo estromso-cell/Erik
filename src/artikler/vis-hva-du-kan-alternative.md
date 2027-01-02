@@ -5,13 +5,13 @@ ikon: tavle
 date: 2027-01-02
 tema: Alternative trosretninger
 del: 9
-tegning: samtalebord
+tegning: fire-soknader
 mal: "Jeg kan sammenligne ulike alternative trosretninger, forklare hvordan de henger sammen, og begrunne hva jeg mener skal til for at noe er en religion."
 ingress: "Du sitter på kontoret til statsforvalteren. På bordet ligger fire søknader. Hvem får ja?"
 ---
 {% from "religion.njk" import stil, se %}
 {{ stil() }}
-<div class="tegning">{% include "tegning-samtalebord.svg" %}</div>
+<div class="tegning">{% include "tegning-fire-soknader.svg" %}</div>
 
 Det er mandag morgen. Du har kaffe og fire tykke konvolutter. Alle vil bli registrert som trossamfunn:
 

@@ -5,13 +5,13 @@ ikon: nett
 date: 2027-01-02
 tema: Alternative trosretninger
 del: 2
-tegning: stjernehimmel
+tegning: skjult-dor
 mal: "Jeg kan forklare hva okkult og esoterisk betyr, og hvordan teosofi og antroposofi hører til her."
 ingress: "Ordet betyr bare «skjult». Hvorfor får det oss til å tenke på noe skummelt?"
 ---
 {% from "religion.njk" import stil, se %}
 {{ stil() }}
-<div class="tegning">{% include "tegning-stjernehimmel.svg" %}</div>
+<div class="tegning">{% include "tegning-skjult-dor.svg" %}</div>
 
 Stockholm, 1906. En kvinne maler store bilder fulle av sirkler, spiraler og farger ingen har brukt slik før. Hun sier at åndene fører hånden hennes. Så bestemmer hun at bildene må holdes skjult til 20 år etter at hun er død. Verden er ikke klar.
 

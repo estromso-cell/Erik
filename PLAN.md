@@ -422,4 +422,4 @@ Eget hovedemne rett på KRLE-siden (uten `trinn`), bestemt av eieren. Ikke spill
 
 Artiklene om teosofi, antroposofi, New Age og Gardner hører til Nyreligiøsitet og livssyn og gjenbrukes med lenke.
 
-Gjenstår: portretter av de 11 andre menneskene (prøveportrettet av Sveinbjörn Beinteinsson er laget) (`src/bilder/personer/`), egne malte bilder til stegene og presentasjon. Til da brukes tegninger fra andre emner.
+Ferdig: alle 12 portrettene (`src/bilder/personer/`) og ett malt bilde med Professor Storm til hvert av de ni stegene (`src/bilder/krle/`). Gjenstår: presentasjonen.

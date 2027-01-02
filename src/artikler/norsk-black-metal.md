@@ -5,13 +5,13 @@ ikon: elgitar
 date: 2027-01-02
 tema: Alternative trosretninger
 del: 7
-tegning: stavkirke
+tegning: tom-scene
 mal: "Jeg kan forklare hvordan norsk black metal ble til, hva som skjedde med kirkebrannene og drapene på 1990-tallet, og hvorfor musikken likevel ble viktig."
 ingress: "En kirke som hadde stått i 800 år, brant på under en time. Noen få unge menn gjorde Norge kjent over hele verden, på to helt forskjellige måter."
 ---
 {% from "religion.njk" import stil, se %}
 {{ stil() }}
-<div class="tegning">{% include "tegning-stavkirke.svg" %}</div>
+<div class="tegning">{% include "tegning-tom-scene.svg" %}</div>
 
 Bergen, 6. juni 1992. Telefonen ringer hos brannvesenet. Fantoft stavkirke brenner. De er der på to minutter. Det er for sent.
 

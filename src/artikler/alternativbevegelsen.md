@@ -5,13 +5,13 @@ ikon: kart
 date: 2027-01-02
 tema: Alternative trosretninger
 del: 1
-tegning: kompass
+tegning: alternativmarked
 mal: "Jeg kan forklare hva alternativbevegelsen er, hvordan retningene henger sammen, og bruke ROMMELS til å undersøke en trosretning."
 ingress: "Ingen leder, ingen medlemsliste og ingen hellig bok. Hvordan kan det være en bevegelse?"
 ---
 {% from "religion.njk" import stil, se, rommels, rom %}
 {{ stil() }}
-<div class="tegning">{% include "tegning-kompass.svg" %}</div>
+<div class="tegning">{% include "tegning-alternativmarked.svg" %}</div>
 
 Snåsa i Trøndelag. Telefonen ringer hos en eldre mann som har jobbet i landbruket. I den andre enden er det noen han aldri har møtt. De har vondt, og de vil at han skal hjelpe.
 

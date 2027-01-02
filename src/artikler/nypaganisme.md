@@ -5,13 +5,13 @@ ikon: tromme
 date: 2027-01-02
 tema: Alternative trosretninger
 del: 4
-tegning: skogkant
+tegning: vinterbaal
 mal: "Jeg kan forklare hva åsatro, wicca og sjamanisme er i dag, hva de har felles, og hvordan de er organisert i Norge."
 ingress: "Et bål i skogen, et horn med mjød og en skål for Odin. Dette er ikke år 950. Det er i dag."
 ---
 {% from "religion.njk" import stil, se %}
 {{ stil() }}
-<div class="tegning">{% include "tegning-skogkant.svg" %}</div>
+<div class="tegning">{% include "tegning-vinterbaal.svg" %}</div>
 
 Det er korteste dag i året. En gruppe står rundt et bål i snøen. Et drikkehorn går fra hånd til hånd. En skåler for Tor, en annen for bestemoren sin. Noe godt legges på ilden. Etterpå er det mat, og barna vil ha mer kakao.
 

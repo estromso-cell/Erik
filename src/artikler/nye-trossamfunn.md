@@ -5,13 +5,13 @@ ikon: gruppe
 date: 2027-01-02
 tema: Alternative trosretninger
 del: 5
-tegning: tre-veier
+tegning: tempel-og-trapp
 mal: "Jeg kan forklare hva bahá'í og scientologi går ut på, hva som skiller dem, og hvorfor bare den ene er registrert som trossamfunn i Norge."
 ingress: "Den ene har et tempel med ni dører, åpne for alle. Den andre har en trapp, og du betaler for trinnene."
 ---
 {% from "religion.njk" import stil, se %}
 {{ stil() }}
-<div class="tegning">{% include "tegning-tre-veier.svg" %}</div>
+<div class="tegning">{% include "tegning-tempel-og-trapp.svg" %}</div>
 
 Tenk deg to dører i samme gate.
 

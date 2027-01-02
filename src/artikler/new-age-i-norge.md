@@ -5,13 +5,13 @@ ikon: stjerne
 date: 2027-01-02
 tema: Alternative trosretninger
 del: 3
-tegning: nett
+tegning: prislapper
 mal: "Jeg kan forklare hva New Age er, hvordan det har satt spor i Norge, og hva tilhengere og kritikere mener."
 ingress: "I 2007 startet en norsk prinsesse en skole om engler. Halve landet lo. Andre meldte seg på."
 ---
 {% from "religion.njk" import stil, se %}
 {{ stil() }}
-<div class="tegning">{% include "tegning-nett.svg" %}</div>
+<div class="tegning">{% include "tegning-prislapper.svg" %}</div>
 
 Sommeren 2007 fikk Norge en nyhet folk snakket om i ukevis. Prinsesse Märtha Louise hadde startet et kurssenter sammen med Elisabeth Nordeng. Der kunne du blant annet lære å få kontakt med engler.
 

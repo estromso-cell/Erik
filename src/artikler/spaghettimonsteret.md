@@ -5,13 +5,13 @@ ikon: bolle
 date: 2027-01-02
 tema: Alternative trosretninger
 del: 8
-tegning: filter
+tegning: spaghettimonster
 mal: "Jeg kan forklare hvorfor Det flygende spaghettimonsteret ble til, hvordan det er religionskritikk, og drøfte om det er en religion."
 ingress: "En mann skrev et tullete brev til noen voksne som bestemte over en skole. Nå har guden hans vært i retten i flere land."
 ---
 {% from "religion.njk" import stil, se, rommels, rom %}
 {{ stil() }}
-<div class="tegning">{% include "tegning-filter.svg" %}</div>
+<div class="tegning">{% include "tegning-spaghettimonster.svg" %}</div>
 
 USA, januar 2005. Bobby Henderson er 24 år og har studert fysikk. Han leser en nyhet som gjør ham sint.
 
