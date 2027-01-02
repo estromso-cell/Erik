@@ -62,13 +62,13 @@ async function tegningerIProgrammer(ut) {
   }
 }
 
-// Professor Storm i tegningene er et bilde (href="storm:05-liten.webp"). Her får det riktig vei fra hver side.
+// Professor Storm i tegningene er et bilde (href="storm:05-liten.webp"), og det er de malte KRLE-bildene også (href="krle:tro.webp"). Her får det riktig vei fra hver side.
 async function stormITegninger(ut) {
   for (const f of await readdir(ut, { recursive: true })) {
     if (!f.endsWith(".html")) continue;
     const fil = join(ut, f);
     const html = await readFile(fil, "utf8");
-    if (html.includes('href="storm:')) await writeFile(fil, html.replaceAll('href="storm:', `href="${relative(dirname(fil), join(ut, "bilder/storm"))}/`));
+    if (/href="(storm|krle):/.test(html)) await writeFile(fil, html.replace(/href="(storm|krle):/g, (_, mappe) => `href="${relative(dirname(fil), join(ut, "bilder", mappe))}/`));
   }
 }
 
