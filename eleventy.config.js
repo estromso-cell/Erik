@@ -121,6 +121,8 @@ export default function (cfg) {
     await merkFiler(directories.output);
   });
   cfg.addCollection("fagsider", () => side.fag.filter((f) => !f.ikkeFag));
+  // Kortene viser en mindre utgave av de malte bildene, så oversiktssidene blir raske.
+  cfg.addFilter("liteBilde", (svg) => String(svg).replace(/href="krle:([\w-]+)\.webp"/g, 'href="krle:$1-liten.webp"'));
   cfg.addFilter("iFag", (liste, fag) => liste.filter((a) => a.data.fag === fag));
 
   // Skriften ligger på vår egen side, så ingen besøksdata sendes til Google.
