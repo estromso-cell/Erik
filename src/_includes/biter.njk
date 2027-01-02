@@ -1,6 +1,7 @@
 {% macro farge(fag, liste) %}{% for f in liste %}{% if f.navn == fag %}--fag:{{ f.farge }};--paa:{{ f.paa }}{% endif %}{% endfor %}{% endmacro %}
 {% from "ikon.njk" import ikon as tegn %}
-{% macro flis(d) %}<span class="flis">{{ tegn(d.ikon, d.title) }}</span>{% endmacro %}
+{# Apper har et malt symbol (src/bilder/symboler/navn.webp). Alt annet, og apper uten symbol, får gullikonet. #}
+{% macro flis(d) %}{% set malt = d | symbol %}{% if malt %}<span class="flis malt"><img src="symboler:{{ malt }}.webp" alt="" width="256" height="256"></span>{% else %}<span class="flis">{{ tegn(d.ikon, d.title) }}</span>{% endif %}{% endmacro %}
 {% macro knagger(d, fag) %}<span class="knagger">{% for o in d | emneord(fag) %}<span>{{ o }}</span>{% endfor %}</span>{% endmacro %}
 {% macro pil() %}<svg class="pil" viewBox="0 0 12 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="m2 2 8 8-8 8"/></svg>{% endmacro %}
 {% macro knapp(a, r, fag, nr) %}<li data-fag="{{ a.data.fag }}"{% if a.data.tema or a.data.under %} data-tema{% endif %}><a class="rad" href="{{ r }}{{ a.url | replace('/', '', 1) }}" style="{{ farge(a.data.fag, fag) }}">{{ flis(a.data) }}<span><b>{% if nr %}{{ nr }}. {% endif %}{{ a.data.title }}</b><small>{{ a.data.ingress }}</small>{{ knagger(a.data, fag) }}</span></a></li>{% endmacro %}

@@ -3,7 +3,7 @@ layout: base.njk
 ---
 {% from "biter.njk" import farge, flis, steg, fakta, knagger %}
 <article style="{{ farge(fag, side.fag) }}">
-<header class="sidehode rom-scene">{{ flis({ikon: ikon, title: title}) }}<div><h1>{{ title }}</h1><p class="ingress">{{ ingress }}</p>{% for t in collections.emner %}{% if t.data.title == tema %}<p class="dus">Hører til <a class="til" href="{{ page.url | rot }}{{ t.url | replace('/', '', 1) }}">{{ tema }}</a></p>{% endif %}{% endfor %}{{ knagger({ fag: fag, emneord: emneord }, side.fag) }}
+<header class="sidehode rom-scene">{{ flis({ikon: ikon, title: title, page: page}) }}<div><h1>{{ title }}</h1><p class="ingress">{{ ingress }}</p>{% for t in collections.emner %}{% if t.data.title == tema %}<p class="dus">Hører til <a class="til" href="{{ page.url | rot }}{{ t.url | replace('/', '', 1) }}">{{ tema }}</a></p>{% endif %}{% endfor %}{{ knagger({ fag: fag, emneord: emneord }, side.fag) }}
 {% if lenke %}<a class="apne" href="{{ lenke }}">{{ knapp or "Åpne appen" }}</a>{% elif side.eksempel %}<p class="dus">Dette er et eksempel. Her kommer en knapp som åpner appen.</p>{% endif %}</div>{% from "storm.njk" import professor %}{{ professor(page.url | rot, storm.hilsen[title]) }}</header>
 {% if tegning %}<div class="bilde stort">{% include "tegning-" + tegning + ".svg" %}</div>{% endif %}
 {% if slik %}<section><h2 class="neste">{{ slikTittel or "Slik spiller du" }}</h2>{{ fakta(slik) }}</section>{% endif %}

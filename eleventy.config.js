@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { dirname, join, relative } from "node:path";
@@ -68,7 +69,7 @@ async function stormITegninger(ut) {
     if (!f.endsWith(".html")) continue;
     const fil = join(ut, f);
     const html = await readFile(fil, "utf8");
-    if (/href="(storm|krle|apper):/.test(html)) await writeFile(fil, html.replace(/href="(storm|krle|apper):/g, (_, mappe) => `href="${relative(dirname(fil), join(ut, "bilder", mappe))}/`));
+    if (/(href|src)="(storm|krle|apper|symboler):/.test(html)) await writeFile(fil, html.replace(/(href|src)="(storm|krle|apper|symboler):/g, (_, felt, mappe) => `${felt}="${relative(dirname(fil), join(ut, "bilder", mappe))}/`));
   }
 }
 
@@ -123,6 +124,11 @@ export default function (cfg) {
   cfg.addCollection("fagsider", () => side.fag.filter((f) => !f.ikkeFag));
   // Kortene viser en mindre utgave av de malte bildene, så oversiktssidene blir raske.
   cfg.addFilter("liteBilde", (svg) => String(svg).replace(/href="krle:([\w-]+)\.webp"/g, 'href="krle:$1-liten.webp"'));
+  // Navnet på det malte symbolet til en app, hvis det finnes
+  cfg.addFilter("symbol", (d) => {
+    const navn = d.symbol ?? (d.page?.inputPath?.includes("/apper/") ? d.page.fileSlug : "");
+    return navn && existsSync(`src/bilder/symboler/${navn}.webp`) ? navn : "";
+  });
   cfg.addFilter("iFag", (liste, fag) => liste.filter((a) => a.data.fag === fag));
 
   // Skriften ligger på vår egen side, så ingen besøksdata sendes til Google.

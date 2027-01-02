@@ -20,6 +20,9 @@ html:has(body.storm){background:#1a100a}
 /* Ikonene er lakksegl i fagets farge, med gullkant */
 .storm :is(.flis,.dokk .fagknapp){color:#ffe2a8;background:var(--laer);box-shadow:inset 0 0 0 1.5px #dcae5f,inset 0 1px 0 #ffffff59,0 2px 3px #0005,0 8px 14px -8px #000c}
 .storm .fagknapp .flis{background:none;box-shadow:none}
+/* Malte symboler på appene: bildet har egen skinnrute og gullkant */
+.storm .flis.malt{background:none;border-radius:13%;box-shadow:0 2px 3px #0005,0 8px 14px -8px #000c}
+.flis.malt img{display:block;width:100%;height:100%;object-fit:contain}
 
 /* Papiret: alt som skal leses, ligger på det */
 .storm :is(.rad,.kort,.tekst,.replikk,.teller,.lys-knapp,.navnelapp,.dora){color:var(--blekk2);--dus:var(--dus2);--blekk:var(--blekk2);--hvit:#fffaf0}
