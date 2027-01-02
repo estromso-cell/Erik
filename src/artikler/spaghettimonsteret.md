@@ -18,7 +18,7 @@ Skolestyret i delstaten Kansas vil at elevene skal høre om **intelligent design
 
 Greit, tenker Henderson. Da har jeg også et forslag. Han skriver et brev.
 
-Han tror at verden ble skapt av et **flygende monster av spaghetti og kjøttboller**. Når forskere måler hvor gammel en stein er, endrer monsteret svaret med sitt nudelaktige vedheng. Kan han være så snill å få like mye tid i naturfagtimen?
+Han tror at verden ble skapt av et **flygende monster av spaghetti og kjøttboller**. Når forskere måler hvor gammel en stein er, endrer monsteret svaret med sitt nudelaktige vedheng. Nå vil han at timene i naturfag deles i tre: en tredel til intelligent design, en tredel til monsteret og en tredel til det vi har bevis for. Læreren må dessuten ha på seg piratkostyme.
 
 Skolestyret svarte ikke. I mai la han brevet ut på nettet. Det gikk verden rundt.
 
@@ -71,7 +71,7 @@ Her er tre svar. Alle har gode grunner.
 
 - **«Det er en parodi.»** Det mener flere domstoler. En parodi etterligner noe for å vise fram en svakhet. At den ligner, er hele poenget.
 - **«Det er et livssyn.»** Bak tullet ligger alvor: Krev bevis. Ikke tving din tro på andre. Ikke ta deg selv for høytidelig. En domstol i Nederland kalte det en livsholdning, men ikke en religion.
-- **«Det er en religion.»** Det sier mange pastafarianere selv. Nettsiden deres sier at kirken er helt ekte. Ingen krever at kristne skal bevise at de mener det, sier de.
+- **«Det er en religion.»** Det sier mange pastafarianere selv. Nettsiden deres sier at kirken er helt ekte. Alt som ligner på humor, er «rent tilfeldig». De sier også at man ikke må tro bokstavelig for å være med i en religion. Fellesskapet er en stor del av det. Det kan mange i andre religioner kjenne seg igjen i.
 
 ## Sammenlignet med de andre nye
 
@@ -86,6 +86,15 @@ Her er tre svar. Alle har gode grunner.
 Pastafarianere i Norge har søkt om å bli registrert trossamfunn, og fått nei. Det samme fikk **Den hattolske kirke**, som dyrker hatten, og **Juledommen**, som tror på julenissen.
 
 Tenk på [sauebonden på Island](sveinbjorn-beinteinsson.html). Ministeren trodde at han også tullet. Forskjellen er at han mente det. Men hvordan skal en som sitter på et kontor, vite det?
+
+### Veganerne som gikk til sak
+
+Det er ikke bare spøkefugler som får nei. **Norsk vegansamfunn** mener at alle dyr som kan føle, har en egen verdi, og at det styrer hele livet deres. De søkte om å bli registrert som livssynssamfunn, men fikk avslag.
+
+- **Staten** mente at veganisme er for smalt. Et livssyn må gi svar på mer enn hva du gjør med dyr.
+- **Vegansamfunnet** mente at det er en hel måte å forstå verden på.
+
+I november 2026 ga Borgarting lagmannsrett veganerne rett. Dommerne var ikke enige med hverandre. Staten har anket til Høyesterett, så dette er ikke avgjort ennå. Ingen tviler på at veganerne mener alvor. Spørsmålet er om det er *stort nok*.
 
 <a class="dypere" href="dorslaget.html">Dørslaget i retten: Hvem bestemmer hva som er hellig?</a>
 
@@ -112,6 +121,9 @@ Et godt svar forteller om brevet til Kansas, sier hva kritikken gikk ut på, og 
 
 - [Church of the Flying Spaghetti Monster](https://www.spaghettimonster.org/), kirkens egen nettside (engelsk)
 - [Flying Spaghetti Monster](https://en.wikipedia.org/wiki/Flying_Spaghetti_Monster), Wikipedia (engelsk)
+- [Brevet til Kansas](https://www.spaghettimonster.org/about/open-letter/) og [Om kirken](https://www.spaghettimonster.org/about/), kirkens egen nettside (engelsk)
 - [Trossamfunn](https://snl.no/trossamfunn), Store norske leksikon
+- [Departementet anker dommen om Norsk vegansamfunn](https://www.regjeringen.no/no/aktuelt/departementet-anker-dommen-om-norsk-vegansamfunn-til-hoyesterett/id3197867/), Regjeringen
+- [Norsk vegansamfunn vant i lagmannsretten](https://religioner.no/kort-og-godt/norsk-vegansamfunn-vant-mot-staten-i-lagmannsretten/), Religioner.no
 - [Hail Satan? Oppgaver om «tullereligioner»](https://ndla.no/r/religion-og-etikk/hail-satan/f567985630), NDLA
 - [De sju dimensjonene til Ninian Smart](https://www2.kenyon.edu/Depts/Religion/Fac/Suydam/Reln101/Sevendi.htm), Kenyon College (engelsk)

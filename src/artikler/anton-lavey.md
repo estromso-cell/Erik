@@ -46,7 +46,7 @@ LaVey mente at kirken fikk folk til å skamme seg over helt vanlige ønsker. Rit
 
 Boka sier også at de sterke skal styre, og at de svake må klare seg selv. LaVey brukte stoff fra et gammelt skrift som ville at makt skulle være det samme som rett. **Mange satanister i dag** tar avstand fra akkurat det. The Satanic Temple har medfølelse som sitt første bud, og ser på seg selv som noe helt annet.
 
-I 1975 sa han at medlemmer kunne stige i gradene mot penger. En del brøt ut i protest.
+I 1975 begynte kirken å dele ut grader til folk som ga penger. Da gikk redaktøren i medlemsbladet og startet sin egen gruppe, Temple of Set.
 
 <details><summary>Tenk først: Gjør det noe at han fant på livet sitt?</summary>
 

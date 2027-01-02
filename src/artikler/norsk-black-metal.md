@@ -32,7 +32,7 @@ De syntes at annen metal var blitt for pen. Musikken skulle være rå og kald. G
 
 ## Var de satanister?
 
-De sa det. Men tenk på de tre typene fra [forrige artikkel](satanisme.html). LaVey, som ikke trodde på Satan, syntes de var altfor snill. De ville ha den onde Satan, han kirken selv hadde advart mot. Forskerne kaller slikt **reaktiv satanisme**: Man snur kristendommen på hodet.
+De sa det. Men tenk på de tre typene fra [forrige artikkel](satanisme.html). De ville ikke ha Satan som et symbol på frihet, slik LaVey hadde. De ville ha den onde Satan, han kirken selv hadde advart mot. Forskerne kaller slikt **reaktiv satanisme**: Man snur kristendommen på hodet.
 
 Flere har siden sagt at mye var en rolle. De ville være farligst i rommet, og drev hverandre lenger og lenger.
 
@@ -40,7 +40,7 @@ Flere har siden sagt at mye var en rolle. De ville være farligst i rommet, og d
 
 Etter Fantoft brant flere kirker. På 1990-tallet var det rundt 50 branner og forsøk på å tenne på. Omtrent en tredel er knyttet til folk i eller rundt black metal. En brannmann mistet livet i en av kirkebrannene.
 
-Kirkene var tomme. Men de var ikke tomme for mening. Folk hadde døpt barna sine der og gravlagt foreldrene sine. Mange satt våkne om natta for å holde vakt.
+Kirkene var tomme. Men de var ikke tomme for mening. Folk hadde døpt barna sine der og gravlagt foreldrene sine.
 
 ## Drapene
 
@@ -50,7 +50,7 @@ I januar 1993 hadde *Bergens Tidende* en forside: «Vi tente på kirkene». Den 
 
 Den 10. august samme år drepte han **Øystein Aarseth**, sin egen venn og kollega. Aarseth ble 25 år.
 
-I 1994 ble Vikernes dømt til 21 års fengsel for drapet og for tre kirkebranner: Holmenkollen kapell, Skjold kirke og Åsane kirke. Fantoft ble han frikjent for. Han slapp ut på prøve i 2009. Siden flyttet han til Frankrike. Der ble han i 2014 dømt for å oppfordre til hat mot jøder og muslimer.
+I 1994 ble Vikernes dømt til 21 års fengsel for drapet og for flere kirkebranner, blant dem Holmenkollen kapell, Skjold kirke og Åsane kirke. Fantoft ble han frikjent for. Han slapp ut på prøve i 2009. Siden flyttet han til Frankrike. Der ble han i 2014 dømt for å oppfordre til hat mot jøder og muslimer.
 
 <p class="viktig">Avisene ga ham et kult navn. Husk de andre navnene også: Magne Andreassen og Øystein Aarseth.</p>
 
@@ -66,7 +66,7 @@ Så skjedde det noe ingen hadde trodd. Musikken ble en av de mest kjente norske 
 
 Mange av musikerne har tatt avstand fra det som skjedde. Andre har ikke gjort det, og noen få har til og med skrytt av det. Derfor er det fortsatt vanskelig.
 
-**Fantoft stavkirke** ble bygd opp igjen. Snekkerne måtte lære seg på nytt hvordan man bygger en stavkirke. Den sto ferdig i 1997, laget av tømmer som var 350–400 år gammelt.
+**Fantoft stavkirke** ble bygd opp igjen. Den sto ferdig i 1997, laget av tømmer som var 350–400 år gammelt.
 
 ## Snakk sammen
 
@@ -90,6 +90,4 @@ Noe av dette kan være vondt å lese om. Kjenner du noen som blir dradd inn i no
 - [Mayhem](https://snl.no/Mayhem), Store norske leksikon
 - [Fantoft stavkirke](https://snl.no/Fantoft_stavkirke), Store norske leksikon
 - [Varg Vikernes](https://en.wikipedia.org/wiki/Varg_Vikernes), Wikipedia (engelsk)
-- [Kirkebrannene i 1990-åra](https://lokalhistoriewiki.no/wiki/Kirkebrannene_i_1990-%C3%A5ra), Lokalhistoriewiki
 - [Det tidlige norske black metal-miljøet](https://en.wikipedia.org/wiki/Early_Norwegian_black_metal_scene), Wikipedia (engelsk)
-- [Diplomater lærer om black metal](https://www.newsinenglish.no/2011/06/08/diplomats-trained-in-black-metal/), News in English (engelsk)

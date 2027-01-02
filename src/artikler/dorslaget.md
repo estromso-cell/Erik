@@ -56,5 +56,4 @@ Hvis alle kan si «det er religionen min», er det ingen regler igjen. Hvis stat
 ## Kilder
 
 - [Flying Spaghetti Monster](https://en.wikipedia.org/wiki/Flying_Spaghetti_Monster), Wikipedia (engelsk)
-- [Østerriker med dørslag på førerkortet](https://www.bbc.com/news/world-europe-14135523), BBC (engelsk)
 - [Trossamfunn](https://snl.no/trossamfunn), Store norske leksikon

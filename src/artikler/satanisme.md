@@ -72,7 +72,7 @@ Siden har det kommet flere. Her er tre typer:
 - **Den åndelige.** Satan, eller den egyptiske guden Set, er en virkelig kraft man kan lære av. Temple of Set brøt ut av LaVeys kirke i 1975.
 - **Den som speiler.** Her gjør man alt kirken advarer mot, nettopp fordi kirken advarer mot det. Det er mest opprør, og ofte ungdommer. Du møter den i neste artikkel.
 
-**The Satanic Temple** kom i USA rundt 2013. De tror ikke på Satan, men driver politikk. Når en delstat vil ha de ti bud foran rettsbygningen, kommer de med sin egen statue med bukkehode og sier: Da vil vi også. Poenget er at staten ikke skal velge én religion. Det første budet deres handler om medfølelse.
+**The Satanic Temple** ble startet i USA i 2012. De tror ikke på Satan, men driver politikk. Når en delstat vil ha de ti bud foran rettsbygningen, kommer de med sin egen statue med bukkehode og sier: Da vil vi også. Poenget er at staten ikke skal velge én religion. Det første budet deres handler om medfølelse.
 
 <p class="viktig">De fleste satanister i dag tror ikke på Satan. Og svært få dyrker ham.</p>
 
