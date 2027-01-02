@@ -1,0 +1,37 @@
+---
+layout: base.njk
+permalink: artikler/professor-storm-album.html
+title: Mammas album
+ingress: Fotoalbumet til moren til Professor John Storm
+fag: Klasserommet
+---
+{% set r = page.url | rot %}{% set b = r + "bilder/storm/album/" %}
+{% macro foto(s, b, klasse) %}<button class="foto {{ 'hoy' if s.hoy }} {{ klasse }}" type="button" data-stor="{{ b }}{{ s.bilde }}.webp" data-tekst="{{ s.tekst or s.under | striptags }}" data-bak="{{ s.bak }}"><img src="{{ b }}{{ s.bilde }}-liten.webp" alt="{{ s.alt }}"{% if s.hoy %} width="505" height="680"{% elif s.bilde == "mamma" %} width="680" height="490"{% else %} width="680" height="505"{% endif %} loading="lazy"></button>{% endmacro %}
+{% macro side(s, nr, b, hull) %}<section class="side {{ 'hogre' if nr % 2 == 0 else 'venstre' }} {{ 'stoff' if s.omslag or s.bakside }}" id="side-{{ nr }}" aria-label="{{ 'Omslaget' if s.omslag else ('Baksiden' if s.bakside else 'Side ' + nr) }}">
+{% if s.omslag %}<div class="etikett"><h1>John</h1><p class="penn">Samlet av mamma</p></div><p class="aapne"><button type="button" class="apne" data-til="1">Åpne albumet</button></p>
+{% elif s.bakside %}<p class="merke">Omslag: kjøkkengardiner</p>
+{% elif s.tomt %}<div class="hjorner"></div><p class="penn">{{ s.tomt }}</p>
+{% elif s.brev %}<div class="brev penn">{% for l in s.brev %}<p>{{ l }}</p>{% endfor %}</div>{% if s.rom %}<div class="hjorner lavt"></div>{% endif %}
+{% elif s.utklipp %}{% set u = s.utklipp %}<div class="utklipp {{ 'sma' if u.hoy }} {{ 'rot' if u.avis == 'Rotbladet' }}"><article><p class="hode"><b>{{ u.avis }}</b><span>{{ u.dag }}</span></p><h2>{{ u.tittel }}</h2>{{ foto(u, b, "trykk") }}<p class="under">{{ u.under | safe }}</p><div class="spalter">{% for l in u.tekst %}<p>{{ l }}</p>{% endfor %}</div></article>{% if u.binders %}<button type="button" class="binders" aria-label="En binders på utklippet"><svg viewBox="0 0 30 84" aria-hidden="true"><path d="M8 22v40a7 7 0 0 0 14 0V16a10 10 0 0 0-20 0v50a13 13 0 0 0 26 0V24" fill="none" stroke="#4d5358" stroke-width="3.4" stroke-linecap="round"/><path d="M8 22v40a7 7 0 0 0 14 0V16a10 10 0 0 0-20 0v50a13 13 0 0 0 26 0V24" fill="none" stroke="#d3d9dc" stroke-width="1.5" stroke-linecap="round"/></svg></button>{% endif %}</div><p class="penn kommentar"{% if u.binders %} aria-live="polite"{% endif %}>{{ s.penn }}</p>
+{% else %}{{ foto(s, b, "vri" + (nr % 4)) }}<p class="penn">{{ s.tekst }}</p>{% if s.billett %}<div class="billett"><b>De løse trådene</b><span>Låven, lørdag kl. 19.00</span><small>Det kan også bli 20.15. Inngang: én kake.</small></div>{% endif %}
+{% endif %}{% if s.hull %}<button type="button" class="hull" data-hull="{{ s.hull }}"><span></span>Fall ned: {{ hull[s.hull].navn }}</button>{% endif %}
+{% if not s.omslag and not s.bakside %}<small class="nr" aria-hidden="true">{{ nr }}</small>{% endif %}</section>{% endmacro %}
+<link rel="stylesheet" href="{{ r }}album.css">
+<p class="tilbake"><a class="apne lys-knapp" href="professor-john-storm.html">Tilbake til professoren</a></p>
+<div class="album" id="album">
+<nav class="album-faner" aria-label="Deler av albumet" hidden>{% for s in album.sider %}{% if s.fane %}<a href="#s{{ loop.index0 }}" data-til="{{ loop.index0 }}">{{ s.fane }}</a>{% endif %}{% endfor %}</nav>
+<div class="permer">{% for blad in album.sider | batch(2) %}{% set i = loop.index0 * 2 %}<div class="ark">{{ side(blad[0], i, b, album.hull) }}{{ side(blad[1], i + 1, b, album.hull) }}</div>{% endfor %}</div>
+<div class="bla" hidden><button type="button" class="apne" data-bla="-1">Forrige</button><p role="status"></p><button type="button" class="apne" data-bla="1">Neste</button></div>
+</div>
+<p class="smatt">Professor Storm, moren, avisene og bildene er funnet på, og bildene er laget med KI. Det som står nede i kaninhullene, er sant.</p>
+
+<dialog class="vis-foto" aria-label="Bildet i stort"><div class="kortet"><div class="foran"><img alt=""></div><div class="bak penn"><p></p></div></div>
+<p class="penn undertekst"></p><div class="knapper"><button type="button" class="apne" data-snu>Snu bildet</button><button type="button" class="apne lys-knapp" data-lukk>Legg det tilbake</button></div></dialog>
+
+{% for id, h in album.hull %}<dialog class="hullboks" id="hull-{{ id }}" aria-label="Kaninhull: {{ h.navn }}"><div class="ringer" aria-hidden="true"></div>
+<p class="maler"><span data-kl></span><span data-m></span></p>
+{% for t in h.trinn %}<section class="etasje">{% if t.slutt %}<p class="storm-sier"><img src="{{ r }}bilder/storm/09-liten.webp" alt="" width="162" height="212" loading="lazy"></p><h2 tabindex="-1">Nå har jeg to spørsmål.</h2><ol>{% for l in t.slutt %}<li>{{ l }}</li>{% endfor %}</ol><p class="kilder">Kilder: {% for k in h.kilder %}<a href="{{ k[1] }}">{{ k[0] }}</a>{{ ", " if not loop.last }}{% endfor %}</p>
+{% elif t.gjett %}<h2 tabindex="-1">{{ t.gjett }}</h2><div class="svar" data-rett="{{ t.rett }}">{% for l in t.svar %}<button type="button">{{ l }}</button>{% endfor %}</div><div class="fasit" aria-live="polite"><p hidden>{{ t.p }}</p></div>
+{% else %}<h2 tabindex="-1">{{ t.t }}</h2>{% if t.forsok %}<div class="forsok"><div class="planke">{% for n in [1,2,3,4,5] %}<i><em></em></i>{% endfor %}</div><div class="bokser" aria-hidden="true"><b></b><b></b></div><div class="velg"><button type="button" data-start>Start metronomene</button><button type="button" data-planke aria-pressed="false">Legg planken på boksene</button></div><p role="status"></p></div>{% endif %}{% if t.p %}<p>{{ t.p }}</p>{% endif %}{% endif %}<span hidden data-tid="{{ t.kl }}" data-dybde="{{ t.m }}"></span></section>{% endfor %}
+<div class="knapper"><button type="button" class="dypere-ned">Fall dypere</button><button type="button" class="opp">Klatre opp</button></div></dialog>{% endfor %}
+<script src="{{ r }}album.js" defer></script>

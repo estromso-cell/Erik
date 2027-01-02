@@ -10,6 +10,8 @@
     "@11ty/eleventy": "^3.2.0",
     "@fontsource-variable/alegreya": "^6.0.3",
     "@fontsource-variable/onest": "^6.0.1",
+    "@fontsource/la-belle-aurore": "^6.0.0",
+    "@fontsource/old-standard-tt": "^6.0.2",
     "@mediabunny/mp3-encoder": "^1.66.8",
     "chess.js": "1.4.0",
     "mediabunny": "^1.66.8",

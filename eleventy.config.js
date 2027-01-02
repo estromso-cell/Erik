@@ -128,6 +128,13 @@ export default function (cfg) {
   // Skriften ligger på vår egen side, så ingen besøksdata sendes til Google.
   cfg.addPassthroughCopy({ "node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2": "skrift.woff2" });
   cfg.addPassthroughCopy({ "node_modules/@fontsource-variable/alegreya/files/alegreya-latin-wght-normal.woff2": "storm.woff2", "src/storm.css": "storm.css" });
+  // Mammas album: håndskriften og avisskriften lastes bare på de sidene
+  cfg.addPassthroughCopy({
+    "node_modules/@fontsource/la-belle-aurore/files/la-belle-aurore-latin-400-normal.woff2": "mamma.woff2",
+    "node_modules/@fontsource/old-standard-tt/files/old-standard-tt-latin-400-normal.woff2": "avis.woff2",
+    "node_modules/@fontsource/old-standard-tt/files/old-standard-tt-latin-700-normal.woff2": "avis-fet.woff2",
+    "src/album.css": "album.css", "src/album.js": "album.js"
+  });
   cfg.addPassthroughCopy({ "src/stil.css": "stil.css", "src/skjerm.js": "skjerm.js", "src/bilder": "bilder" });
   // Hele apper: src/programmer/navn/index.html blir til /programmer/navn/
   cfg.addPassthroughCopy({ "src/programmer": "programmer" });
@@ -165,6 +172,7 @@ export default function (cfg) {
   // Hva Professor Storm sier nederst i en artikkel, og uttrykket hans øverst. Tunge temaer får den rolige utgaven.
   cfg.addFilter("avslutning", (storm, fil, tema, under) => {
     if (storm.uten.includes(fil)) return null;
+    if (storm.egen[fil]) return { sier: storm.egen[fil], u: storm.egen[fil][0] };
     const tall = [...fil].reduce((n, t) => (n * 31 + t.charCodeAt(0)) >>> 0, 7);
     const liv = (t) => t === "Liv og død" || LIV_OG_DOD.includes(fil) || LIV_OG_DOD.includes(under);
     const rolig = liv(tema) || storm.stille.includes(fil);
