@@ -166,6 +166,12 @@ const artikler = {
   "ulike-tanker-om-liv-og-dod": [["L", "Liv tror at livet fortsetter hos Gud. Mange med ikke-religiøse livssyn mener at livet er det som skjer mellom fødsel og død."], ["E", "For Ravi handler et godt liv om å gjøre sin plikt."], ["S", "Medfølelse står sterkt i nesten alle livssyn og kan samle dem."]],
   "sennepsfroet": [["My", "Buddha ber Kisa Gotami hente et sennepsfrø fra et hus der ingen har mistet noen."], ["L", "Alt som blir til, tar slutt, lærte Buddha."], ["O", "Hun finner ut at hun ikke er alene med sorgen."], ["S", "Hun blir nonne."]],
   "vis-hva-du-kan-liv-og-dod": [["R", "Hva skjer med avskjeden hvis en maskin snakker videre?"], ["L", "Er et menneske mer enn ordene sine? Svaret henger sammen med menneskesynet ditt."], ["O", "Sorg og savn er ekte. Maskinen kjenner ingenting."]],
+  // Alternative trosretninger (steg 1, 8 og 9 går gjennom ROMMELS selv)
+  "okkult-og-esoterisk": [["R", "De magiske ordenene hadde egne ritualer og grader."], ["Ma", "Tarotkort. Hilma af Klint malte bilder som skulle holdes skjult til 20 år etter at hun var død."], ["L", "Okkultister mener at alt henger sammen på måter vi ikke ser."], ["S", "Ordenene var hemmelige klubber. Hemmeligheter gir fellesskap, men gjør det vanskelig å stille spørsmål."]],
+  "new-age-i-norge": [["R", "Meditasjon og kurs."], ["O", "Mange sier at de har funnet ro, mot og mening."], ["Ma", "Krystaller og englekort."], ["L", "Det guddommelige er i deg, og kropp, sjel og natur henger sammen."], ["S", "Ingen prest bestemmer. Du er din egen autoritet."]],
+  "nypaganisme": [["My", "Åsatroere leser Edda-diktene og sagaene om Odin, Tor og Frøya."], ["Ma", "Sjamanen bruker ofte en tromme."], ["L", "Naturen er hellig, og det er plass til mange guder."], ["S", "Tre av gruppene er registrerte trossamfunn i Norge, og kan vie folk."]],
+  "nye-trossamfunn": [["R", "Bahá'íene har en fest når en ny måned begynner. Scientologene har auditering."], ["Ma", "Templene til bahá'í har ni dører. Scientologene bruker et e-meter."], ["E", "I bahá'í skal kvinner og menn ha de samme rettighetene."], ["L", "Bahá'íer tror at Moses, Buddha, Jesus og Muhammad kom med budskap fra den samme Gud. Scientologer tror at mennesket er en ånd som har levd mange liv."], ["S", "Bahá'í har ingen prester."]],
+  "satanisme": [["My", "Satan tester Job, frister Jesus og nekter å bøye seg for Adam."], ["E", "Det første budet til The Satanic Temple handler om medfølelse."], ["L", "For de fleste satanister i dag er Satan et symbol, og ikke noen de tror finnes."]],
 };
 
 // Én setning øverst på siden til hovedemnet.
@@ -179,6 +185,7 @@ const tema = {
   "Høytider og tradisjoner": "En høytid er et ritual som bærer på en fortelling. Finner du de andre sidene også?",
   "Identitet og samfunn": "Her står den sosiale siden i sentrum: hvem som hører til, hvem som bestemmer, og hva som forandrer seg.",
   "Liv og død": "Læren sier hva folk tror om døden. Ritualene hjelper dem som er igjen.",
+  "Alternative trosretninger": "I steg 1 lærer du bokstavene, og i steg 8 og 9 bruker du alle sju. Her er eksempler fra stegene mellom.",
   "De fem store verdensreligionene": "Her brukes alle de sju sidene på hver religion, så du kan legge dem ved siden av hverandre.",
 };
 

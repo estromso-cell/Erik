@@ -7,6 +7,7 @@ layout: base.njk
 {{ content | safe }}
 <ol class="trinn">{% for a in collections.artikler | iTema(title) %}{{ steg(a, page.url | rot, false, side.fag) }}{% endfor %}</ol>
 {% from "rommels.njk" import emnet %}{% if rommels.tema[title] %}{{ emnet(rommels.tema[title], collections.artikler | iTema(title) | medRommels, rommels, page.url | rot) }}{% endif %}
+{% if visPersoner %}{% from "personer.njk" import menneskene %}{{ menneskene(personer, page.url | rot) }}{% endif %}
 {% if kontroll %}{{ kontrollen(kontroll, collections.artikler | iTema(title), page.url | rot) }}{% endif %}
 {% set egne = collections.apper | iTema(title) %}{% if egne.length %}<h2 class="neste">Apper til hovedemnet</h2><ul class="rader">{% for a in egne %}{{ knapp(a, page.url | rot, side.fag) }}{% endfor %}</ul>{% endif %}
 </article>

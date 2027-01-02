@@ -405,3 +405,21 @@ Bestemt av Erik 1. januar 2027: Alle stegene 1–8 i KRLE-emnene skal ha dybde o
 - Steg 6, Ritualer ved liv og død: Natten med den døde
 - Steg 7, Aktiv dødshjelp: Sykepleieren som ville gi et vindu
 - Steg 8, Ulike tanker om liv og død: Sennepsfrøet
+
+## Alternative trosretninger
+
+Eget hovedemne rett på KRLE-siden (uten `trinn`), bestemt av eieren. Ikke spill ennå. Rød tråd: Hvem bestemmer hva som er en religion? **ROMMELS** brukes på alle retningene, som i De fem store verdensreligionene.
+
+- Steg 1, Alternativbevegelsen: kartet: Marcello Haugen
+- Steg 2, Okkult og esoterisk: Teosofi (Blavatsky) → Antroposofi (Steiner) → Aleister Crowley
+- Steg 3, New Age: New Age: Hvorfor kom den? → Krishnamurti
+- Steg 4, Nypaganisme: Sveinbjörn Beinteinsson → Gerald Gardner → Ailo Gaup
+- Steg 5, Bahá'í og scientologi: 'Abdu'l-Bahá → L. Ron Hubbard
+- Steg 6, Satan og satanistene: Anton LaVey
+- Steg 7, Norsk black metal: En guide til metal
+- Steg 8, Kirken til Det flygende spaghettimonsteret: Bertrand Russell og tekanna → Dørslaget i retten
+- Steg 9, Vis hva du kan
+
+Artiklene om teosofi, antroposofi, New Age og Gardner hører til Nyreligiøsitet og livssyn og gjenbrukes med lenke.
+
+Ferdig: alle 12 portrettene (`src/bilder/personer/`) og ett malt bilde med Professor Storm til hvert av de ni stegene (`src/bilder/krle/`). Gjenstår: presentasjonen.
