@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Kan du dette? – nivå 1: Kristendommen</title>
+<meta name="description" content="Et spill om de fem store verdensreligionene. Nivå 1: Kristendommen.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 1: Kristendommen</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Bokhylla di"></svg></footer>
+<template data-tegning="tom-grav"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const MAL = "Jeg kan forklare hvem Jesus er for kristne, hva de tror, og hvordan troen vises i livet deres.";
+const TRE = [["f", "Faderen"], ["s", "Sønnen"], ["a", "Ånden"]];
+const STEDER = [
+  ["Den store steinen", 425, 190, 56, true, "Steinen er rullet vekk!"],
+  ["Linkledet i graven", 320, 212, 42, true, "Bare kledet ligger igjen."],
+  ["Kvinnene", 575, 240, 92, false, "De er like forbauset som deg. Hva ser de på?"]];
+
+lagSpill({ nokkel: "kan1", bilde: "hylle", mal: MAL, lop: [
+  { type: "velg", husk: "sonn", h: "Sønnen kommer hjem", kort: { t: "Sønnen din krevde arven på forskudd, festet bort alt og har ikke ringt på et år. Nå kommer han gående, skitten og tynn." }, p: "Hva gjør du?", valg: [["l", "Løper imot ham"], ["v", "Venter på en unnskyldning"], ["j", "Gir ham en jobb, så han kan betale tilbake"]],
+    etter: { l: "Det er akkurat det faren gjør i fortellingen Jesus forteller.", v: "Det ville mange gjort. Faren i fortellingen til Jesus venter ikke. Han løper.", j: "Det er det sønnen selv foreslår! Men faren lar ham ikke en gang snakke ferdig." } },
+  { type: "sp", h: "Storebroren er rasende", fra: "Storebroren", t: "«Jeg har jobbet her i årevis. Og så lager dere fest for <b>ham</b>?»", sp: "Hva vil Jesus vise med fortellingen?", rett: "n", valg: [["n", "Gud tilgir før du har gjort deg fortjent til det"], ["a", "Det lønner seg å feste bort arven"], ["s", "Storebroren er den slemme"]],
+    hint: "Hva hadde sønnen gjort for å fortjene festen?", ros: "Det heter <b>nåde</b>, og det er et av de viktigste ordene i kristendommen. Storebroren får heller ikke kjeft. Han blir bedt inn." },
+  { type: "tekst", h: "Kristendommen", p: ["Nå har du vært inne i en av de mest kjente fortellingene i Bibelen.", "<b>Målet på dette nivået:</b> " + MAL], knapp: "Videre" },
+  { type: "sp", h: "Hvem var han?", t: "Jesus gikk i synagogen, feiret pesach og siterte jødiske tekster.", sp: "Hvilken religion hadde Jesus?", rett: "j", valg: [["j", "Jødedommen"], ["k", "Kristendommen"], ["r", "Den romerske religionen"]],
+    hint: "Kristendommen oppsto etter ham.", ros: "Jesus var <b>jøde</b>. De første som fulgte ham, var også jøder. De mente at han var <b>Messias</b>." },
+  { type: "rekke", h: "Påsken, dag for dag", p: "Trykk på hendelsene i riktig rekkefølge.", hint: "Måltidet var kvelden før han døde.", ledd: ["Jesus spiser et siste måltid med vennene", "Jesus blir korsfestet", "Kvinner finner graven tom", "Disiplene forteller at han lever"], ros: "Skjærtorsdag, langfredag og første påskedag. Dette er <b>kjernen</b> i kristen tro." },
+  { type: "finn", h: "Ved graven", p: "Hva i bildet viser at noe uventet har skjedd? Finn to ting.", bilde: "tom-grav", ros: "For kristne betyr den tomme graven at døden ikke får siste ord. Det heter <b>oppstandelsen</b>.", steder: STEDER },
+  { type: "sp", h: "Hva sier korset?", t: "Romerne brukte korset til å henrette folk på den mest ydmykende måten de kunne finne på.", sp: "Hvorfor bærer kristne det som smykke?", rett: "h", valg: [["h", "Fordi døden til Jesus ble til håp for dem"], ["t", "For å minnes romerne"], ["p", "Fordi det er en pen form"]],
+    hint: "Hva skjedde <em>etter</em> korset, ifølge Bibelen?", ros: "Et torturredskap ble et tegn på håp. Et <b>tomt</b> kors minner om at Jesus ikke ble værende der." },
+  { type: "prove", h: "Tre måter å møte én Gud", p: "Treenigheten: Faderen, Sønnen eller Den hellige ånd?", linjer: [
+    { t: "Han som skapte verden", rett: "f", valg: TRE, hint: "Hvem ville du takket for stjernene?" },
+    { t: "Gud som menneske, født i en stall", rett: "s", valg: TRE, hint: "Hvem feirer man i julen?" },
+    { t: "Gud som er hos folk i dag og gir mot", rett: "a", valg: TRE, hint: "Han tegnes ofte som en due." }], ros: "Tre måter, men <b>én Gud</b>. Kristne mener altså ikke at det finnes tre guder." },
+  { type: "sp", h: "Hvem er min neste?", t: "En mann ligger skadet ved veien. To religiøse ledere går forbi. En samaritan stopper. Jøder og samaritanere kunne ikke fordra hverandre.", sp: "Hvorfor valgte Jesus en samaritan som helt?", rett: "g", valg: [["g", "For å vise at nestekjærlighet går over grenser"], ["r", "Fordi samaritanere var rike"], ["l", "Fordi lederne hadde dårlig tid"]],
+    hint: "Hvem forventet tilhørerne at skulle hjelpe?", ros: "«Hvem er min neste?» ble til «Hvem kan <b>jeg</b> være en neste for?»" },
+  { type: "sp", h: "Brød og vin", t: "Anna er katolikk, og Jonas er baptist. Begge har vært til nattverd. De tenker ulikt om det som skjedde.", sp: "Hva er den vanligste forskjellen?", rett: "k", valg: [["k", "Anna tror at brødet blir Jesu kropp. Jonas ser det mest som et minnemåltid."], ["b", "Anna tror på Jesus. Jonas gjør det ikke."], ["i", "Det er ingen forskjell."]],
+    hint: "Begge er kristne. Uenigheten handler om hva som skjer med brødet.", ros: "Samme ritual, ulik forståelse.", mer: [["Katolikker", "mener at brød og vin virkelig blir Jesu kropp og blod, fordi Jesus sa «dette er min kropp»."], ["Lutheranere", "mener at Jesus er til stede i brødet og vinen."], ["Mange andre protestanter", "legger mest vekt på at Jesus sa «gjør dette til minne om meg»."]] },
+  { type: "rekke", h: "To tusen år på et minutt", p: "Sett historien i rekkefølge.", hint: "Først forfulgt, så tillatt, så delt, og delt en gang til.", ledd: ["Kristne blir forfulgt i Romerriket", "Keiser Konstantin tillater kristendommen", "Kirken deler seg i øst og vest", "Luther starter reformasjonen"], ros: "Omtrent år 60, <b>313</b>, <b>1054</b> og <b>1517</b>." },
+  { type: "prove", h: "ROMMELS på kristendommen", p: "Hvilken side av religionen er dette?", linjer: [
+    { t: "Å synge salmer i kirken", rett: "R", valg: [["R", "Ritual"], ["L", "Lære"], ["M", "Myte"]], hint: "Det er noe man gjør." },
+    { t: "Gud ble menneske i Jesus", rett: "L", valg: [["R", "Ritual"], ["L", "Lære"], ["E", "Etikk"]], hint: "Det er noe man tror." },
+    { t: "Elsk din neste som deg selv", rett: "E", valg: [["S", "Sosialt"], ["M", "Materielt"], ["E", "Etikk"]], hint: "Det handler om hvordan man skal leve." },
+    { t: "Lyset Paulus så på veien til Damaskus", rett: "O", valg: [["O", "Opplevelse"], ["M", "Materielt"], ["S", "Sosialt"]], hint: "Det var noe han kjente på kroppen." }], ros: "Nå ser du hele religionen, og ikke bare det folk tror på." },
+  { type: "forklar", svar: [
+    { t: "Jesus var en snill mann som grunnla kristendommen og døde på et kors.", hint: "Hva tror kristne at skjedde etterpå? Og var det egentlig han som grunnla religionen?" },
+    { t: "Kristne tror at Jesus er Guds Sønn, og at han døde og sto opp igjen.", hint: "Godt om troen! Hvordan vises den i livet til folk?" },
+    { t: "Jesus var en jøde som kristne tror er Messias og Guds Sønn. Han døde og sto opp, og derfor tror de på tilgivelse av nåde og håp etter døden. Troen vises i dåp og nattverd, i nestekjærlighet og i ulike kirker.", rett: true, ros: "Du sier <b>hvem</b> han er, <b>hva</b> kristne tror, og <b>hvordan</b> det vises." }] },
+  { type: "snakk", h: "Faren eller storebroren?", verktoy: [["En av dere", "er faren og forklarer hvorfor det ble fest."], ["Den andre", "er storebroren og svarer ærlig."]], p: "Er nåde urettferdig?" },
+  { type: "slutt", laert: [
+    ["Jesus", "En jøde som kristne tror er Messias og Guds Sønn.", () => "Han feiret pesach og gikk i synagogen."],
+    ["Nåde", "Å få noe godt du ikke har gjort deg fortjent til.", (s) => ({ l: "Du løp imot sønnen, akkurat som faren.", v: "Du ville vente. Faren løp.", j: "Du ville gi ham en jobb. Han fikk en fest." }[s.sonn] ?? "Faren som løp.")],
+    ["Oppstandelsen", "Troen på at Jesus sto opp fra de døde.", () => "Den tomme graven."],
+    ["Treenigheten", "Én Gud: Faderen, Sønnen og Den hellige ånd.", () => "Tre måter å møte én Gud."],
+    ["Nestekjærlighet", "Å hjelpe også dem du ikke liker.", () => "Samaritanen som stoppet."],
+    ["Ulike kirker", "Katolsk, ortodoks og protestantisk.", () => "Anna og Jonas til nattverd."]],
+    kan: { nei: "Det er greit. Les artikkelen en gang til, og spill nivået på nytt. Det går fortere nå.", vei: "Se bort fra skjermen. Forklar nåde med et eksempel fra skolen.", ja: "Test deg selv: Forklar treenigheten på tjue sekunder." },
+    kilder: [["Kristendom", "Store norske leksikon", "https://snl.no/kristendom"], ["Den bortkomne sønnen", "Lukas 15", "https://bibel.no/nettbibelen/les/nb-2024/LUK/LUK.15"], ["Den barmhjertige samaritan", "Lukas 10", "https://bibel.no/nettbibelen/les/nb-2024/LUK/LUK.10"], ["Nattverd", "Store norske leksikon", "https://snl.no/nattverd"], ["Kristendommens historie", "Store norske leksikon", "https://snl.no/kristendommens_historie"], ["Anna og Jonas", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

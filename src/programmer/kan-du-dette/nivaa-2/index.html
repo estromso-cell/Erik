@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Kan du dette? – nivå 2: Jødedommen</title>
+<meta name="description" content="Et spill om de fem store verdensreligionene. Nivå 2: Jødedommen.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 2: Jødedommen</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Bokhylla di"></svg></footer>
+<template data-tegning="utgangen"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const MAL = "Jeg kan forklare hva pakten betyr i jødedommen, og hvordan jødisk tro og tradisjon har overlevd i over to tusen år.";
+const RET = [["o", "Ortodoks"], ["r", "Reform"], ["s", "Sekulær"]];
+const STEDER = [["Mannen med staven", 460, 275, 62, true, "Der er Moses, med staven i hånden."], ["Bølgen", 110, 170, 90, false, "Havet står som en vegg. Se etter en person."]];
+
+lagSpill({ nokkel: "kan2", bilde: "hylle", mal: MAL, lop: [
+  { type: "velg", husk: "flukt", h: "Jerusalem brenner", kort: { t: "Året er 70. Romerne har tatt byen. Tempelet, det helligste du har, står i flammer. Du rekker å ta med én ting." }, p: "Hva tar du?", valg: [["g", "Gullet"], ["t", "Tekstrullene"], ["f", "Familien. Resten får brenne."]],
+    etter: { g: "Gull kan kjøpe mat. Men det kan ikke fortelle barna dine hvem de er.", t: "Det var tekstene som holdt folket sammen de neste to tusen årene.", f: "Og rundt familiebordet levde religionen videre i to tusen år." } },
+  { type: "sp", h: "Hva nå?", t: "Uten tempel kan prestene ikke ofre lenger. Hvordan skal man da være jøde?", sp: "Hva skjedde?", rett: "s", valg: [["s", "Lesing, bønn og måltider tok over"], ["d", "Religionen døde ut"], ["n", "De bygde et nytt tempel året etter"]],
+    hint: "Det finnes jøder i dag, og det står ikke noe tempel i Jerusalem.", ros: "<b>Rabbinere</b> ble ledere, og <b>synagogen</b> og hjemmet ble de viktigste stedene. Alt kunne bæres med på flukt." },
+  { type: "tekst", h: "Jødedommen", p: ["Et folk på 15 millioner, spredt over hele verden, har tatt vare på de samme fortellingene i over to tusen år.", "<b>Målet på dette nivået:</b> " + MAL], knapp: "Videre" },
+  { type: "sp", h: "Avtalen", t: "«Dra til et land jeg skal vise deg», sier Gud til Abraham. «Jeg vil gjøre deg til et stort folk.» Abraham pakker.", sp: "Hva kaller vi en slik avtale?", rett: "p", valg: [["p", "En pakt"], ["b", "Et bud"], ["l", "En legende"]],
+    hint: "Begge sider lover noe.", ros: "En <b>pakt</b>. Gud lover å ta vare på folket, og folket lover å følge Gud." },
+  { type: "rekke", h: "Ut av Egypt", p: "Sett fortellingen i rekkefølge.", hint: "Folket må være slaver før de kan bli fri.", ledd: ["Folket er slaver i Egypt", "Moses ser busken som brenner", "Ti plager rammer landet", "Havet deler seg", "Folket får budene på Sinai"], ros: "<b>Exodus</b> er hjertet i jødedommen: fra slaveri til frihet, og så til ansvar." },
+  { type: "finn", h: "Gjennom havet", p: "Finn mannen som leder folket.", bilde: "utgangen", nok: 1, ros: "Ifølge fortellingen var Moses åtti år. Han mente selv at han var en elendig taler.", steder: STEDER },
+  { type: "sp", h: "Har det skjedd?", t: "Arkeologer har lett etter spor av en stor utvandring fra Egypt.", sp: "Hva er det mest presise å si?", rett: "u", valg: [["u", "Det er ikke funnet spor av en stor utvandring, men fortellingen har hatt enorm betydning"], ["l", "Alt er løgn, så den er uviktig"], ["b", "Forskerne har bevist at alt skjedde"]],
+    hint: "Det finnes to spørsmål her: Skjedde det? Og hva betyr det?", ros: "Du skiller mellom <b>hva som skjedde</b> og <b>hva det betyr</b>.", mer: [["Mange arkeologer", "tviler, fordi de ikke har funnet spor i Egypt eller ørkenen."], ["Noen forskere", "mener at en mindre gruppe kan ha flyktet, og at minnet vokste."], ["Ortodokse jøder", "holder fast ved fortellingen, fordi Tora er gitt av Gud."]] },
+  { type: "dekk", h: "Dekk til sabbat", p: "Det er fredag, og sola går snart ned. Hva hører hjemme på bordet? Finn tre ting.", ros: "Nå er det <b>sabbat</b>: 25 timer uten arbeid. En slave får aldri fri. Derfor er hvilen også en feiring av friheten.", ting: [["To lys", "lys", true, "Lysene tennes før sola går ned. Da begynner sabbaten."], ["Flettet brød", "loff", true, "Brødet heter <b>challah</b>."], ["Blomster", "blomster", true, "Mange pynter til sabbat. Det skal være ukens fineste kveld."], ["Mobilen", "mobil", false, "Mange jøder legger bort mobilen på sabbaten."], ["En gave", "gave", false, "Fint, men det er ikke bursdag. Dette skjer hver eneste uke."]] },
+  { type: "sp", h: "Osteburgeren", t: "Du har bedt med Miriam på burger. Hun følger matreglene. Kjøttet er av storfe og slaktet på riktig måte.", sp: "Hva er likevel problemet med en osteburger?", rett: "m", valg: [["m", "Kjøtt og melk skal ikke blandes"], ["s", "Storfe er forbudt"], ["b", "Brød er forbudt"]],
+    hint: "Hva er osten laget av?", ros: "Reglene heter <b>kosher</b>. Andre jøder følger dem ikke. Spør heller enn å gjette!" },
+  { type: "prove", h: "Hvem tenker slik?", p: "Jøder er uenige om reglene. Hvem sier hva?", linjer: [
+    { t: "«Gud har gitt budene. De skal ikke endres.»", rett: "o", valg: RET, hint: "Hvem følger reglene strengest?" },
+    { t: "«Hver tid må tolke reglene på nytt. Hos oss er rabbineren en kvinne.»", rett: "r", valg: RET, hint: "Hvem åpner mest for endring?" },
+    { t: "«Jeg tror ikke på Gud, men vi feirer pesach med hele familien.»", rett: "s", valg: RET, hint: "Hvem har tradisjonen, men ikke troen?" }], ros: "Jødedommen er både en <b>religion</b> og et <b>folk</b>. Derfor kan man være jøde på mange måter." },
+  { type: "sp", h: "I Norge", t: "Grunnloven av 1814 nektet jøder å komme til Norge. Forbudet ble fjernet i 1851. I 1942 ble norske jøder arrestert og sendt bort.", sp: "Hva kalles hat mot jøder?", rett: "a", valg: [["a", "Antisemittisme"], ["s", "Sekularisme"], ["m", "Monoteisme"]],
+    hint: "Monoteisme er troen på én Gud. Sekularisme handler om å skille stat og religion.", ros: "772 jøder ble deportert fra Norge. De fleste ble drept i Auschwitz. Antisemittisme finnes fortsatt, og derfor må vi kunne kjenne den igjen." },
+  { type: "prove", h: "ROMMELS på jødedommen", p: "Hvilken side av religionen er dette?", linjer: [
+    { t: "Å tenne lysene fredag kveld", rett: "R", valg: [["R", "Ritual"], ["E", "Etikk"], ["L", "Lære"]], hint: "Det er noe man gjør." },
+    { t: "Davidsstjernen og menoraen", rett: "M", valg: [["S", "Sosialt"], ["M", "Materielt"], ["O", "Opplevelse"]], hint: "Du kan ta på dem." },
+    { t: "«Ta vare på den fremmede»", rett: "E", valg: [["R", "Ritual"], ["M", "Materielt"], ["E", "Etikk"]], hint: "Hvordan skal man leve?" },
+    { t: "Det finnes bare én Gud", rett: "L", valg: [["L", "Lære"], ["S", "Sosialt"], ["R", "Ritual"]], hint: "Det er noe man tror." }], ros: "I jødedommen er det ofte viktigere hva du <b>gjør</b> enn nøyaktig hva du tenker." },
+  { type: "forklar", svar: [
+    { t: "Pakten er en avtale med Gud, og jøder spiser kosher.", hint: "Det stemmer. Men hvordan overlevde tradisjonen da alt ble ødelagt?" },
+    { t: "Jødene mistet tempelet, men de klarte seg bra likevel.", hint: "Hvordan klarte de det? Og hva med pakten?" },
+    { t: "Pakten er avtalen mellom Gud og folket, først med Abraham og så på Sinai. Da tempelet ble ødelagt i år 70, flyttet religionen inn i tekstene, synagogen og hjemmet. Sabbaten og høytidene ble feiret overalt der jøder bodde.", rett: true, ros: "Du forklarer <b>pakten</b> og <b>hvordan</b> tradisjonen overlevde." }] },
+  { type: "snakk", h: "Det du ville reddet", verktoy: [["Tenk dere", "at klassen må reise i morgen og aldri kommer tilbake."], ["Bli enige om", "én fortelling, én matrett og én sang dere vil ta med."]], p: "Hva gjør en gruppe til et «vi» når stedet er borte?" },
+  { type: "slutt", laert: [
+    ["Pakten", "Avtalen mellom Gud og folket.", () => "Abraham som pakket."],
+    ["Exodus", "Utgangen fra slaveriet i Egypt.", () => "Havet som delte seg."],
+    ["Tempelet", "Ødelagt i år 586 fvt. og i år 70. Tekstene tok over.", (s) => ({ g: "Du ville redde gullet.", t: "Du ville redde tekstrullene.", f: "Du ville redde familien." }[s.flukt] ?? "Byen som brant.")],
+    ["Sabbaten", "Hviledagen fra fredag kveld til lørdag kveld.", () => "Lysene, brødet og mobilen som ikke fikk være med."],
+    ["Ulike måter å være jøde på", "Ortodokse, reformjøder og sekulære.", () => "De tre stemmene."],
+    ["Antisemittisme", "Hat mot jøder.", () => "1814, 1851 og 1942."]],
+    kan: { nei: "Det er greit. Les artikkelen en gang til, og spill nivået på nytt.", vei: "Se bort fra skjermen. Fortell Exodus på tre setninger.", ja: "Test deg selv: Forklar hvorfor en hviledag kan handle om frihet." },
+    kilder: [["Jødedom", "Store norske leksikon", "https://snl.no/jødedom"], ["Det gamle Israel", "Store norske leksikon", "https://snl.no/Det_gamle_Israel"], ["Sabbat", "Store norske leksikon", "https://snl.no/sabbat"], ["Kosher", "Store norske leksikon", "https://snl.no/kosher"], ["Holocaust i Norge", "Store norske leksikon", "https://snl.no/Holocaust_i_Norge"], ["Utgangen fra Egypt", "2. Mosebok 14", "https://bibel.no/nettbibelen/les/nb-2024/EXO/EXO.14"], ["Miriam", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Kan du dette? – nivå 6: Likheter og ulikheter</title>
+<meta name="description" content="Et spill om de fem store verdensreligionene. Nivå 6: Likheter og ulikheter.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 6: Likheter og ulikheter</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Bokhylla di"></svg></footer>
+<template data-tegning="sabbat"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const MAL = "Jeg kan bruke ROMMELS til å sammenligne religioner, og forklare både likheter og ulikheter uten å rangere dem.";
+const FAM = [["a", "Abrahamittisk"], ["i", "Indisk"]];
+
+lagSpill({ nokkel: "kan6", bilde: "hylle", mal: MAL, lop: [
+  { type: "velg", husk: "krangel", h: "Krangelen", kort: { t: "Ella: «Alle religioner er jo like.» Omar: «Nei! De er helt forskjellige.» Begge ser på deg." }, p: "Hva sier du?", valg: [["e", "Ella har rett"], ["o", "Omar har rett"], ["b", "Hva mener dere med «like»?"]],
+    etter: { e: "Hun har et poeng. Regelen om å behandle andre godt finnes overalt. Men se hva som skjer når vi spør om Gud.", o: "Han har et poeng. Svarene om Gud er svært ulike. Men se hva som skjer når vi spør hvordan man bør behandle andre.", b: "Godt spørsmål! Det er akkurat det vi må finne ut først." } },
+  { type: "tekst", h: "Sju dører", p: ["Vi trenger et verktøy for å sammenligne rettferdig. Det heter <b>ROMMELS</b>, og det har sju dører.", "<b>Målet på dette nivået:</b> " + MAL], knapp: "Åpne den første" },
+  { type: "prove", h: "Hvilken dør?", p: "Hva spør hver dør om?", linjer: [
+    { t: "Hva gjør de?", rett: "r", valg: [["r", "Ritualer"], ["l", "Lære"], ["s", "Sosialt"]], hint: "Tenk på dåp og puja." },
+    { t: "Hva forteller de?", rett: "m", valg: [["t", "Materielt"], ["m", "Myter"], ["e", "Etikk"]], hint: "Exodus og Ramayana bor her." },
+    { t: "Hva kan du se og ta på?", rett: "t", valg: [["t", "Materielt"], ["o", "Opplevelser"], ["l", "Lære"]], hint: "Kors, hjul og menora." },
+    { t: "Hvem hører sammen?", rett: "s", valg: [["r", "Ritualer"], ["s", "Sosialt"], ["m", "Myter"]], hint: "Umma og sangha." }], ros: "De tre siste: <b>O</b>pplevelser (hva kjenner de?), <b>E</b>tikk (hvordan vil de leve?) og <b>L</b>ære (hva tror de?)." },
+  { type: "sp", h: "Rettferdig sammenligning", t: "En debattant sier: «I min religion elsker vi nesten. I deres er det krig.»", sp: "Hva er galt med sammenligningen?", rett: "i", valg: [["i", "Hun måler idealene i sin egen mot feilene i en annen"], ["k", "Man har ikke lov til å sammenligne"], ["n", "Ingenting, det er et godt argument"]],
+    hint: "Sammenligner hun samme slags ting?", ros: "Sammenlign <b>ideal mot ideal</b> og <b>historie mot historie</b>. Alt annet er juks." },
+  { type: "prove", h: "To familier", p: "Hvor hører religionen hjemme?", linjer: [
+    { t: "Islam", rett: "a", valg: FAM, hint: "Hvem bygde Kaba, ifølge muslimsk tradisjon?" },
+    { t: "Buddhismen", rett: "i", valg: FAM, hint: "Hvor ble Siddhartha født?" },
+    { t: "Jødedommen", rett: "a", valg: FAM, hint: "Hvem inngikk den første pakten?" },
+    { t: "Hinduismen", rett: "i", valg: FAM, hint: "Hvor ligger Varanasi?" },
+    { t: "Kristendommen", rett: "a", valg: FAM, hint: "Jesus var jøde." }], ros: "<b>Abrahamittiske</b>: tiden er en linje, og Gud er én. <b>Indiske</b>: tiden er et hjul, og målet er å bli fri." },
+  { type: "rekke", h: "Hvem kom først?", p: "Sett starten på religionene i rekkefølge, den eldste først.", hint: "Vedaene er eldst. Islam er yngst av de fem.", ledd: ["Vedaene synges i India", "Buddha våkner under treet", "Jesus korsfestes", "Muhammad hører ordet «Les!»"], ros: "Ca. 1500 fvt., 400-tallet fvt., år 30 og år 610. <b>Jødedommen</b> vokste fram mellom Vedaene og Buddha." },
+  { type: "sp", h: "Én mann, tre svar", t: "Kristne sier «Guds Sønn». Muslimer sier «profet». Jøder sier «en jødisk lærer, men ikke Messias».", sp: "Hvem snakker de om?", rett: "j", valg: [["j", "Jesus"], ["m", "Moses"], ["a", "Abraham"]],
+    hint: "Tenk på hvem som feires i julen.", ros: "Samme person, <b>ulik betydning</b>. En likhet kan skjule en forskjell." },
+  { type: "bytt", h: "Det samme lyset", p: "Et lys blir tent. Ta på brillene og hør hva det betyr for hver av dem.", bilde: "sabbat", par: [["Jødiske Hanna", "#2f5f8a", "«Når vi tenner lysene på fredag, begynner sabbaten.»"], ["Kristne Peder", "#8a2f3c", "«Lyset minner meg om Jesus, verdens lys.»"], ["Hinduiske Priya", "#d9822b", "«I puja gir vi lys til guden. Det fjerner mørket.»"], ["Buddhistiske Linh", "#e0b13c", "«Lyset brenner ned. Det minner meg om at ingenting varer.»"]], ros: "Samme ting, <b>fire betydninger</b>. Spør hva det betyr for dem." },
+  { type: "sp", h: "Hvorfor være god?", t: "Alle fem religionene sier at du skal hjelpe den som har det vondt. Men en av dem begrunner det slik: «Alle levende vesener kan lide, og medfølelse gjør oss fri.»", sp: "Hvilken?", rett: "b", valg: [["b", "Buddhismen"], ["k", "Kristendommen"], ["i", "Islam"]],
+    hint: "Hvilken av dem nevner ikke Gud?", ros: "Etikken ligner mest. <b>Begrunnelsen</b> er ulik: Guds kjærlighet, pakten, ansvar for Gud, dharma eller medfølelse." },
+  { type: "prove", h: "Hva er målet?", p: "Her er forskjellene størst. Finn målet til hver religion.", linjer: [
+    { t: "Hinduismen", rett: "m", valg: [["m", "Moksha"], ["n", "Nirvana"], ["f", "Frelse av nåde"]], hint: "Fri fra samsara." },
+    { t: "Kristendommen", rett: "f", valg: [["n", "Nirvana"], ["f", "Frelse av nåde"], ["v", "En bedre verden her og nå"]], hint: "Tenk på faren som løp." },
+    { t: "Buddhismen", rett: "n", valg: [["m", "Moksha"], ["p", "Paradis"], ["n", "Nirvana"]], hint: "Noe som slokner." },
+    { t: "Jødedommen", rett: "v", valg: [["v", "En bedre verden her og nå"], ["n", "Nirvana"], ["m", "Moksha"]], hint: "Å reparere verden." }], ros: "Muslimer håper på fred med Gud og <b>paradis</b>. Svarene er forenklet. Det finnes uenighet inni hver religion." },
+  { type: "sp", h: "Hvem ligner mest?", t: "En liberal kristen og en liberal muslim jobber sammen for likestilling. De er uenige med strenge ledere i hver sin religion.", sp: "Hva viser det?", rett: "i", valg: [["i", "At forskjellene inni en religion kan være større enn forskjellene mellom to"], ["r", "At religion ikke betyr noe"], ["s", "At alle egentlig er enige"]],
+    hint: "Hvem er de uenige med?", ros: "Derfor sier vi <b>noen</b>, <b>mange</b> og <b>de fleste</b>, og så forteller vi hvem." },
+  { type: "flere", h: "Dine to dører", p: "Du skal sammenligne to religioner på en prøve. Hvilke <b>to</b> dører vil du bruke?", antall: 2, husk: "dorer", valg: [["Ritualer", "Ritualer"], ["Opplevelser", "Opplevelser"], ["Myter", "Myter"], ["Materielt", "Materielt"], ["Etikk", "Etikk"], ["Lære", "Lære"], ["Sosialt", "Sosialt"]], etter: (s) => `<b>${s.dorer.join(" og ")}</b>. ${s.dorer.includes("Lære") && s.dorer.includes("Etikk") ? "Smart! Da får du både den største likheten og den største forskjellen." : s.dorer.includes("Lære") ? "Lære gir deg tydelige forskjeller. Husk å få med en likhet også." : s.dorer.includes("Etikk") ? "Etikk gir deg tydelige likheter. Husk å få med en forskjell også." : "Fint valg. Finn minst én likhet og én forskjell bak hver dør."}` },
+  { type: "forklar", svar: [
+    { t: "Alle religioner er egentlig like, for alle handler om å være snill.", hint: "Det er Ella sitt svar. Hva skjer når du åpner døra «Lære»?" },
+    { t: "Kristendommen har én Gud, og hinduismen har mange, så de er helt ulike.", hint: "Du har funnet en forskjell. Hva med en likhet? Og er hinduismen så enkel?" },
+    { t: "Både islam og buddhismen lærer at man skal hjelpe andre, så etikken ligner. Men læren er ulik: Muslimer tror på én Gud og paradis, mens buddhister ikke har noen skapergud og håper på nirvana. Det betyr ikke at den ene er bedre.", rett: true, ros: "Du bruker <b>to dører</b>, finner <b>både likhet og ulikhet</b>, og du rangerer ikke." }] },
+  { type: "snakk", h: "ROMMELS på noe helt annet", verktoy: [["Velg sammen", "fotball, 17. mai eller skolen."], ["Finn", "ett ritual, én fortelling, én ting og én regel."]], p: "Er det en religion? Hva mangler?" },
+  { type: "slutt", laert: [
+    ["ROMMELS", "Ritualer, opplevelser, myter, materielt, etikk, lære og sosialt.", (s) => (s.dorer ? `Du valgte ${s.dorer.join(" og ").toLowerCase()}.` : "De sju dørene.")],
+    ["Rettferdig sammenligning", "Samme side mot samme side. Ideal mot ideal.", () => "Debattanten som jukset."],
+    ["To familier", "Abrahamittiske og indiske religioner.", () => "Linjen og hjulet."],
+    ["Størst likhet", "Etikk, og at alle har ritualer.", (s) => ({ e: "Du sa at Ella hadde rett. Her har hun det.", o: "Ella sitt poeng.", b: "Ella sitt poeng." }[s.krangel] ?? "Ella sitt poeng.")],
+    ["Størst ulikhet", "Læren om Gud, mennesket og målet.", (s) => (s.krangel === "o" ? "Du sa at Omar hadde rett. Her har han det." : "Omar sitt poeng.")],
+    ["Forskjeller på innsiden", "Alle religioner har uenigheter.", () => "De to liberale vennene."]],
+    kan: { nei: "Det er greit. Les artikkelen en gang til, og spill nivået på nytt.", vei: "Skriv ROMMELS loddrett på et ark og fyll inn ett ord per bokstav.", ja: "Test deg selv: Sammenlign to religioner på ett minutt. Ta med én likhet og én forskjell." },
+    kilder: [["Religion", "Store norske leksikon", "https://snl.no/religion"], ["Verdensreligion", "Store norske leksikon", "https://snl.no/verdensreligion"], ["Jesus", "Store norske leksikon", "https://snl.no/Jesus"], ["Personene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

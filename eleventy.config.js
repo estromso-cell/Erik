@@ -143,6 +143,8 @@ export default function (cfg) {
     "node_modules/@fontsource/old-standard-tt/files/old-standard-tt-latin-700-normal.woff2": "avis-fet.woff2",
     "src/album.css": "album.css", "src/album.js": "album.js"
   });
+  // Artiklene om verdensreligionene: tidslinjer, kart og «Se her!»
+  cfg.addPassthroughCopy({ "src/religion.css": "religion.css" });
   cfg.addPassthroughCopy({ "src/stil.css": "stil.css", "src/skjerm.js": "skjerm.js", "src/bilder": "bilder" });
   // Hele apper: src/programmer/navn/index.html blir til /programmer/navn/
   cfg.addPassthroughCopy({ "src/programmer": "programmer" });

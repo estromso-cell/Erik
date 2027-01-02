@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Kan du dette? – nivå 4: Hinduismen</title>
+<meta name="description" content="Et spill om de fem store verdensreligionene. Nivå 4: Hinduismen.">
+<link rel="stylesheet" href="../../krle.css">
+</head>
+<body>
+<header><b>Nivå 4: Hinduismen</b><div><button id="nytt" hidden>Start på nytt</button><a id="ut" href="../index.html">Lukk</a></div></header>
+<main id="scene"></main>
+<footer><svg id="mur" viewBox="0 -45 900 195" role="img" aria-label="Bokhylla di"></svg></footer>
+<template data-tegning="ganesha"></template>
+<template data-tegning="krishna-arjuna"></template>
+<script src="../../krle.js"></script>
+<script>
+/* Innholdet: endre tekst her. Hva hvert steg kan inneholde, står nederst i ../../krle.js */
+const MAL = "Jeg kan forklare karma, samsara og moksha, og vise hvorfor hinduismen har plass til så mange guder, fortellinger og måter å leve på.";
+const VEI = [["b", "Kjærlighet til guden"], ["i", "Innsikt"], ["h", "Gode handlinger"]];
+const STEDER = [["Hodet", 458, 115, 62, true, "Elefanthodet! Han fikk det av Shiva."], ["Musa", 542, 338, 42, true, "Ja, en liten mus er ridedyret hans. Også det minste kan bære noe stort."], ["Skålen med søtsaker", 496, 212, 32, false, "Han er veldig glad i søtsaker, men se etter et dyr."], ["Blomsterkransen", 282, 110, 50, false, "Slike kranser henger man på guder og gjester."]];
+
+lagSpill({ nokkel: "kan4", bilde: "hylle", mal: MAL, lop: [
+  { type: "velg", husk: "arjuna", h: "Buen er spent", kort: { t: "Du er kriger, og landet ditt er stjålet. I dag er slaget. Så ser du hvem som står på den andre siden: læreren din, fettere og gamle venner." }, p: "Hva gjør du?", valg: [["k", "Kjemper. Det er plikten min."], ["l", "Legger ned buen og går"], ["s", "Spør en klok venn om råd"]],
+    etter: { k: "Da gjør du det Krishna råder til, men bare hvis du ikke gjør det for egen vinning.", l: "Det er det Arjuna vil gjøre. Han setter seg ned og gråter.", s: "Det er det Arjuna ender med. Vennen er vognkjøreren, og han er mer enn han ser ut til." } },
+  { type: "sp", h: "Vognkjøreren", t: "Mannen som holder tømmene, forteller Arjuna om plikt, sjelen og Gud. Så viser han hvem han er.", sp: "Hvem er han?", bilde: "krishna-arjuna", rett: "k", valg: [["k", "Guden Krishna"], ["b", "Buddha"], ["g", "Kongen av India"]],
+    hint: "Han er en avatar av guden Vishnu.", ros: "Samtalen heter <b>Bhagavadgita</b>, og den er en av de mest leste tekstene i hinduismen.", mer: [["Gandhi", "leste den som en fortelling om kampen inni hvert menneske, fordi han var imot all vold."], ["Andre hinduer", "har lest den som en grunn til å kjempe for en rettferdig sak, fordi Arjuna til slutt tar opp buen."]] },
+  { type: "tekst", h: "Hinduismen", p: ["En religion uten grunnlegger, uten én bok og uten én leder. Likevel henger det sammen.", "<b>Målet på dette nivået:</b> " + MAL], knapp: "Videre" },
+  { type: "rekke", h: "Hjulet", p: "Hva skjer, ifølge mange hinduer? Sett leddene i rekkefølge.", hint: "Begynn med fødselen. Siste ledd er målet.", ledd: ["Du blir født", "Du handler godt eller dårlig", "Du dør, men atman lever videre", "Du blir født på nytt", "En dag blir du fri"], ros: "Kretsløpet heter <b>samsara</b>, og friheten heter <b>moksha</b>." },
+  { type: "sp", h: "«Det var karma!»", t: "Gutten som dyttet deg i køen, sklir på isen. Vennen din roper: «Karma!»", sp: "Hva ville mange hinduer sagt?", rett: "h", valg: [["h", "Karma handler om at det <em>du</em> gjør, får følger for deg, også i neste liv"], ["s", "Riktig, gudene straffet ham"], ["f", "Karma betyr uflaks"]],
+    hint: "Ordet karma betyr handling.", ros: "<b>Karma</b> er mer som frø enn som straff. Spørsmålet er hva <b>du</b> sår nå." },
+  { type: "sp", h: "Én eller mange?", t: "Dette er ikke så lett: Hinduer har Vishnu, Shiva, Durga, Ganesha og mange flere.", sp: "Hvordan kan noen hinduer si at det bare er én?", rett: "b", valg: [["b", "De ser gudene som ulike ansikter av det ene, brahman"], ["g", "De har glemt de andre"], ["k", "De har blitt kristne"]],
+    hint: "Tenk på én person som er søster, venn og keeper.", ros: "Det ene bak alt heter <b>brahman</b>.", mer: [["Tenkere i Upanishadene", "sier at alt er brahman, også det innerste i deg."], ["De som tilber Krishna eller Shiva", "mener ofte at akkurat deres gud er den høyeste."]] },
+  { type: "finn", h: "Hvem er dette?", p: "Han fikk nytt hode etter en krangel i familien. Finn to ting i bildet: hodet hans og dyret han rir på.", bilde: "ganesha", ros: "<b>Ganesha</b> rydder hindringer av veien. Mange ber til ham før en eksamen eller en reise.", steder: STEDER },
+  { type: "rekke", h: "Hodet til Ganesha", p: "Hva skjedde? Sett fortellingen i rekkefølge.", hint: "Hvem laget gutten?", ledd: ["Parvati lager en gutt som skal passe døra", "Gutten nekter Shiva å komme inn", "Shiva hogger hodet av ham", "Gutten får elefanthode og skal æres først"], ros: "Fortellingen handler om sinne og om å gjøre godt igjen. Det er kanskje derfor så mange er glad i den." },
+  { type: "dekk", h: "Gjør klart til puja", p: "Guden er gjest hjemme hos familien. Finn fire ting du kan gi.", ros: "<b>Puja</b> er å ta imot guden som en gjest. Maten deles ut etterpå og heter prasad.", ting: [["Blomster", "blomster", true, "Skjønnhet til en æret gjest."], ["Oljelampe", "lampe", true, "Lys jager mørke og uvitenhet."], ["Røkelse", "rokelse", true, "God duft fyller rommet."], ["Ris", "ris", true, "Mat først til guden, så til alle."], ["Et kors", "kors", false, "Korset hører til kristendommen."], ["En skinkesuppe", "suppe", false, "Mange hinduer er vegetarianere, og guden får vanligvis ikke kjøtt."]] },
+  { type: "sp", h: "Brønnen", t: "For hundre år siden kunne en landsby ha to brønner. Barn fra de laveste kastene fikk ikke bruke den beste.", sp: "Hva gjorde Ambedkar, som selv kom fra en slik familie?", rett: "a", valg: [["a", "Han ble jurist, skrev på Indias grunnlov og kjempet mot kasteskillet"], ["f", "Han flyttet og glemte det"], ["g", "Han ble konge"]],
+    hint: "Han kalles «den indiske grunnlovens far».", ros: "Å diskriminere på grunn av kaste er nå forbudt, men det skjer fortsatt.", mer: [["Gandhi", "ville fjerne urettferdigheten, men bli i hinduismen."], ["Ambedkar", "mente at kasteskillet satt for dypt i hinduismen. Han ble buddhist i 1956."]] },
+  { type: "prove", h: "Tre hinduer, tre svar", p: "Hva er viktigst for dem?", linjer: [
+    { t: "«Jeg synger for Krishna hver dag. Han er alt for meg.»", rett: "b", valg: VEI, hint: "Hva føler hun for guden?" },
+    { t: "«Jeg sitter stille og prøver å forstå hvem jeg er innerst inne.»", rett: "i", valg: VEI, hint: "Hva leter han etter?" },
+    { t: "«Jeg hjelper naboene uten å vente takk.»", rett: "h", valg: VEI, hint: "Hva gjør hun?" }], ros: "Kjærlighet til en gud, innsikt og gode handlinger er tre klassiske veier mot <b>moksha</b>. De utelukker ikke hverandre." },
+  { type: "prove", h: "ROMMELS på hinduismen", p: "Hvilken side av religionen er dette?", linjer: [
+    { t: "Å møte blikket til guden i tempelet", rett: "O", valg: [["O", "Opplevelse"], ["L", "Lære"], ["E", "Etikk"]], hint: "Det er noe man kjenner." },
+    { t: "Ahimsa: ikke skade noe levende", rett: "E", valg: [["E", "Etikk"], ["M", "Myte"], ["S", "Sosialt"]], hint: "Hvordan vil man leve?" },
+    { t: "Rama og Sita", rett: "M", valg: [["R", "Ritual"], ["M", "Myte"], ["S", "Sosialt"]], hint: "Den blir fortalt." },
+    { t: "Atman og brahman", rett: "L", valg: [["T", "Materielt"], ["R", "Ritual"], ["L", "Lære"]], hint: "Det er noe man tror." }], ros: "Hinduismen er sterk på alle sju. Spør du ulike hinduer, får du ulike svar på hva som er viktigst." },
+  { type: "forklar", svar: [
+    { t: "Hinduer tror på mange guder og på karma.", hint: "Hva er karma, og hva fører det til?" },
+    { t: "Karma er handlinger som får følger. Samsara er gjenfødelse, og moksha er å bli fri.", hint: "Begrepene sitter. Men hvorfor er det så mange guder og måter å leve på?" },
+    { t: "Karma er handlinger som får følger, samsara er kretsløpet av liv, og moksha er å bli fri fra det. Hinduismen har ingen grunnlegger og ingen felles leder. Derfor kan noen tilbe Krishna og andre Shiva, mens andre igjen ser alle gudene som ansikter av brahman.", rett: true, ros: "Du forklarer <b>begrepene</b> og <b>mangfoldet</b>, og du sier hvorfor." }] },
+  { type: "snakk", h: "Plikt eller kjærlighet?", verktoy: [["Dilemma", "Bestevennen din har jukset på en prøve, og læreren spør deg rett ut."], ["Snakk om", "hva som er plikten din, og hva som er vennskapet ditt."]], p: "Finnes det valg der begge svar gjør litt vondt?" },
+  { type: "slutt", laert: [
+    ["Karma", "Handlinger som får følger for deg selv.", () => "Gutten på isen."],
+    ["Samsara og moksha", "Kretsløpet, og friheten fra det.", () => "Hjulet med fem ledd."],
+    ["Brahman", "Det ene bak alt. Noen ser gudene som ansikter av det.", () => "Én person som er søster, venn og keeper."],
+    ["Bhagavadgita", "Samtalen mellom Arjuna og Krishna.", (s) => ({ k: "Du ville kjempe.", l: "Du ville legge ned buen.", s: "Du ville spørre om råd." }[s.arjuna] ?? "Buen på slagmarken.")],
+    ["Puja", "Å ta imot guden som gjest.", () => "Blomster, lampe, røkelse og ris."],
+    ["Kaste", "Grupper man fødes inn i. Skillet er forbudt, men ikke borte.", () => "De to brønnene."]],
+    kan: { nei: "Det er greit. Les artikkelen en gang til, og spill nivået på nytt.", vei: "Tegn hjulet på et ark og skriv på ordene.", ja: "Test deg selv: Forklar hvorfor «hinduer mener at …» sjelden er presist." },
+    kilder: [["Hinduisme", "Store norske leksikon", "https://snl.no/hinduisme"], ["Karma", "Store norske leksikon", "https://snl.no/karma"], ["Ganesha", "Store norske leksikon", "https://snl.no/Ganesha"], ["Bhagavadgita", "Store norske leksikon", "https://snl.no/Bhagavadgita"], ["Ambedkar", "Store norske leksikon", "https://snl.no/Bhimrao_Ramji_Ambedkar"], ["Kaster", "Store norske leksikon", "https://snl.no/kaster"], ["Landsbyen og de tre stemmene", "funnet på til spillet"]] },
+] });
+</script>
+</body>
+</html>

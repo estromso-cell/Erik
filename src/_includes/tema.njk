@@ -3,7 +3,7 @@ layout: base.njk
 ---
 {% from "biter.njk" import farge, flis, steg, knapp, knagger, kontroll as kontrollen %}
 <article style="{{ farge(fag, side.fag) }}">
-<header class="sidehode rom-tavle">{{ flis({ikon: ikon, title: title}) }}<div><h1>{{ title }}</h1><p class="ingress">{{ ingress }}</p><p class="dus">Hovedemne{% for s in collections.samlinger | iFag(fag) %}{% if trinn and s.data.trinn == trinn %} i <a class="til" href="{{ page.url | rot }}{{ s.url | replace("/", "", 1) }}">{{ s.data.title }}</a>{% endif %}{% endfor %}</p>{{ knagger({ fag: fag, emneord: emneord }, side.fag) }}{% if kontroll %}<a class="apne" href="#kontroll">Har du god kontroll?</a>{% endif %}</div>{% from "storm.njk" import professor %}{{ professor(page.url | rot, storm.hilsen[title]) }}</header>
+<header class="sidehode rom-tavle">{{ flis({ikon: ikon, title: title}) }}<div><h1>{{ title | replace("verdensreligion", "verdens&shy;religion") | safe }}</h1><p class="ingress">{{ ingress }}</p><p class="dus">Hovedemne{% for s in collections.samlinger | iFag(fag) %}{% if trinn and s.data.trinn == trinn %} i <a class="til" href="{{ page.url | rot }}{{ s.url | replace("/", "", 1) }}">{{ s.data.title }}</a>{% endif %}{% endfor %}</p>{{ knagger({ fag: fag, emneord: emneord }, side.fag) }}{% if kontroll %}<a class="apne" href="#kontroll">Har du god kontroll?</a>{% endif %}</div>{% from "storm.njk" import professor %}{{ professor(page.url | rot, storm.hilsen[title]) }}</header>
 {{ content | safe }}
 <ol class="trinn">{% for a in collections.artikler | iTema(title) %}{{ steg(a, page.url | rot, false, side.fag) }}{% endfor %}</ol>
 {% if kontroll %}{{ kontrollen(kontroll, collections.artikler | iTema(title), page.url | rot) }}{% endif %}

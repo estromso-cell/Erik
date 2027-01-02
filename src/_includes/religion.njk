@@ -1,0 +1,26 @@
+{# Byggeklosser til artiklene i «De fem store verdensreligionene». Utseendet ligger i src/religion.css. #}
+{% from "biter.njk" import flis %}
+{# Første linje i artikkelen: henter utseendet #}
+{% macro stil() %}<link rel="stylesheet" href="../religion.css">{% endmacro %}
+{# «Se her! Dette er viktig»: JS peker ut det viktigste. nr = uttrykket hans (01–36), aldri samme to ganger på rad. #}
+{% macro se(nr, tittel, tekst, side) %}<aside class="se{{ ' hoyre' if side == 'h' }}" aria-label="Se her, dette er viktig"><img src="../bilder/storm/{{ nr }}-liten.webp" alt="Professor Storm" width="162" height="212" loading="lazy"><div><small>Se her! Dette er viktig</small><b>{{ tittel }}</b><p>{{ tekst | safe }}</p></div></aside>{% endmacro %}
+{# Kort fortalt: [[hva, svar], …] #}
+{% macro kort(liste) %}<dl class="fakta">{% for f in liste %}<div><dt>{{ f[0] }}</dt><dd>{{ f[1] | safe }}</dd></div>{% endfor %}</dl>{% endmacro %}
+{# Det samme i to kolonner, til fire ting #}
+{% macro fire(liste) %}<dl class="fakta fire">{% for f in liste %}<div><dt>{{ f[0] }}</dt><dd>{{ f[1] | safe }}</dd></div>{% endfor %}</dl>{% endmacro %}
+{# Tidslinje: [[når, hva, mer], …] #}
+{% macro tid(liste) %}<ol class="tidslinje">{% for t in liste %}<li><b>{{ t[0] }}</b><div><strong>{{ t[1] }}</strong>{{ t[2] | safe }}</div></li>{% endfor %}</ol>{% endmacro %}
+{# De sju bokstavene i ROMMELS, som snarvei til hver del #}
+{% macro rommels() %}<nav class="rommels" aria-label="ROMMELS, sju sider av en religion">{% for b in [["R","Ritualer","r"],["O","Opplevelser","o"],["M","Myter","m1"],["M","Materielt","m2"],["E","Etikk","e"],["L","Lære","l"],["S","Sosialt","s"]] %}<a href="#{{ b[2] }}"><i>{{ b[0] }}</i>{{ b[1] }}</a>{% endfor %}</nav>{% endmacro %}
+{# Overskrift til en av de sju delene #}
+{% macro rom(id, navn, sporsmal) %}<h2 class="rom" id="{{ id }}"><i aria-hidden="true">{{ navn | first }}</i><span>{{ navn }}<small>{{ sporsmal }}</small></span></h2>{% endmacro %}
+{# Symboler: [[bildet i bilder/ting, navn, hva det betyr], …] #}
+{% macro symboler(liste) %}<ul class="symboler">{% for s in liste %}<li>{{ flis({ ikon: s[0], title: s[1] }) }}<div><b>{{ s[1] }}</b><p>{{ s[2] | safe }}</p></div></li>{% endfor %}</ul>{% endmacro %}
+{# Kart med nummererte steder. k = kartet fra religionskart, utsnitt = viewBox, steder = [[nøkkel, navn, hva som skjedde, side], …] #}
+{% macro kart(k, utsnitt, steder, alt) %}<figure class="kartet"><svg viewBox="{{ utsnitt }}" role="img" aria-label="{{ alt }}"><image href="../programmer/kartquiz/kart/{{ k.fil }}" x="{{ k.boks[0] }}" y="{{ k.boks[1] }}" width="{{ k.boks[2] }}" height="{{ k.boks[3] }}" preserveAspectRatio="none"/>{% for h in k.hav %}<text class="hav" x="{{ h[1] }}" y="{{ h[2] }}">{{ h[0] }}</text>{% endfor %}{% for s in steder %}{% set p = k.p[s[0]] %}{% set d = s[4] or [0, 0] %}{% if s[4] %}<path d="M{{ p[0] }} {{ p[1] }}l{{ d[0] }} {{ d[1] }}"/><circle class="punkt" cx="{{ p[0] }}" cy="{{ p[1] }}" r="5"/>{% endif %}<g transform="translate({{ p[0] + d[0] }} {{ p[1] + d[1] }})"><circle r="19"/><text y="9">{{ loop.index }}</text><text class="navn {{ s[3] }}" x="{{ -27 if s[3] == 'v' else 27 }}" y="8">{{ s[1] }}</text></g>{% endfor %}</svg><figcaption><ol>{% for s in steder %}<li><b>{{ s[1] }}</b> {{ s[2] | safe }}</li>{% endfor %}</ol></figcaption></figure>{% endmacro %}
+{# De fem religionene side om side. svar i samme rekkefølge som artiklene. #}
+{% macro fem(svar) %}<ul class="fem">{% for n in [["kors","Kristendommen","kristendommen"],["davidsstjerne","Jødedommen","jodedommen"],["maane-stjerne","Islam","islam"],["om","Hinduismen","hinduismen"],["hjul","Buddhismen","buddhismen"]] %}<li>{{ flis({ ikon: n[0], title: n[1] }) }}<div><b><a href="{{ n[2] }}.html">{{ n[1] }}</a></b><p>{{ svar[loop.index0] | safe }}</p></div></li>{% endfor %}</ul>{% endmacro %}
+{# Felles tidslinje for flere religioner: [[navn, farge, start, [[år, tekst], …]], …]. Linjen går fra 2000 fvt. til i dag. #}
+{% macro felles(rader) %}<div class="felles"><div class="ar" aria-hidden="true">{% for a in [[-2000,"2000 fvt."],[-1000,"1000 fvt."],[0,"År 1"],[1000,"1000"],[2000,"2000"]] %}<span style="left:{{ ((a[0] + 2000) / 40.3) | round(2) }}%">{{ a[1] }}</span>{% endfor %}</div>{% for rad in rader %}<div class="linje" style="--f:{{ rad[1] }}"><b>{{ rad[0] }}</b><div><i style="left:{{ ((rad[2] + 2000) / 40.3) | round(2) }}%"></i>{% for h in rad[3] %}<span style="left:{{ ((h[0] + 2000) / 40.3) | round(2) }}%" title="{{ h[1] }}"></span>{% endfor %}</div><p>{% for h in rad[3] %}{{ h[1] }}{{ ", " if not loop.last else "." }}{% endfor %}</p></div>{% endfor %}</div>{% endmacro %}
+{# De to spillene nederst i artikkelen #}
+{% macro spill(nr, navn) %}<div class="tospill"><a class="apne" href="../programmer/kan-du-dette/nivaa-{{ nr }}/index.html">Kan du dette? Nivå {{ nr }}</a><a class="apne lys-knapp" href="../programmer/begrepsjakten/nivaa-{{ nr }}/index.html">Begrepsjakten, nivå {{ nr }}</a></div>{% endmacro %}
