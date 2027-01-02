@@ -200,6 +200,28 @@ export default {
   "sennepsfroet": ["15", "31", "Hun fant ikke medisinen. Hun fant ut at hun ikke var alene."],
   "vis-hva-du-kan-liv-og-dod": ["34", "03", "Det er et vanskelig spørsmål, og du tok det på alvor. Snakk gjerne med noen om det."],
 
+  // Alternative trosretninger
+  "alternativbevegelsen": ["09", "06", "Et kart uten hovedstad. Hvilken tråd vil du følge først?"],
+  "marcello-haugen": ["17", "02", "Alle husker treffene. Hvem telte bommene?"],
+  "okkult-og-esoterisk": ["25", "05", "Skjult betyr ikke skummelt. Hva ville du ha spurt om før du ble med?"],
+  "aleister-crowley": ["13", "28", "Et ord kan bli sittende i et helt liv. Hvilke ord gir du til andre?"],
+  "new-age-i-norge": ["33", "20", "Spør hva det koster. Og hva neste steg koster."],
+  "krishnamurti": ["02", "31", "Alle visste hvem han var, bortsett fra ham selv. Hvem har bestemt hvem du er?"],
+  "nypaganisme": ["14", "05", "Gamle guder og nye bål. Hva er det folk henter tilbake?"],
+  "sveinbjorn-beinteinsson": ["09", "35", "Ministeren trodde at det var en spøk. Hvordan vet vi når noen mener alvor?"],
+  "ailo-gaup": ["28", "31", "Han lette etter noe som var tatt fra ham. Hva ville du ha lett etter?"],
+  "nye-trossamfunn": ["06", "17", "To nye religioner, to helt ulike dører. Hva ville du ha sett etter før du gikk inn?"],
+  "abdul-baha": ["32", "31", "Han ga bort reisen til noen som trengte pengene. Hva kan du gi bort?"],
+  "l-ron-hubbard": ["17", "06", "En god forteller får deg til å bla om. Hvem andre så det som skjedde?"],
+  "satanisme": ["02", "28", "Spør først hvem som bruker ordet, og om hvem. Da ser du mer."],
+  "anton-lavey": ["21", "17", "Kappe, horn og løve. Hva sto igjen da du tok bort kostymet?"],
+  "norsk-black-metal": ["03", "31", "Husk navnene på dem det gikk ut over. Musikken kan vi snakke om etterpå."],
+  "metal-sjangrene": ["30", "14", "Ørene mine er store. Jeg tar dette i små doser. Hva hørte du etter?"],
+  "spaghettimonsteret": ["08", "17", "Le gjerne. Men hva var det egentlig brevet spurte om?"],
+  "russells-tekanne": ["05", "35", "Den som påstår noe, må begrunne det. Gjelder det meg også? Ja, dessverre."],
+  "dorslaget": ["09", "20", "Hva er regelen til for? Begynn der, så blir det lettere å dømme."],
+  "vis-hva-du-kan-alternative": ["06", "04", "Fire søknader og én regel. Du begrunnet den. Bra jobbet!"],
+
   // Andre artikler
   "starte-timen": ["10", "25", "Fem minutter. Ro i rommet. Selv begynner jeg med å finne riktig rom."],
   "vikingskip": ["07", "14", "Skipet bøyde seg i bølgene! Det gjorde jeg også, men av andre grunner."],

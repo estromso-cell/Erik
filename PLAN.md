@@ -387,3 +387,21 @@ Bestemt av Erik 1. januar 2027: Alle stegene 1–8 i KRLE-emnene skal ha dybde o
 - Steg 6, Ritualer ved liv og død: Natten med den døde
 - Steg 7, Aktiv dødshjelp: Sykepleieren som ville gi et vindu
 - Steg 8, Ulike tanker om liv og død: Sennepsfrøet
+
+## Alternative trosretninger
+
+Eget hovedemne rett på KRLE-siden (uten `trinn`), bestemt av eieren. Ikke spill ennå. Rød tråd: Hvem bestemmer hva som er en religion? «De sju sporene» (Ninian Smart) brukes på alle retningene.
+
+- Steg 1, Alternativbevegelsen: kartet: Marcello Haugen
+- Steg 2, Okkult og esoterisk: Teosofi (Blavatsky) → Antroposofi (Steiner) → Aleister Crowley
+- Steg 3, New Age: New Age: Hvorfor kom den? → Krishnamurti
+- Steg 4, Nypaganisme: Sveinbjörn Beinteinsson → Gerald Gardner → Ailo Gaup
+- Steg 5, Bahá'í og scientologi: 'Abdu'l-Bahá → L. Ron Hubbard
+- Steg 6, Satan og satanistene: Anton LaVey
+- Steg 7, Norsk black metal: En guide til metal
+- Steg 8, Kirken til Det flygende spaghettimonsteret: Bertrand Russell og tekanna → Dørslaget i retten
+- Steg 9, Vis hva du kan
+
+Artiklene om teosofi, antroposofi, New Age og Gardner hører til Nyreligiøsitet og livssyn og gjenbrukes med lenke.
+
+Gjenstår: portretter av de 12 menneskene (`src/bilder/personer/`), egne malte bilder til stegene og presentasjon. Til da brukes tegninger fra andre emner.

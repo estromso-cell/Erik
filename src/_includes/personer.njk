@@ -1,0 +1,14 @@
+{# Menneskene i «Alternative trosretninger» (src/_data/personer.js). Samme utseende og skript som filosofene, men dilemmaet legger ikke ord i munnen på noen. #}
+{% macro menneskene(liste, r) %}<section id="menneskene"><h2 class="neste">Menneskene bak</h2>
+<p class="ingress">De møttes, lærte av hverandre og kranglet. Trykk på et navn for å lese historien og prøve et dilemma.</p>
+<ul class="portretter">{% for p in liste %}<li><a class="kort" href="{{ r }}artikler/{{ p.fil }}.html">{% if p.portrett %}<span class="bilde"><img src="{{ r }}{{ p.portrett }}" alt="" width="640" height="640" loading="lazy"></span>{% endif %}<b>{{ p.navn }}</b><small>{{ p.levde }}</small><span class="maal">{{ p.ide }}</span></a></li>{% endfor %}</ul></section>{% endmacro %}
+{% macro dilemma(p, r) %}{% set d = p.dilemma %}<section class="tekst" id="ovelse"><h2>Dilemma: {{ d.tittel }}</h2><div class="ovelse">{% if d.bilde %}<img src="{{ r }}{{ d.bilde }}" alt="" width="1200" height="680" loading="lazy">{% endif %}
+<p>{{ d.sak }}</p>
+<div role="group" aria-label="Første valg"><p class="spm">{{ d.sporsmal }}</p><span class="valg">{% for v in [d.a, d.b] %}<button type="button" class="apne lys-knapp" aria-pressed="false">{{ v }}</button>{% endfor %}</span></div>
+<div class="trinn2" tabindex="-1"><h3>To måter å se det på</h3><p>{{ d.syn }}</p>
+<div class="vri"><h3>Hva om én ting var annerledes?</h3><p>{{ d.vri }}</p></div>
+<div role="group" aria-label="Andre valg"><p class="spm">Hva velger du nå?</p><span class="valg">{% for v in [d.a2 or d.a, d.b2 or d.b] %}<button type="button" class="apne lys-knapp" aria-pressed="false">{{ v }}</button>{% endfor %}</span></div></div>
+<div class="trinn3" role="status"><p class="utfall"></p><p class="spm">{{ d.etter }}</p></div>
+<button type="button" class="apne lys-knapp igjen" hidden>Begynn på nytt</button></div>
+<p class="dus">Personene i dilemmaet er oppdiktet.{% if p.portrett %} Portrettet av {{ p.navn }} er laget med KI.{% endif %}</p>
+<p><a href="tema/alternative-trosretninger.html#menneskene">Alle menneskene bak retningene</a></p></section>{% endmacro %}

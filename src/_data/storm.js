@@ -50,6 +50,7 @@ export const hilsen = {
   "Møt filosofene": ["08", "Seksten mennesker som ikke klarte å la et spørsmål ligge. Jeg føler meg hjemme."],
   "Kritisk tenkning": ["17", "Jeg er ikke sur. Jeg er skeptisk. Det er en mye triveligere følelse."],
   "Nyreligiøsitet og livssyn": ["09", "Jeg hadde et livssyn her et sted. Hvordan finner folk sitt, egentlig?"],
+  "Alternative trosretninger": ["17", "Et monster av spaghetti står på pensum. Jeg sjekket to ganger. Er du klar til å lete etter sporene?"],
   "Liv og død": ["03", "Her har vi god tid. Vi kan stille store spørsmål uten å ha svar på dem."],
   "Kristendom og kulturarv": ["05", "Du går forbi spor hele dagen. Jeg også, men jeg snubler som regel i dem."],
   "Hellige hus, steder og tekster": ["25", "Her er vi gjester. Jeg har øvd på å hviske siden tirsdag."],
@@ -114,7 +115,7 @@ export const avslutningStille = [
 ];
 
 // Artikler om død, forfølgelse og urett får den rolige professoren. Alt i hovedemnet «Liv og død» får det av seg selv.
-export const stille = ["abraham-i-tre-boker", "alta-saken", "ander", "anders-poulsen", "arendt", "bilal", "moskeen", "chipko", "eichmann", "ferga-hydro", "fornorskingen", "hans-jonas", "jane-elliott", "kim-friele", "korset-i-romerriket", "kritikk-eller-hets", "wergeland", "le-chambon", "makkabeerne", "malcolm-x-i-mekka", "menneskerettighetene-blir-til", "menneskeverd-og-rettigheter", "popper", "sartre", "samiske-tradisjoner", "sokrates", "spirituals", "svastika", "synagogen-i-trondheim", "tempelet-som-forsvant", "trolldomsprosessene", "katti-anker-moller", "hume", "philippa-foot", "fem-bonner", "bonn", "mill-og-bentham"];
+export const stille = ["norsk-black-metal", "satanisme", "abraham-i-tre-boker", "alta-saken", "ander", "anders-poulsen", "arendt", "bilal", "moskeen", "chipko", "eichmann", "ferga-hydro", "fornorskingen", "hans-jonas", "jane-elliott", "kim-friele", "korset-i-romerriket", "kritikk-eller-hets", "wergeland", "le-chambon", "makkabeerne", "malcolm-x-i-mekka", "menneskerettighetene-blir-til", "menneskeverd-og-rettigheter", "popper", "sartre", "samiske-tradisjoner", "sokrates", "spirituals", "svastika", "synagogen-i-trondheim", "tempelet-som-forsvant", "trolldomsprosessene", "katti-anker-moller", "hume", "philippa-foot", "fem-bonner", "bonn", "mill-og-bentham"];
 // Uten professoren: sider om bønnerommet i moskeen, der det er vanlig å unngå bilder av dyr og mennesker
 export const uten = ["bilal", "moskeen"];
 
