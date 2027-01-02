@@ -29,7 +29,7 @@
 {% macro portretter(liste, r) %}<section id="filosofene"><h2 class="neste">Filosofene</h2>
 <p class="ingress">Trykk på et portrett for å lese om mennesket bak tankene og prøve et dilemma.</p>
 <ul class="portretter">{% for f in liste %}<li><a class="kort" href="{{ r }}artikler/{{ f.fil }}.html">{% if f.portrett %}<span class="bilde"><img src="{{ r }}{{ f.portrett }}" alt="" width="640" height="640" loading="lazy"></span>{% endif %}<b>{{ f.navn }}</b><small>{{ f.levde }}</small><span class="maal">{{ f.ide }}</span></a></li>{% endfor %}</ul>
-<p class="dus">Portrettene er malt av KI. Hvordan de eldste filosofene så ut, vet vi ikke sikkert.</p></section>{% endmacro %}
+<p class="dus">Portrettene er laget med KI. Hvordan de eldste filosofene så ut, vet vi ikke sikkert.</p></section>{% endmacro %}
 {# Øvelse: velg, hør på filosofen, se saken på nytt når én ting forandres, og velg igjen. Trinnene åpnes av skjerm.js. Ingenting lagres. #}
 {% macro ovelse(f, r, liten) %}{% set d = f.dilemma %}<div class="ovelse">{% if d.bilde %}<img src="{{ r }}{{ d.bilde }}" alt="{{ d.alt }}" width="1200" height="680" loading="lazy">{% endif %}
 <p>{{ d.sak }}</p>

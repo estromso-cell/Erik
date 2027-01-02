@@ -9,7 +9,7 @@ const liste = [
     fil: "epikur", navn: "Epikur", levde: "341–270 før vår tidsregning", steg: 1, ide: "Et godt liv trenger mindre enn du tror.",
     dilemma: {
       tittel: "Jakka eller hytteturen",
-      alt: "Maleri: En jente står på gata om kvelden og ser på en dyr jakke i et butikkvindu. Bak henne vinker tre venner fra en snødekt skogssti mot en hytte.",
+      alt: "Illustrasjon: En jente står på gata om kvelden og ser på en dyr jakke i et butikkvindu. Bak henne vinker tre venner fra en snødekt skogssti mot en hytte.Professor Storm er med og ser på.",
       sak: "Selma har spart i et halvt år. Hun har råd til én ting: jakka som nesten alle i klassen har, eller en helg på hytta med tre gode venner.",
       sporsmal: "Hva gir Selma det beste livet?",
       a: "Kjøpe jakka", b: "Dra på hytta",
@@ -22,7 +22,7 @@ const liste = [
     fil: "kierkegaard", navn: "Søren Kierkegaard", levde: "1813–1855", steg: 2, ide: "Du må velge selv, og stå for det.",
     dilemma: {
       tittel: "Løftet og festen",
-      alt: "Maleri: En jente står i en hageport i skumringen. På den ene siden er det fest i et opplyst hus. På den andre venter en venninne med to kinobilletter.",
+      alt: "Illustrasjon: En jente står i en hageport i skumringen. På den ene siden er det fest i et opplyst hus. På den andre venter en venninne med to kinobilletter.Professor Storm er med og ser på.",
       sak: "Ida har lovet Mari at de skal på kino på lørdag. Så kommer invitasjonen til festen alle snakker om. Den er samme kveld.",
       sporsmal: "Hva bør Ida gjøre?",
       a: "Holde løftet til Mari", b: "Dra på festen",
@@ -35,7 +35,7 @@ const liste = [
     fil: "sartre", navn: "Jean-Paul Sartre", levde: "1905–1980", steg: 2, ide: "Du er fri, og derfor har du ansvar.",
     dilemma: {
       tittel: "Året i utlandet",
-      alt: "Maleri: En gutt med koffert står i døra hjemme. Ute venter en buss. Inne sitter lillesøsteren ved bordet, og faren støtter seg på en krykke.",
+      alt: "Illustrasjon: En gutt med koffert står i døra hjemme. Ute venter en buss. Inne sitter lillesøsteren ved bordet, og faren støtter seg på en krykke.Professor Storm er med og ser på.",
       sak: "Henrik er 16 år og har fått plass på et utvekslingsår han har drømt om. Så blir faren syk. Lillesøsteren er ni år, og det er mye å gjøre hjemme.",
       sporsmal: "Hva bør Henrik gjøre?",
       a: "Reise", b: "Bli hjemme",
@@ -48,7 +48,7 @@ const liste = [
     fil: "simone-de-beauvoir", navn: "Simone de Beauvoir", levde: "1908–1986", steg: 2, ide: "Ikke la andres forventninger bestemme hvem du er.",
     dilemma: {
       tittel: "Danseskoene",
-      alt: "Maleri: En gutt holder et par dansesko over en søppelbøtte i en skolegang. En jente ved siden av ham løfter hånda for å si noe. Bak dem ler noen andre.",
+      alt: "Illustrasjon: En gutt holder et par dansesko over en søppelbøtte i en skolegang. En jente ved siden av ham løfter hånda for å si noe. Bak dem ler noen andre.Professor Storm er med og ser på.",
       sak: "Adrian elsker å danse. Noen i gangen ler av det, og nå vil han slutte. Han ber venninnen Nora om ikke å si det til noen.",
       sporsmal: "Hva bør Nora gjøre?",
       a: "La ham bestemme og tie om det", b: "Snakke med ham og be ham hente hjelp",
@@ -61,7 +61,7 @@ const liste = [
     fil: "sokrates", navn: "Sokrates", levde: "ca. 470–399 før vår tidsregning", steg: 3, ide: "Still spørsmål, også til deg selv.",
     dilemma: {
       tittel: "Ryktet i garderoben",
-      alt: "Maleri: Fem ungdommer sitter tett sammen med telefoner i en skolegård om høsten. En jente i midten løfter hånda og stiller et spørsmål. En elev går alene i bakgrunnen.",
+      alt: "Illustrasjon: Fem ungdommer sitter tett sammen med telefoner i en skolegård om høsten. En jente i midten løfter hånda og stiller et spørsmål. En elev går alene i bakgrunnen.Professor Storm er med og ser på.",
       sak: "I gruppechatten står det at en i klassen har stjålet noe i garderoben. Alle deler det videre. Yasmin vet ikke om det er sant.",
       sporsmal: "Hva bør Yasmin gjøre?",
       a: "Spørre alle: «Hvordan vet vi det?»", b: "La være å dele det, men ikke si noe",
@@ -74,7 +74,7 @@ const liste = [
     fil: "arendt", navn: "Hannah Arendt", levde: "1906–1975", steg: 3, ide: "Stopp og tenk, særlig når alle gjør det samme.",
     dilemma: {
       tittel: "Trappa",
-      alt: "Maleri: En gutt i gul genser har stoppet i en skoletrapp og ser urolig bakover. Tre andre ler sammen. En elev sitter alene med hodet bøyd. Øverst står en lærerdør åpen.",
+      alt: "Illustrasjon: En gutt i gul genser har stoppet i en skoletrapp og ser urolig bakover. Tre andre ler sammen. En elev sitter alene med hodet bøyd. Øverst står en lærerdør åpen. Professor Storm står ved siden av ham.",
       sak: "Tobias ser at noen ler av en elev som sitter alene i trappa. Det skjer nesten hver dag. Ingen andre stopper.",
       sporsmal: "Hva bør Tobias gjøre først?",
       a: "Sette seg hos eleven", b: "Gå opp og si fra til en lærer",
@@ -87,7 +87,7 @@ const liste = [
     fil: "platon", navn: "Platon", levde: "ca. 427–347 før vår tidsregning", steg: 4, ide: "Å gjøre urett skader den som gjør den.",
     dilemma: {
       tittel: "Pengene ingen savner",
-      alt: "Maleri: En jente sitter ved vinduet om natta med ansiktet lyst opp av telefonen. I karmen ligger en gullring, og speilbildet hennes ser tilbake på henne.",
+      alt: "Illustrasjon: En jente sitter ved vinduet om natta med ansiktet lyst opp av telefonen. I karmen ligger en gullring, og speilbildet hennes ser tilbake på henne.Professor Storm er med og ser på.",
       sak: "Det kommer 500 kroner inn på kontoen til Thea fra en hun ikke kjenner. Det er tydelig en feil. Ingen har spurt etter pengene, og hun er sikker på at ingen får vite det.",
       sporsmal: "Hva bør Thea gjøre?",
       a: "Betale tilbake", b: "Beholde pengene",
@@ -100,7 +100,7 @@ const liste = [
     fil: "aristoteles", navn: "Aristoteles", levde: "384–322 før vår tidsregning", steg: 4, ide: "Du blir det du øver på.",
     dilemma: {
       tittel: "Like før forestillingen",
-      alt: "Maleri: To gutter bak sceneteppet i en sal full av folk. Den ene holder en gitar og ser spent på den andre, som leter etter ord.",
+      alt: "Illustrasjon: To gutter bak sceneteppet i en sal full av folk. Den ene holder en gitar og ser spent på den andre, som leter etter ord.Professor Storm er med og ser på.",
       sak: "Om fem minutter skal Noah synge på talentshowet. Han spør Emil hva han synes om sangen. Emil synes at det er ganske surt flere steder. Noah har gledet seg i månedsvis.",
       sporsmal: "Hva bør Emil si?",
       a: "Si det som det er", b: "Rose ham",
@@ -113,7 +113,7 @@ const liste = [
     fil: "konfutse", navn: "Konfutse", levde: "551–479 før vår tidsregning", steg: 4, ide: "Du er alltid noens: barn, søsken, venn.",
     dilemma: {
       tittel: "Tvillingbroren",
-      alt: "Maleri: To tvillinggutter står på et kjøkken. Den ene ser bedende på broren sin. Moren står på den andre siden av bordet og ser spørrende på dem.",
+      alt: "Illustrasjon: To tvillinggutter står på et kjøkken. Den ene ser bedende på broren sin. Moren står på den andre siden av bordet og ser spørrende på dem.Professor Storm er med og ser på.",
       sak: "Mamma har funnet en vape og spør Sander om den er brorens. Sander vet at den er det. Broren ser på ham og håper at han tier.",
       sporsmal: "Hva bør Sander gjøre?",
       a: "Si sannheten til mamma med en gang", b: "Be om litt tid og snakke med broren først",
@@ -126,7 +126,7 @@ const liste = [
     fil: "kants-etikk", navn: "Immanuel Kant", levde: "1724–1804", steg: 5, ide: "Gjør bare det du kan ønske at alle gjør.",
     dilemma: {
       tittel: "Vennen bak døra",
-      alt: "Maleri: En jente holder på håndtaket til ytterdøra om kvelden. Gjennom glasset ser vi skyggen av en voksen. Bak henne står en venn med fingeren mot leppene.",
+      alt: "Illustrasjon: En jente holder på håndtaket til ytterdøra om kvelden. Gjennom glasset ser vi skyggen av en voksen. Bak henne står en venn med fingeren mot leppene.Professor Storm er med og ser på.",
       sak: "En venn har gjemt seg hos Linnea og er redd. Det banker på. En voksen mann hun ikke kjenner, spør om vennen er der. Han virker truende.",
       sporsmal: "Hva bør Linnea gjøre?",
       a: "Lyve og si nei", b: "Nekte å svare, låse og ringe politiet",
@@ -141,7 +141,7 @@ const liste = [
     portrettAlt: "John Stuart Mill",
     dilemma: {
       tittel: "To hundre kroner",
-      alt: "Maleri: En gutt står på gata med penger i hånda mellom venner på vei til kino og en innsamling til folk uten hjem.",
+      alt: "Illustrasjon: En gutt står på gata med penger i hånda mellom venner på vei til kino og en innsamling til folk uten hjem.Professor Storm er med og ser på.",
       sak: "Oskar har 200 kroner. Han kan bli med vennene på kino, eller gi pengene til innsamlingen for folk som ikke har noe sted å bo.",
       sporsmal: "Hva bør Oskar gjøre?",
       a: "Gå på kino", b: "Gi bort pengene",
@@ -154,7 +154,7 @@ const liste = [
     fil: "philippa-foot", navn: "Philippa Foot", levde: "1920–2010", steg: 7, ide: "Å skade er noe annet enn å la være å hjelpe.",
     dilemma: {
       tittel: "Sporvogna",
-      alt: "Maleri: En person i lang frakk står med hånda på en spak ved jernbaneskinner som deler seg. En sporvogn kommer i tåka. Fem arbeidere står på det ene sporet, én på det andre.",
+      alt: "Illustrasjon: En person i lang frakk står med hånda på en spak ved jernbaneskinner som deler seg. En sporvogn kommer i tåka. Fem arbeidere står på det ene sporet, én på det andre.Professor Storm er med og ser på.",
       sak: "Sporvogna har mistet bremsene og ruller mot fem arbeidere. Du står ved en spak. Drar du i den, svinger vogna inn på et annet spor. Der står det én. Ingen hører deg rope.",
       sporsmal: "Hva gjør du?",
       a: "Drar i spaken", b: "Lar spaken være",
@@ -168,7 +168,7 @@ const liste = [
     fil: "hume", navn: "David Hume", levde: "1711–1776", steg: 7, ide: "Moralen begynner med at du føler noe.",
     dilemma: {
       tittel: "Nær og langt borte",
-      alt: "Maleri: En gutt står på en høyde med noen mynter i hånda. Ved siden av ham sitter en venn med ødelagt sykkel. Langt borte i tåka går en rekke barn med vannkanner.",
+      alt: "Illustrasjon: En gutt står på en høyde med noen mynter i hånda. Ved siden av ham sitter en venn med ødelagt sykkel. Langt borte i tåka går en rekke barn med vannkanner.Professor Storm er med og ser på.",
       sak: "Filip har 200 kroner han vil bruke på noe godt. Naboen på hans alder har fått sykkelen ødelagt og ikke råd til å reparere den. Pengene kan også gå til rent vann for mange barn langt borte.",
       sporsmal: "Hvem bør Filip hjelpe?",
       a: "Naboen", b: "Barna langt borte",
@@ -181,7 +181,7 @@ const liste = [
     fil: "rawls", navn: "John Rawls", levde: "1921–2002", steg: 8, ide: "Lag reglene før du vet hvem du blir.",
     dilemma: {
       tittel: "Klasseturen",
-      alt: "Maleri: Seks ungdommer sitter rundt et bord med et kart og et pengeskrin. Et tynt slør faller ned mellom dem.",
+      alt: "Illustrasjon: Seks ungdommer sitter rundt et bord med et kart og et pengeskrin. Et tynt slør faller ned mellom dem.Professor Storm er med og ser på.",
       sak: "Klassen skal velge tur. Den ene er lang og fantastisk, men hver familie må betale selv. Den andre er kortere og enklere, og alle har råd. Flertallet vil på den lange.",
       sporsmal: "Hva bør klassen velge?",
       a: "Den lange turen", b: "Turen alle har råd til",
@@ -194,7 +194,7 @@ const liste = [
     fil: "arne-naess", navn: "Arne Næss", levde: "1912–2009", steg: 8, ide: "Naturen har verdi i seg selv.",
     dilemma: {
       tittel: "Fabrikken og elva",
-      alt: "Maleri: En jente i rød regnjakke står på et fjell og ser ned på en fjordbygd. Til venstre er det en foss og skog. Til høyre ligger en fabrikk, hus og en skole.",
+      alt: "Illustrasjon: En jente i rød regnjakke står på et fjell og ser ned på en fjordbygd. Til venstre er det en foss og skog. Til høyre ligger en fabrikk, hus og en skole.Professor Storm er med og ser på.",
       sak: "I bygda til Ingrid vil et firma bygge et smelteverk. Det gir 200 arbeidsplasser, og skolen slipper å legges ned. Men fossen må legges i rør, og dyrelivet langs elva blir borte.",
       sporsmal: "Hva bør bygda si?",
       a: "Ja til verket", b: "Nei til verket",
@@ -207,7 +207,7 @@ const liste = [
     fil: "hans-jonas", navn: "Hans Jonas", levde: "1903–1993", steg: 8, ide: "Jo mer makt vi har, jo større ansvar.",
     dilemma: {
       tittel: "Myggen som ikke kan hentes tilbake",
-      alt: "Maleri: En forsker i hvit frakk står ved et åpent vindu med et glass mygg i hånda. Hånda hviler på lokket. Ute ligger et grønt landskap med en elv og en landsby.",
+      alt: "Illustrasjon: En forsker i hvit frakk står ved et åpent vindu med et glass mygg i hånda. Hånda hviler på lokket. Ute ligger et grønt landskap med en elv og en landsby.Professor Storm er med og ser på.",
       sak: "Malaria tar livet av flere hundre tusen mennesker i året, de fleste små barn. Forskere har forandret genene til en mygg, så den kan stoppe smitten. Men slippes den ut, sprer den seg av seg selv og kan ikke hentes tilbake.",
       sporsmal: "Bør forskerne slippe den ut?",
       a: "Ja, nå", b: "Nei, ikke ennå",
