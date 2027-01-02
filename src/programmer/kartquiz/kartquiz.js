@@ -296,10 +296,13 @@ const slipp = (e) => {
 };
 svg.addEventListener("pointerup", slipp);
 svg.addEventListener("pointercancel", slipp);
+// På berøringsskjerm ville trykket ellers ta markeringen bort fra «Neste»
+svg.addEventListener("mousedown", (e) => { if (venter) e.preventDefault(); });
 
 // ---- Spillet ----
 let quiz = null, oving = false;
 let maal = new Map(); // svarene på kartet: { p, linjer, merke, ferdig }
+let venter = 0; // religiøs geografi: tidspunktet svaret ble riktig, mens forklaringen vises
 let koe = [], nr = 0, forsok = 0, streak = 0, lengst = 0, poeng = 0, bommet = [];
 const naa = () => koe[nr];
 const erFerdig = () => nr >= koe.length;
@@ -312,6 +315,8 @@ const start = (q, bare) => {
   koe = stokk(bare ?? Object.keys(q.svar));
   nr = streak = lengst = poeng = 0;
   bommet = [];
+  venter = 0;
+  $("neste").hidden = true;
   $("slutt").close();
   $("verden").hidden = $("velg").hidden = true;
   $("spill").hidden = false;
@@ -422,7 +427,7 @@ const avstand = (m, x, y) => {
 };
 
 const trykkPaa = (x, y, e) => {
-  if (erFerdig()) return;
+  if (erFerdig() || venter) return;
   const finger = e.pointerType !== "mouse";
   const rekkevidde = finger ? 26 : 16;
   let truffet = document.elementFromPoint(e.clientX, e.clientY)?.dataset?.k;
@@ -463,10 +468,10 @@ const merkFerdig = (k, slag) => {
 };
 const landnavn = (k) => VERDEN[quiz.del].land[k][0];
 // Det eleven lærer når svaret er riktig
-const fakta = (k) => (quiz.type === "sted" && !quiz.mening ? `${STEDER[k][0]}: ${STEDER[k][3]}.` : quiz.type === "by" ? `${quiz.svar[k]} er hovedstaden ${PAA.includes(k) ? "på" : "i"} ${landnavn(k)}.` : `${quiz.svar[k]}.`);
+const fakta = (k) => (quiz.type === "by" ? `${quiz.svar[k]} er hovedstaden ${PAA.includes(k) ? "på" : "i"} ${landnavn(k)}.` : `${quiz.svar[k]}.`);
 
 const svarMed = (k) => {
-  if (erFerdig()) return;
+  if (erFerdig() || venter) return;
   const rett = naa();
   if (k !== rett) {
     streak = 0;
@@ -486,12 +491,35 @@ const svarMed = (k) => {
   if (forsok < 2) {
     poeng += ++streak;
     lengst = Math.max(lengst, streak);
-    si(`Riktig! ${fakta(k)} +${streak}`, "ja");
+    if (quiz.type !== "sted") si(`Riktig! ${fakta(k)} +${streak}`, "ja");
     merkFerdig(k, "ja");
   } else {
-    si(`Der ja. ${fakta(k)}`);
+    if (quiz.type !== "sted") si(`Der ja. ${fakta(k)}`);
     merkFerdig(k, "vist");
   }
+  quiz.type === "sted" ? forklar(k) : videre();
+};
+// Et hellig sted har en forklaring som skal leses. Den står sammen med navnet på stedet til eleven selv går videre.
+const forklar = (k) => {
+  venter = performance.now();
+  tavle();
+  $("sporsmal").className = quiz.svar[k].length > 17 ? "lang" : "";
+  $("sporsmal").textContent = quiz.svar[k];
+  si("", forsok < 2 ? "ja" : "");
+  $("svar").append(Object.assign(document.createElement("b"), { textContent: forsok < 2 ? `Riktig! +${streak}` : "Der ja." }), ` ${STEDER[k][3]}.`);
+  $("neste").textContent = nr + 1 < koe.length ? "Neste" : "Se resultatet";
+  $("neste").hidden = false;
+  $("neste").focus({ preventScroll: true });
+};
+$("neste").onkeydown = (e) => { if (e.repeat) e.preventDefault(); };
+$("neste").onclick = () => {
+  if (!venter || performance.now() - venter < 350) return; // et dobbelttrykk på kartet skal ikke hoppe over forklaringen
+  venter = 0;
+  $("neste").hidden = true;
+  si("");
+  videre();
+};
+const videre = () => {
   nr++;
   heleKartet();
   if (!erFerdig()) return spor();

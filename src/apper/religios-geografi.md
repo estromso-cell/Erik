@@ -11,7 +11,7 @@ tegning: religios-geografi
 # Hver linje: ikon, overskrift, tekst
 slik:
   - [kart, Finn stedet, "Et hellig sted kommer opp. Trykk der det ligger på kartet."]
-  - [tanke, Lær hvorfor, "Etter svaret får du vite hva stedet betyr i religionen."]
+  - [tanke, Lær hvorfor, "Etter svaret kan du lese hva stedet betyr, før du går videre."]
   - [flamme, Hold streaken, "Hvert riktige svar på rad gir ett poeng mer enn det forrige."]
 timen:
   - [tid, Oppstart, "Ta quizen som hører til religionen dere jobber med."]
