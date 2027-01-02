@@ -19,11 +19,11 @@ const SYMBOL = [["m", "Menora"], ["d", "Davidsstjerne"], ["k", "Kippa"]];
 
 lagSpill({ nokkel: "gjest4", bilde: "vindu", mal: "Jeg kan beskrive en synagoge og forklare hvorfor Jerusalem og Vestmuren er viktige for jøder.", lop: [
   { type: "finn", h: "Lyset som alltid brenner", p: "Ett lys i rommet skal aldri slukkes. Hvilket tror du det er?", bilde: "rom-synagoge", ros: "Det heter <b>ner tamid</b>, det evige lyset. Det minner om lysene som brant i tempelet i Jerusalem.", steder: [
-    ["Det hengende lyset", 450, 44, 34, true, "Ja, det som henger foran skapet!"],
-    ["Lysestaken", 700, 205, 88, false, "Den er også viktig, og du møter den snart. Men se høyere opp."],
-    ["Skapet", 450, 220, 84, false, "Skapet gjemmer noe viktig. Lyset henger like ved."],
-    ["Bordet", 210, 270, 84, false, "Det er ikke noe lys på bordet."],
-    ["Professor Storm", 842, 298, 50, false, "Monokkelen skinner, men det er ikke den."]] },
+    ["Det hengende lyset", 450, 44, 42, true, "Ja, det som henger foran skapet!"],
+    ["Lysestaken", 714, 160, 80, false, "Den er også viktig, og du møter den snart. Men se høyere opp."],
+    ["Skapet", 450, 205, 88, false, "Skapet gjemmer noe viktig. Lyset henger like ved."],
+    ["Bordet", 160, 255, 86, false, "Det er ikke noe lys på bordet."],
+    ["Professor Storm", 805, 295, 48, false, "Monokkelen skinner, men det er ikke den."]] },
   { type: "tekst", h: "Hva er i skapet?", p: ["Noen passer på at lyset aldri slukner. Da må det som ligger bak forhenget, være viktig.", "<b>Målet på dette nivået:</b> Du skal kunne beskrive en synagoge og forklare hvorfor Jerusalem og Vestmuren er viktige for jøder."], knapp: "Se bak forhenget" },
   { type: "sp", t: "I skapet ligger ruller av pergament, som er dyrehud. Teksten er de fem Mosebøkene.", sp: "Hva kalles de?", rett: "t", valg: [["t", "Tora-rullene"], ["k", "Koranen"], ["e", "Evangeliene"]],
     hinter: { k: "Koranen er den hellige boka i islam.", e: "Evangeliene er kristne tekster om Jesus." }, hint: "Tenk en gang til.", ros: "<b>Tora-rullene</b> er det helligste i synagogen. Skapet heter <b>aron ha-kodesh</b>." },
@@ -31,10 +31,10 @@ lagSpill({ nokkel: "gjest4", bilde: "vindu", mal: "Jeg kan beskrive en synagoge 
     hint: "De må være minst ti.", mer: [["Hvem teller med?", "I ortodokse synagoger, som den i Oslo, teller voksne menn. Slik har de lest loven i svært lang tid. I reformsynagoger teller også kvinner, fordi kvinner og menn der har de samme pliktene og rettighetene."]],
       ros: "Minst ti må være til stede. Det kalles <b>minyan</b>. Synagoge betyr <b>samling</b>, og her holdes også kurs og andre møter." },
   { type: "finn", h: "Nå skal det leses høyt", p: "Rullen er tatt ut av skapet. Hvor legges den når teksten skal leses?", bilde: "rom-synagoge", ros: "Det heter <b>bima</b>.", steder: [
-    ["Bordet med rullen", 210, 262, 92, true, "Ja, på lesebordet!"],
-    ["Skapet", 450, 220, 84, false, "Der ligger den når den ikke er i bruk."],
-    ["Lysestaken", 700, 205, 88, false, "Ild og pergament er en dårlig idé."],
-    ["Professor Storm", 842, 298, 50, false, "Han har ører nok, men ingen ekstra armer."]] },
+    ["Bordet med rullen", 160, 255, 86, true, "Ja, på lesebordet!"],
+    ["Skapet", 450, 205, 88, false, "Der ligger den når den ikke er i bruk."],
+    ["Lysestaken", 714, 160, 80, false, "Ild og pergament er en dårlig idé."],
+    ["Professor Storm", 805, 295, 48, false, "Han har ører nok, men ingen ekstra armer."]] },
   { type: "prove", h: "Tre symboler", p: "Hva er hva?", linjer: [
     { t: "Sjuarmet lysestake som minner om den i tempelet", rett: "m", valg: SYMBOL, hint: "Den sto til høyre i rommet." },
     { t: "Liten lue som noen jødiske menn bruker for å vise respekt for Gud", rett: "k", valg: SYMBOL, hint: "Hvilket av ordene er noe man kan ha på seg?" },

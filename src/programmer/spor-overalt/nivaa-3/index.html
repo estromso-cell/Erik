@@ -24,10 +24,10 @@ lagSpill({ nokkel: "spor3", bilde: "kirke", mal: "Jeg kan forklare hva kulturarv
     etter: (s) => { const n = s.redd.filter((x) => ["kirke", "bat", "klokke"].includes(x)).length; return n === 3 ? "Du reddet bare ting du kan ta på. Hvem skal synge sangen nå?" : n === 0 ? "Du reddet bare ting du ikke kan ta på. Men hvor skal folk møtes?" : `Du reddet ${n === 1 ? "én ting" : "to ting"} du kan ta på, og ${n === 1 ? "to" : "én"} du ikke kan ta på.`; } },
   { type: "tekst", h: "Dette er kulturarv", p: ["<b>Kulturarv</b> er det vi tar vare på og gir videre til dem som kommer etter oss.", "<b>Målet på dette nivået:</b> Du skal kunne forklare hva kulturarv er, og bruke Ninian Smarts sju punkter til å se en religion fra flere sider."], knapp: "Åpne kista" },
   { type: "finn", h: "Hva er annerledes?", p: "Tre av disse skattene kan du ta på. Én kan du ikke ta på. Trykk på den.", bilde: "kiste", ros: "En sang finnes bare så lenge noen synger den.", steder: [
-    ["Notene", 300, 155, 62, true, "Ja, musikken!"],
-    ["Boka", 230, 285, 56, false, "Boka kan du holde i hånda."],
-    ["Kista", 440, 265, 80, false, "Kista kan du løfte, hvis du er sterk."],
-    ["Stavkirken", 690, 240, 100, false, "Kirken kan du gå inn i."]] },
+    ["Notene", 225, 80, 68, true, "Ja, musikken!"],
+    ["Boka", 150, 205, 64, false, "Boka kan du holde i hånda."],
+    ["Kista", 390, 265, 92, false, "Kista kan du løfte, hvis du er sterk."],
+    ["Stavkirken", 775, 180, 98, false, "Kirken kan du gå inn i."]] },
   { type: "prove", h: "Kan du ta på det?", p: "Det du kan ta på, heter <b>materiell</b> kulturarv. Resten er <b>immateriell</b>.", linjer: [
     { t: "Et gammelt verktøy", rett: "m", valg: TA, hint: "Kan du holde det i hånda?" },
     { t: "Eventyret om Askeladden, slik bestefar forteller det", rett: "i", valg: TA, hint: "Hvor er fortellingen når bestefar er stille?" },

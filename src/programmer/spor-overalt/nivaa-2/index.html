@@ -19,12 +19,15 @@ const TRO = [["n", "Norrøn tro"], ["k", "Kristen tro"]];
 const TID = [["f", "Før"], ["e", "Etter"]];
 
 lagSpill({ nokkel: "spor2", bilde: "kirke", mal: "Jeg kan forklare hvordan synet på livet og samfunnet endret seg da Norge ble kristnet.", lop: [
-  { type: "finn", h: "Noe er på feil sted", p: "Én ting på kirken ser ut som den hører hjemme på et vikingskip. Trykk på den.", bilde: "skip", ros: "De ligner på stavnen til skipet. Den gamle stilen ble med over i den nye troen.", steder: [
-    ["Pynten nederst til venstre på taket", 678, 230, 26, true, "Ja, dragene!"],
-    ["Korset", 740, 104, 26, false, "Korset hører til den nye troen. Se lenger ned."],
-    ["Døra", 740, 300, 32, false, "Døra er bare en dør. Se på taket."],
-    ["Skipet", 300, 270, 130, false, "Det er selve skipet. Hva på kirken ligner på det?"],
-    ["Professor Storm", 600, 274, 61, false, "Han kom hverken med skipet eller kirken."]] },
+  { type: "finn", nok: 1, h: "Noe er på feil sted", p: "Noe på kirken ser ut som det hører hjemme på et vikingskip. Trykk på det.", bilde: "skip", ros: "De ligner på stavnen til skipet. Den gamle stilen ble med over i den nye troen.", steder: [
+    ["Pynten øverst til venstre på taket", 624, 68, 40, true, "Ja, dragene!"],
+    ["Pynten øverst til høyre på taket", 748, 65, 40, true, "Ja, dragene!"],
+    ["Pynten nederst til venstre på taket", 560, 145, 42, true, "Ja, dragene!"],
+    ["Pynten nederst til høyre på taket", 813, 148, 42, true, "Ja, dragene!"],
+    ["Korset", 686, 14, 24, false, "Korset hører til den nye troen. Se lenger ut på taket."],
+    ["Døra", 688, 275, 42, false, "Døra er bare en dør. Se på taket."],
+    ["Skipet", 195, 240, 120, false, "Det er selve skipet. Hva på kirken ligner på det?"],
+    ["Professor Storm", 465, 295, 52, false, "Han kom hverken med skipet eller kirken."]] },
   { type: "velg", husk: "bord", h: "Middag for tusen år siden", kort: { t: "Bestemor ber til Odin og Tor. Broren din er nettopp hjemme fra utlandet, og nå er han døpt." }, p: "Hvem følger du?", valg: [["b", "Bestemor"], ["d", "Broren min"], ["t", "Begge to"]],
     mer: [["Hvorfor holde fast?", "Gudene skulle gi god avling og hell i krig, og blotet samlet folk. Hva om gudene ble sinte?"], ["Hvorfor bytte?", "Noen hadde møtt den nye troen ute i Europa og trodde på den. Andre hadde ikke noe valg, for kongen krevde det."]],
       etter: { b: "Du er ikke alene. Mange holdt fast ved det gamle lenge.", d: "Mange gjorde som deg. Andre ble tvunget.", t: "Det gjorde nok flere. Men den nye troen hadde bare plass til én gud." } },

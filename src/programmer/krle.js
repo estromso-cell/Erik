@@ -293,7 +293,7 @@ const bordting = (navn) => `<svg viewBox="0 0 100 100" aria-hidden="true">${BORD
    flere   { h, p, valg, antall, husk, etter } velg nøyaktig så mange
    sp      { h, fra, t, sp, valg, rett, hint, hinter, ros }
    prove   { h, p, linjer, ros }
-   finn    { h, p, bilde, steder, ros }        let i en tegning. Hvert sted: [navn, x, y, radius, rett, tekst] på en flate som er 900 x 380
+   finn    { h, p, bilde, steder, ros, nok }   let i en tegning. «nok: 1» betyr at ett rett sted er nok. Hvert sted: [navn, x, y, radius, rett, tekst] på en flate som er 900 x 380
    rekke   { h, p, ledd, hint, ros }           trykk på kortene i riktig rekkefølge. ledd skrives i riktig rekkefølge
    skala   { h, p, kort, fra, til, trinn, rett, husk }  fem punkter mellom to ytterpunkter. trinn = svaret til hvert punkt. Uten rett er alle svar gode
    bytt    { h, p, bilde, par, ros }           ta på alle brillene og se tegningen på nytt. par = [navn, farge, det personen sier]
@@ -341,7 +341,7 @@ const stegFra = (lop, mal) => (api) => {
     sp: (q, videre) => api.sporsmal(q, q.sp, stokk(q.valg), videre, `${q.bilde ? tegning(q.bilde) : ""}${q.h ? `<h1>${q.h}</h1>` : ""}${kort(q)}`),
     prove: (q, videre) => api.prove({ tittel: q.h, tekst: q.p, linjer: q.linjer, ros: q.ros, videre }),
     finn(q, videre) {
-      const antall = q.steder.filter((x) => x[4]).length;
+      const antall = q.nok || q.steder.filter((x) => x[4]).length;
       let funnet = 0;
       vis(`${q.h ? `<h1>${q.h}</h1>` : ""}${avsnitt(q.p)}${tegning(q.bilde)}<div class="svar" aria-live="polite"><p>${antall > 1 ? `0 av ${antall} funnet` : "Trykk i bildet."}</p></div>`);
       const bilde = scene.querySelector(".scenebilde"), svar = scene.querySelector(".svar");
