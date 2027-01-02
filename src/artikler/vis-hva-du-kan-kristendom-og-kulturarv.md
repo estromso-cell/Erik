@@ -33,14 +33,14 @@ Dette er kjernen i hele emnet:
 ## Fire verktøy
 
 1. **Spør hva symbolet betyr for den som bruker det.** Hva tenker folk når de ser bildet? Oppleves det som tro eller som historie?
-2. **Bruk Smarts sju punkter.** Hvilke sider ved religion og kultur viser dette sporet? Handler det om materielle ting, fortellinger eller opplevelser?
+2. **Bruk [ROMMELS](rommels.html).** Hvilke sider av religion viser dette sporet? Er det noe materielt, en myte eller en opplevelse?
 3. **Skill mellom arv og tro.** Er dette et religiøst uttrykk eller en felles kulturarv? Kan man ta vare på historien uten å dele troen?
 4. **Spør hvem fortellingen tar med, og hvem den glemmer.** Inkluderer symbolet alle i kommunen? Eller blir noen stående utenfor?
 
 ## Tilbake til saken
 
 - **Spør hva symbolet betyr for den som bruker det:** For noen viser korset og helgenen en trygg lokal tilhørighet og tro. For andre kan helgenen virke fremmed eller religiøst uaktuell.
-- **Bruk Smarts sju punkter:** Kommunevåpenet er en materiell gjenstand som forteller en lokal fortelling. Det viser hvordan kristen tro har satt fysiske og kulturelle spor i lokalmiljøet gjennom lang tid.
+- **Bruk ROMMELS:** Kommunevåpenet er noe materielt (M) som bærer på en gammel helgenfortelling (M). Det viser hvordan kristen tro har satt fysiske og kulturelle spor i lokalmiljøet gjennom lang tid.
 - **Skill mellom arv og tro:** Noen ser på helgenen og korset som ren kulturarv og lokalhistorie som bør bevares. Andre mener at religiøse tegn hører til troen, og at en kommune skal være nøytral.
 - **Spør hvem fortellingen tar med, og hvem den glemmer:** Et kommunevåpen med kristne tegn løfter fram den historiske arven i bygda. Samtidig kan det gjøre at innbyggere med annen tro føler seg mindre inkludert.
 

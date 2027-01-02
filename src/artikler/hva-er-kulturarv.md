@@ -7,7 +7,7 @@ tema: Kristendom og kulturarv
 del: 3
 tegning: kiste
 nivaa: programmer/spor-overalt/nivaa-3/index.html
-mal: "Jeg kan forklare hva kulturarv er, og bruke Ninian Smarts sju punkter til å se en religion fra flere sider."
+mal: "Jeg kan forklare hva kulturarv er, og bruke ROMMELS til å se en religion fra flere sider."
 ingress: "Hva ville du reddet hvis alt gammelt i kommunen din skulle kastes?"
 ---
 
@@ -37,31 +37,25 @@ Materiell kulturarv er ting du kan ta på, for eksempel bygninger og gjenstander
 
 </details>
 
-## Smarts sju punkter
+## ROMMELS: sju sider av en religion
 
-Hva har kulturarv med religion å gjøre? Religioner inneholder også både materielle og immaterielle deler. Religionsforskeren Ninian Smart (1927–2001) laget sju punkter for å beskrive en religion:
+Hva har kulturarv med religion å gjøre? Religioner har også både materielle og immaterielle deler. Religionsforskeren Ninian Smart (1927–2001) delte religion i sju sider. På norsk kan du huske dem med ordet **ROMMELS**:
 
-- **Ritualer**: fast praksis og rituelle handlinger.
-- **Fortellinger**: myter og fortellinger om troen.
-- **Opplevelser og følelser**: erfaringer som undring, frykt eller glede.
-- **Fellesskap**: det sosiale samfunnet eller gruppen.
-- **Regler og etikk**: tanker om moral og rett oppførsel.
-- **Lære**: ideer, filosofi og læresetninger.
-- **Ting og bygninger**: gjenstander, kunst og hellige rom.
+- **R – Ritualer:** Hva gjør de? Faste handlinger med en egen mening.
+- **O – Opplevelser:** Hva kjenner de? Undring, frykt eller glede.
+- **M – Myter:** Hva forteller de? Hellige fortellinger. Ordet betyr ikke løgn.
+- **M – Materielt:** Hva kan du se og ta på? Ting, kunst og bygninger.
+- **E – Etikk:** Hvordan vil de leve? Tanker om rett og galt.
+- **L – Lære:** Hva tror de? Tanker om Gud, mennesket og verden.
+- **S – Sosialt:** Hvem hører sammen? Fellesskap og ledere.
+
+[Les mer om ROMMELS og mannen bak](rommels.html)
 
 <a class="dypere" href="nar-norge-fant-seg-selv.html">Hvem bestemte hva som er norsk?</a>
 
-## Prøv punktene på jula
+## Prøv bokstavene på jula
 
-Du kan bruke punktene til Ninian Smart for å undersøke feiringer du kjenner. Jula har røtter i kristen tradisjon, og vi kan finne eksempler på alle de sju punktene i julefeiringen:
-
-1. Ritualer: å gå rundt juletreet eller spise fast julemat.
-2. Fortellinger: fortellingen om at Jesus ble født i en stall.
-3. Opplevelser og følelser: å kjenne på juleglede, ro eller forventning.
-4. Fellesskap: å samles i familien eller møtes i kirken.
-5. Regler og etikk: å vise omsorg for andre og gi gaver.
-6. Lære: kristne tror at Gud ble menneske da Jesus ble født.
-7. Ting og bygninger: juletre, julekrybbe og kirkebygg.
+Jula har røtter i kristen tradisjon. Prøv selv: Finner du ett eksempel til hver bokstav? Våre forslag står i boksen «Se det med ROMMELS» lenger ned.
 
 <p class="viktig">En religion er mye mer enn hva folk tror på; den består også av handlinger, følelser, fellesskap og gjenstander.</p>
 
@@ -75,7 +69,7 @@ Du kan bruke punktene til Ninian Smart for å undersøke feiringer du kjenner. J
 
 <p class="mal"><small>Læringsmålet</small>{{ mal }}</p>
 
-Et godt svar forklarer at materiell kulturarv er fysiske ting mens immateriell kulturarv er levende tradisjoner, og bruker Ninian Smarts sju punkter til å vise at en religion inneholder både ritualer, fortellinger, følelser, fellesskap, etikk, lære og gjenstander.
+Et godt svar forklarer at materiell kulturarv er fysiske ting mens immateriell kulturarv er levende tradisjoner, og bruker ROMMELS til å vise at en religion har både ritualer, opplevelser, myter, noe materielt, etikk, lære og noe sosialt.
 
 <a class="apne" href="../programmer/spor-overalt/nivaa-3/index.html">Spill nivå 3: Hva er kulturarv?</a>
 

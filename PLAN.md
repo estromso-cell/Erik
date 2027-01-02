@@ -126,7 +126,7 @@ Bygger på Unibok 8, kapittel 1. Hovedemnet, artiklene og spillet «Spor overalt
 |---|---|---|---|
 | 1 | Et tegn du kjenner igjen | s. 6–11 | tegnet i hverdagen → hva et symbol er → hva korset betyr → inkarnasjon → smykke eller tro? |
 | 2 | Fra norrønt til kristent | s. 12–14 | norrøn tro → hvordan Norge ble kristnet → nytt syn på mennesket → hva som levde videre |
-| 3 | Hva er kulturarv? | s. 16–18 | tankeeksperiment → materiell og immateriell kulturarv → Smarts sju punkter → prøv dem på jula |
+| 3 | Hva er kulturarv? | s. 16–18 | tankeeksperiment → materiell og immateriell kulturarv → ROMMELS → prøv bokstavene på jula |
 | 4 | Olav den hellige og Nidarosdomen | s. 20–22 | Olav som konge → Stiklestad 1030 → helgen → Nidarosdomen → pilegrimer før og nå |
 | 5 | Luther og reformasjonen | s. 24–26 | avlat → Luthers protest → nåde og Bibelen → reformasjonen i Norge → konfirmasjon, skole og salmer |
 | 6 | Kirker som forteller | s. 28–31 | stavkirken → dyrene på Urnes → Nordlyskatedralen → kristne bilder i fortellinger → les bygningen selv |
@@ -136,7 +136,7 @@ Bygger på Unibok 8, kapittel 1. Hovedemnet, artiklene og spillet «Spor overalt
 
 **De fire innsiktene:** Et symbol kan bety ulike ting for ulike mennesker. Ny tro visker ikke ut alt det gamle. En religion er mer enn hva folk tror. Kulturarv kan tilhøre deg også når du ikke deler troen.
 
-**De fire verktøyene:** Spør hva symbolet betyr for den som bruker det. Bruk Smarts sju punkter. Skill mellom arv og tro. Spør hvem fortellingen tar med, og hvem den glemmer.
+**De fire verktøyene:** Spør hva symbolet betyr for den som bruker det. Bruk ROMMELS. Skill mellom arv og tro. Spør hvem fortellingen tar med, og hvem den glemmer.
 
 Kontrollpunktene står i `src/tema/kristendom-og-kulturarv.md`.
 
@@ -301,7 +301,7 @@ Bestilt av eieren: en artikkel om hver religion og en sjette om likheter og ulik
 
 **Rekkefølgen inni hver artikkel:** scene → kort fortalt → historien med tidslinje → kartet → ROMMELS → det viktigste → snakk sammen → kan du dette nå → kilder.
 
-**ROMMELS:** Ritualer (hva gjør de?), Opplevelser (hva kjenner de?), Myter (hva forteller de?), Materielt (hva kan du se og ta på?), Etikk (hvordan vil de leve?), Lære (hva tror de?), Sosialt (hvem hører sammen?). Bygger på de sju dimensjonene til Ninian Smart.
+**ROMMELS:** Ritualer (hva gjør de?), Opplevelser (hva kjenner de?), Myter (hva forteller de?), Materielt (hva kan du se og ta på?), Etikk (hvordan vil de leve?), Lære (hva tror de?), Sosialt (hvem hører sammen?). Bygger på de sju dimensjonene til Ninian Smart. Brukes i hele KRLE: boksen «Se det med ROMMELS» i artiklene, i oppsummeringen på spillnivåene og på hovedemnene. Alt redigeres i `src/_data/rommels.js`.
 
 # Dybdeartikler i alle hovedemnene
 

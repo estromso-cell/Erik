@@ -21,4 +21,6 @@ timen:
 
 Les om religionene bak stedene: [kristendommen](../artikler/kristendommen.html), [jødedommen](../artikler/jodedommen.html), [islam](../artikler/islam.html), [hinduismen](../artikler/hinduismen.html) og [buddhismen](../artikler/buddhismen.html).
 
+Et hellig sted er den andre M-en i [ROMMELS](../artikler/rommels.html): det materielle. Spør også hva folk gjør der, og hvilken fortelling stedet bærer på.
+
 <p class="dus">Kartene er laget av åpne data. <a class="til" href="../programmer/kartquiz/kart/KILDER.txt">Kilder til kartene</a></p>

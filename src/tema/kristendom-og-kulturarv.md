@@ -20,7 +20,7 @@ kontroll:
   - del: 3
     kan:
       - forskjellen på kulturarv du kan ta på, og kulturarv du ikke kan ta på
-      - Ninian Smarts sju punkter, med et eksempel til hvert
+      - hva hver bokstav i ROMMELS står for, med et eksempel til hver
   - del: 4
     kan:
       - hvem Olav den hellige var, og hva som skjedde på Stiklestad

@@ -79,6 +79,7 @@ export default {
   "islam": ["03", "28", "Ett ord i en stille hule: «Les!» Hva ville du spurt en muslim om, nå som du vet mer?"],
   "hinduismen": ["31", "35", "Én elv og mange bekker! Hvilken fortelling vil du fortelle videre?"],
   "buddhismen": ["28", "03", "Strengen må verken være for stram eller for slakk. Hvordan er din i dag?"],
+  "rommels": ["06", "17", "Jeg husket sju bokstaver, men ikke hvor jeg la brillen. Hvilken bokstav vil du begynne med?"],
   "likheter-og-ulikheter": ["09", "02", "Jeg åpnet sju dører og glemte å lukke dem. Hvilken vil du gå inn gjennom først?"],
 
   // Hellige hus, steder og tekster

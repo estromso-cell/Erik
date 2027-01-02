@@ -235,3 +235,13 @@ footer{--k:1}
 @media(max-width:600px){footer{--k:.708}.rop{font-size:16px;max-width:160px}}
 @media(max-height:700px) and (min-width:601px){footer{--k:.615}.rop{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ROMMELS i oppsummeringen */
+.rommels{display:grid;gap:8px;padding:20px 22px;border-radius:16px;color:var(--blekk);background:#fdeecb;box-shadow:0 0 0 1px #c79a56}
+.rommels h2{margin:0;font:800 clamp(22px,3vw,28px)/1.1 Alegreya,Georgia,serif}
+.rommels>p{margin:0 0 4px;font-size:17px}
+.rommels details{margin:0;padding:0;border-radius:10px;color:var(--blekk);background:#fffaf0;box-shadow:0 0 0 1px #dfc793}
+.rommels summary{padding:12px 16px;color:var(--blekk);font-size:18px;font-weight:600;line-height:1.35;cursor:pointer}
+.rommels details p{display:flex;align-items:center;gap:12px;margin:0;padding:0 16px 14px;color:var(--blekk);font-size:17px}
+.rommels i{display:grid;flex:none;place-items:center;width:42px;height:42px;border-radius:8px;background:radial-gradient(110% 100% at 30% 0,#a23a52,#7b2438 55%,#56121f);color:#ffe2a8;font:800 28px/1 Alegreya,Georgia,serif}
+.rommels :focus-visible{outline-color:#27435c}
